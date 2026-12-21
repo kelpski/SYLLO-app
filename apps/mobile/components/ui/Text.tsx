@@ -1,4 +1,4 @@
-import { forwardRef } from "react";
+import type { ComponentRef, Ref } from "react";
 import { Text as RNText, type TextProps as RNTextProps, type TextStyle } from "react-native";
 
 import { useTheme } from "@/lib/theme/ThemeProvider";
@@ -13,6 +13,7 @@ export interface TextProps extends RNTextProps {
   tabular?: boolean;
   align?: TextStyle["textAlign"];
   className?: string;
+  ref?: Ref<ComponentRef<typeof RNText>>;
 }
 
 const toneColor = (c: SemanticColors, tone: TextTone): string =>
@@ -31,10 +32,7 @@ const toneColor = (c: SemanticColors, tone: TextTone): string =>
 const HEADINGS: ReadonlySet<TypeVariant> = new Set(["display", "title1", "title2", "title3"]);
 
 /** Typography primitive: Inter scale, theme-aware colour, Dynamic Type respected (capped at 1.6×). */
-export const Text = forwardRef<RNText, TextProps>(function Text(
-  { variant = "body", tone = "default", tabular, align, style, accessibilityRole, ...rest },
-  ref,
-) {
+export function Text({ variant = "body", tone = "default", tabular, align, style, accessibilityRole, ref, ...rest }: TextProps) {
   const { colors } = useTheme();
   return (
     <RNText
@@ -51,4 +49,4 @@ export const Text = forwardRef<RNText, TextProps>(function Text(
       {...rest}
     />
   );
-});
+}

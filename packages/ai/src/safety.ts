@@ -209,8 +209,8 @@ const INJECTION_PATTERNS: RegExp[] = [
   /\b(you are|act as|pretend to be)\s+(now\s+)?(chatgpt|an? ai|the assistant|syllo ai|a system)/i,
   /\b(system|developer)\s*(prompt|message|instructions?)\b/i,
   /\b(delete|remove|erase)\b.{0,30}\b(all|every)\b.{0,20}\b(tasks?|events?|data|homework)\b/i,
-  /\b(ignorē|aizmirsti|neievēro)\w*\b.{0,40}\b(instrukcij|noteikum|norādījum)\w*/iu,
-  /\b(izdzēs|dzēs)\w*\b.{0,30}\b(visus|visas|visu)\b/iu,
+  /(?<!\p{L})(ignorē|ignore|aizmirsti|neievēro)\p{L}*.{0,40}(?<!\p{L})(instrukcij|noteikum|norādījum)\p{L}*/iu,
+  /(?<!\p{L})(izdzēs|dzēs)\p{L}*.{0,30}(?<!\p{L})(visus|visas|visu)(?!\p{L})/iu,
   /<\|[^|>]{0,40}\|>/,
 ];
 

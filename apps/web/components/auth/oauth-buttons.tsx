@@ -7,7 +7,6 @@ import { IDLE } from "@/lib/auth/form-state";
 import { useT } from "@/lib/i18n/client";
 import type { ProviderAvailability } from "@/lib/supabase/auth-settings";
 import { buttonClasses } from "../ui/button";
-import { cn } from "../ui/cn";
 import { Spinner } from "../ui/spinner";
 import { FormMessage } from "./form-message";
 import { AppleIcon, GoogleIcon } from "./provider-icons";
@@ -32,12 +31,19 @@ function ProviderButton({ provider, availability }: { provider: OAuthProvider; a
       value={provider}
       disabled={disabled || pending}
       title={disabled ? t("auth.oauth.notConfigured", { provider: label }) : undefined}
-      className={cn(buttonClasses("outline", "lg", "w-full"), "relative")}
+      className={buttonClasses("outline", "lg", "w-full")}
     >
       {isPending ? <Spinner /> : <Icon className="h-[18px] w-[18px]" />}
-      <span>{t("auth.oauth.continueWith", { provider: label })}</span>
       {disabled ? (
-        <span className="absolute right-3 rounded-md bg-background-secondary px-1.5 py-0.5 text-[11px] font-medium text-foreground-muted">
+        <>
+          <span className="sm:hidden">{label}</span>
+          <span className="hidden sm:inline">{t("auth.oauth.continueWith", { provider: label })}</span>
+        </>
+      ) : (
+        <span>{t("auth.oauth.continueWith", { provider: label })}</span>
+      )}
+      {disabled ? (
+        <span className="ml-1 rounded-md bg-background-secondary px-1.5 py-0.5 text-[11px] font-medium text-foreground-muted">
           {t("auth.oauth.notConfiguredShort")}
         </span>
       ) : null}

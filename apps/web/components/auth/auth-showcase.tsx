@@ -12,7 +12,7 @@ export function AuthShowcase({ t }: { t: Translate }) {
     { Icon: Sparkles, title: t("auth.panel.q3"), body: t("auth.panel.q3Body") },
   ];
   return (
-    <div className="relative flex h-full flex-col justify-between overflow-hidden rounded-[28px] bg-[#0B1020] p-10 text-[#F5F7FF] xl:p-14">
+    <div className="relative flex h-full flex-col justify-between overflow-hidden rounded-[28px] bg-[#0B1020] p-10 ring-1 ring-white/[0.06] text-[#F5F7FF] xl:p-14">
       {/* Ambient brand light */}
       <div aria-hidden className="pointer-events-none absolute -right-32 -top-32 h-[520px] w-[520px] rounded-full bg-[#635BFF] opacity-40 blur-[120px]" />
       <div aria-hidden className="pointer-events-none absolute -bottom-40 -left-24 h-[420px] w-[420px] rounded-full bg-[#58C4FF] opacity-20 blur-[120px]" />

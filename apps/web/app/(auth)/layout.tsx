@@ -32,7 +32,7 @@ export default async function AuthLayout({ children }: { children: ReactNode }) 
           </nav>
         </footer>
       </div>
-      <aside className="hidden p-3 lg:block">
+      <aside className="sticky top-0 hidden h-dvh p-3 lg:block">
         <AuthShowcase t={t} />
       </aside>
     </div>

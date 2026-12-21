@@ -1,0 +1,9 @@
+{
+  "platforms": ["apple", "android"],
+  "apple": {
+    "modules": ["SylloWidgetsModule"]
+  },
+  "android": {
+    "modules": ["app.syllo.widgets.SylloWidgetsModule"]
+  }
+}

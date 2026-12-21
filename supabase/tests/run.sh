@@ -102,6 +102,7 @@ as_pg "$PG_BIN/pg_ctl" -D "$DATA_DIR" -w -l "$DATA_DIR/server.log" \
 
 DB_URL="postgresql://postgres@localhost:$PORT/postgres?host=$DATA_DIR"
 export PGHOST="$DATA_DIR" PGPORT="$PORT" PGUSER=postgres PGDATABASE=postgres
+export PGOPTIONS="-c client_min_messages=warning"
 
 run_sql() {
   "$PSQL" -X -q -v ON_ERROR_STOP=1 --set=SHOW_CONTEXT=errors -f "$1"
@@ -121,7 +122,7 @@ run_sql "$SUPABASE_DIR/seed/seed.sql"
 run_sql "$SUPABASE_DIR/seed/seed.sql"
 
 echo "▸ seed production guard"
-if guard_out="$(PGOPTIONS="-c app.environment=production" "$PSQL" -X -q -v ON_ERROR_STOP=1 -f "$SUPABASE_DIR/seed/seed.sql" 2>&1)"; then
+if guard_out="$(PGOPTIONS="$PGOPTIONS -c app.environment=production" "$PSQL" -X -q -v ON_ERROR_STOP=1 -f "$SUPABASE_DIR/seed/seed.sql" 2>&1)"; then
   echo "✗ seed ran although app.environment=production" >&2
   exit 1
 fi

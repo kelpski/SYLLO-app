@@ -64,6 +64,12 @@ begin
 end;
 $$;
 grant select on before_counts to authenticated;
+do $$
+declare covered int := (select count(*) from before_counts where n > 0);
+begin
+  assert covered >= 40, format('isolation fixtures cover only %s tables', covered);
+end;
+$$;
 
 -- ── as Alice ────────────────────────────────────────────────────────────────
 select tests.authenticate_as(tests.alice(), 'alice@example.test');

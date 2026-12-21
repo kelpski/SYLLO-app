@@ -14,6 +14,8 @@ export const env = {
   supabaseAnonKey: clean(process.env.EXPO_PUBLIC_SUPABASE_ANON_KEY),
   apiUrl: clean(process.env.EXPO_PUBLIC_API_URL),
   sentryDsn: clean(process.env.EXPO_PUBLIC_SENTRY_DSN),
+  /** Marketing site (Terms / Privacy pages). */
+  marketingUrl: clean(process.env.EXPO_PUBLIC_MARKETING_URL),
   appVariant: (Constants.expoConfig?.extra?.appVariant as string | undefined) ?? "development",
   appGroup: (Constants.expoConfig?.extra?.appGroup as string | undefined) ?? "group.app.syllo.shared",
   widgetsEnabled: Boolean(Constants.expoConfig?.extra?.widgetsEnabled),

@@ -1,0 +1,142 @@
+# Deploying the web app (`apps/web`)
+
+The web app is a Next.js 16 (App Router) application that also hosts the server API
+(`/api/v1/*`) used by the mobile app. It is designed to run on **Vercel** at
+`https://app.syllo.example`; the marketing site (`SYLLO-website`) runs at `https://syllo.example`.
+
+## 1. Environment variables
+
+| Variable | Scope | Required | Purpose |
+| --- | --- | --- | --- |
+| `NEXT_PUBLIC_SUPABASE_URL` | public | yes | Supabase project URL. Without it every auth page shows a "not connected" notice and `/api/v1/*` returns `requires_configuration`. |
+| `NEXT_PUBLIC_SUPABASE_ANON_KEY` | public | yes | Supabase anon (publishable) key. RLS is the security boundary. |
+| `SUPABASE_SERVICE_ROLE_KEY` | server | for account deletion, webhooks, cron | Bypasses RLS. Only read in `server-only` modules (`lib/supabase/admin.ts`). Never prefix with `NEXT_PUBLIC_`. |
+| `APP_WEB_URL` | server | yes in production | Canonical URL, e.g. `https://app.syllo.example`. Used to build auth redirect URLs. Falls back to `https://$VERCEL_URL`, then `http://localhost:3000`. |
+| `APP_MARKETING_URL` | server | yes | e.g. `https://syllo.example`. Legal links point to `${APP_MARKETING_URL}/{locale}/terms` and `/privacy`. |
+| `CRON_SECRET` | server | for `/api/v1/cron/*` | Sent by the scheduler as `Authorization: Bearer <secret>`. |
+| `SYLLO_DEMO_MODE` | server | no | `true` shows the demo sign-in button. **Ignored when `NODE_ENV=production`.** |
+| `SYLLO_DEMO_EMAIL`, `SYLLO_DEMO_PASSWORD` | server | with demo mode | Credentials of the fictional demo student created by `supabase/seed`. Development only. |
+| `OPENAI_*`, `STRIPE_*`, `EKLASE_*`, … | server | later phases | See the root `.env.example`. `/api/v1/health` reports which are configured (never their values). |
+
+Local development: copy the root `.env.example` to `apps/web/.env.local` and fill the Supabase
+values (a local stack from `supabase start` prints them).
+
+```bash
+pnpm install
+pnpm --filter @syllo/web dev        # http://localhost:3000
+pnpm --filter @syllo/web build      # works without any env vars (pages are dynamic)
+```
+
+## 2. Supabase Auth settings
+
+Dashboard → **Authentication → URL Configuration**
+
+- **Site URL:** `https://app.syllo.example`
+- **Redirect URLs** (allow list):
+  - `https://app.syllo.example/auth/callback`
+  - `https://app.syllo.example/auth/confirm`
+  - `http://localhost:3000/auth/callback` and `http://localhost:3000/auth/confirm` (development)
+  - Preview deployments: `https://*-<team>.vercel.app/auth/callback` (only if you test auth on previews)
+  - Mobile deep link (owned by `apps/mobile`), e.g. `syllo://auth/callback`
+
+Dashboard → **Authentication → Providers → Email**
+
+- Enable email sign-up and **Confirm email**.
+- Minimum password length: **10** (the app enforces 10–72 chars, no single repeated character
+  and a small common-password list — `packages/auth/src/password.ts`). Enable "leaked password
+  protection" if your plan supports it.
+- Enable **Secure password change** (requires a recent sign-in to change the password).
+
+Dashboard → **Authentication → Email Templates** — the app supports both link styles:
+
+- PKCE links (default `{{ .ConfirmationURL }}`) land on `/auth/callback?code=…`.
+- Token-hash links work across devices; recommended templates:
+  - Confirm signup: `{{ .SiteURL }}/auth/confirm?token_hash={{ .TokenHash }}&type=email&next=/onboarding`
+  - Reset password: `{{ .SiteURL }}/auth/confirm?token_hash={{ .TokenHash }}&type=recovery&next=/reset-password`
+
+Sign-up sends this user metadata, read by `handle_new_user()` (`supabase/migrations/…_auth_rls.sql`):
+`preferred_name`, `birth_year`, `country`, `locale`, `age_confirmed`, `terms_version`,
+`terms_accepted_at`, `privacy_version`, `privacy_accepted_at`.
+
+### Google
+
+1. Google Cloud Console → APIs & Services → Credentials → **OAuth client ID** (type *Web application*).
+2. Authorised JavaScript origins: `https://app.syllo.example`.
+3. Authorised redirect URI: `https://<project-ref>.supabase.co/auth/v1/callback`.
+4. OAuth consent screen: scopes `openid`, `email`, `profile`; add the app's privacy policy URL.
+5. Supabase → Providers → Google: paste client ID and secret, enable.
+
+### Apple
+
+1. Apple Developer → Identifiers → create a **Services ID** (e.g. `example.syllo.web`), enable
+   *Sign in with Apple*, add domain `<project-ref>.supabase.co` and return URL
+   `https://<project-ref>.supabase.co/auth/v1/callback`.
+2. Keys → create a key with *Sign in with Apple*; note the Key ID and Team ID.
+3. Supabase → Providers → Apple: enter the Services ID as client ID and generate the client
+   secret (JWT) from the key. The secret expires after at most 6 months — put a renewal reminder
+   in the calendar.
+4. For the native iOS app also add the app's bundle ID to the Apple provider's client IDs.
+
+### What users see when a provider is not configured
+
+The sign-in page reads `GET <supabase>/auth/v1/settings` (cached 60 s). A disabled provider's
+button is shown as **Not configured** and cannot be pressed. If the provider is disabled after
+the page loaded, the callback maps Supabase's "provider is not enabled" error to an honest
+message instead of a generic failure.
+
+## 3. Vercel
+
+1. Import the `SYLLO-app` repository. **Root directory:** `apps/web`. Framework: Next.js.
+2. Install command: `pnpm install --frozen-lockfile` (Vercel detects pnpm from `packageManager`).
+   Build command: `pnpm build` (Turborepo builds dependencies first; workspace packages are
+   compiled from source via `transpilePackages`).
+3. Add the environment variables above for *Production* and *Preview*. Use a separate Supabase
+   project for previews if possible.
+4. Region: `fra1` (Frankfurt) — closest to Latvia and to an EU Supabase project.
+5. Cron (later phases): add `vercel.json` crons hitting `/api/v1/cron/*`; Vercel sends
+   `Authorization: Bearer $CRON_SECRET` automatically.
+
+## 4. Domains (`app.syllo.example`)
+
+1. Vercel → Project → Domains → add `app.syllo.example`.
+2. DNS: `CNAME app → cname.vercel-dns.com`.
+3. Set `APP_WEB_URL=https://app.syllo.example` and update the Supabase Site URL / redirect URLs.
+4. The marketing site links to `https://app.syllo.example/sign-in` and `/sign-up`.
+
+## 5. Security headers
+
+- `proxy.ts` sets a per-request nonce-based **Content-Security-Policy** (`lib/security/csp.ts`):
+  scripts are nonce-locked (`'strict-dynamic'`), connections limited to self, Supabase
+  (HTTPS + WSS) and Stripe; `frame-ancestors 'none'`; `upgrade-insecure-requests` in production.
+- `next.config.ts` adds `X-Content-Type-Options`, `X-Frame-Options: DENY`,
+  `Referrer-Policy: strict-origin-when-cross-origin`, a restrictive `Permissions-Policy`
+  (camera allowed for self — Smart Import photos), COOP, and HSTS (production only).
+- Authenticated responses carry `Cache-Control: private, no-store`.
+
+## 6. Server API conventions (`/api/v1`)
+
+- Auth: Supabase cookie session (web) **or** `Authorization: Bearer <supabase access token>` (mobile).
+- Success: `{ "data": … }`. Errors: `{ "error": { "code", "message", "details?", "requestId" } }`
+  with codes `unauthorized | forbidden | validation_failed | not_found | rate_limited | unavailable
+  | requires_configuration | subscription_required | conflict | internal`.
+- Every response has `x-request-id`; rate-limited routes return `RateLimit-*` and `Retry-After`.
+- The in-memory rate limiter is per instance (best-effort on serverless). Replace it with a
+  shared store before launch (`RateLimiter` interface in `packages/api`).
+- Logs are JSON and redacted (no tokens, emails, passwords or user content).
+
+| Method | Path | Auth | Notes |
+| --- | --- | --- | --- |
+| GET | `/api/v1/health` | public | Liveness + which services are configured. |
+| GET | `/api/v1/me` | user | Session info (user id, email, providers, session expiry). |
+| POST | `/api/v1/account/sign-out-all` | user | Revokes every refresh token (all devices). |
+| GET | `/api/v1/account/export` | user | JSON download from the `export_my_data()` RPC. |
+| DELETE | `/api/v1/account` | user | Body `{ "confirmation": "DELETE", "password"? }`. Needs a sign-in within 10 min or the password. Deletes storage objects under `<user_id>/` in `imports`, `documents`, `attachments`, `avatars`, then the auth user (rows cascade). Requires `SUPABASE_SERVICE_ROLE_KEY`. |
+
+## 7. Pre-launch checklist
+
+- [ ] Legal review of the age policy (`packages/auth/src/age.ts`: minimum 13, Latvia's digital
+      consent age 13, ambiguous birth years ask for confirmation; no parental-consent flow yet).
+- [ ] Shared rate-limit store configured.
+- [ ] Supabase redirect URLs contain only production/staging hosts.
+- [ ] `SYLLO_DEMO_MODE` unset in production (it is ignored there anyway).
+- [ ] Apple client secret renewal reminder.

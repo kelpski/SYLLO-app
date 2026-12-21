@@ -24,20 +24,24 @@ export type ImpactRule = (typeof IMPACT_RULES)[number];
 
 export type ConfirmationPolicy = "never" | "always" | { when: readonly ImpactRule[] };
 
-export interface AssistantToolDefinition<Name extends string = string, Input extends z.ZodType = z.ZodType> {
+export interface AssistantToolDefinition<
+  Name extends string = string,
+  Input extends z.ZodType = z.ZodType,
+  Mutating extends boolean = boolean,
+> {
   name: Name;
   /** Model-facing description (English). */
   description: string;
   input: Input;
-  mutating: boolean;
+  mutating: Mutating;
   requiresConfirmation: ConfirmationPolicy;
   /** Output contains imported/user-supplied text that must be fenced as untrusted data. */
   returnsUntrustedContent?: boolean;
 }
 
-function tool<const Name extends string, Input extends z.ZodType>(
-  def: AssistantToolDefinition<Name, Input>,
-): AssistantToolDefinition<Name, Input> {
+function tool<const Name extends string, Input extends z.ZodType, const Mutating extends boolean>(
+  def: AssistantToolDefinition<Name, Input, Mutating>,
+): AssistantToolDefinition<Name, Input, Mutating> {
   return def;
 }
 

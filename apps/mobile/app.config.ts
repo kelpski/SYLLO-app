@@ -65,7 +65,6 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
   orientation: "portrait",
   icon: "./assets/images/icon.png",
   userInterfaceStyle: "automatic",
-  newArchEnabled: true,
   ios: {
     bundleIdentifier: IOS_BUNDLE_ID,
     supportsTablet: true,
@@ -88,7 +87,6 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
       monochromeImage: "./assets/images/adaptive-icon-monochrome.png",
       backgroundColor: "#635BFF",
     },
-    edgeToEdgeEnabled: true,
     predictiveBackGestureEnabled: true,
     intentFilters: [
       {

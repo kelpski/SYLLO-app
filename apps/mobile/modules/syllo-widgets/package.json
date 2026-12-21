@@ -1,0 +1,8 @@
+{
+  "name": "syllo-widgets",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Syllo widget snapshot bridge (App Group UserDefaults / SharedPreferences + WidgetKit reload).",
+  "main": "index.ts",
+  "license": "UNLICENSED"
+}

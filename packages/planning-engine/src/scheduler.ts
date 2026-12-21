@@ -36,12 +36,14 @@ import {
   addMinutes,
   ceilToMinutes,
   clampInterval,
+  containsInterval,
   diffDaysLocal,
   endOfLocalDayInstant,
   expandInterval,
   instantToLocal,
   intersectInterval,
   intervalMinutes,
+  intervalsOverlap,
   localDateTimeToInstant,
   mergeIntervals,
   startOfLocalDayInstant,
@@ -85,6 +87,11 @@ export interface ScheduleInput {
   dateOnlyDeadlineMode?: "start_of_day" | "end_of_day";
   /** Max sessions of one (non-assessment) task per day before spilling to other days (default 2). */
   maxSessionsPerTaskPerDay?: number;
+  /**
+   * Keep existing flexible sessions where they are when they are still valid (default true).
+   * Makes re-planning stable: only sessions affected by a change move.
+   */
+  stability?: boolean;
 }
 
 export interface PlannedSession {
@@ -161,6 +168,8 @@ interface Placement {
   taskId: string;
   kind: "work" | "revision";
   reasons: Message[];
+  /** Id of the existing flexible session whose slot was kept (stability). */
+  keepId?: string;
 }
 
 interface TaskPlan {
@@ -192,6 +201,15 @@ export function generateSchedule(input: ScheduleInput): ScheduleResult {
   const fixedFuture = sessionsIn.filter((s) => isFixedSession(s) && occupiesTime(s) && s.end.getTime() > now.getTime());
   const movable = sessionsIn.filter((s) => !isFixedSession(s) && s.status === "planned" && s.start.getTime() >= now.getTime());
   const fixedIntervals = fixedFuture.map((s) => ({ start: s.start, end: s.end }));
+  const keepSlots = new Map<string, EngineStudySession[]>();
+  if (input.stability ?? true) {
+    for (const s of [...movable].sort((a, b) => a.start.getTime() - b.start.getTime() || byId(a, b))) {
+      if (!s.taskId) continue;
+      const list = keepSlots.get(s.taskId) ?? [];
+      list.push(s);
+      keepSlots.set(s.taskId, list);
+    }
+  }
 
   // --- Steps 3 + 5: availability ----------------------------------------------------------
   const availability = computeAvailability({
@@ -428,8 +446,23 @@ export function generateSchedule(input: ScheduleInput): ScheduleResult {
           { days: candidateDays, perDay: Infinity },
         ];
       }
-      let found: { interval: Interval; preferred: boolean; day: DayAvailability } | null = null;
-      for (const { days, perDay } of dayOrders) {
+      let found: { interval: Interval; preferred: boolean; day: DayAvailability; keepId?: string } | null = null;
+      // Stability: try to keep this task's existing flexible slots first.
+      const keepPool = keepSlots.get(task.id);
+      while (!found && keepPool && keepPool.length) {
+        const slot = keepPool.shift()!;
+        const len = Math.min(intervalMinutes(slot), remaining);
+        if (len < minLen) continue;
+        const interval = { start: slot.start, end: addMinutes(slot.start, len) };
+        const day = dayByDate.get(instantToLocal(slot.start, tz).date);
+        if (!day) continue;
+        if (interval.start.getTime() < notBefore.getTime() || interval.end.getTime() > plan.cutoff.getTime()) continue;
+        if (!day.windows.some((w) => containsInterval(w, interval))) continue;
+        if ((used.get(day.date) ?? 0) + len > day.capMinutes) continue;
+        if (occupied.some((o) => intervalsOverlap(expandInterval(o, prefs.minBreakMinutes), interval))) continue;
+        found = { interval, preferred: false, day, keepId: slot.id };
+      }
+      for (const { days, perDay } of found ? [] : dayOrders) {
         for (const day of days) {
           if (perDay !== Infinity && sessionsOfTaskOnDay(task.id, day.date) >= perDay) continue;
           const r = findInDay(day, minLen, desired, notBefore, plan.cutoff, occupied);
@@ -446,7 +479,14 @@ export function generateSchedule(input: ScheduleInput): ScheduleResult {
       if (found.preferred) reasons.push(msg("scheduler.session.preferredPeriod"));
       if (plan.assessment) reasons.push(msg("scheduler.session.revision", { index: placedCount + 1, total: Math.max(chunkCount, placedCount + 1) }));
       if (plan.deadline) reasons.push(msg("scheduler.session.beforeDeadline"));
-      placements.push({ start: found.interval.start, end: found.interval.end, taskId: task.id, kind, reasons });
+      placements.push({
+        start: found.interval.start,
+        end: found.interval.end,
+        taskId: task.id,
+        kind,
+        reasons,
+        ...(found.keepId ? { keepId: found.keepId } : {}),
+      });
       occupied.push(found.interval);
       used.set(found.day.date, (used.get(found.day.date) ?? 0) + minutes);
       placedDays.add(found.day.date);
@@ -516,6 +556,12 @@ export function generateSchedule(input: ScheduleInput): ScheduleResult {
     reusable.set(s.taskId, list);
   }
   const reused = new Set<string>();
+  for (const p of placements) {
+    if (!p.keepId) continue;
+    reused.add(p.keepId);
+    const pool = reusable.get(p.taskId);
+    if (pool) reusable.set(p.taskId, pool.filter((id) => id !== p.keepId));
+  }
   const counters = new Map<string, number>();
   const sortedPlacements = [...placements].sort(
     (a, b) => a.start.getTime() - b.start.getTime() || (a.taskId < b.taskId ? -1 : 1),
@@ -524,7 +570,9 @@ export function generateSchedule(input: ScheduleInput): ScheduleResult {
     const pool = reusable.get(p.taskId);
     let id: string;
     let isNew = false;
-    if (pool && pool.length) {
+    if (p.keepId) {
+      id = p.keepId;
+    } else if (pool && pool.length) {
       id = pool.shift()!;
       reused.add(id);
     } else {
@@ -606,7 +654,7 @@ function reorderByDifficulty(placements: Placement[], ctx: ReorderCtx): void {
   const sign = prefs.taskOrder === "hard_first" ? -1 : 1;
   const difficultyOf = (p: Placement) => clampDifficulty(ctx.plans.get(p.taskId)?.task.difficulty);
   for (const [date, list] of [...byDay.entries()].sort(([a], [b]) => (a < b ? -1 : 1))) {
-    if (list.length < 2) continue;
+    if (list.length < 2 || list.some((p) => p.keepId)) continue;
     const day = ctx.dayByDate.get(date as LocalDate);
     if (!day) continue;
     const original = [...list].sort((a, b) => a.start.getTime() - b.start.getTime());

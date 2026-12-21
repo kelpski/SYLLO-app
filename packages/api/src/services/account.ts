@@ -11,7 +11,7 @@ type AnyClient = SupabaseClient<any, any, any>;
  * Private storage buckets whose objects live under `<user_id>/…`.
  * TODO(stage2): replace with the bucket list exported by @syllo/database (supabase/migrations).
  */
-export const USER_STORAGE_BUCKETS = ["avatars", "attachments", "imports", "study-materials"] as const;
+export const USER_STORAGE_BUCKETS = ["imports", "documents", "attachments", "avatars"] as const;
 
 const MAX_OBJECTS_PER_ACCOUNT = 20_000;
 

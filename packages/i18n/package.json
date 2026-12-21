@@ -19,6 +19,7 @@
     "@syllo/config": "workspace:*",
     "@types/node": "catalog:",
     "typescript": "catalog:",
-    "vitest": "catalog:"
+    "vitest": "catalog:",
+    "@formatjs/icu-messageformat-parser": "^3.5.23"
   }
 }

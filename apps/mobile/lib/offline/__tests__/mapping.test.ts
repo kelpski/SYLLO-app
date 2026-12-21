@@ -119,3 +119,24 @@ describe("sync status", () => {
     expect(deriveSyncStatus(summary, true).state).toBe("synced");
   });
 });
+
+describe("cache sync", async () => {
+  const { MemoryCacheStore } = await import("../memoryStore");
+  const { applyResultToCache } = await import("../cacheSync");
+  it("upserts accepted creates/updates and removes deletes", async () => {
+    const cache = new MemoryCacheStore();
+    await cache.set("u", "tasks", [{ id: "x", title: "Old", version: 1 }], 10);
+    await applyResultToCache(cache, { ...base, op: "create", entityId: "t1", payload: { title: "New" } }, { kind: "ok", version: 1, row: null });
+    await applyResultToCache(cache, { ...base, op: "update", entityId: "x", payload: { title: "Edited" } }, { kind: "ok", version: 2, row: null });
+    let entry = await cache.get<{ id: string; title: string; version: number }[]>("u", "tasks");
+    expect(entry!.value).toEqual([
+      { id: "x", title: "Edited", version: 2 },
+      { id: "t1", title: "New", version: 1 },
+    ]);
+    expect(entry!.updatedAt).toBe(10);
+    await applyResultToCache(cache, { ...base, op: "delete", entityId: "x", payload: {} }, { kind: "ok", version: null });
+    await applyResultToCache(cache, { ...base, op: "update", entityId: "t1", payload: { title: "ignored" } }, { kind: "conflict", serverVersion: 9, serverRow: null });
+    entry = await cache.get("u", "tasks");
+    expect(entry!.value).toEqual([{ id: "t1", title: "New", version: 1 }]);
+  });
+});

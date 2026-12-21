@@ -1,0 +1,20 @@
+export * from "./client";
+export { Constants } from "./types";
+export type { Tables, TablesInsert, TablesUpdate, Enums, CompositeTypes } from "./types";
+export * from "./errors";
+export * from "./dates";
+export * from "./views";
+
+export * from "./repositories/subjects";
+export * from "./repositories/tasks";
+export * from "./repositories/subtasks";
+export * from "./repositories/calendar";
+export * from "./repositories/lessons";
+export * from "./repositories/study-sessions";
+export * from "./repositories/preferences";
+export * from "./repositories/imports";
+export * from "./repositories/grades";
+export * from "./repositories/flashcards";
+export * from "./repositories/documents";
+export * from "./repositories/ai";
+export * from "./repositories/account";

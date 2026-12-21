@@ -162,6 +162,11 @@ begin
       execute format('grant %s on table public.%I to authenticated', array_to_string(policy_verbs, ', '), rec.tablename);
     end if;
 
+    -- clients may omit user_id on insert; RLS still checks it equals auth.uid()
+    if 'insert' = any(policy_verbs) then
+      execute format('alter table public.%I alter column user_id set default auth.uid()', rec.tablename);
+    end if;
+
     foreach verb in array policy_verbs loop
       if verb = 'select' or verb = 'delete' then
         execute format(

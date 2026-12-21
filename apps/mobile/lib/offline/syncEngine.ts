@@ -6,6 +6,7 @@ import NetInfo, { type NetInfoState } from "@react-native-community/netinfo";
 import * as Crypto from "expo-crypto";
 import { AppState, type NativeEventSubscription } from "react-native";
 
+import { applyResultToCache } from "./cacheSync";
 import { MutationQueue } from "./queue";
 import { deriveSyncStatus, type SyncStatus } from "./syncStatus";
 import type { CacheStore, Mutation, NewMutation, QueueStore, Transport } from "./types";
@@ -36,7 +37,12 @@ export class SyncEngine {
   constructor(deps: SyncEngineDeps) {
     this.userId = deps.userId;
     this.cache = deps.cache;
-    this.transport = deps.transport;
+    // Mirror accepted writes into the local list snapshots.
+    this.transport = async (m) => {
+      const result = await deps.transport(m);
+      await applyResultToCache(deps.cache, m, result).catch(() => undefined);
+      return result;
+    };
     this.queue = new MutationQueue({
       store: deps.store,
       userId: deps.userId,

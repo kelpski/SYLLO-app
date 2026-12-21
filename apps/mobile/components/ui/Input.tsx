@@ -1,5 +1,5 @@
 import { Eye, EyeOff } from "lucide-react-native";
-import { forwardRef, useState } from "react";
+import { useState, type ComponentRef, type Ref } from "react";
 import { Pressable, TextInput, View, type TextInputProps } from "react-native";
 
 import { useTheme } from "@/lib/theme/ThemeProvider";
@@ -15,12 +15,23 @@ export interface InputProps extends TextInputProps {
   secureToggle?: boolean;
   showLabel?: string;
   hideLabel?: string;
+  ref?: Ref<ComponentRef<typeof TextInput>>;
 }
 
-export const Input = forwardRef<TextInput, InputProps>(function Input(
-  { label, error, hint, secureToggle, secureTextEntry, showLabel = "Show password", hideLabel = "Hide password", style, onFocus, onBlur, ...rest },
+export function Input({
+  label,
+  error,
+  hint,
+  secureToggle,
+  secureTextEntry,
+  showLabel = "Show password",
+  hideLabel = "Hide password",
+  style,
+  onFocus,
+  onBlur,
   ref,
-) {
+  ...rest
+}: InputProps) {
   const { colors } = useTheme();
   const [focused, setFocused] = useState(false);
   const [hidden, setHidden] = useState(true);
@@ -85,4 +96,4 @@ export const Input = forwardRef<TextInput, InputProps>(function Input(
       ) : null}
     </View>
   );
-});
+}

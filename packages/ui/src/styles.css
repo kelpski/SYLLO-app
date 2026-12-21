@@ -1,0 +1,113 @@
+/*
+ * @syllo/ui stylesheet. Import AFTER Tailwind in your app's global CSS:
+ *
+ *   @import "tailwindcss";
+ *   @import "@syllo/ui/styles.css";
+ *
+ * It pulls in the design tokens (colours, type scale, radii, shadows, dark mode variant) and
+ * registers this package's sources so Tailwind generates the classes components use. If your
+ * setup does not follow @source from imported files, add it in the app explicitly:
+ *
+ *   @source "../../packages/ui/src";
+ */
+@import "@syllo/design-tokens/tokens.css";
+
+@source "./";
+
+@theme {
+  --animate-fade-in: syllo-fade-in var(--syllo-duration-base) var(--syllo-ease-out) both;
+  --animate-fade-out: syllo-fade-out var(--syllo-duration-fast) var(--syllo-ease-in) both;
+  --animate-scale-in: syllo-scale-in var(--syllo-duration-base) var(--syllo-ease-out) both;
+  --animate-scale-out: syllo-scale-out var(--syllo-duration-fast) var(--syllo-ease-in) both;
+  --animate-slide-up: syllo-slide-up var(--syllo-duration-moderate) var(--syllo-ease-out) both;
+  --animate-slide-in-right: syllo-slide-in-right var(--syllo-duration-slow) var(--syllo-ease-out) both;
+  --animate-slide-in-left: syllo-slide-in-left var(--syllo-duration-slow) var(--syllo-ease-out) both;
+  --animate-slide-in-bottom: syllo-slide-in-bottom var(--syllo-duration-slow) var(--syllo-ease-out) both;
+  --animate-slide-in-top: syllo-slide-in-top var(--syllo-duration-slow) var(--syllo-ease-out) both;
+  --animate-shimmer: syllo-shimmer 1.6s linear infinite;
+  --animate-ai-pulse: syllo-ai-pulse 2.8s var(--syllo-ease-in-out) infinite;
+  --animate-ai-orbit: syllo-ai-orbit 9s linear infinite;
+
+  @keyframes syllo-fade-in { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes syllo-fade-out { from { opacity: 1; } to { opacity: 0; } }
+  @keyframes syllo-scale-in { from { opacity: 0; transform: scale(0.96); } to { opacity: 1; transform: scale(1); } }
+  @keyframes syllo-scale-out { from { opacity: 1; transform: scale(1); } to { opacity: 0; transform: scale(0.97); } }
+  @keyframes syllo-slide-up { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes syllo-slide-in-right { from { transform: translateX(100%); } to { transform: translateX(0); } }
+  @keyframes syllo-slide-in-left { from { transform: translateX(-100%); } to { transform: translateX(0); } }
+  @keyframes syllo-slide-in-bottom { from { transform: translateY(100%); } to { transform: translateY(0); } }
+  @keyframes syllo-slide-in-top { from { transform: translateY(-100%); } to { transform: translateY(0); } }
+  @keyframes syllo-shimmer { from { background-position: 200% 0; } to { background-position: -200% 0; } }
+  @keyframes syllo-ai-pulse {
+    0%, 100% { opacity: 0.55; transform: scale(0.92); }
+    50% { opacity: 1; transform: scale(1.06); }
+  }
+  @keyframes syllo-ai-orbit { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+}
+
+@layer base {
+  *,
+  ::before,
+  ::after {
+    border-color: var(--color-border);
+  }
+
+  html {
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    /* Inter: disambiguated digits + single-storey a off; tabular numbers opt-in via `tabular-nums`. */
+    font-feature-settings: "cv11", "ss03";
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+  }
+
+  ::selection {
+    background-color: var(--syllo-selection);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-ring);
+    outline-offset: 2px;
+  }
+
+  /* Components draw their own ring; avoid a double outline. */
+  [data-syllo-focus-ring]:focus-visible {
+    outline: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    ::before,
+    ::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+
+  /* In-app "Reduce motion" preference. */
+  [data-reduced-motion="true"] *,
+  [data-reduced-motion="true"] ::before,
+  [data-reduced-motion="true"] ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@utility skeleton-shimmer {
+  background-image: linear-gradient(
+    90deg,
+    var(--color-background-secondary) 0%,
+    var(--color-hover) 50%,
+    var(--color-background-secondary) 100%
+  );
+  background-size: 200% 100%;
+}

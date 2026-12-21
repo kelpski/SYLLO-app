@@ -44,7 +44,7 @@ function formValues(formData: FormData, keys: string[]): Record<string, string> 
 
 const notConfigured: FormState = { status: "error", message: "auth.errors.notConfigured" };
 const crossSite: FormState = { status: "error", message: "auth.errors.unknown" };
-const rateLimited: FormState = { status: "error", message: "auth.errors.rateLimited" };
+const rateLimited = { status: "error", message: "auth.errors.rateLimited" } as const;
 
 export async function signInAction(_prev: FormState, formData: FormData): Promise<FormState> {
   if (!(await isSameOrigin())) return crossSite;
