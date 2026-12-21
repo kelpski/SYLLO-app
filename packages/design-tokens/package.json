@@ -1,0 +1,29 @@
+{
+  "name": "@syllo/design-tokens",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "sideEffects": [
+    "*.css"
+  ],
+  "exports": {
+    ".": "./src/index.ts",
+    "./nativewind": "./src/nativewind.ts",
+    "./tokens.css": "./tokens.css"
+  },
+  "files": [
+    "src",
+    "tokens.css"
+  ],
+  "scripts": {
+    "generate": "UPDATE_TOKENS=1 vitest run test/css.test.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "@syllo/config": "workspace:*",
+    "@types/node": "catalog:",
+    "typescript": "catalog:",
+    "vitest": "catalog:"
+  }
+}

@@ -1,0 +1,1530 @@
+{
+  "common": {
+    "appName": "Syllo",
+    "tagline": "Skola, sakārtota.",
+    "supportingTagline": "Tavi mājasdarbi, termiņi, stundu saraksts un personīgais grafiks — gudri saplānoti.",
+    "actions": {
+      "save": "Saglabāt",
+      "saveChanges": "Saglabāt izmaiņas",
+      "cancel": "Atcelt",
+      "delete": "Dzēst",
+      "edit": "Rediģēt",
+      "done": "Gatavs",
+      "close": "Aizvērt",
+      "back": "Atpakaļ",
+      "next": "Tālāk",
+      "continue": "Turpināt",
+      "skip": "Izlaist",
+      "skipForNow": "Pagaidām izlaist",
+      "confirm": "Apstiprināt",
+      "retry": "Mēģināt vēlreiz",
+      "undo": "Atsaukt",
+      "add": "Pievienot",
+      "create": "Izveidot",
+      "search": "Meklēt",
+      "filter": "Filtrēt",
+      "sort": "Kārtot",
+      "clear": "Notīrīt",
+      "apply": "Lietot",
+      "reset": "Atiestatīt",
+      "share": "Kopīgot",
+      "copy": "Kopēt",
+      "copied": "Nokopēts",
+      "open": "Atvērt",
+      "more": "Vairāk",
+      "seeAll": "Skatīt visu",
+      "showMore": "Rādīt vairāk",
+      "showLess": "Rādīt mazāk",
+      "learnMore": "Uzzināt vairāk",
+      "selectAll": "Atlasīt visu",
+      "dismiss": "Nerādīt",
+      "gotIt": "Skaidrs",
+      "yes": "Jā",
+      "no": "Nē",
+      "ok": "Labi",
+      "discard": "Atmest",
+      "upload": "Augšupielādēt",
+      "download": "Lejupielādēt",
+      "import": "Importēt",
+      "export": "Eksportēt",
+      "remove": "Noņemt",
+      "rename": "Pārdēvēt",
+      "duplicate": "Dublēt",
+      "archive": "Arhivēt",
+      "restore": "Atjaunot",
+      "refresh": "Atsvaidzināt",
+      "getStarted": "Sākt",
+      "upgrade": "Uzlabot plānu"
+    },
+    "states": {
+      "loading": "Ielādē…",
+      "saving": "Saglabā…",
+      "saved": "Saglabāts",
+      "deleting": "Dzēš…",
+      "deleted": "Izdzēsts",
+      "updating": "Atjaunina…",
+      "notSet": "Nav iestatīts",
+      "none": "Nav",
+      "optional": "Neobligāti",
+      "required": "Obligāti",
+      "new": "Jauns",
+      "beta": "Beta",
+      "comingSoon": "Drīzumā",
+      "unavailable": "Nav pieejams",
+      "on": "Ieslēgts",
+      "off": "Izslēgts",
+      "enabled": "Iespējots",
+      "disabled": "Atspējots"
+    },
+    "time": {
+      "now": "Tagad",
+      "today": "Šodien",
+      "tomorrow": "Rīt",
+      "yesterday": "Vakar",
+      "thisWeek": "Šonedēļ",
+      "nextWeek": "Nākamnedēļ",
+      "thisMonth": "Šomēnes",
+      "morning": "Rīts",
+      "afternoon": "Pēcpusdiena",
+      "evening": "Vakars",
+      "night": "Nakts",
+      "allDay": "Visu dienu",
+      "noDate": "Bez datuma",
+      "dueAt": "Termiņš {time}",
+      "startsAt": "Sākas {time}",
+      "endsAt": "Beidzas {time}",
+      "timeRange": "{start}–{end}",
+      "startsIn": "Sākas pēc {duration}"
+    },
+    "relativeDay": {
+      "today": "šodien",
+      "tomorrow": "rīt",
+      "yesterday": "vakar",
+      "inDays": "pēc {days, plural, zero {# dienām} one {# dienas} other {# dienām}}",
+      "daysAgo": "pirms {days, plural, zero {# dienām} one {# dienas} other {# dienām}}"
+    },
+    "duration": {
+      "hoursShort": "{hours} st.",
+      "minutesShort": "{minutes} min",
+      "hoursMinutesShort": "{hours} st. {minutes} min",
+      "hoursLong": "{hours, plural, zero {# stundu} one {# stunda} other {# stundas}}",
+      "minutesLong": "{minutes, plural, zero {# minūšu} one {# minūte} other {# minūtes}}",
+      "hoursMinutesLong": "{hours, plural, zero {# stundu} one {# stunda} other {# stundas}} {minutes, plural, zero {# minūšu} one {# minūte} other {# minūtes}}"
+    },
+    "count": {
+      "tasks": "{count, plural, zero {# uzdevumu} one {# uzdevums} other {# uzdevumi}}",
+      "lessons": "{count, plural, zero {# stundu} one {# stunda} other {# stundas}}",
+      "subjects": "{count, plural, zero {# priekšmetu} one {# priekšmets} other {# priekšmeti}}",
+      "assessments": "{count, plural, zero {# pārbaudes darbu} one {# pārbaudes darbs} other {# pārbaudes darbi}}",
+      "days": "{count, plural, zero {# dienu} one {# diena} other {# dienas}}",
+      "items": "{count, plural, zero {# vienumu} one {# vienums} other {# vienumi}}",
+      "flashcards": "{count, plural, zero {# kartīšu} one {# kartīte} other {# kartītes}}",
+      "questions": "{count, plural, zero {# jautājumu} one {# jautājums} other {# jautājumi}}",
+      "sessions": "{count, plural, zero {# mācību sesiju} one {# mācību sesija} other {# mācību sesijas}}",
+      "events": "{count, plural, zero {# notikumu} one {# notikums} other {# notikumi}}",
+      "files": "{count, plural, zero {# failu} one {# fails} other {# faili}}"
+    },
+    "weekdays": {
+      "monday": "Pirmdiena",
+      "tuesday": "Otrdiena",
+      "wednesday": "Trešdiena",
+      "thursday": "Ceturtdiena",
+      "friday": "Piektdiena",
+      "saturday": "Sestdiena",
+      "sunday": "Svētdiena"
+    },
+    "weekdaysShort": {
+      "monday": "P",
+      "tuesday": "O",
+      "wednesday": "T",
+      "thursday": "C",
+      "friday": "Pk",
+      "saturday": "S",
+      "sunday": "Sv"
+    },
+    "a11y": {
+      "close": "Aizvērt",
+      "openMenu": "Atvērt izvēlni",
+      "moreOptions": "Citas iespējas",
+      "loading": "Ielādē",
+      "search": "Meklēt",
+      "showPassword": "Rādīt paroli",
+      "hidePassword": "Slēpt paroli",
+      "mainNavigation": "Galvenā navigācija",
+      "skipToContent": "Pāriet uz saturu",
+      "notifications": "Paziņojumi",
+      "markComplete": "Atzīmēt “{title}” kā izpildītu",
+      "markIncomplete": "Atzīmēt “{title}” kā neizpildītu",
+      "progress": "Izpildīti {percent}",
+      "selected": "Atlasīts",
+      "previous": "Iepriekšējais",
+      "next": "Nākamais",
+      "decrease": "Samazināt",
+      "increase": "Palielināt",
+      "commandPalette": "Komandu palete",
+      "resizePanel": "Mainīt paneļa izmēru",
+      "dragToReorder": "Velc, lai mainītu secību",
+      "userMenu": "Konta izvēlne",
+      "logo": "Syllo"
+    },
+    "grade": {
+      "passed": "Ieskaitīts",
+      "notPassed": "Neieskaitīts",
+      "outOf": "{grade} no {max}"
+    }
+  },
+  "nav": {
+    "home": "Sākums",
+    "calendar": "Kalendārs",
+    "tasks": "Uzdevumi",
+    "homework": "Mājasdarbi",
+    "assistant": "MI asistents",
+    "insights": "Statistika",
+    "study": "Mācības",
+    "materials": "Mācību materiāli",
+    "flashcards": "Kartītes",
+    "focus": "Fokuss",
+    "grades": "Atzīmes",
+    "subjects": "Mācību priekšmeti",
+    "upcomingTests": "Gaidāmie pārbaudes darbi",
+    "import": "Viedais imports",
+    "notifications": "Paziņojumi",
+    "settings": "Iestatījumi",
+    "profile": "Profils",
+    "help": "Palīdzība un atbalsts",
+    "search": "Meklēt",
+    "more": "Vairāk",
+    "signOut": "Iziet",
+    "backpack": "Skolas soma"
+  },
+  "auth": {
+    "signIn": {
+      "title": "Sveicināts atpakaļ",
+      "subtitle": "Pieslēdzies, lai redzētu, kas gaidāms.",
+      "email": "E-pasts",
+      "emailPlaceholder": "tu@piemers.lv",
+      "password": "Parole",
+      "submit": "Pieslēgties",
+      "forgotPassword": "Aizmirsi paroli?",
+      "noAccount": "Vēl nav konta?",
+      "signUpLink": "Izveido to",
+      "withGoogle": "Turpināt ar Google",
+      "withApple": "Turpināt ar Apple",
+      "or": "vai"
+    },
+    "signUp": {
+      "title": "Izveido savu kontu",
+      "subtitle": "Sakārto visu mazāk nekā divās minūtēs.",
+      "name": "Kā tevi uzrunāt?",
+      "namePlaceholder": "Tavs vārds",
+      "email": "E-pasts",
+      "password": "Parole",
+      "passwordHint": "Vismaz 8 rakstzīmes, tostarp burts un cipars.",
+      "confirmPassword": "Apstiprini paroli",
+      "submit": "Izveidot kontu",
+      "haveAccount": "Jau ir konts?",
+      "signInLink": "Pieslēgties",
+      "agreePrefix": "Turpinot tu piekrīti",
+      "terms": "Lietošanas noteikumiem",
+      "and": "un",
+      "privacy": "Privātuma politikai"
+    },
+    "passwordStrength": {
+      "label": "Paroles drošums",
+      "weak": "Vāja",
+      "fair": "Pieņemama",
+      "good": "Laba",
+      "strong": "Ļoti laba"
+    },
+    "ageGate": {
+      "title": "Cik tev ir gadu?",
+      "description": "Mēs to jautājam, lai Syllo ievērotu jauniešu privātuma noteikumus. Tavs dzimšanas gads nevienam netiek rādīts.",
+      "birthYear": "Dzimšanas gads",
+      "tooYoung": "Syllo ir paredzēts skolēniem no 13 gadu vecuma. Lūdzu, pirms lietošanas konsultējies ar vecāku vai aizbildni.",
+      "parentalConsentNote": "Ja tev vēl nav 16 gadu, var būt nepieciešama vecāka vai aizbildņa piekrišana tavu datu apstrādei."
+    },
+    "verifyEmail": {
+      "title": "Pārbaudi savu e-pastu",
+      "description": "Mēs nosūtījām apstiprinājuma saiti uz {email}. Atver to, lai aktivizētu kontu.",
+      "resend": "Sūtīt vēlreiz",
+      "resent": "Mēs nosūtījām jaunu saiti.",
+      "resendIn": "Sūtīt vēlreiz pēc {seconds, plural, zero {# sekundēm} one {# sekundes} other {# sekundēm}}",
+      "wrongEmail": "Nepareiza e-pasta adrese?",
+      "verified": "Tavs e-pasts ir apstiprināts. Viss gatavs."
+    },
+    "resetPassword": {
+      "title": "Atjauno paroli",
+      "description": "Ievadi savu e-pastu, un mēs nosūtīsim saiti jaunas paroles izvēlei.",
+      "submit": "Sūtīt atjaunošanas saiti",
+      "sent": "Ja konts ar adresi {email} pastāv, atjaunošanas saite jau ir ceļā.",
+      "newPasswordTitle": "Izvēlies jaunu paroli",
+      "newPassword": "Jaunā parole",
+      "confirmNewPassword": "Apstiprini jauno paroli",
+      "update": "Atjaunināt paroli",
+      "updated": "Tava parole ir atjaunināta.",
+      "backToSignIn": "Atpakaļ uz pieslēgšanos"
+    },
+    "signOut": {
+      "title": "Iziet no konta?",
+      "description": "Vari pieslēgties atkal jebkurā laikā.",
+      "confirm": "Iziet",
+      "everywhere": "Iziet visās ierīcēs",
+      "everywhereDescription": "Tiks pārtrauktas visas aktīvās sesijas, arī tavā telefonā un citās pārlūkprogrammās.",
+      "everywhereDone": "Tu esi izgājis no konta visās ierīcēs."
+    },
+    "deleteAccount": {
+      "title": "Dzēst kontu",
+      "description": "Tiks neatgriezeniski izdzēsti tavi uzdevumi, kalendārs, atzīmes, mācību materiāli un iestatījumi. To nevarēs atsaukt.",
+      "confirmLabel": "Ieraksti {word}, lai apstiprinātu",
+      "confirmWord": "DZĒST",
+      "submit": "Neatgriezeniski dzēst kontu",
+      "requested": "Konta dzēšanas pieprasījums ir saņemts. Visi tavi dati drīzumā tiks dzēsti.",
+      "exportFirst": "Vispirms lejupielādē savu datu kopiju"
+    },
+    "demo": {
+      "badge": "Demo režīms",
+      "signIn": "Izmēģināt demo kontu",
+      "description": "Izmanto izdomātu skolas informāciju testēšanai. Nekas šeit neietekmē īstus kontus.",
+      "banner": "Tu skaties demo kontu ar izdomātiem datiem."
+    },
+    "errors": {
+      "invalidCredentials": "E-pasts un parole nesakrīt. Lūdzu, mēģini vēlreiz.",
+      "emailInUse": "Konts ar šo e-pastu jau pastāv.",
+      "weakPassword": "Izvēlies drošāku paroli: vismaz 8 rakstzīmes, tostarp burts un cipars.",
+      "passwordMismatch": "Paroles nesakrīt.",
+      "invalidEmail": "Ievadi derīgu e-pasta adresi.",
+      "rateLimited": "Pārāk daudz mēģinājumu. Lūdzu, mazliet uzgaidi un mēģini vēlreiz.",
+      "providerFailed": "Pieslēgšanās ar {provider} neizdevās. Lūdzu, mēģini vēlreiz.",
+      "emailNotVerified": "Lūdzu, vispirms apstiprini savu e-pasta adresi.",
+      "linkExpired": "Šīs saites derīgums ir beidzies. Pieprasi jaunu.",
+      "generic": "Kaut kas nogāja greizi. Lūdzu, mēģini vēlreiz."
+    }
+  },
+  "onboarding": {
+    "progress": "{current}. solis no {total}",
+    "steps": {
+      "welcome": {
+        "title": "Skola, sakārtota.",
+        "subtitle": "Syllo apvieno tavus mājasdarbus, pārbaudes darbus, stundu sarakstu un plānus — un palīdz izlemt, ko darīt tālāk.",
+        "points": {
+          "what": "Redzi, kas tieši jāizdara",
+          "when": "Saņem reālistisku plānu, kad to izdarīt",
+          "how": "Saņem palīdzību, lai to tiešām paveiktu"
+        },
+        "cta": "Iestatīsim Syllo"
+      },
+      "profile": {
+        "title": "Pastāsti par sevi",
+        "subtitle": "Tas palīdz Syllo plānot ap tavu skolas dzīvi.",
+        "name": "Kā tevi uzrunāt",
+        "grade": "Klase",
+        "gradeOption": "{grade}. klase",
+        "school": "Skola",
+        "schoolPlaceholder": "piem., Rīgas Valsts 1. ģimnāzija",
+        "schoolOptional": "Neobligāti — tiek izmantots tikai, lai pielāgotu Syllo tev."
+      },
+      "region": {
+        "title": "Valoda un reģions",
+        "subtitle": "Tos vari jebkurā laikā mainīt iestatījumos.",
+        "language": "Valoda",
+        "timezone": "Laika josla",
+        "gradingSystem": "Vērtēšanas sistēma",
+        "timeFormat": "Laika formāts",
+        "weekStart": "Nedēļa sākas"
+      },
+      "subjects": {
+        "title": "Tavi mācību priekšmeti",
+        "subtitle": "Izvēlies priekšmetus, kurus mācies šogad. Skolotājus un kabinetus varēsi pievienot vēlāk.",
+        "suggested": "Ieteiktie priekšmeti",
+        "addCustom": "Pievienot citu priekšmetu",
+        "customPlaceholder": "Priekšmeta nosaukums",
+        "selectedCount": "{count, plural, zero {Atlasīti # priekšmetu} one {Atlasīts # priekšmets} other {Atlasīti # priekšmeti}}",
+        "colorLabel": "Krāsa",
+        "iconLabel": "Ikona"
+      },
+      "timetable": {
+        "title": "Pievieno stundu sarakstu",
+        "subtitle": "Syllo izmanto tavas stundas, lai atrastu reālistisku laiku mājasdarbiem un atkārtošanai.",
+        "fromScreenshot": "Importēt no ekrānuzņēmuma",
+        "fromScreenshotHint": "Uzņem sava stundu saraksta ekrānuzņēmumu, un Syllo to nolasīs.",
+        "fromText": "Ielīmēt nokopētu tekstu",
+        "fromTextHint": "Nokopē stundu sarakstu no E-klases vai citas vietnes un ielīmē to šeit.",
+        "manual": "Ievadīt stundas manuāli",
+        "manualHint": "Pievieno katru stundu ar dienu, laiku un kabinetu.",
+        "eklaseUnavailable": "Automātiskā E-klases sinhronizācija pašlaik nav pieejama. Tu vari importēt savu skolas informāciju, izmantojot ekrānuzņēmumus vai nokopētu tekstu.",
+        "later": "Izdarīšu to vēlāk"
+      },
+      "availability": {
+        "title": "Tava nedēļa ārpus skolas",
+        "subtitle": "Pievieno regulārās nodarbes, piemēram, treniņus, mūzikas skolu vai darbu, lai Syllo tām pāri neko neplānotu.",
+        "addCommitment": "Pievienot nodarbi",
+        "commitmentTypes": {
+          "sports": "Sporta treniņš",
+          "music": "Mūzikas vai mākslas skola",
+          "work": "Darbs",
+          "tutoring": "Privātstundas",
+          "travel": "Ceļā pavadītais laiks",
+          "other": "Cits"
+        },
+        "freeDays": "Dienas bez mācībām",
+        "freeDaysHint": "Šajās dienās Syllo neplānos mācību sesijas.",
+        "latestFinish": "Vēlākais beigu laiks",
+        "latestFinishHint": "Pēc šī laika mācību sesijas netiks plānotas.",
+        "sleep": "Gulētiešanas laiks"
+      },
+      "studyPreferences": {
+        "title": "Kā tev patīk mācīties?",
+        "subtitle": "Nepareizu atbilžu nav — Syllo pielāgojas tev.",
+        "questions": {
+          "preferredPeriods": "Kad tev vislabāk izdodas koncentrēties?",
+          "sessionLength": "Cik ilgi parasti vari koncentrēties bez pārtraukuma?",
+          "breakLength": "Cik ilgiem jābūt pārtraukumiem?",
+          "maxDaily": "Cik daudz laika skolas dienā vēlies mācīties maksimāli?",
+          "taskOrder": "Vai tev labāk patīk sākt ar grūtākiem vai vieglākiem uzdevumiem?",
+          "hardestSubjects": "Kuri priekšmeti tev prasa visvairāk pūļu?",
+          "testPrepLead": "Cik laicīgi tev patīk sākt gatavoties pārbaudes darbam?",
+          "weekends": "Vai Syllo drīkst plānot mācības nedēļas nogalē?",
+          "weekendMax": "Maksimālais mācību laiks brīvdienā",
+          "buffer": "Cik lielu rezervi atstāt pirms termiņiem?",
+          "autoReschedule": "Vai ļaut Syllo automātiski pārcelt nokavētās sesijas?"
+        },
+        "periods": {
+          "morning": "No rīta",
+          "afternoon": "Pēcpusdienā",
+          "evening": "Vakarā",
+          "night": "Vēlu vakarā",
+          "flexible": "Ir dažādi"
+        },
+        "taskOrder": {
+          "hard_first": "Vispirms grūtākos",
+          "easy_first": "Vispirms vieglākos",
+          "mixed": "Pamīšus"
+        },
+        "testPrepLeadOption": "{days, plural, zero {# dienas iepriekš} one {# dienu iepriekš} other {# dienas iepriekš}}",
+        "autoRescheduleHint": "Tu vienmēr redzēsi, kas mainījās, un varēsi to atsaukt.",
+        "minutesOption": "{minutes} min"
+      },
+      "notifications": {
+        "title": "Esi lietas kursā bez liekiem traucējumiem",
+        "subtitle": "Izvēlies, par ko Syllo drīkst tev atgādināt. Klusuma stundas vienmēr tiek ievērotas.",
+        "options": {
+          "morningBriefing": "Rīta pārskats",
+          "morningBriefingHint": "Īss tavas dienas pārskats.",
+          "deadlines": "Mājasdarbu termiņi",
+          "deadlinesHint": "Atgādinājumi pirms termiņa beigām.",
+          "assessments": "Pārbaudes darbi",
+          "assessmentsHint": "Atgādinājumi par gatavošanos dienās pirms tiem.",
+          "studySessions": "Mācību sesijas",
+          "studySessionsHint": "Atgādinājums, kad sākas ieplānotā sesija.",
+          "lessons": "Gaidāmās stundas",
+          "lessonsHint": "Brīdinājums pirms katras stundas.",
+          "eveningSummary": "Vakara kopsavilkums",
+          "eveningSummaryHint": "Kas šodien paveikts un kas gaida rīt.",
+          "weeklyReport": "Nedēļas pārskats",
+          "weeklyReportHint": "Tavas nedēļas apskats katru svētdienu."
+        },
+        "quietHours": "Klusuma stundas",
+        "quietHoursRange": "No {start} līdz {end}",
+        "allow": "Atļaut paziņojumus",
+        "permissionDenied": "Syllo paziņojumi ir izslēgti tavas ierīces iestatījumos.",
+        "openSettings": "Atvērt ierīces iestatījumus"
+      },
+      "done": {
+        "title": "Viss gatavs, {name}!",
+        "subtitle": "Syllo ir viss nepieciešamais, lai sāktu plānot tavu nedēļu.",
+        "cta": "Uz sākumu",
+        "importNext": "Tagad importē savus mājasdarbus"
+      }
+    }
+  },
+  "dashboard": {
+    "greeting": {
+      "morning": "Labrīt, {name}!",
+      "afternoon": "Labdien, {name}!",
+      "evening": "Labvakar, {name}!",
+      "night": "Vēl nomodā, {name}?",
+      "noName": {
+        "morning": "Labrīt!",
+        "afternoon": "Labdien!",
+        "evening": "Labvakar!",
+        "night": "Vēl nomodā?"
+      }
+    },
+    "overview": {
+      "title": "Šodiena īsumā",
+      "lessons": "{count, plural, =0 {Šodien nav stundu} zero {Šodien # stundu} one {Šodien # stunda} other {Šodien # stundas}}",
+      "tasksDue": "{count, plural, =0 {Šodien nekas nav jāiesniedz} zero {Šodien jāiesniedz # uzdevumu} one {Šodien jāiesniedz # uzdevums} other {Šodien jāiesniedz # uzdevumi}}",
+      "studyPlanned": "Ieplānots mācību laiks: {duration}",
+      "nextUp": "Nākamais",
+      "freeTime": "Šovakar brīvs laiks: {duration}",
+      "workload": {
+        "light": "Viegla diena",
+        "balanced": "Līdzsvarota diena",
+        "busy": "Noslogota diena",
+        "overloaded": "Vairāk, nekā šodien var paspēt"
+      }
+    },
+    "completion": {
+      "title": "Viss padarīts.",
+      "eveningSubtitle": "Lai jauks atlikušais vakars!",
+      "daySubtitle": "Pašlaik nekas steidzams. Izbaudi pauzi.",
+      "tasksCompleted": "{count, plural, zero {Šodien izpildīji # uzdevumu.} one {Šodien izpildīji # uzdevumu.} other {Šodien izpildīji # uzdevumus.}}"
+    },
+    "recommendation": {
+      "title": "Ieteicams tālāk",
+      "aiLabel": "Syllo ieteikums",
+      "startNow": "Sākt tagad",
+      "adjustPlan": "Pielāgot plānu",
+      "remindLater": "Atgādināt vēlāk",
+      "explain": "Paskaidrot ieteikumu",
+      "because": "Jo",
+      "estimated": "Aptuveni {duration}"
+    },
+    "priorities": {
+      "title": "Prioritātes",
+      "empty": "Pašlaik nav prioritāšu.",
+      "viewAll": "Skatīt visus uzdevumus"
+    },
+    "nextLesson": {
+      "title": "Nākamā stunda",
+      "room": "{room}. kabinets",
+      "inMinutes": "Sākas pēc {minutes, plural, zero {# minūtēm} one {# minūtes} other {# minūtēm}}",
+      "now": "Notiek pašlaik",
+      "noMore": "Šodien vairs nav stundu."
+    },
+    "assessments": {
+      "title": "Gaidāmie pārbaudes darbi",
+      "empty": "Tuvākajā laikā nav pārbaudes darbu.",
+      "readiness": "Gatavība {percent}",
+      "prepPlanned": "{count, plural, =0 {Gatavošanās nav ieplānota} zero {Ieplānotas # gatavošanās sesiju} one {Ieplānota # gatavošanās sesija} other {Ieplānotas # gatavošanās sesijas}}"
+    },
+    "timeline": {
+      "title": "Tava diena",
+      "now": "Tagad",
+      "empty": "Atlikušajā dienas daļā nekas nav ieplānots."
+    },
+    "quickActions": {
+      "title": "Ātrās darbības",
+      "addTask": "Pievienot uzdevumu",
+      "addEvent": "Pievienot notikumu",
+      "import": "Viedais imports",
+      "askAi": "Jautāt Syllo",
+      "startFocus": "Sākt fokusa sesiju",
+      "planWeek": "Saplānot manu nedēļu"
+    }
+  },
+  "tasks": {
+    "title": "Uzdevumi",
+    "types": {
+      "homework": "Mājasdarbs",
+      "test": "Pārbaudes darbs",
+      "formative_assessment": "Formatīvais darbs",
+      "summative_assessment": "Ieskaite",
+      "exam": "Eksāmens",
+      "presentation": "Prezentācija",
+      "research_project": "Zinātniski pētnieciskais darbs",
+      "reading": "Mājas lasīšana",
+      "revision": "Atkārtošana",
+      "assignment": "Uzdevums",
+      "group_project": "Projekta darbs",
+      "practical_work": "Laboratorijas darbs",
+      "personal": "Personīgs",
+      "custom": "Cits"
+    },
+    "typesShort": {
+      "formative_assessment": "FD",
+      "summative_assessment": "Ieskaite",
+      "research_project": "ZPD"
+    },
+    "statuses": {
+      "todo": "Jāizdara",
+      "in_progress": "Procesā",
+      "completed": "Izpildīts",
+      "archived": "Arhivēts",
+      "overdue": "Nokavēts"
+    },
+    "views": {
+      "today": "Šodien",
+      "tomorrow": "Rīt",
+      "upcoming": "Gaidāmie",
+      "overdue": "Nokavētie",
+      "thisWeek": "Šonedēļ",
+      "all": "Visi",
+      "completed": "Izpildītie",
+      "archived": "Arhivētie",
+      "bySubject": "Pēc priekšmeta",
+      "byPriority": "Pēc prioritātes",
+      "byCategory": "Pēc kategorijas"
+    },
+    "empty": {
+      "today": "Šodien nekas nav jāiesniedz.",
+      "overdue": "Nekas nav nokavēts. Malacis!",
+      "completed": "Izpildītie uzdevumi parādīsies šeit.",
+      "archived": "Arhivētu uzdevumu nav.",
+      "all": "Vēl nav neviena uzdevuma. Pievieno to vai importē no ekrānuzņēmuma.",
+      "search": "Neviens uzdevums neatbilst vaicājumam “{query}”."
+    },
+    "fields": {
+      "title": "Nosaukums",
+      "titlePlaceholder": "Kas jāizdara?",
+      "subject": "Priekšmets",
+      "noSubject": "Bez priekšmeta",
+      "type": "Veids",
+      "dueDate": "Termiņš",
+      "dueTime": "Termiņa laiks",
+      "estimatedDuration": "Paredzamais laiks",
+      "difficulty": "Grūtība",
+      "importance": "Svarīgums",
+      "priority": "Prioritāte",
+      "status": "Statuss",
+      "progress": "Progress",
+      "instructions": "Skolotāja norādījumi",
+      "notes": "Manas piezīmes",
+      "subtasks": "Soļi",
+      "attachments": "Pielikumi",
+      "source": "Avots",
+      "links": "Saites",
+      "reminders": "Atgādinājumi",
+      "manualPriority": "Iestatīt prioritāti manuāli"
+    },
+    "difficulty": {
+      "1": "Ļoti viegls",
+      "2": "Viegls",
+      "3": "Vidējs",
+      "4": "Grūts",
+      "5": "Ļoti grūts"
+    },
+    "details": {
+      "dueIn": "Termiņš {relative}",
+      "dueOn": "Termiņš {date}",
+      "overdueBy": "Nokavēts par {days, plural, zero {# dienām} one {# dienu} other {# dienām}}",
+      "estimated": "Aptuveni {duration}",
+      "timeSpent": "Pavadītais laiks: {duration}",
+      "subtaskProgress": "{done} no {total} soļiem",
+      "scheduled": "{count, plural, =0 {Vēl nav ieplānots} zero {Ieplānotas # mācību sesiju} one {Ieplānota # mācību sesija} other {Ieplānotas # mācību sesijas}}",
+      "originalInstructions": "Sākotnējie norādījumi",
+      "originalInstructionsNote": "Parādīti tieši tā, kā importēti. Syllo nekad nemaina skolotāja formulējumu.",
+      "aiSummary": "Kopsavilkums",
+      "aiSteps": "Ieteiktie soļi",
+      "createdFrom": "Izveidots no: {source}",
+      "lastUpdated": "Atjaunināts {relative}"
+    },
+    "sources": {
+      "manual": "Pievienots manuāli",
+      "natural_language": "Ātrā pievienošana",
+      "screenshot_import": "Ekrānuzņēmuma imports",
+      "text_import": "Teksta imports",
+      "pdf_import": "PDF imports",
+      "calendar_import": "Kalendāra imports",
+      "eklase": "E-klase",
+      "ai_assistant": "MI asistents"
+    },
+    "actions": {
+      "add": "Pievienot uzdevumu",
+      "quickAdd": "Ātrā pievienošana",
+      "quickAddPlaceholder": "piem., Matemātikā 4.–12. uzdevums līdz ceturtdienai",
+      "markComplete": "Atzīmēt kā izpildītu",
+      "markIncomplete": "Atzīmēt kā neizpildītu",
+      "start": "Sākt",
+      "edit": "Rediģēt uzdevumu",
+      "delete": "Dzēst uzdevumu",
+      "duplicate": "Dublēt",
+      "archive": "Arhivēt",
+      "restore": "Atjaunot",
+      "schedule": "Ieplānot laiku",
+      "reschedule": "Pārplānot",
+      "addSubtask": "Pievienot soli",
+      "breakDown": "Sadalīt mazākos soļos",
+      "generateFlashcards": "Izveidot kartītes",
+      "generateQuiz": "Izveidot treniņjautājumus",
+      "explain": "Paskaidrot uzdevumu",
+      "estimateTime": "Novērtēt laiku",
+      "startFocus": "Sākt fokusa sesiju",
+      "setPriority": "Iestatīt prioritāti",
+      "changeSubject": "Mainīt priekšmetu",
+      "changeDueDate": "Mainīt termiņu",
+      "attachFile": "Pievienot failu"
+    },
+    "toasts": {
+      "completed": "“{title}” izpildīts",
+      "deleted": "Uzdevums izdzēsts",
+      "archived": "Uzdevums arhivēts",
+      "restored": "Uzdevums atjaunots",
+      "created": "Uzdevums pievienots",
+      "updated": "Izmaiņas saglabātas"
+    },
+    "confirmDelete": {
+      "title": "Dzēst šo uzdevumu?",
+      "description": "Tiks dzēsts “{title}” kopā ar tā soļiem, piezīmēm un mācību sesijām."
+    },
+    "bulk": {
+      "selected": "{count, plural, zero {Atlasīti #} one {Atlasīts #} other {Atlasīti #}}",
+      "complete": "Izpildīt",
+      "move": "Pārvietot",
+      "delete": "Dzēst"
+    }
+  },
+  "priority": {
+    "label": "Prioritāte",
+    "levels": {
+      "critical": "Kritiska",
+      "high": "Augsta",
+      "medium": "Vidēja",
+      "low": "Zema"
+    },
+    "levelDescriptions": {
+      "critical": "Jāpievērš uzmanība tūlīt",
+      "high": "Izdari to drīz",
+      "medium": "Ieplāno tam laiku",
+      "low": "Nav steidzami"
+    },
+    "manual": "Iestatīji tu",
+    "automatic": "Iestatīja Syllo",
+    "explanationTitle": "Kāpēc šāda prioritāte?",
+    "reason": {
+      "dueToday": "Termiņš šodien",
+      "dueTomorrow": "Termiņš rīt",
+      "dueInDays": "Termiņš pēc {days, plural, zero {# dienām} one {# dienas} other {# dienām}}",
+      "overdue": "Nokavēts par {days, plural, zero {# dienām} one {# dienu} other {# dienām}}",
+      "needsMinutes": "Vajadzīgas aptuveni {minutes, plural, zero {# minūšu} one {# minūte} other {# minūtes}}",
+      "notStarted": "Vēl nav iesākts",
+      "partiallyDone": "Izdarīti {percent}%",
+      "doesNotFit": "Līdz termiņam nepietiek brīva laika (trūkst {shortfallMinutes} min)",
+      "highImportanceAssessment": "Svarīgs pārbaudes darbs",
+      "assessmentSoon": "Pārbaudes darbs pēc {days, plural, zero {# dienām} one {# dienas} other {# dienām}}",
+      "difficult": "Tu to atzīmēji kā grūtu",
+      "hardSubject": "Viens no tev grūtākajiem priekšmetiem",
+      "manualOverride": "Šo prioritāti iestatīji tu pats",
+      "noDeadline": "Bez termiņa",
+      "blockedBy": "Gaida uzdevumu “{title}”",
+      "busyDaysAhead": "Nākamās dienas ir noslogotas",
+      "lowGrade": "Pēdējās atzīmes šajā priekšmetā ir zemākas",
+      "longTask": "Apjomīgs uzdevums — labāk sākt laicīgi",
+      "quickWin": "Ātri izdarāms: mazāk nekā {minutes} min"
+    }
+  },
+  "calendar": {
+    "title": "Kalendārs",
+    "views": {
+      "day": "Diena",
+      "threeDay": "3 dienas",
+      "week": "Nedēļa",
+      "month": "Mēnesis",
+      "agenda": "Darba kārtība"
+    },
+    "eventTypes": {
+      "school_lesson": "Mācību stunda",
+      "homework_session": "Mājasdarbu laiks",
+      "test_preparation": "Gatavošanās pārbaudes darbam",
+      "personal_appointment": "Tikšanās",
+      "sports_training": "Treniņš",
+      "travel": "Ceļš",
+      "break": "Pārtraukums",
+      "sleep": "Miegs",
+      "work": "Darbs",
+      "deadline": "Termiņš",
+      "custom": "Notikums"
+    },
+    "fields": {
+      "title": "Nosaukums",
+      "type": "Veids",
+      "start": "Sākums",
+      "end": "Beigas",
+      "allDay": "Visu dienu",
+      "location": "Vieta",
+      "room": "Kabinets",
+      "teacher": "Skolotājs",
+      "repeat": "Atkārtot",
+      "notes": "Piezīmes",
+      "color": "Krāsa"
+    },
+    "repeat": {
+      "never": "Neatkārtojas",
+      "daily": "Katru dienu",
+      "weekly": "Katru nedēļu",
+      "weekdays": "Katru darbdienu",
+      "biweekly": "Ik pēc divām nedēļām",
+      "custom": "Pielāgots"
+    },
+    "actions": {
+      "addEvent": "Pievienot notikumu",
+      "today": "Šodien",
+      "previous": "Iepriekšējais",
+      "next": "Nākamais",
+      "editEvent": "Rediģēt notikumu",
+      "deleteEvent": "Dzēst notikumu",
+      "editThis": "Tikai šo notikumu",
+      "editAll": "Visus sērijas notikumus",
+      "connectCalendar": "Pievienot kalendāru",
+      "importIcs": "Importēt kalendāra failu (.ics)"
+    },
+    "empty": "Nekas nav ieplānots.",
+    "conflict": "Pārklājas ar “{title}”",
+    "conflictCount": "{count, plural, zero {# pārklāšanos} one {# pārklāšanās} other {# pārklāšanās}}",
+    "lessonNumber": "{number}. stunda",
+    "weekNumber": "{week}. nedēļa",
+    "moreEvents": "vēl +{count}"
+  },
+  "planning": {
+    "title": "Tavs plāns",
+    "proposal": {
+      "title": "Syllo iesaka jaunu plānu",
+      "subtitle": "Balstīts uz taviem termiņiem, stundām un brīvo laiku.",
+      "summary": "{count, plural, zero {# izmaiņu plānā} one {# izmaiņa plānā} other {# izmaiņas plānā}}",
+      "accept": "Pieņemt izmaiņas",
+      "viewChanges": "Skatīt izmaiņas",
+      "modify": "Mainīt piedāvājumu",
+      "keepCurrent": "Paturēt pašreizējo plānu",
+      "undo": "Atsaukt",
+      "accepted": "Plāns atjaunināts",
+      "kept": "Tavs pašreizējais plāns paliek nemainīgs",
+      "undone": "Izmaiņas atsauktas",
+      "change": {
+        "moved": "Pārcelts no {from} uz {to}",
+        "added": "Jauna sesija {when}",
+        "removed": "Noņemta sesija {when}",
+        "shortened": "Saīsināts līdz {duration}",
+        "extended": "Pagarināts līdz {duration}"
+      },
+      "counts": {
+        "moved": "{count, plural, zero {Pārceltas # sesiju} one {Pārcelta # sesija} other {Pārceltas # sesijas}}",
+        "added": "{count, plural, zero {Pievienotas # sesiju} one {Pievienota # sesija} other {Pievienotas # sesijas}}",
+        "removed": "{count, plural, zero {Noņemtas # sesiju} one {Noņemta # sesija} other {Noņemtas # sesijas}}"
+      }
+    },
+    "reason": {
+      "missedSession": "Tu nokavēji ieplānotu sesiju",
+      "newTask": "Tika pievienots jauns uzdevums",
+      "deadlineChanged": "Mainījās termiņš",
+      "conflict": "Jauns notikums pārklājas ar tavu plānu",
+      "overloadedDay": "{day} bija pārslogota",
+      "assessmentPrep": "Gatavošanās darbam “{title}” sadalīta pa vairākām dienām",
+      "respectsLatestFinish": "Viss notiek līdz {time}",
+      "freeDay": "{day} ir viena no tavām brīvajām dienām",
+      "balanced": "Līdzsvaro slodzi visas nedēļas garumā"
+    },
+    "workload": {
+      "title": "Slodze",
+      "light": "Viegla",
+      "balanced": "Līdzsvarota",
+      "busy": "Liela",
+      "overloaded": "Pārslodze",
+      "forecast": "Nākamās 7 dienas",
+      "studyMinutes": "Ieplānots: {duration}"
+    },
+    "freeTime": {
+      "title": "Brīvais laiks",
+      "estimate": "Pēc mācībām brīvs aptuveni {duration}",
+      "none": "Šodien brīva laika vairs nav"
+    },
+    "session": {
+      "planned": "Ieplānota",
+      "in_progress": "Notiek",
+      "completed": "Izpildīta",
+      "missed": "Nokavēta",
+      "skipped": "Izlaista",
+      "markDone": "Atzīmēt sesiju kā izpildītu",
+      "skip": "Izlaist šo sesiju",
+      "missedPrompt": "Vai mācījies uzdevumam “{title}”?"
+    },
+    "unscheduled": {
+      "title": "Visu nevarēja ieplānot",
+      "description": "{count, plural, zero {# uzdevumu nevar paspēt līdz termiņam.} one {# uzdevumu nevar paspēt līdz termiņam.} other {# uzdevumus nevar paspēt līdz termiņiem.}} Vari pievienot mācību laiku vai mainīt termiņu."
+    }
+  },
+  "ai": {
+    "name": "Syllo MI",
+    "assistantTitle": "MI asistents",
+    "label": "Ģenerējis MI",
+    "labelHint": "Izveidojis mākslīgais intelekts. Pirms paļaujies uz svarīgu informāciju, pārbaudi to.",
+    "thinking": "Domā…",
+    "composer": {
+      "placeholder": "Jautā par mājasdarbiem, grafiku vai kādu tēmu…",
+      "send": "Sūtīt",
+      "stop": "Apturēt",
+      "attach": "Pievienot failu",
+      "voice": "Diktēt",
+      "newChat": "Jauna saruna"
+    },
+    "suggestedPrompts": {
+      "title": "Pamēģini pajautāt",
+      "planToday": "Ar ko man šodien sākt?",
+      "planWeek": "Saplāno manu nedēļu, ņemot vērā pārbaudes darbus",
+      "explainTopic": "Vienkārši izskaidro fotosintēzi",
+      "quizMe": "Pārbaudi mani pirms nākamā bioloģijas pārbaudes darba",
+      "addHomework": "Pievieno matemātikā 5.–12. uzdevumu līdz ceturtdienai",
+      "freeTime": "Cik daudz brīva laika man būs rīt?",
+      "summarise": "Apkopo manas vēstures piezīmes",
+      "prepareTest": "Palīdzi sagatavoties piektdienas fizikas pārbaudes darbam"
+    },
+    "confirmation": {
+      "title": "Apstiprini izmaiņas",
+      "description": "Syllo vēlas veikt šīs izmaiņas. Nekas nenotiks, kamēr tu neapstiprināsi.",
+      "confirm": "Apstiprināt",
+      "cancel": "Neveikt izmaiņas",
+      "edit": "Vispirms rediģēt",
+      "done": "Gatavs — izmaiņas veiktas",
+      "cancelled": "Izmaiņas netika veiktas",
+      "expired": "Šī pieprasījuma derīgums ir beidzies. Pajautā vēlreiz, lai redzētu jaunu priekšskatījumu.",
+      "actions": {
+        "createTask": "Izveidot uzdevumu “{title}”",
+        "updateTask": "Atjaunināt “{title}”",
+        "deleteTask": "Dzēst “{title}”",
+        "createEvent": "Pievienot “{title}” kalendāram",
+        "moveSession": "Pārcelt mācību sesiju uz {when}",
+        "bulk": "{count, plural, zero {# izmaiņu} one {# izmaiņa} other {# izmaiņas}}"
+      }
+    },
+    "sources": "Balstīts uz taviem uzdevumiem, kalendāru un mācību materiāliem.",
+    "disclaimers": {
+      "general": "Syllo MI var kļūdīties. Pārbaudi svarīgu informāciju.",
+      "readiness": "Gatavības novērtējums ir orientējošs un balstīts uz tavām mācību aktivitātēm, nevis garantija par rezultātu.",
+      "grades": "Atzīmju prognozes ir aptuvenas un negarantē nekādu rezultātu.",
+      "explanations": "Skaidrojumi ir palīglīdzeklis mācībām un neaizstāj skolotāju vai mācību grāmatu."
+    },
+    "states": {
+      "offline": "Tu esi bezsaistē. Syllo MI būs pieejams, kad atjaunosies savienojums.",
+      "unavailable": "Syllo MI īslaicīgi nav pieejams. Viss pārējais darbojas kā parasti.",
+      "notConfigured": "Šajā serverī MI funkcijas nav konfigurētas.",
+      "disabled": "Tu izslēdzi MI funkcijas. Tās var atkal ieslēgt iestatījumos.",
+      "limitReached": "Tu esi sasniedzis šodienas MI limitu. Tas atjaunosies rīt.",
+      "limitReachedPro": "Tu esi sasniedzis bezmaksas plāna šodienas MI limitu. Ar Pro plānu tā ir vairāk.",
+      "error": "Syllo MI nevarēja uz to atbildēt. Lūdzu, mēģini vēlreiz.",
+      "unsafe": "Ar šo pieprasījumu Syllo nevar palīdzēt."
+    },
+    "feedback": {
+      "helpful": "Noderīgi",
+      "notHelpful": "Nav noderīgi",
+      "thanks": "Paldies par atsauksmi."
+    },
+    "explanation": {
+      "title": "Kāpēc Syllo to iesaka",
+      "factors": "Ko Syllo ņēma vērā"
+    }
+  },
+  "import": {
+    "title": "Viedais imports",
+    "subtitle": "Pārvērt ekrānuzņēmumus, fotoattēlus, PDF failus vai nokopētu tekstu uzdevumos un stundās.",
+    "eklaseUnavailable": "Automātiskā E-klases sinhronizācija pašlaik nav pieejama. Tu vari importēt savu skolas informāciju, izmantojot ekrānuzņēmumus vai nokopētu tekstu.",
+    "sources": {
+      "screenshot": "Ekrānuzņēmums",
+      "photo": "Fotoattēls",
+      "pdf": "PDF",
+      "text": "Nokopēts teksts",
+      "timetable": "Stundu saraksts",
+      "ics": "Kalendāra fails",
+      "share": "Kopīgots no citas lietotnes"
+    },
+    "upload": {
+      "dropzone": "Ievelc failus šeit vai izvēlies tos no ierīces",
+      "choose": "Izvēlēties failus",
+      "takePhoto": "Uzņemt fotoattēlu",
+      "pasteText": "Ielīmēt tekstu",
+      "textPlaceholder": "Ielīmē mājasdarbus, stundu sarakstu vai skolotāja ziņu…",
+      "limits": "PNG, JPG, HEIC vai PDF, katrs līdz {size} MB",
+      "privacy": "Augšupielādes tiek droši apstrādātas un pēc importa izdzēstas, ja vien tu neizvēlies tās paturēt."
+    },
+    "processing": {
+      "title": "Nolasām tavu importu…",
+      "uploading": "Augšupielādē…",
+      "extracting": "Meklējam uzdevumus un datumus…",
+      "failed": "Šo failu neizdevās nolasīt. Pamēģini skaidrāku ekrānuzņēmumu vai ielīmē tekstu.",
+      "nothingFound": "Šajā importā netika atrasti uzdevumi vai stundas."
+    },
+    "review": {
+      "title": "Pārskati pirms importēšanas",
+      "subtitle": "Pārbaudi katru vienumu. Nekas netiks pievienots, kamēr neapstiprināsi.",
+      "found": "{count, plural, zero {Atrasti # vienumu} one {Atrasts # vienums} other {Atrasti # vienumi}}",
+      "confidence": {
+        "label": "Ticamība",
+        "high": "Augsta ticamība",
+        "medium": "Pārbaudi šo",
+        "low": "Zema ticamība — lūdzu, pārskati"
+      },
+      "duplicateWarning": "Izskatās pēc “{title}”, kas jau ir Syllo.",
+      "duplicateActions": {
+        "skip": "Izlaist dublikātu",
+        "merge": "Atjaunināt esošo",
+        "keepBoth": "Paturēt abus"
+      },
+      "missingInfo": "Trūkst informācijas",
+      "missing": {
+        "dueDate": "Pievieno termiņu",
+        "subject": "Izvēlies priekšmetu",
+        "title": "Pievieno nosaukumu",
+        "time": "Pievieno laiku"
+      },
+      "include": "Iekļaut",
+      "exclude": "Neiekļaut",
+      "editItem": "Rediģēt vienumu",
+      "originalText": "Sākotnējais teksts",
+      "confirm": "{count, plural, zero {Importēt # vienumu} one {Importēt # vienumu} other {Importēt # vienumus}}",
+      "cancel": "Atcelt importu",
+      "success": "{count, plural, zero {Importēti # vienumu} one {Importēts # vienums} other {Importēti # vienumi}}"
+    }
+  },
+  "study": {
+    "title": "Mācības",
+    "materials": {
+      "title": "Mācību materiāli",
+      "empty": "Augšupielādē piezīmes, darba lapas vai mācību grāmatas, lai mācītos ar tām.",
+      "upload": "Augšupielādēt materiālu",
+      "folders": "Mapes",
+      "newFolder": "Jauna mape",
+      "searchPlaceholder": "Meklēt savos materiālos"
+    },
+    "flashcards": {
+      "title": "Kartītes",
+      "deck": "Komplekts",
+      "newDeck": "Jauns komplekts",
+      "addCard": "Pievienot kartīti",
+      "front": "Priekšpuse",
+      "back": "Aizmugure",
+      "flip": "Apgriezt kartīti",
+      "showAnswer": "Rādīt atbildi",
+      "due": "{count, plural, =0 {Nav kartīšu atkārtošanai} zero {Jāatkārto # kartīšu} one {Jāatkārto # kartīte} other {Jāatkārto # kartītes}}",
+      "rate": {
+        "again": "Vēlreiz",
+        "hard": "Grūti",
+        "good": "Labi",
+        "easy": "Viegli"
+      },
+      "sessionComplete": "Sesija pabeigta",
+      "reviewedCount": "{count, plural, zero {Tu atkārtoji # kartīšu.} one {Tu atkārtoji # kartīti.} other {Tu atkārtoji # kartītes.}}",
+      "generate": "Izveidot no materiāla",
+      "empty": "Vēl nav kartīšu."
+    },
+    "quizzes": {
+      "title": "Treniņtesti",
+      "start": "Sākt treniņtestu",
+      "question": "{current}. jautājums no {total}",
+      "check": "Pārbaudīt atbildi",
+      "correct": "Pareizi",
+      "incorrect": "Ne gluži",
+      "explanation": "Skaidrojums",
+      "score": "Tavs rezultāts: {correct} no {total}",
+      "retry": "Mēģināt vēlreiz",
+      "reviewMistakes": "Pārskatīt kļūdas",
+      "generate": "Izveidot treniņjautājumus"
+    },
+    "examPrep": {
+      "title": "Gatavošanās eksāmenam",
+      "revisionPlan": "Atkārtošanas plāns",
+      "topics": "Tēmas",
+      "readiness": "Gatavība",
+      "readinessHint": "Novērtējums, kas balstīts uz tavām mācību aktivitātēm, nevis garantija."
+    }
+  },
+  "focus": {
+    "title": "Fokuss",
+    "start": "Sākt fokusu",
+    "pause": "Pauze",
+    "resume": "Turpināt",
+    "stop": "Beigt sesiju",
+    "break": "Pārtraukums",
+    "skipBreak": "Izlaist pārtraukumu",
+    "workingOn": "Strādā pie",
+    "chooseTask": "Izvēlies, pie kā strādāt",
+    "remaining": "Atlicis {time}",
+    "sessionLength": "Sesijas ilgums",
+    "completed": "Fokusa sesija pabeigta",
+    "completedSummary": "{duration} fokusā pie “{title}”",
+    "logTime": "Pieskaitīt laiku šim uzdevumam",
+    "doNotDisturb": "Ieslēdz režīmu “Netraucēt”, lai būtu mazāk traucēkļu."
+  },
+  "insights": {
+    "title": "Statistika",
+    "period": {
+      "week": "Šonedēļ",
+      "month": "Šomēnes",
+      "term": "Šajā semestrī"
+    },
+    "cards": {
+      "completed": "Izpildīti",
+      "onTime": "Laikā",
+      "studyTime": "Mācību laiks",
+      "streak": "Sērija",
+      "focusTime": "Fokusa laiks",
+      "workload": "Slodze"
+    },
+    "streakDays": "{count, plural, zero {# dienu} one {# diena} other {# dienas}}",
+    "onTimeRate": "{percent} laikā",
+    "studyBySubject": "Mācību laiks pa priekšmetiem",
+    "trend": {
+      "up": "Par {percent} vairāk nekā pagājušajā nedēļā",
+      "down": "Par {percent} mazāk nekā pagājušajā nedēļā",
+      "same": "Tāpat kā pagājušajā nedēļā"
+    },
+    "messages": {
+      "greatWeek": "Lieliska nedēļa — tu visu izdarīji laikā.",
+      "busyWeekAhead": "Nākamā nedēļa izskatās noslogota. Laicīgs sākums palīdzēs.",
+      "mostStudied": "Šonedēļ visvairāk mācījies priekšmetu “{subject}”.",
+      "leastStudied": "Priekšmetam “{subject}” pēdējā laikā veltīts maz laika.",
+      "consistency": "Šonedēļ tu mācījies {days, plural, zero {# dienas} one {# dienu} other {# dienas}}.",
+      "recovery": "Tev ir {count, plural, zero {# nokavētu uzdevumu} one {# nokavēts uzdevums} other {# nokavēti uzdevumi}}. Syllo var palīdzēt tos pakāpeniski panākt."
+    },
+    "empty": "Statistika parādīsies pēc dažām Syllo lietošanas dienām."
+  },
+  "grades": {
+    "title": "Atzīmes",
+    "average": "Vidējā atzīme",
+    "weightedAverage": "Svērtā vidējā atzīme",
+    "addGrade": "Pievienot atzīmi",
+    "fields": {
+      "value": "Atzīme",
+      "weight": "Svars",
+      "date": "Datums",
+      "type": "Veids",
+      "comment": "Komentārs"
+    },
+    "systems": {
+      "lv_10": "10 ballu skala",
+      "percentage": "Procenti",
+      "letter_af": "Burti A–F",
+      "pass_fail": "Ieskaitīts / neieskaitīts",
+      "custom": "Pielāgota"
+    },
+    "simulator": {
+      "title": "Atzīmju simulators",
+      "description": "Uzzini, kā nākamās atzīmes varētu mainīt tavu vidējo.",
+      "addHypothetical": "Pievienot iedomātu atzīmi",
+      "projected": "Prognozētā vidējā atzīme",
+      "needed": "Lai sasniegtu {target}, tev vajadzētu aptuveni {grade}",
+      "unreachable": "Ar atlikušajām atzīmēm {target} nav sasniedzams.",
+      "disclaimer": "Simulācijas ir tikai aptuvens novērtējums plānošanai. Skolotāja aprēķins un gala atzīme var atšķirties."
+    },
+    "empty": "Vēl nav atzīmju. Pievieno tās, lai sekotu savam progresam.",
+    "privacyNote": "Atzīmes ir privātas un netiek nodotas MI, ja vien tu to neatļauj iestatījumos."
+  },
+  "backpack": {
+    "title": "Skolas soma",
+    "subtitle": "Kas jāpaņem līdzi rīt",
+    "empty": "Nekas īpašs nav jāpaņem.",
+    "items": {
+      "textbook": "Mācību grāmata: {subject}",
+      "workbook": "Darba burtnīca: {subject}",
+      "sportsKit": "Sporta forma",
+      "calculator": "Kalkulators",
+      "laptop": "Klēpjdators",
+      "art": "Mākslas piederumi",
+      "instrument": "Mūzikas instruments",
+      "labCoat": "Laboratorijas halāts",
+      "homework": "Mājasdarbs: {subject}",
+      "signedForm": "Parakstīta veidlapa",
+      "custom": "{item}"
+    },
+    "reason": {
+      "lesson": "Rīt ir stunda: {subject}",
+      "assessment": "Rīt pārbaudes darbs: {subject}",
+      "due": "Termiņš rīt"
+    },
+    "packed": "Iepakots",
+    "allPacked": "Viss sapakots."
+  },
+  "widgets": {
+    "today": {
+      "name": "Šodien",
+      "description": "Tava nākamā stunda un šodienas termiņi."
+    },
+    "nextLesson": {
+      "name": "Nākamā stunda",
+      "description": "Kur tev jābūt tālāk."
+    },
+    "tasks": {
+      "name": "Uzdevumi",
+      "description": "Tavas svarīgākās prioritātes vienuviet."
+    },
+    "upcomingTests": {
+      "name": "Gaidāmie pārbaudes darbi",
+      "description": "Laiks līdz nākamajiem pārbaudes darbiem."
+    },
+    "focus": {
+      "name": "Fokuss",
+      "description": "Sāc fokusa sesiju ar vienu pieskārienu."
+    },
+    "placeholder": "Atver Syllo, lai atjauninātu",
+    "hidden": "Informācija paslēpta",
+    "noLessons": "Vairs nav stundu",
+    "nothingDue": "Nekas nav jāiesniedz",
+    "daysLeft": "{days, plural, =0 {Šodien} zero {# dienu} one {# diena} other {# dienas}}"
+  },
+  "notifications": {
+    "title": "Paziņojumi",
+    "empty": "Viss padarīts.",
+    "markAllRead": "Atzīmēt visus kā lasītus",
+    "categories": {
+      "morning_briefing": "Rīta pārskats",
+      "upcoming_lesson": "Gaidāmās stundas",
+      "homework_deadline": "Mājasdarbu termiņi",
+      "assessment_reminder": "Atgādinājumi par pārbaudes darbiem",
+      "study_session_reminder": "Mācību sesijas",
+      "schedule_conflict": "Grafika pārklāšanās",
+      "missed_study_session": "Nokavētās mācību sesijas",
+      "new_imported_assignment": "Jauni importētie uzdevumi",
+      "updated_assignment": "Atjauninātie uzdevumi",
+      "preparation_recommendation": "Ieteikumi gatavošanās sākšanai",
+      "evening_summary": "Vakara kopsavilkums",
+      "weekly_report": "Nedēļas pārskats"
+    },
+    "categoryDescriptions": {
+      "morning_briefing": "Īss pārskats par stundām un uzdevumiem katru rītu.",
+      "upcoming_lesson": "Atgādinājums neilgi pirms katras stundas.",
+      "homework_deadline": "Atgādinājumi pirms mājasdarbu termiņa.",
+      "assessment_reminder": "Atgādinājumi dienās pirms pārbaudes darba.",
+      "study_session_reminder": "Atgādinājums, kad sākas ieplānota mācību sesija.",
+      "schedule_conflict": "Kad kaut kas jauns pārklājas ar tavu plānu.",
+      "missed_study_session": "Kad ieplānotā sesija paiet, to neizpildot.",
+      "new_imported_assignment": "Kad tiek importēti jauni uzdevumi.",
+      "updated_assignment": "Kad importēts uzdevums mainās.",
+      "preparation_recommendation": "Ieteikumi, kad sākt gatavoties.",
+      "evening_summary": "Ko šodien paveici un kas gaida tālāk.",
+      "weekly_report": "Tavas nedēļas apskats katru svētdienu."
+    },
+    "templates": {
+      "morning_briefing": {
+        "title": "Labrīt!",
+        "body": "Labrīt! Šodien tev ir {lessonCount, plural, =0 {brīva diena bez stundām} zero {# stundu} one {# stunda} other {# stundas}}, un {taskCount, plural, =0 {nekas nav jāiesniedz} zero {jāiesniedz # uzdevumu} one {jāiesniedz # uzdevums} other {jāiesniedz # uzdevumi}}."
+      },
+      "upcoming_lesson": {
+        "title": "{subject} pēc {minutes} min",
+        "body": "{room, select, none {Nākamā stunda sākas {time}.} other {{room}. kabinets, sākums {time}.}}"
+      },
+      "homework_deadline": {
+        "title": "Termiņš {relative}: {title}",
+        "body": "{subject} · vēl jāpavada aptuveni {duration}."
+      },
+      "assessment_reminder": {
+        "title": "{subject}: pārbaudes darbs pēc {days, plural, zero {# dienām} one {# dienas} other {# dienām}}",
+        "body": "{sessions, plural, =0 {Gatavošanās vēl nav ieplānota — vai Syllo to ieplānot?} zero {Tev ieplānotas # gatavošanās sesiju.} one {Tev ieplānota # gatavošanās sesija.} other {Tev ieplānotas # gatavošanās sesijas.}}"
+      },
+      "study_session_reminder": {
+        "title": "Laiks mācīties: {title}",
+        "body": "Sesija {duration} · {subject}"
+      },
+      "schedule_conflict": {
+        "title": "Grafika pārklāšanās",
+        "body": "“{first}” pārklājas ar “{second}” ({date})."
+      },
+      "missed_study_session": {
+        "title": "Nokavēji sesiju?",
+        "body": "Sesija uzdevumam “{title}” nenotika. Syllo var atrast jaunu laiku."
+      },
+      "new_imported_assignment": {
+        "title": "{count, plural, zero {# jaunu uzdevumu} one {# jauns uzdevums} other {# jauni uzdevumi}}",
+        "body": "Pārskati importēto, pirms tas tiek pievienots."
+      },
+      "updated_assignment": {
+        "title": "Uzdevums atjaunināts",
+        "body": "“{title}” mainījies: {change}."
+      },
+      "preparation_recommendation": {
+        "title": "Sāc gatavoties: {subject}",
+        "body": "Sākot šodien, darbu var sadalīt pa {days, plural, zero {# dienām} one {# dienu} other {# dienām}}."
+      },
+      "evening_summary": {
+        "title": "Šodienas kopsavilkums",
+        "body": "Šodien izpildīji {completed, plural, =0 {nevienu uzdevumu} zero {# uzdevumu} one {# uzdevumu} other {# uzdevumus}}. Rīt: {tomorrowCount, plural, =0 {nekas nav jāiesniedz} zero {jāiesniedz # uzdevumu} one {jāiesniedz # uzdevums} other {jāiesniedz # uzdevumi}}."
+      },
+      "weekly_report": {
+        "title": "Tavas nedēļas apskats",
+        "body": "{completed, plural, zero {Izpildīti # uzdevumu} one {Izpildīts # uzdevums} other {Izpildīti # uzdevumi}}, mācību laiks: {duration}. Apskati savu statistiku."
+      }
+    },
+    "grouped": "{count, plural, zero {Vēl # paziņojumu} one {Vēl # paziņojums} other {Vēl # paziņojumi}}",
+    "actions": {
+      "open": "Atvērt",
+      "snooze": "Atgādināt vēlāk",
+      "markDone": "Atzīmēt kā izpildītu",
+      "start": "Sākt tagad"
+    }
+  },
+  "settings": {
+    "title": "Iestatījumi",
+    "sections": {
+      "account": "Konts",
+      "academic": "Skola",
+      "planning": "Plānošana",
+      "integrations": "Integrācijas",
+      "appearance": "Izskats",
+      "notifications": "Paziņojumi",
+      "languageRegion": "Valoda un reģions",
+      "subscription": "Abonements",
+      "privacy": "Privātums un dati",
+      "support": "Palīdzība un atbalsts"
+    },
+    "account": {
+      "name": "Vārds",
+      "email": "E-pasts",
+      "changeEmail": "Mainīt e-pastu",
+      "password": "Parole",
+      "changePassword": "Mainīt paroli",
+      "connectedAccounts": "Pievienotās pieslēgšanās metodes",
+      "avatar": "Profila attēls",
+      "signOut": "Iziet",
+      "signOutEverywhere": "Iziet visās ierīcēs",
+      "deleteAccount": "Dzēst kontu"
+    },
+    "academic": {
+      "school": "Skola",
+      "grade": "Klase",
+      "gradingSystem": "Vērtēšanas sistēma",
+      "subjects": "Mācību priekšmeti",
+      "timetable": "Stundu saraksts",
+      "terms": "Mācību semestri",
+      "holidays": "Brīvdienas"
+    },
+    "planning": {
+      "studyPeriods": "Vēlamais mācību laiks",
+      "sessionLength": "Mācību sesijas ilgums",
+      "breakLength": "Pārtraukuma ilgums",
+      "maxDaily": "Maksimālais mācību laiks skolas dienā",
+      "weekendMax": "Maksimālais mācību laiks brīvdienā",
+      "freeDays": "Brīvās dienas",
+      "latestFinish": "Vēlākais beigu laiks",
+      "testPrepLead": "Sākt gatavoties pārbaudes darbam",
+      "taskOrder": "Uzdevumu secība",
+      "buffer": "Rezerve pirms termiņiem",
+      "autoReschedule": "Automātiski pārplānot nokavētās sesijas",
+      "autoRescheduleHint": "Tu vienmēr varēsi izmaiņas pārskatīt un atsaukt."
+    },
+    "integrations": {
+      "title": "Integrācijas",
+      "status": {
+        "available": "Pieejama",
+        "requires_configuration": "Nepieciešama iestatīšana",
+        "planned": "Plānota",
+        "unavailable": "Nav pieejama",
+        "connected": "Pievienota",
+        "error": "Savienojuma problēma"
+      },
+      "eklase": {
+        "name": "E-klase",
+        "description": "Mājasdarbi, stundu saraksts un atzīmes no E-klases.",
+        "unavailable": "Automātiskā E-klases sinhronizācija pašlaik nav pieejama. Tu vari importēt savu skolas informāciju, izmantojot ekrānuzņēmumus vai nokopētu tekstu."
+      },
+      "googleCalendar": {
+        "name": "Google kalendārs",
+        "description": "Rādi Google kalendāra notikumus blakus savam plānam."
+      },
+      "outlook": {
+        "name": "Outlook kalendārs",
+        "description": "Rādi Outlook notikumus blakus savam plānam."
+      },
+      "deviceCalendar": {
+        "name": "Ierīces kalendārs",
+        "description": "Izmanto kalendārus, kas jau ir tavā telefonā."
+      },
+      "ics": {
+        "name": "Kalendāra fails (.ics)",
+        "description": "Importē notikumus no jebkuras kalendāra lietotnes."
+      },
+      "connect": "Pievienot",
+      "disconnect": "Atvienot",
+      "reconnect": "Pievienot no jauna",
+      "lastSynced": "Pēdējo reizi sinhronizēts {relative}",
+      "neverPassword": "Syllo nekad neprasa tava skolas konta paroli."
+    },
+    "appearance": {
+      "theme": "Motīvs",
+      "themes": {
+        "system": "Sistēmas",
+        "light": "Gaišs",
+        "dark": "Tumšs"
+      },
+      "reducedMotion": "Samazināt kustības",
+      "reducedMotionHint": "Samazina animācijas visā Syllo.",
+      "dashboardLayout": "Sākuma ekrāna izkārtojums"
+    },
+    "notifications": {
+      "categories": "Paziņojumu veidi",
+      "quietHours": "Klusuma stundas",
+      "quietHoursHint": "No {start} līdz {end} paziņojumi netiek sūtīti.",
+      "morningBriefingTime": "Rīta pārskata laiks",
+      "eveningSummaryTime": "Vakara kopsavilkuma laiks",
+      "leadTime": "Atgādināt",
+      "leadTimeOption": "{minutes, plural, zero {# minūtes iepriekš} one {# minūti iepriekš} other {# minūtes iepriekš}}",
+      "push": "Uznirstošie paziņojumi",
+      "email": "E-pasts"
+    },
+    "languageRegion": {
+      "language": "Valoda",
+      "languages": {
+        "lv": "Latviešu",
+        "en": "English"
+      },
+      "timezone": "Laika josla",
+      "dateFormat": "Datuma formāts",
+      "timeFormat": "Laika formāts",
+      "timeFormats": {
+        "24h": "24 stundu",
+        "12h": "12 stundu"
+      },
+      "weekStart": "Nedēļas pirmā diena"
+    },
+    "support": {
+      "helpCentre": "Palīdzības centrs",
+      "contact": "Sazināties ar atbalstu",
+      "feedback": "Sūtīt atsauksmi",
+      "reportBug": "Ziņot par problēmu",
+      "version": "Versija {version}",
+      "terms": "Lietošanas noteikumi",
+      "privacyPolicy": "Privātuma politika",
+      "licences": "Atvērtā koda licences"
+    }
+  },
+  "privacy": {
+    "title": "Privātuma centrs",
+    "subtitle": "Tu kontrolē savus datus. Lūk, ko Syllo glabā un kāpēc.",
+    "ai": {
+      "title": "MI funkcijas",
+      "enabled": "Izmantot MI funkcijas",
+      "enabledHint": "Izslēdz, lai pārtrauktu jebkādu MI apstrādi. Plānošana darbojas arī bez MI.",
+      "grades": "Iekļaut atzīmes MI pieprasījumos",
+      "gradesHint": "Pēc noklusējuma izslēgts. Kad izslēgts, tavas atzīmes nekad netiek sūtītas MI."
+    },
+    "imports": {
+      "title": "Imports",
+      "retain": "Paturēt importa oriģinālfailus",
+      "retainHint": "Kad izslēgts, ekrānuzņēmumi un PDF faili tiek izdzēsti pēc importa pārskatīšanas."
+    },
+    "widgets": {
+      "title": "Logrīki un bloķēšanas ekrāns",
+      "hideSensitive": "Slēpt sensitīvu informāciju",
+      "hideSensitiveHint": "Slēpj atzīmes un uzdevumu nosaukumus logrīkos un bloķēšanas ekrānā."
+    },
+    "data": {
+      "title": "Tavi dati",
+      "export": "Lejupielādēt manus datus",
+      "exportHint": "Saņem visu Syllo par tevi glabāto datu kopiju.",
+      "exportRequested": "Mēs sagatavojam tavus datus. Kad tie būs gatavi, saņemsi lejupielādes saiti.",
+      "delete": "Dzēst manu kontu un datus"
+    },
+    "consents": {
+      "title": "Piekrišanas",
+      "analytics": "Palīdzēt uzlabot Syllo ar anonīmiem lietošanas datiem",
+      "marketing": "Saņemt jaunumus par produktu e-pastā"
+    },
+    "whatWeStore": "Ko mēs glabājam",
+    "neverSell": "Syllo nekad nepārdod tavus datus un nerāda reklāmas."
+  },
+  "subscription": {
+    "title": "Abonements",
+    "plans": {
+      "free": {
+        "name": "Bezmaksas",
+        "description": "Viss nepieciešamais, lai būtu sakārtots.",
+        "price": "Bez maksas uz visiem laikiem"
+      },
+      "pro": {
+        "name": "Syllo Pro",
+        "description": "Vairāk MI, dziļāka plānošana un papildu mācību rīki.",
+        "monthly": "{price} mēnesī",
+        "yearly": "{price} gadā",
+        "yearlySavings": "Ietaupi {percent}"
+      }
+    },
+    "features": {
+      "tasks": "Neierobežoti uzdevumi un kalendārs",
+      "planning": "Automātiska mācību plānošana",
+      "import": "Viedais imports",
+      "aiLimit": "{count, plural, zero {# MI pieprasījumu dienā} one {# MI pieprasījums dienā} other {# MI pieprasījumi dienā}}",
+      "aiUnlimited": "Plašas MI lietošanas iespējas",
+      "flashcards": "MI kartītes un treniņtesti",
+      "insights": "Paplašināta statistika",
+      "widgets": "Visi logrīki"
+    },
+    "current": "Pašreizējais plāns",
+    "upgrade": "Pāriet uz Pro",
+    "manage": "Pārvaldīt abonementu",
+    "restore": "Atjaunot pirkumus",
+    "trial": "{days, plural, zero {# dienu bezmaksas izmēģinājums} one {# dienas bezmaksas izmēģinājums} other {# dienu bezmaksas izmēģinājums}}",
+    "status": {
+      "active": "Aktīvs",
+      "trialing": "Izmēģinājums",
+      "past_due": "Maksājuma problēma",
+      "in_grace_period": "Maksājuma problēma — joprojām aktīvs",
+      "canceled": "Atcelts",
+      "expired": "Beidzies"
+    },
+    "renews": "Atjaunojas {date}",
+    "endsOn": "Beidzas {date}",
+    "restricted": "Šī ir Pro funkcija.",
+    "restrictedDescription": "Pārej uz Syllo Pro, lai izmantotu: {feature}.",
+    "billedBy": {
+      "stripe": "Norēķini tīmeklī",
+      "app_store": "Norēķini App Store",
+      "play_store": "Norēķini Google Play"
+    }
+  },
+  "errors": {
+    "loading": "Ielādē…",
+    "empty": {
+      "title": "Šeit vēl nekā nav",
+      "description": "Kad būs ko parādīt, tas parādīsies šeit."
+    },
+    "invalid": {
+      "title": "Lūdzu, pārbaudi šo",
+      "required": "Šis lauks ir obligāts.",
+      "tooLong": "Ne vairāk kā {max} rakstzīmes.",
+      "tooShort": "Vismaz {min} rakstzīmes.",
+      "invalidDate": "Ievadi derīgu datumu.",
+      "invalidTime": "Ievadi derīgu laiku.",
+      "endBeforeStart": "Beigām jābūt pēc sākuma.",
+      "outOfRange": "Ievadi vērtību no {min} līdz {max}."
+    },
+    "permission": {
+      "title": "Tev nav piekļuves",
+      "description": "Šis saturs tavam kontam nav pieejams."
+    },
+    "network": {
+      "title": "Savienojuma problēma",
+      "description": "Neizdevās sazināties ar Syllo. Pārbaudi savienojumu un mēģini vēlreiz."
+    },
+    "offline": {
+      "title": "Tu esi bezsaistē",
+      "description": "Vari turpināt darbu. Izmaiņas tiks sinhronizētas, kad atjaunosies savienojums."
+    },
+    "sessionExpired": {
+      "title": "Tava sesija ir beigusies",
+      "description": "Lūdzu, pieslēdzies vēlreiz, lai turpinātu.",
+      "action": "Pieslēgties"
+    },
+    "server": {
+      "title": "Mūsu pusē radās kļūda",
+      "description": "Mēs par to esam informēti. Lūdzu, pēc brīža mēģini vēlreiz."
+    },
+    "notFound": {
+      "title": "Nav atrasts",
+      "description": "Šī lapa vai vienums neeksistē vai ir izdzēsts."
+    },
+    "integrationUnavailable": {
+      "title": "Integrācija nav pieejama",
+      "description": "{provider} pašlaik nav pieejams. Tu joprojām vari importēt savu informāciju manuāli."
+    },
+    "subscriptionRestricted": {
+      "title": "Pieejams ar Syllo Pro",
+      "description": "Pārej uz Pro, lai atbloķētu šo funkciju."
+    },
+    "rateLimited": {
+      "title": "Mazliet lēnāk",
+      "description": "Pārāk daudz pieprasījumu. Lūdzu, brīdi uzgaidi."
+    },
+    "retry": "Mēģināt vēlreiz",
+    "goHome": "Uz sākumu",
+    "details": "Kļūdas informācija"
+  },
+  "sync": {
+    "offline": "Bezsaistē",
+    "offlineBanner": "Tu esi bezsaistē. Izmaiņas tiek saglabātas šajā ierīcē un vēlāk tiks sinhronizētas.",
+    "syncing": "Sinhronizē…",
+    "synced": "Visas izmaiņas saglabātas",
+    "pending": "{count, plural, zero {# izmaiņu gaida sinhronizāciju} one {# izmaiņa gaida sinhronizāciju} other {# izmaiņas gaida sinhronizāciju}}",
+    "failed": "Dažas izmaiņas neizdevās sinhronizēt.",
+    "retry": "Sinhronizēt vēlreiz",
+    "conflict": "Šis vienums tika mainīts citā ierīcē.",
+    "conflictKeepMine": "Paturēt manu versiju",
+    "conflictKeepTheirs": "Izmantot otru versiju",
+    "backOnline": "Atkal tiešsaistē",
+    "lastSynced": "Pēdējo reizi sinhronizēts {relative}"
+  }
+}

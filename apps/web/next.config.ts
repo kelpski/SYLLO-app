@@ -1,0 +1,27 @@
+import type { NextConfig } from "next";
+import { staticSecurityHeaders } from "./lib/security/headers";
+
+const nextConfig: NextConfig = {
+  reactStrictMode: true,
+  poweredByHeader: false,
+  transpilePackages: [
+    "@syllo/api",
+    "@syllo/auth",
+    "@syllo/types",
+    // Stage 2 packages (listed now so importing them needs no config change).
+    "@syllo/database",
+    "@syllo/design-tokens",
+    "@syllo/ui",
+    "@syllo/i18n",
+    "@syllo/utils",
+    "@syllo/planning-engine",
+    "@syllo/ai",
+    "@syllo/integrations",
+    "@syllo/notifications",
+  ],
+  async headers() {
+    return [{ source: "/:path*", headers: staticSecurityHeaders() }];
+  },
+};
+
+export default nextConfig;

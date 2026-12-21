@@ -1,0 +1,23 @@
+{
+  "name": "@syllo/database",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": { ".": "./src/index.ts" },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "gen:types": "bash ../../supabase/tests/run.sh --gen-types packages/database/src/types.ts",
+    "gen:types:supabase": "supabase gen types typescript --local --schema public > src/types.ts"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "catalog:",
+    "@syllo/types": "workspace:*"
+  },
+  "devDependencies": {
+    "@syllo/config": "workspace:*",
+    "@types/node": "catalog:",
+    "typescript": "catalog:",
+    "vitest": "catalog:"
+  }
+}

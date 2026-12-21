@@ -1,0 +1,1530 @@
+{
+  "common": {
+    "appName": "Syllo",
+    "tagline": "School, organised.",
+    "supportingTagline": "Your homework, deadlines, timetable and personal schedule, intelligently planned.",
+    "actions": {
+      "save": "Save",
+      "saveChanges": "Save changes",
+      "cancel": "Cancel",
+      "delete": "Delete",
+      "edit": "Edit",
+      "done": "Done",
+      "close": "Close",
+      "back": "Back",
+      "next": "Next",
+      "continue": "Continue",
+      "skip": "Skip",
+      "skipForNow": "Skip for now",
+      "confirm": "Confirm",
+      "retry": "Try again",
+      "undo": "Undo",
+      "add": "Add",
+      "create": "Create",
+      "search": "Search",
+      "filter": "Filter",
+      "sort": "Sort",
+      "clear": "Clear",
+      "apply": "Apply",
+      "reset": "Reset",
+      "share": "Share",
+      "copy": "Copy",
+      "copied": "Copied",
+      "open": "Open",
+      "more": "More",
+      "seeAll": "See all",
+      "showMore": "Show more",
+      "showLess": "Show less",
+      "learnMore": "Learn more",
+      "selectAll": "Select all",
+      "dismiss": "Dismiss",
+      "gotIt": "Got it",
+      "yes": "Yes",
+      "no": "No",
+      "ok": "OK",
+      "discard": "Discard",
+      "upload": "Upload",
+      "download": "Download",
+      "import": "Import",
+      "export": "Export",
+      "remove": "Remove",
+      "rename": "Rename",
+      "duplicate": "Duplicate",
+      "archive": "Archive",
+      "restore": "Restore",
+      "refresh": "Refresh",
+      "getStarted": "Get started",
+      "upgrade": "Upgrade"
+    },
+    "states": {
+      "loading": "Loading…",
+      "saving": "Saving…",
+      "saved": "Saved",
+      "deleting": "Deleting…",
+      "deleted": "Deleted",
+      "updating": "Updating…",
+      "notSet": "Not set",
+      "none": "None",
+      "optional": "Optional",
+      "required": "Required",
+      "new": "New",
+      "beta": "Beta",
+      "comingSoon": "Coming soon",
+      "unavailable": "Unavailable",
+      "on": "On",
+      "off": "Off",
+      "enabled": "Enabled",
+      "disabled": "Disabled"
+    },
+    "time": {
+      "now": "Now",
+      "today": "Today",
+      "tomorrow": "Tomorrow",
+      "yesterday": "Yesterday",
+      "thisWeek": "This week",
+      "nextWeek": "Next week",
+      "thisMonth": "This month",
+      "morning": "Morning",
+      "afternoon": "Afternoon",
+      "evening": "Evening",
+      "night": "Night",
+      "allDay": "All day",
+      "noDate": "No date",
+      "dueAt": "Due {time}",
+      "startsAt": "Starts at {time}",
+      "endsAt": "Ends at {time}",
+      "timeRange": "{start}–{end}",
+      "startsIn": "Starts in {duration}"
+    },
+    "relativeDay": {
+      "today": "today",
+      "tomorrow": "tomorrow",
+      "yesterday": "yesterday",
+      "inDays": "in {days, plural, one {# day} other {# days}}",
+      "daysAgo": "{days, plural, one {# day} other {# days}} ago"
+    },
+    "duration": {
+      "hoursShort": "{hours} h",
+      "minutesShort": "{minutes} min",
+      "hoursMinutesShort": "{hours} h {minutes} min",
+      "hoursLong": "{hours, plural, one {# hour} other {# hours}}",
+      "minutesLong": "{minutes, plural, one {# minute} other {# minutes}}",
+      "hoursMinutesLong": "{hours, plural, one {# hour} other {# hours}} {minutes, plural, one {# minute} other {# minutes}}"
+    },
+    "count": {
+      "tasks": "{count, plural, one {# task} other {# tasks}}",
+      "lessons": "{count, plural, one {# lesson} other {# lessons}}",
+      "subjects": "{count, plural, one {# subject} other {# subjects}}",
+      "assessments": "{count, plural, one {# assessment} other {# assessments}}",
+      "days": "{count, plural, one {# day} other {# days}}",
+      "items": "{count, plural, one {# item} other {# items}}",
+      "flashcards": "{count, plural, one {# flashcard} other {# flashcards}}",
+      "questions": "{count, plural, one {# question} other {# questions}}",
+      "sessions": "{count, plural, one {# study session} other {# study sessions}}",
+      "events": "{count, plural, one {# event} other {# events}}",
+      "files": "{count, plural, one {# file} other {# files}}"
+    },
+    "weekdays": {
+      "monday": "Monday",
+      "tuesday": "Tuesday",
+      "wednesday": "Wednesday",
+      "thursday": "Thursday",
+      "friday": "Friday",
+      "saturday": "Saturday",
+      "sunday": "Sunday"
+    },
+    "weekdaysShort": {
+      "monday": "Mon",
+      "tuesday": "Tue",
+      "wednesday": "Wed",
+      "thursday": "Thu",
+      "friday": "Fri",
+      "saturday": "Sat",
+      "sunday": "Sun"
+    },
+    "a11y": {
+      "close": "Close",
+      "openMenu": "Open menu",
+      "moreOptions": "More options",
+      "loading": "Loading",
+      "search": "Search",
+      "showPassword": "Show password",
+      "hidePassword": "Hide password",
+      "mainNavigation": "Main navigation",
+      "skipToContent": "Skip to content",
+      "notifications": "Notifications",
+      "markComplete": "Mark “{title}” as complete",
+      "markIncomplete": "Mark “{title}” as not complete",
+      "progress": "{percent} complete",
+      "selected": "Selected",
+      "previous": "Previous",
+      "next": "Next",
+      "decrease": "Decrease",
+      "increase": "Increase",
+      "commandPalette": "Command palette",
+      "resizePanel": "Resize panel",
+      "dragToReorder": "Drag to reorder",
+      "userMenu": "Account menu",
+      "logo": "Syllo"
+    },
+    "grade": {
+      "passed": "Passed",
+      "notPassed": "Not passed",
+      "outOf": "{grade} / {max}"
+    }
+  },
+  "nav": {
+    "home": "Home",
+    "calendar": "Calendar",
+    "tasks": "Assignments",
+    "homework": "Homework",
+    "assistant": "AI Assistant",
+    "insights": "Insights",
+    "study": "Study",
+    "materials": "Study materials",
+    "flashcards": "Flashcards",
+    "focus": "Focus",
+    "grades": "Grades",
+    "subjects": "Subjects",
+    "upcomingTests": "Upcoming tests",
+    "import": "Smart Import",
+    "notifications": "Notifications",
+    "settings": "Settings",
+    "profile": "Profile",
+    "help": "Help & support",
+    "search": "Search",
+    "more": "More",
+    "signOut": "Sign out",
+    "backpack": "Backpack"
+  },
+  "auth": {
+    "signIn": {
+      "title": "Welcome back",
+      "subtitle": "Sign in to see what’s next.",
+      "email": "Email",
+      "emailPlaceholder": "you@example.com",
+      "password": "Password",
+      "submit": "Sign in",
+      "forgotPassword": "Forgot password?",
+      "noAccount": "Don’t have an account?",
+      "signUpLink": "Create one",
+      "withGoogle": "Continue with Google",
+      "withApple": "Continue with Apple",
+      "or": "or"
+    },
+    "signUp": {
+      "title": "Create your account",
+      "subtitle": "Get organised in under two minutes.",
+      "name": "What should we call you?",
+      "namePlaceholder": "Your first name",
+      "email": "Email",
+      "password": "Password",
+      "passwordHint": "At least 8 characters, with a letter and a number.",
+      "confirmPassword": "Confirm password",
+      "submit": "Create account",
+      "haveAccount": "Already have an account?",
+      "signInLink": "Sign in",
+      "agreePrefix": "By continuing, you agree to the",
+      "terms": "Terms of Service",
+      "and": "and",
+      "privacy": "Privacy Policy"
+    },
+    "passwordStrength": {
+      "label": "Password strength",
+      "weak": "Weak",
+      "fair": "Fair",
+      "good": "Good",
+      "strong": "Strong"
+    },
+    "ageGate": {
+      "title": "How old are you?",
+      "description": "We ask so Syllo can follow the rules for young people’s privacy. Your birth year is never shown to anyone.",
+      "birthYear": "Birth year",
+      "tooYoung": "Syllo is designed for students aged 13 and over. Please ask a parent or guardian before using it.",
+      "parentalConsentNote": "If you are under 16, a parent or guardian may need to agree to how we process your data."
+    },
+    "verifyEmail": {
+      "title": "Check your inbox",
+      "description": "We’ve sent a confirmation link to {email}. Open it to activate your account.",
+      "resend": "Resend email",
+      "resent": "We’ve sent a new link.",
+      "resendIn": "Resend in {seconds, plural, one {# second} other {# seconds}}",
+      "wrongEmail": "Wrong email address?",
+      "verified": "Your email is confirmed. You’re all set."
+    },
+    "resetPassword": {
+      "title": "Reset your password",
+      "description": "Enter your email and we’ll send you a link to choose a new password.",
+      "submit": "Send reset link",
+      "sent": "If an account exists for {email}, a reset link is on its way.",
+      "newPasswordTitle": "Choose a new password",
+      "newPassword": "New password",
+      "confirmNewPassword": "Confirm new password",
+      "update": "Update password",
+      "updated": "Your password has been updated.",
+      "backToSignIn": "Back to sign in"
+    },
+    "signOut": {
+      "title": "Sign out?",
+      "description": "You can sign back in at any time.",
+      "confirm": "Sign out",
+      "everywhere": "Sign out on all devices",
+      "everywhereDescription": "This ends every active session, including on your phone and other browsers.",
+      "everywhereDone": "You’ve been signed out on all devices."
+    },
+    "deleteAccount": {
+      "title": "Delete your account",
+      "description": "This permanently deletes your tasks, calendar, grades, study materials and settings. This can’t be undone.",
+      "confirmLabel": "Type {word} to confirm",
+      "confirmWord": "DELETE",
+      "submit": "Delete account permanently",
+      "requested": "Your account deletion has been requested. All your data will be removed shortly.",
+      "exportFirst": "Download a copy of your data first"
+    },
+    "demo": {
+      "badge": "Demo mode",
+      "signIn": "Explore the demo account",
+      "description": "Uses fictional school information for testing. Nothing here affects real accounts.",
+      "banner": "You’re viewing a demo account with fictional data."
+    },
+    "errors": {
+      "invalidCredentials": "That email and password don’t match. Please try again.",
+      "emailInUse": "An account with this email already exists.",
+      "weakPassword": "Choose a stronger password: at least 8 characters with a letter and a number.",
+      "passwordMismatch": "The passwords don’t match.",
+      "invalidEmail": "Enter a valid email address.",
+      "rateLimited": "Too many attempts. Please wait a moment and try again.",
+      "providerFailed": "Signing in with {provider} didn’t work. Please try again.",
+      "emailNotVerified": "Please confirm your email address first.",
+      "linkExpired": "This link has expired. Request a new one.",
+      "generic": "Something went wrong. Please try again."
+    }
+  },
+  "onboarding": {
+    "progress": "Step {current} of {total}",
+    "steps": {
+      "welcome": {
+        "title": "School, organised.",
+        "subtitle": "Syllo brings your homework, tests, timetable and plans together — and helps you decide what to do next.",
+        "points": {
+          "what": "See exactly what you need to do",
+          "when": "Get a realistic plan for when to do it",
+          "how": "Get help to actually get it done"
+        },
+        "cta": "Let’s set up Syllo"
+      },
+      "profile": {
+        "title": "Tell us about you",
+        "subtitle": "This helps Syllo plan around your school life.",
+        "name": "Preferred name",
+        "grade": "Grade",
+        "gradeOption": "Grade {grade}",
+        "school": "School",
+        "schoolPlaceholder": "e.g. Rīgas Valsts 1. ģimnāzija",
+        "schoolOptional": "Optional — only used to personalise your experience."
+      },
+      "region": {
+        "title": "Language and region",
+        "subtitle": "You can change these at any time in Settings.",
+        "language": "Language",
+        "timezone": "Time zone",
+        "gradingSystem": "Grading system",
+        "timeFormat": "Time format",
+        "weekStart": "Week starts on"
+      },
+      "subjects": {
+        "title": "Your subjects",
+        "subtitle": "Pick the subjects you study this year. You can add teachers and rooms later.",
+        "suggested": "Suggested subjects",
+        "addCustom": "Add another subject",
+        "customPlaceholder": "Subject name",
+        "selectedCount": "{count, plural, one {# subject selected} other {# subjects selected}}",
+        "colorLabel": "Colour",
+        "iconLabel": "Icon"
+      },
+      "timetable": {
+        "title": "Add your timetable",
+        "subtitle": "Syllo uses your lessons to find realistic time for homework and revision.",
+        "fromScreenshot": "Import from a screenshot",
+        "fromScreenshotHint": "Take a screenshot of your timetable and Syllo will read it for you.",
+        "fromText": "Paste copied text",
+        "fromTextHint": "Copy your timetable from E-klase or another site and paste it here.",
+        "manual": "Enter lessons manually",
+        "manualHint": "Add each lesson with its day, time and room.",
+        "eklaseUnavailable": "Automatic E-klase synchronisation is currently unavailable. You can import your school information using screenshots or copied text.",
+        "later": "I’ll do this later"
+      },
+      "availability": {
+        "title": "Your week outside school",
+        "subtitle": "Add regular commitments like training, music school or work so Syllo never plans over them.",
+        "addCommitment": "Add a commitment",
+        "commitmentTypes": {
+          "sports": "Sports training",
+          "music": "Music or art school",
+          "work": "Part-time job",
+          "tutoring": "Tutoring",
+          "travel": "Travel time",
+          "other": "Other"
+        },
+        "freeDays": "Days with no studying",
+        "freeDaysHint": "Syllo won’t schedule study sessions on these days.",
+        "latestFinish": "Latest finish time",
+        "latestFinishHint": "No study sessions will be planned after this time.",
+        "sleep": "Bedtime"
+      },
+      "studyPreferences": {
+        "title": "How do you like to study?",
+        "subtitle": "There are no wrong answers — Syllo adapts to you.",
+        "questions": {
+          "preferredPeriods": "When do you focus best?",
+          "sessionLength": "How long can you usually focus in one go?",
+          "breakLength": "How long should breaks be?",
+          "maxDaily": "What’s the most studying you want on a school day?",
+          "taskOrder": "Do you prefer to start with harder or easier tasks?",
+          "hardestSubjects": "Which subjects take you the most effort?",
+          "testPrepLead": "How early do you like to start preparing for a test?",
+          "weekends": "Can Syllo plan study time on weekends?",
+          "weekendMax": "Maximum study time per weekend day",
+          "buffer": "How much buffer before deadlines?",
+          "autoReschedule": "Let Syllo move missed sessions automatically?"
+        },
+        "periods": {
+          "morning": "Morning",
+          "afternoon": "Afternoon",
+          "evening": "Evening",
+          "night": "Late evening",
+          "flexible": "It varies"
+        },
+        "taskOrder": {
+          "hard_first": "Hardest first",
+          "easy_first": "Easiest first",
+          "mixed": "Mix it up"
+        },
+        "testPrepLeadOption": "{days, plural, one {# day before} other {# days before}}",
+        "autoRescheduleHint": "You’ll always see what changed and can undo it.",
+        "minutesOption": "{minutes} min"
+      },
+      "notifications": {
+        "title": "Stay on top without the noise",
+        "subtitle": "Choose what Syllo can remind you about. Quiet hours are always respected.",
+        "options": {
+          "morningBriefing": "Morning briefing",
+          "morningBriefingHint": "A short overview of your day.",
+          "deadlines": "Homework deadlines",
+          "deadlinesHint": "Reminders before work is due.",
+          "assessments": "Tests and assessments",
+          "assessmentsHint": "Preparation reminders in the days before.",
+          "studySessions": "Study sessions",
+          "studySessionsHint": "A nudge when a planned session starts.",
+          "lessons": "Upcoming lessons",
+          "lessonsHint": "A heads-up before each lesson.",
+          "eveningSummary": "Evening summary",
+          "eveningSummaryHint": "What’s done and what’s next for tomorrow.",
+          "weeklyReport": "Weekly report",
+          "weeklyReportHint": "Your week in review every Sunday."
+        },
+        "quietHours": "Quiet hours",
+        "quietHoursRange": "From {start} to {end}",
+        "allow": "Allow notifications",
+        "permissionDenied": "Notifications are turned off for Syllo in your device settings.",
+        "openSettings": "Open device settings"
+      },
+      "done": {
+        "title": "You’re all set, {name}.",
+        "subtitle": "Syllo has everything it needs to start planning your week.",
+        "cta": "Go to Home",
+        "importNext": "Import your homework next"
+      }
+    }
+  },
+  "dashboard": {
+    "greeting": {
+      "morning": "Good morning, {name}.",
+      "afternoon": "Good afternoon, {name}.",
+      "evening": "Good evening, {name}.",
+      "night": "Still up, {name}?",
+      "noName": {
+        "morning": "Good morning.",
+        "afternoon": "Good afternoon.",
+        "evening": "Good evening.",
+        "night": "Still up?"
+      }
+    },
+    "overview": {
+      "title": "Today at a glance",
+      "lessons": "{count, plural, =0 {No lessons today} one {# lesson today} other {# lessons today}}",
+      "tasksDue": "{count, plural, =0 {Nothing due today} one {# task due today} other {# tasks due today}}",
+      "studyPlanned": "{duration} of study planned",
+      "nextUp": "Next up",
+      "freeTime": "{duration} of free time this evening",
+      "workload": {
+        "light": "A light day",
+        "balanced": "A balanced day",
+        "busy": "A busy day",
+        "overloaded": "More than fits today"
+      }
+    },
+    "completion": {
+      "title": "You're all caught up.",
+      "eveningSubtitle": "Enjoy the rest of your evening.",
+      "daySubtitle": "Nothing urgent right now. Enjoy the break.",
+      "tasksCompleted": "{count, plural, one {You completed # task today.} other {You completed # tasks today.}}"
+    },
+    "recommendation": {
+      "title": "Recommended next",
+      "aiLabel": "Suggested by Syllo",
+      "startNow": "Start now",
+      "adjustPlan": "Adjust plan",
+      "remindLater": "Remind me later",
+      "explain": "Explain recommendation",
+      "because": "Because",
+      "estimated": "About {duration}"
+    },
+    "priorities": {
+      "title": "Priorities",
+      "empty": "No priorities right now.",
+      "viewAll": "View all assignments"
+    },
+    "nextLesson": {
+      "title": "Next lesson",
+      "room": "Room {room}",
+      "inMinutes": "Starts in {minutes, plural, one {# minute} other {# minutes}}",
+      "now": "In progress",
+      "noMore": "No more lessons today."
+    },
+    "assessments": {
+      "title": "Upcoming tests",
+      "empty": "No tests coming up.",
+      "readiness": "Readiness {percent}",
+      "prepPlanned": "{count, plural, =0 {No preparation planned} one {# preparation session planned} other {# preparation sessions planned}}"
+    },
+    "timeline": {
+      "title": "Your day",
+      "now": "Now",
+      "empty": "Nothing scheduled for the rest of the day."
+    },
+    "quickActions": {
+      "title": "Quick actions",
+      "addTask": "Add assignment",
+      "addEvent": "Add event",
+      "import": "Smart Import",
+      "askAi": "Ask Syllo",
+      "startFocus": "Start focus session",
+      "planWeek": "Plan my week"
+    }
+  },
+  "tasks": {
+    "title": "Assignments",
+    "types": {
+      "homework": "Homework",
+      "test": "Test",
+      "formative_assessment": "Formative assessment",
+      "summative_assessment": "Summative assessment",
+      "exam": "Exam",
+      "presentation": "Presentation",
+      "research_project": "Research project",
+      "reading": "Reading",
+      "revision": "Revision",
+      "assignment": "Assignment",
+      "group_project": "Group project",
+      "practical_work": "Practical work",
+      "personal": "Personal",
+      "custom": "Other"
+    },
+    "typesShort": {
+      "formative_assessment": "FA",
+      "summative_assessment": "SA",
+      "research_project": "Research"
+    },
+    "statuses": {
+      "todo": "To do",
+      "in_progress": "In progress",
+      "completed": "Completed",
+      "archived": "Archived",
+      "overdue": "Overdue"
+    },
+    "views": {
+      "today": "Today",
+      "tomorrow": "Tomorrow",
+      "upcoming": "Upcoming",
+      "overdue": "Overdue",
+      "thisWeek": "This week",
+      "all": "All",
+      "completed": "Completed",
+      "archived": "Archived",
+      "bySubject": "By subject",
+      "byPriority": "By priority",
+      "byCategory": "By category"
+    },
+    "empty": {
+      "today": "Nothing due today.",
+      "overdue": "Nothing overdue. Nice work.",
+      "completed": "Completed assignments will appear here.",
+      "archived": "No archived assignments.",
+      "all": "No assignments yet. Add one or import from a screenshot.",
+      "search": "No assignments match “{query}”."
+    },
+    "fields": {
+      "title": "Title",
+      "titlePlaceholder": "What needs to be done?",
+      "subject": "Subject",
+      "noSubject": "No subject",
+      "type": "Type",
+      "dueDate": "Due date",
+      "dueTime": "Due time",
+      "estimatedDuration": "Estimated time",
+      "difficulty": "Difficulty",
+      "importance": "Importance",
+      "priority": "Priority",
+      "status": "Status",
+      "progress": "Progress",
+      "instructions": "Teacher’s instructions",
+      "notes": "My notes",
+      "subtasks": "Steps",
+      "attachments": "Attachments",
+      "source": "Source",
+      "links": "Links",
+      "reminders": "Reminders",
+      "manualPriority": "Set priority manually"
+    },
+    "difficulty": {
+      "1": "Very easy",
+      "2": "Easy",
+      "3": "Moderate",
+      "4": "Hard",
+      "5": "Very hard"
+    },
+    "details": {
+      "dueIn": "Due {relative}",
+      "dueOn": "Due {date}",
+      "overdueBy": "Overdue by {days, plural, one {# day} other {# days}}",
+      "estimated": "About {duration}",
+      "timeSpent": "{duration} spent",
+      "subtaskProgress": "{done} of {total} steps",
+      "scheduled": "{count, plural, =0 {Not scheduled yet} one {# study session planned} other {# study sessions planned}}",
+      "originalInstructions": "Original instructions",
+      "originalInstructionsNote": "Shown exactly as imported. Syllo never changes your teacher’s wording.",
+      "aiSummary": "Summary",
+      "aiSteps": "Suggested steps",
+      "createdFrom": "Created from {source}",
+      "lastUpdated": "Updated {relative}"
+    },
+    "sources": {
+      "manual": "Added manually",
+      "natural_language": "Quick add",
+      "screenshot_import": "Screenshot import",
+      "text_import": "Text import",
+      "pdf_import": "PDF import",
+      "calendar_import": "Calendar import",
+      "eklase": "E-klase",
+      "ai_assistant": "AI Assistant"
+    },
+    "actions": {
+      "add": "Add assignment",
+      "quickAdd": "Quick add",
+      "quickAddPlaceholder": "e.g. Maths exercises 4–12 for Thursday",
+      "markComplete": "Mark as complete",
+      "markIncomplete": "Mark as not complete",
+      "start": "Start",
+      "edit": "Edit assignment",
+      "delete": "Delete assignment",
+      "duplicate": "Duplicate",
+      "archive": "Archive",
+      "restore": "Restore",
+      "schedule": "Schedule time",
+      "reschedule": "Reschedule",
+      "addSubtask": "Add a step",
+      "breakDown": "Break into smaller steps",
+      "generateFlashcards": "Generate flashcards",
+      "generateQuiz": "Generate practice questions",
+      "explain": "Explain this task",
+      "estimateTime": "Estimate time",
+      "startFocus": "Start focus session",
+      "setPriority": "Set priority",
+      "changeSubject": "Change subject",
+      "changeDueDate": "Change due date",
+      "attachFile": "Attach file"
+    },
+    "toasts": {
+      "completed": "“{title}” completed",
+      "deleted": "Assignment deleted",
+      "archived": "Assignment archived",
+      "restored": "Assignment restored",
+      "created": "Assignment added",
+      "updated": "Changes saved"
+    },
+    "confirmDelete": {
+      "title": "Delete this assignment?",
+      "description": "“{title}” and its steps, notes and study sessions will be deleted."
+    },
+    "bulk": {
+      "selected": "{count, plural, one {# selected} other {# selected}}",
+      "complete": "Complete",
+      "move": "Move",
+      "delete": "Delete"
+    }
+  },
+  "priority": {
+    "label": "Priority",
+    "levels": {
+      "critical": "Critical",
+      "high": "High",
+      "medium": "Medium",
+      "low": "Low"
+    },
+    "levelDescriptions": {
+      "critical": "Needs your attention now",
+      "high": "Do this soon",
+      "medium": "Plan time for this",
+      "low": "No rush"
+    },
+    "manual": "Set by you",
+    "automatic": "Set by Syllo",
+    "explanationTitle": "Why this priority?",
+    "reason": {
+      "dueToday": "Due today",
+      "dueTomorrow": "Due tomorrow",
+      "dueInDays": "Due in {days, plural, one {# day} other {# days}}",
+      "overdue": "Overdue by {days, plural, one {# day} other {# days}}",
+      "needsMinutes": "Needs about {minutes, plural, one {# minute} other {# minutes}}",
+      "notStarted": "Not started yet",
+      "partiallyDone": "{percent}% done",
+      "doesNotFit": "Not enough free time before the deadline ({shortfallMinutes} min short)",
+      "highImportanceAssessment": "Important assessment",
+      "assessmentSoon": "Assessment in {days, plural, one {# day} other {# days}}",
+      "difficult": "You marked this as difficult",
+      "hardSubject": "One of your more challenging subjects",
+      "manualOverride": "You set this priority yourself",
+      "noDeadline": "No deadline",
+      "blockedBy": "Waiting on “{title}”",
+      "busyDaysAhead": "Your next few days are busy",
+      "lowGrade": "Recent grades in this subject are lower",
+      "longTask": "A longer task — best started early",
+      "quickWin": "Quick win: under {minutes} min"
+    }
+  },
+  "calendar": {
+    "title": "Calendar",
+    "views": {
+      "day": "Day",
+      "threeDay": "3 days",
+      "week": "Week",
+      "month": "Month",
+      "agenda": "Agenda"
+    },
+    "eventTypes": {
+      "school_lesson": "Lesson",
+      "homework_session": "Homework session",
+      "test_preparation": "Test preparation",
+      "personal_appointment": "Appointment",
+      "sports_training": "Training",
+      "travel": "Travel",
+      "break": "Break",
+      "sleep": "Sleep",
+      "work": "Work",
+      "deadline": "Deadline",
+      "custom": "Event"
+    },
+    "fields": {
+      "title": "Title",
+      "type": "Type",
+      "start": "Starts",
+      "end": "Ends",
+      "allDay": "All day",
+      "location": "Location",
+      "room": "Room",
+      "teacher": "Teacher",
+      "repeat": "Repeat",
+      "notes": "Notes",
+      "color": "Colour"
+    },
+    "repeat": {
+      "never": "Doesn’t repeat",
+      "daily": "Every day",
+      "weekly": "Every week",
+      "weekdays": "Every weekday",
+      "biweekly": "Every two weeks",
+      "custom": "Custom"
+    },
+    "actions": {
+      "addEvent": "Add event",
+      "today": "Today",
+      "previous": "Previous",
+      "next": "Next",
+      "editEvent": "Edit event",
+      "deleteEvent": "Delete event",
+      "editThis": "Only this event",
+      "editAll": "All events in the series",
+      "connectCalendar": "Connect a calendar",
+      "importIcs": "Import calendar file (.ics)"
+    },
+    "empty": "Nothing scheduled.",
+    "conflict": "Overlaps with “{title}”",
+    "conflictCount": "{count, plural, one {# conflict} other {# conflicts}}",
+    "lessonNumber": "Lesson {number}",
+    "weekNumber": "Week {week}",
+    "moreEvents": "+{count} more"
+  },
+  "planning": {
+    "title": "Your plan",
+    "proposal": {
+      "title": "Syllo suggests a new plan",
+      "subtitle": "Based on your deadlines, lessons and free time.",
+      "summary": "{count, plural, one {# change to your plan} other {# changes to your plan}}",
+      "accept": "Accept changes",
+      "viewChanges": "View changes",
+      "modify": "Modify proposal",
+      "keepCurrent": "Keep current plan",
+      "undo": "Undo",
+      "accepted": "Plan updated",
+      "kept": "Your current plan stays as it is",
+      "undone": "Changes undone",
+      "change": {
+        "moved": "Moved from {from} to {to}",
+        "added": "New session {when}",
+        "removed": "Removed session {when}",
+        "shortened": "Shortened to {duration}",
+        "extended": "Extended to {duration}"
+      },
+      "counts": {
+        "moved": "{count, plural, one {# session moved} other {# sessions moved}}",
+        "added": "{count, plural, one {# session added} other {# sessions added}}",
+        "removed": "{count, plural, one {# session removed} other {# sessions removed}}"
+      }
+    },
+    "reason": {
+      "missedSession": "You missed a planned session",
+      "newTask": "A new assignment was added",
+      "deadlineChanged": "A deadline changed",
+      "conflict": "A new event overlaps with your plan",
+      "overloadedDay": "{day} was overloaded",
+      "assessmentPrep": "Spreads preparation for “{title}” over several days",
+      "respectsLatestFinish": "Keeps everything before {time}",
+      "freeDay": "{day} is one of your free days",
+      "balanced": "Balances your workload across the week"
+    },
+    "workload": {
+      "title": "Workload",
+      "light": "Light",
+      "balanced": "Balanced",
+      "busy": "Busy",
+      "overloaded": "Overloaded",
+      "forecast": "Next 7 days",
+      "studyMinutes": "{duration} planned"
+    },
+    "freeTime": {
+      "title": "Free time",
+      "estimate": "About {duration} free after studying",
+      "none": "No free time left today"
+    },
+    "session": {
+      "planned": "Planned",
+      "in_progress": "In progress",
+      "completed": "Completed",
+      "missed": "Missed",
+      "skipped": "Skipped",
+      "markDone": "Mark session as done",
+      "skip": "Skip this session",
+      "missedPrompt": "Did you study for “{title}”?"
+    },
+    "unscheduled": {
+      "title": "Couldn’t fit everything",
+      "description": "{count, plural, one {# task doesn’t fit before its deadline.} other {# tasks don’t fit before their deadlines.}} You can add study time or adjust a deadline."
+    }
+  },
+  "ai": {
+    "name": "Syllo AI",
+    "assistantTitle": "AI Assistant",
+    "label": "AI-generated",
+    "labelHint": "Created by AI. Check important details before relying on it.",
+    "thinking": "Thinking…",
+    "composer": {
+      "placeholder": "Ask about your homework, schedule or a topic…",
+      "send": "Send",
+      "stop": "Stop",
+      "attach": "Attach a file",
+      "voice": "Dictate",
+      "newChat": "New conversation"
+    },
+    "suggestedPrompts": {
+      "title": "Try asking",
+      "planToday": "What should I do first today?",
+      "planWeek": "Plan my week around my tests",
+      "explainTopic": "Explain photosynthesis simply",
+      "quizMe": "Quiz me on my next biology test",
+      "addHomework": "Add maths exercises 5–12 for Thursday",
+      "freeTime": "How much free time do I have tomorrow?",
+      "summarise": "Summarise my notes for history",
+      "prepareTest": "Help me prepare for Friday’s physics test"
+    },
+    "confirmation": {
+      "title": "Confirm changes",
+      "description": "Syllo wants to make these changes. Nothing happens until you confirm.",
+      "confirm": "Confirm",
+      "cancel": "Don’t make changes",
+      "edit": "Edit first",
+      "done": "Done — changes applied",
+      "cancelled": "No changes were made",
+      "expired": "This request expired. Ask again to see a fresh preview.",
+      "actions": {
+        "createTask": "Create assignment “{title}”",
+        "updateTask": "Update “{title}”",
+        "deleteTask": "Delete “{title}”",
+        "createEvent": "Add “{title}” to your calendar",
+        "moveSession": "Move a study session to {when}",
+        "bulk": "{count, plural, one {# change} other {# changes}}"
+      }
+    },
+    "sources": "Based on your assignments, calendar and study materials.",
+    "disclaimers": {
+      "general": "Syllo AI can make mistakes. Check important information.",
+      "readiness": "Readiness estimates are guidance based on your study activity, not a guarantee of your result.",
+      "grades": "Grade predictions are estimates and do not guarantee any result.",
+      "explanations": "Explanations are a study aid and don’t replace your teacher or textbook."
+    },
+    "states": {
+      "offline": "You’re offline. Syllo AI will be available when you reconnect.",
+      "unavailable": "Syllo AI is temporarily unavailable. Everything else keeps working.",
+      "notConfigured": "AI features are not configured on this server.",
+      "disabled": "You’ve turned off AI features. You can turn them back on in Settings.",
+      "limitReached": "You’ve reached today’s AI limit. It resets tomorrow.",
+      "limitReachedPro": "You’ve reached today’s AI limit on the free plan. Upgrade to Pro for more.",
+      "error": "Syllo AI couldn’t answer that. Please try again.",
+      "unsafe": "Syllo can’t help with that request."
+    },
+    "feedback": {
+      "helpful": "Helpful",
+      "notHelpful": "Not helpful",
+      "thanks": "Thanks for the feedback."
+    },
+    "explanation": {
+      "title": "Why Syllo suggests this",
+      "factors": "What Syllo considered"
+    }
+  },
+  "import": {
+    "title": "Smart Import",
+    "subtitle": "Turn screenshots, photos, PDFs or copied text into assignments and lessons.",
+    "eklaseUnavailable": "Automatic E-klase synchronisation is currently unavailable. You can import your school information using screenshots or copied text.",
+    "sources": {
+      "screenshot": "Screenshot",
+      "photo": "Photo",
+      "pdf": "PDF",
+      "text": "Copied text",
+      "timetable": "Timetable",
+      "ics": "Calendar file",
+      "share": "Shared from another app"
+    },
+    "upload": {
+      "dropzone": "Drop files here or choose from your device",
+      "choose": "Choose files",
+      "takePhoto": "Take a photo",
+      "pasteText": "Paste text",
+      "textPlaceholder": "Paste homework, a timetable or a teacher’s message…",
+      "limits": "PNG, JPG, HEIC or PDF, up to {size} MB each",
+      "privacy": "Uploads are processed securely and deleted after import unless you choose to keep them."
+    },
+    "processing": {
+      "title": "Reading your import…",
+      "uploading": "Uploading…",
+      "extracting": "Finding assignments and dates…",
+      "failed": "We couldn’t read this file. Try a clearer screenshot or paste the text instead.",
+      "nothingFound": "We didn’t find any assignments or lessons in this import."
+    },
+    "review": {
+      "title": "Review before importing",
+      "subtitle": "Check each item. Nothing is added until you confirm.",
+      "found": "{count, plural, one {# item found} other {# items found}}",
+      "confidence": {
+        "label": "Confidence",
+        "high": "High confidence",
+        "medium": "Check this",
+        "low": "Low confidence — please review"
+      },
+      "duplicateWarning": "This looks like “{title}”, which is already in Syllo.",
+      "duplicateActions": {
+        "skip": "Skip duplicate",
+        "merge": "Update existing",
+        "keepBoth": "Keep both"
+      },
+      "missingInfo": "Missing information",
+      "missing": {
+        "dueDate": "Add a due date",
+        "subject": "Choose a subject",
+        "title": "Add a title",
+        "time": "Add a time"
+      },
+      "include": "Include",
+      "exclude": "Exclude",
+      "editItem": "Edit item",
+      "originalText": "Original text",
+      "confirm": "{count, plural, one {Import # item} other {Import # items}}",
+      "cancel": "Cancel import",
+      "success": "{count, plural, one {# item imported} other {# items imported}}"
+    }
+  },
+  "study": {
+    "title": "Study",
+    "materials": {
+      "title": "Study materials",
+      "empty": "Upload notes, worksheets or textbooks to study with them.",
+      "upload": "Upload material",
+      "folders": "Folders",
+      "newFolder": "New folder",
+      "searchPlaceholder": "Search your materials"
+    },
+    "flashcards": {
+      "title": "Flashcards",
+      "deck": "Deck",
+      "newDeck": "New deck",
+      "addCard": "Add card",
+      "front": "Front",
+      "back": "Back",
+      "flip": "Flip card",
+      "showAnswer": "Show answer",
+      "due": "{count, plural, =0 {No cards due} one {# card due} other {# cards due}}",
+      "rate": {
+        "again": "Again",
+        "hard": "Hard",
+        "good": "Good",
+        "easy": "Easy"
+      },
+      "sessionComplete": "Session complete",
+      "reviewedCount": "{count, plural, one {You reviewed # card.} other {You reviewed # cards.}}",
+      "generate": "Generate from material",
+      "empty": "No flashcards yet."
+    },
+    "quizzes": {
+      "title": "Practice tests",
+      "start": "Start practice test",
+      "question": "Question {current} of {total}",
+      "check": "Check answer",
+      "correct": "Correct",
+      "incorrect": "Not quite",
+      "explanation": "Explanation",
+      "score": "You scored {correct} out of {total}",
+      "retry": "Try again",
+      "reviewMistakes": "Review mistakes",
+      "generate": "Generate practice questions"
+    },
+    "examPrep": {
+      "title": "Exam preparation",
+      "revisionPlan": "Revision plan",
+      "topics": "Topics",
+      "readiness": "Readiness",
+      "readinessHint": "An estimate based on your study activity, not a guarantee."
+    }
+  },
+  "focus": {
+    "title": "Focus",
+    "start": "Start focus",
+    "pause": "Pause",
+    "resume": "Resume",
+    "stop": "End session",
+    "break": "Break",
+    "skipBreak": "Skip break",
+    "workingOn": "Working on",
+    "chooseTask": "Choose what to work on",
+    "remaining": "{time} remaining",
+    "sessionLength": "Session length",
+    "completed": "Focus session complete",
+    "completedSummary": "{duration} focused on “{title}”",
+    "logTime": "Add the time to this assignment",
+    "doNotDisturb": "Turn on Do Not Disturb for fewer distractions."
+  },
+  "insights": {
+    "title": "Insights",
+    "period": {
+      "week": "This week",
+      "month": "This month",
+      "term": "This term"
+    },
+    "cards": {
+      "completed": "Completed",
+      "onTime": "On time",
+      "studyTime": "Study time",
+      "streak": "Streak",
+      "focusTime": "Focus time",
+      "workload": "Workload"
+    },
+    "streakDays": "{count, plural, one {# day} other {# days}}",
+    "onTimeRate": "{percent} on time",
+    "studyBySubject": "Study time by subject",
+    "trend": {
+      "up": "Up {percent} from last week",
+      "down": "Down {percent} from last week",
+      "same": "Same as last week"
+    },
+    "messages": {
+      "greatWeek": "Great week — you finished everything on time.",
+      "busyWeekAhead": "Next week looks busy. Starting early will help.",
+      "mostStudied": "You studied {subject} the most this week.",
+      "leastStudied": "{subject} has had little study time recently.",
+      "consistency": "You studied on {days, plural, one {# day} other {# days}} this week.",
+      "recovery": "You have {count, plural, one {# overdue task} other {# overdue tasks}}. Syllo can help you catch up step by step."
+    },
+    "empty": "Insights appear after you’ve used Syllo for a few days."
+  },
+  "grades": {
+    "title": "Grades",
+    "average": "Average",
+    "weightedAverage": "Weighted average",
+    "addGrade": "Add grade",
+    "fields": {
+      "value": "Grade",
+      "weight": "Weight",
+      "date": "Date",
+      "type": "Type",
+      "comment": "Comment"
+    },
+    "systems": {
+      "lv_10": "1–10 scale",
+      "percentage": "Percentage",
+      "letter_af": "Letters A–F",
+      "pass_fail": "Pass / fail",
+      "custom": "Custom"
+    },
+    "simulator": {
+      "title": "Grade simulator",
+      "description": "See how future grades could change your average.",
+      "addHypothetical": "Add a hypothetical grade",
+      "projected": "Projected average",
+      "needed": "You would need about {grade} to reach {target}",
+      "unreachable": "{target} can’t be reached with the remaining grades.",
+      "disclaimer": "Simulations are estimates for planning only. Your teacher’s calculation and final grade may differ."
+    },
+    "empty": "No grades yet. Add them to track your progress.",
+    "privacyNote": "Grades are private and are never shared with AI unless you allow it in Settings."
+  },
+  "backpack": {
+    "title": "Backpack",
+    "subtitle": "What to bring tomorrow",
+    "empty": "Nothing special to pack.",
+    "items": {
+      "textbook": "{subject} textbook",
+      "workbook": "{subject} workbook",
+      "sportsKit": "Sports kit",
+      "calculator": "Calculator",
+      "laptop": "Laptop",
+      "art": "Art supplies",
+      "instrument": "Instrument",
+      "labCoat": "Lab coat",
+      "homework": "Homework for {subject}",
+      "signedForm": "Signed form",
+      "custom": "{item}"
+    },
+    "reason": {
+      "lesson": "{subject} lesson tomorrow",
+      "assessment": "{subject} test tomorrow",
+      "due": "Due tomorrow"
+    },
+    "packed": "Packed",
+    "allPacked": "All packed."
+  },
+  "widgets": {
+    "today": {
+      "name": "Today",
+      "description": "Your next lesson and what’s due today."
+    },
+    "nextLesson": {
+      "name": "Next lesson",
+      "description": "Where you need to be next."
+    },
+    "tasks": {
+      "name": "Assignments",
+      "description": "Your top priorities at a glance."
+    },
+    "upcomingTests": {
+      "name": "Upcoming tests",
+      "description": "Countdown to your next assessments."
+    },
+    "focus": {
+      "name": "Focus",
+      "description": "Start a focus session in one tap."
+    },
+    "placeholder": "Open Syllo to update",
+    "hidden": "Details hidden",
+    "noLessons": "No more lessons",
+    "nothingDue": "Nothing due",
+    "daysLeft": "{days, plural, =0 {Today} one {# day} other {# days}}"
+  },
+  "notifications": {
+    "title": "Notifications",
+    "empty": "You’re all caught up.",
+    "markAllRead": "Mark all as read",
+    "categories": {
+      "morning_briefing": "Morning briefing",
+      "upcoming_lesson": "Upcoming lessons",
+      "homework_deadline": "Homework deadlines",
+      "assessment_reminder": "Test reminders",
+      "study_session_reminder": "Study sessions",
+      "schedule_conflict": "Schedule conflicts",
+      "missed_study_session": "Missed study sessions",
+      "new_imported_assignment": "New imported assignments",
+      "updated_assignment": "Updated assignments",
+      "preparation_recommendation": "Preparation recommendations",
+      "evening_summary": "Evening summary",
+      "weekly_report": "Weekly report"
+    },
+    "categoryDescriptions": {
+      "morning_briefing": "A short overview of your lessons and tasks each morning.",
+      "upcoming_lesson": "A reminder shortly before each lesson.",
+      "homework_deadline": "Reminders before homework is due.",
+      "assessment_reminder": "Reminders in the days before a test.",
+      "study_session_reminder": "A nudge when a planned study session starts.",
+      "schedule_conflict": "When something new overlaps with your plan.",
+      "missed_study_session": "When a planned session passes without being done.",
+      "new_imported_assignment": "When new assignments are imported.",
+      "updated_assignment": "When an imported assignment changes.",
+      "preparation_recommendation": "Suggestions for when to start preparing.",
+      "evening_summary": "What you finished today and what’s next.",
+      "weekly_report": "A review of your week every Sunday."
+    },
+    "templates": {
+      "morning_briefing": {
+        "title": "Good morning",
+        "body": "Good morning. You have {lessonCount, plural, =0 {no lessons} one {# lesson} other {# lessons}} today and {taskCount, plural, =0 {nothing due} one {# task due} other {# tasks due}}."
+      },
+      "upcoming_lesson": {
+        "title": "{subject} in {minutes} min",
+        "body": "{room, select, none {Your next lesson starts at {time}.} other {Room {room}, starting at {time}.}}"
+      },
+      "homework_deadline": {
+        "title": "Due {relative}: {title}",
+        "body": "{subject} · about {duration} left to do."
+      },
+      "assessment_reminder": {
+        "title": "{subject} test in {days, plural, one {# day} other {# days}}",
+        "body": "{sessions, plural, =0 {No preparation planned yet — want Syllo to plan some?} one {You have # preparation session planned.} other {You have # preparation sessions planned.}}"
+      },
+      "study_session_reminder": {
+        "title": "Time to study: {title}",
+        "body": "{duration} session · {subject}"
+      },
+      "schedule_conflict": {
+        "title": "Schedule conflict",
+        "body": "“{first}” overlaps with “{second}” on {date}."
+      },
+      "missed_study_session": {
+        "title": "Missed a session?",
+        "body": "Your session for “{title}” didn’t happen. Syllo can find a new time."
+      },
+      "new_imported_assignment": {
+        "title": "{count, plural, one {# new assignment} other {# new assignments}}",
+        "body": "Review what was imported before it’s added."
+      },
+      "updated_assignment": {
+        "title": "Assignment updated",
+        "body": "“{title}” changed: {change}."
+      },
+      "preparation_recommendation": {
+        "title": "Start preparing for {subject}",
+        "body": "Starting today spreads the work over {days, plural, one {# day} other {# days}}."
+      },
+      "evening_summary": {
+        "title": "Today’s summary",
+        "body": "You completed {completed, plural, =0 {no tasks} one {# task} other {# tasks}} today. Tomorrow: {tomorrowCount, plural, =0 {nothing due} one {# task due} other {# tasks due}}."
+      },
+      "weekly_report": {
+        "title": "Your week in review",
+        "body": "{completed, plural, one {# task} other {# tasks}} completed and {duration} of study. See your insights."
+      }
+    },
+    "grouped": "{count, plural, one {# more notification} other {# more notifications}}",
+    "actions": {
+      "open": "Open",
+      "snooze": "Remind me later",
+      "markDone": "Mark as done",
+      "start": "Start now"
+    }
+  },
+  "settings": {
+    "title": "Settings",
+    "sections": {
+      "account": "Account",
+      "academic": "School",
+      "planning": "Planning",
+      "integrations": "Integrations",
+      "appearance": "Appearance",
+      "notifications": "Notifications",
+      "languageRegion": "Language & region",
+      "subscription": "Subscription",
+      "privacy": "Privacy & data",
+      "support": "Help & support"
+    },
+    "account": {
+      "name": "Name",
+      "email": "Email",
+      "changeEmail": "Change email",
+      "password": "Password",
+      "changePassword": "Change password",
+      "connectedAccounts": "Connected sign-in methods",
+      "avatar": "Profile photo",
+      "signOut": "Sign out",
+      "signOutEverywhere": "Sign out on all devices",
+      "deleteAccount": "Delete account"
+    },
+    "academic": {
+      "school": "School",
+      "grade": "Grade",
+      "gradingSystem": "Grading system",
+      "subjects": "Subjects",
+      "timetable": "Timetable",
+      "terms": "School terms",
+      "holidays": "Holidays"
+    },
+    "planning": {
+      "studyPeriods": "Preferred study times",
+      "sessionLength": "Study session length",
+      "breakLength": "Break length",
+      "maxDaily": "Maximum study per school day",
+      "weekendMax": "Maximum study per weekend day",
+      "freeDays": "Free days",
+      "latestFinish": "Latest finish time",
+      "testPrepLead": "Start test preparation",
+      "taskOrder": "Task order",
+      "buffer": "Buffer before deadlines",
+      "autoReschedule": "Reschedule missed sessions automatically",
+      "autoRescheduleHint": "You’ll always be able to review and undo changes."
+    },
+    "integrations": {
+      "title": "Integrations",
+      "status": {
+        "available": "Available",
+        "requires_configuration": "Needs setup",
+        "planned": "Planned",
+        "unavailable": "Unavailable",
+        "connected": "Connected",
+        "error": "Connection problem"
+      },
+      "eklase": {
+        "name": "E-klase",
+        "description": "Homework, timetable and grades from E-klase.",
+        "unavailable": "Automatic E-klase synchronisation is currently unavailable. You can import your school information using screenshots or copied text."
+      },
+      "googleCalendar": {
+        "name": "Google Calendar",
+        "description": "Show your Google Calendar events alongside your plan."
+      },
+      "outlook": {
+        "name": "Outlook Calendar",
+        "description": "Show your Outlook events alongside your plan."
+      },
+      "deviceCalendar": {
+        "name": "Device calendar",
+        "description": "Use calendars already on your phone."
+      },
+      "ics": {
+        "name": "Calendar file (.ics)",
+        "description": "Import events from any calendar app."
+      },
+      "connect": "Connect",
+      "disconnect": "Disconnect",
+      "reconnect": "Reconnect",
+      "lastSynced": "Last synced {relative}",
+      "neverPassword": "Syllo never asks for your school account password."
+    },
+    "appearance": {
+      "theme": "Theme",
+      "themes": {
+        "system": "System",
+        "light": "Light",
+        "dark": "Dark"
+      },
+      "reducedMotion": "Reduce motion",
+      "reducedMotionHint": "Minimise animations throughout Syllo.",
+      "dashboardLayout": "Home layout"
+    },
+    "notifications": {
+      "categories": "Notification types",
+      "quietHours": "Quiet hours",
+      "quietHoursHint": "No notifications between {start} and {end}.",
+      "morningBriefingTime": "Morning briefing time",
+      "eveningSummaryTime": "Evening summary time",
+      "leadTime": "Remind me",
+      "leadTimeOption": "{minutes, plural, one {# minute before} other {# minutes before}}",
+      "push": "Push notifications",
+      "email": "Email"
+    },
+    "languageRegion": {
+      "language": "Language",
+      "languages": {
+        "lv": "Latviešu",
+        "en": "English"
+      },
+      "timezone": "Time zone",
+      "dateFormat": "Date format",
+      "timeFormat": "Time format",
+      "timeFormats": {
+        "24h": "24-hour",
+        "12h": "12-hour"
+      },
+      "weekStart": "First day of the week"
+    },
+    "support": {
+      "helpCentre": "Help centre",
+      "contact": "Contact support",
+      "feedback": "Send feedback",
+      "reportBug": "Report a problem",
+      "version": "Version {version}",
+      "terms": "Terms of Service",
+      "privacyPolicy": "Privacy Policy",
+      "licences": "Open-source licences"
+    }
+  },
+  "privacy": {
+    "title": "Privacy centre",
+    "subtitle": "You control your data. Here’s what Syllo stores and why.",
+    "ai": {
+      "title": "AI features",
+      "enabled": "Use AI features",
+      "enabledHint": "Turn off to stop all AI processing. Planning still works without AI.",
+      "grades": "Include grades in AI requests",
+      "gradesHint": "Off by default. When off, your grades are never sent to AI."
+    },
+    "imports": {
+      "title": "Imports",
+      "retain": "Keep original import files",
+      "retainHint": "When off, screenshots and PDFs are deleted after you review the import."
+    },
+    "widgets": {
+      "title": "Widgets and lock screen",
+      "hideSensitive": "Hide sensitive details",
+      "hideSensitiveHint": "Hide grades and assignment titles on widgets and the lock screen."
+    },
+    "data": {
+      "title": "Your data",
+      "export": "Download my data",
+      "exportHint": "Get a copy of everything Syllo stores about you.",
+      "exportRequested": "We’re preparing your data. You’ll get a download link when it’s ready.",
+      "delete": "Delete my account and data"
+    },
+    "consents": {
+      "title": "Consents",
+      "analytics": "Help improve Syllo with anonymous usage data",
+      "marketing": "Receive product news by email"
+    },
+    "whatWeStore": "What we store",
+    "neverSell": "Syllo never sells your data or shows you ads."
+  },
+  "subscription": {
+    "title": "Subscription",
+    "plans": {
+      "free": {
+        "name": "Free",
+        "description": "Everything you need to stay organised.",
+        "price": "Free forever"
+      },
+      "pro": {
+        "name": "Syllo Pro",
+        "description": "More AI, deeper planning and advanced study tools.",
+        "monthly": "{price} / month",
+        "yearly": "{price} / year",
+        "yearlySavings": "Save {percent}"
+      }
+    },
+    "features": {
+      "tasks": "Unlimited assignments and calendar",
+      "planning": "Automatic study planning",
+      "import": "Smart Import",
+      "aiLimit": "{count, plural, one {# AI request per day} other {# AI requests per day}}",
+      "aiUnlimited": "Generous AI usage",
+      "flashcards": "AI flashcards and practice tests",
+      "insights": "Advanced insights",
+      "widgets": "All widgets"
+    },
+    "current": "Current plan",
+    "upgrade": "Upgrade to Pro",
+    "manage": "Manage subscription",
+    "restore": "Restore purchases",
+    "trial": "{days, plural, one {# day free trial} other {# days free trial}}",
+    "status": {
+      "active": "Active",
+      "trialing": "Trial",
+      "past_due": "Payment issue",
+      "in_grace_period": "Payment issue — still active",
+      "canceled": "Cancelled",
+      "expired": "Expired"
+    },
+    "renews": "Renews on {date}",
+    "endsOn": "Ends on {date}",
+    "restricted": "This is a Pro feature.",
+    "restrictedDescription": "Upgrade to Syllo Pro to use {feature}.",
+    "billedBy": {
+      "stripe": "Billed via the web",
+      "app_store": "Billed via the App Store",
+      "play_store": "Billed via Google Play"
+    }
+  },
+  "errors": {
+    "loading": "Loading…",
+    "empty": {
+      "title": "Nothing here yet",
+      "description": "When there’s something to show, it will appear here."
+    },
+    "invalid": {
+      "title": "Please check this",
+      "required": "This field is required.",
+      "tooLong": "Keep it under {max} characters.",
+      "tooShort": "Use at least {min} characters.",
+      "invalidDate": "Enter a valid date.",
+      "invalidTime": "Enter a valid time.",
+      "endBeforeStart": "The end must be after the start.",
+      "outOfRange": "Enter a value between {min} and {max}."
+    },
+    "permission": {
+      "title": "You don’t have access",
+      "description": "This content isn’t available to your account."
+    },
+    "network": {
+      "title": "Connection problem",
+      "description": "We couldn’t reach Syllo. Check your connection and try again."
+    },
+    "offline": {
+      "title": "You’re offline",
+      "description": "You can keep working. Changes will sync when you’re back online."
+    },
+    "sessionExpired": {
+      "title": "Your session has expired",
+      "description": "Please sign in again to continue.",
+      "action": "Sign in"
+    },
+    "server": {
+      "title": "Something went wrong on our side",
+      "description": "We’ve been notified. Please try again in a moment."
+    },
+    "notFound": {
+      "title": "Not found",
+      "description": "This page or item doesn’t exist or was deleted."
+    },
+    "integrationUnavailable": {
+      "title": "Integration unavailable",
+      "description": "{provider} isn’t available right now. You can still import your information manually."
+    },
+    "subscriptionRestricted": {
+      "title": "Available with Syllo Pro",
+      "description": "Upgrade to unlock this feature."
+    },
+    "rateLimited": {
+      "title": "Slow down a little",
+      "description": "Too many requests. Please wait a moment."
+    },
+    "retry": "Try again",
+    "goHome": "Go to Home",
+    "details": "Error details"
+  },
+  "sync": {
+    "offline": "Offline",
+    "offlineBanner": "You’re offline. Changes are saved on this device and will sync later.",
+    "syncing": "Syncing…",
+    "synced": "All changes saved",
+    "pending": "{count, plural, one {# change waiting to sync} other {# changes waiting to sync}}",
+    "failed": "Some changes couldn’t sync.",
+    "retry": "Retry sync",
+    "conflict": "This item was changed on another device.",
+    "conflictKeepMine": "Keep my version",
+    "conflictKeepTheirs": "Use the other version",
+    "backOnline": "Back online",
+    "lastSynced": "Last synced {relative}"
+  }
+}

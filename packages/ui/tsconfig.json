@@ -1,0 +1,1 @@
+{ "extends": "@syllo/config/tsconfig/react-library.json", "compilerOptions": { "types": ["node", "@testing-library/jest-dom"] }, "include": ["src", "test", "vitest.config.ts"] }

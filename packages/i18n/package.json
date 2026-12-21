@@ -1,0 +1,24 @@
+{
+  "name": "@syllo/i18n",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./locales/en.json": "./src/locales/en.json",
+    "./locales/lv.json": "./src/locales/lv.json"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "intl-messageformat": "^13.0.0"
+  },
+  "devDependencies": {
+    "@syllo/config": "workspace:*",
+    "@types/node": "catalog:",
+    "typescript": "catalog:",
+    "vitest": "catalog:"
+  }
+}
