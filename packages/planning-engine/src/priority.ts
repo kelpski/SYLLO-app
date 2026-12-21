@@ -9,7 +9,7 @@
  * - preparationProgress v = 1 − progressFraction (not started → 1)
  * - personalGoals     v = goalRelevance, or 1 if the subject is in the student's goals
  *
- * Level from thresholds (critical ≥ 70, high ≥ 50, medium ≥ 25, else low), then the explicit
+ * Level from thresholds (critical ≥ 70, high ≥ 45, medium ≥ 25, else low), then the explicit
  * rules, in order: no deadline → capped at MEDIUM; overdue → CRITICAL; remaining work cannot
  * fit in the available study time before the deadline → CRITICAL ("doesNotFit"); a manual
  * override wins over everything (and the explanation says so). Completed/archived tasks are
@@ -83,7 +83,7 @@ export const DEFAULT_PRIORITY_CONFIG: PriorityConfig = {
     preparationProgress: 0.1,
     personalGoals: 0.05,
   },
-  thresholds: { critical: 70, high: 50, medium: 25 },
+  thresholds: { critical: 70, high: 45, medium: 25 },
   urgencyHalfLifeDays: 3,
   pressureSaturation: 0.8,
   noDeadlineCap: "medium",
@@ -449,7 +449,18 @@ export function nextPriorityChangeAt(
     for (const probe of [c, c + 60_000, c + 3_600_000]) {
       if (probe > deadlineMs + 1 && c !== deadlineMs + 1) break;
       const r = computePriority(task, { ...ctx, now: new Date(probe) }, config);
-      if (r && r.level !== current.level) return new Date(probe);
+      if (r && r.level !== current.level) {
+        // refine: level is monotone in time → binary search the earliest changed minute
+        let lo = ctx.now.getTime();
+        let hi = probe;
+        while (hi - lo > 60_000) {
+          const mid = Math.floor((lo + hi) / 2);
+          const m = computePriority(task, { ...ctx, now: new Date(mid) }, config);
+          if (m && m.level !== current.level) hi = mid;
+          else lo = mid;
+        }
+        return new Date(hi);
+      }
     }
   }
   return null;

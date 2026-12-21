@@ -30,7 +30,7 @@ export default function Home() {
   const upcoming = tasks.filter((x) => x.status !== "completed" && x.due_date !== today).slice(0, 5);
 
   return (
-    <Screen withTabBar onRefresh={() => void reload()} refreshing={false}>
+    <Screen withTabBar onRefresh={reload} refreshing={false}>
       <View style={{ flexDirection: "row", alignItems: "center", gap: 12 }}>
         <View style={{ flex: 1, gap: 2 }}>
           <Text variant="overline" tone="muted" style={{ textTransform: "uppercase" }}>

@@ -1,1 +1,1 @@
-{ "extends": "@syllo/config/tsconfig/library.json", "compilerOptions": { "allowImportingTsExtensions": true }, "include": ["src", "scripts", "test"] }
+{ "extends": "@syllo/config/tsconfig/library.json", "include": ["src", "test", "vitest.config.ts"] }

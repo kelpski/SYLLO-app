@@ -9,6 +9,7 @@ import { useCallback, useEffect, useState } from "react";
 import { applyPendingMutations } from "../offline/overlay";
 import { cacheKeys } from "../offline/cacheKeys";
 import { useSyncEngine, useSyncStatus } from "../offline/OfflineProvider";
+import type { SyncEngine } from "../offline/syncEngine";
 
 export interface LocalTask {
   id: string;
@@ -35,33 +36,37 @@ export function sortTasks(tasks: LocalTask[]): LocalTask[] {
   });
 }
 
+async function loadTasks(engine: SyncEngine | null): Promise<{ tasks: LocalTask[]; cachedAt: number | null }> {
+  if (!engine) return { tasks: [], cachedAt: null };
+  const [entry, mutations] = await Promise.all([
+    engine.cache.get<LocalTask[]>(engine.userId, cacheKeys.tasks),
+    engine.queue.list(),
+  ]);
+  const merged = applyPendingMutations(entry?.value ?? [], mutations, "task") as LocalTask[];
+  return { tasks: sortTasks(merged.filter((t) => t.status !== "archived")), cachedAt: entry?.updatedAt ?? null };
+}
+
 export function useLocalTasks() {
   const engine = useSyncEngine();
   const status = useSyncStatus();
-  const [tasks, setTasks] = useState<LocalTask[]>([]);
-  const [loading, setLoading] = useState(true);
-  const [cachedAt, setCachedAt] = useState<number | null>(null);
+  const [state, setState] = useState<{ tasks: LocalTask[]; cachedAt: number | null; loading: boolean }>({
+    tasks: [],
+    cachedAt: null,
+    loading: true,
+  });
+  const [nonce, setNonce] = useState(0);
+  const reload = useCallback(() => setNonce((n) => n + 1), []);
 
-  const reload = useCallback(async () => {
-    if (!engine) {
-      setTasks([]);
-      setLoading(false);
-      return;
-    }
-    const [entry, mutations] = await Promise.all([
-      engine.cache.get<LocalTask[]>(engine.userId, cacheKeys.tasks),
-      engine.queue.list(),
-    ]);
-    const merged = applyPendingMutations(entry?.value ?? [], mutations, "task") as LocalTask[];
-    setTasks(sortTasks(merged.filter((t) => t.status !== "archived")));
-    setCachedAt(entry?.updatedAt ?? null);
-    setLoading(false);
-  }, [engine]);
-
-  // Re-read whenever the queue changes (enqueue, undo, sync success).
+  // Re-read whenever the queue changes (enqueue, undo, sync success) or on pull-to-refresh.
   useEffect(() => {
-    void reload();
-  }, [reload, status.pendingCount, status.conflictCount, status.failedCount, status.lastSyncedAt]);
+    let alive = true;
+    void loadTasks(engine).then((r) => {
+      if (alive) setState({ ...r, loading: false });
+    });
+    return () => {
+      alive = false;
+    };
+  }, [engine, nonce, status.pendingCount, status.conflictCount, status.failedCount, status.lastSyncedAt]);
 
-  return { tasks, loading, cachedAt, reload };
+  return { ...state, reload };
 }

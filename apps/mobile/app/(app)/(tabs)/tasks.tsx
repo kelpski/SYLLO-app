@@ -14,7 +14,7 @@ export default function Tasks() {
   const { open } = useQuickAdd();
   const { tasks, loading, reload } = useLocalTasks();
   return (
-    <Screen withTabBar onRefresh={() => void reload()} refreshing={false}>
+    <Screen withTabBar onRefresh={reload} refreshing={false}>
       <ScreenHeader title={t("tasks.title")} right={<SyncStatusPill />} />
       <OfflineBanner />
       {loading ? (

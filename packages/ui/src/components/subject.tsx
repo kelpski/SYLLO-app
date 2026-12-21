@@ -18,7 +18,7 @@ export function subjectColorStyle(color: SubjectColorKey): CSSProperties {
   } as CSSProperties;
 }
 
-export interface SubjectDotProps extends ComponentProps<"span"> {
+export interface SubjectDotProps extends Omit<ComponentProps<"span">, "color"> {
   name?: string;
   color?: SubjectColorKey | string | null;
   size?: "xs" | "sm" | "md";
@@ -40,7 +40,7 @@ export function SubjectDot({ name = "", color, size = "sm", label, className, st
   );
 }
 
-export interface SubjectChipProps extends ComponentProps<"span"> {
+export interface SubjectChipProps extends Omit<ComponentProps<"span">, "color"> {
   name: string;
   color?: SubjectColorKey | string | null;
   icon?: ReactNode;

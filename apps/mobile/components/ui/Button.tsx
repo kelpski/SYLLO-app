@@ -55,10 +55,10 @@ export function Button({
       accessibilityLabel={title}
       disabled={inactive}
       onPressIn={() => {
-        if (!reducedMotion) scale.value = withSpring(0.97, motion.spring);
+        if (!reducedMotion) scale.set(withSpring(0.97, motion.spring));
       }}
       onPressOut={() => {
-        scale.value = withSpring(1, motion.spring);
+        scale.set(withSpring(1, motion.spring));
       }}
       onPress={(e) => {
         if (haptic !== "none") haptics[haptic]();

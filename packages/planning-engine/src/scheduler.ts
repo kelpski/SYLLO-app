@@ -305,7 +305,8 @@ export function generateSchedule(input: ScheduleInput): ScheduleResult {
   // --- Step 6b: ordering (EDF, priority tie-breaks, dependencies first) -------------------
   const orderKey = (p: TaskPlan) => ({
     hasDeadline: p.deadline ? 0 : 1,
-    cutoff: p.deadline ? p.cutoff.getTime() : Infinity,
+    // overdue tasks sort by their (past) deadline → first
+    cutoff: p.deadline ? (p.deadline.getTime() <= now.getTime() ? p.deadline.getTime() : p.cutoff.getTime()) : Infinity,
     level: p.priority ? LEVEL_RANK[p.priority.level] : 0,
     score: p.priority?.score ?? 0,
   });
@@ -543,6 +544,7 @@ export function generateSchedule(input: ScheduleInput): ScheduleResult {
       fixed: fixedIntervals,
       dayByDate,
       plans,
+      preferredRanges,
     });
   }
 
@@ -635,6 +637,7 @@ interface ReorderCtx {
   fixed: Interval[];
   dayByDate: Map<string, DayAvailability>;
   plans: Map<string, TaskPlan>;
+  preferredRanges: (date: LocalDate) => Interval[];
 }
 
 /**
@@ -676,7 +679,8 @@ function reorderByDifficulty(placements: Placement[], ctx: ReorderCtx): void {
       const depEnds = (plan.task.dependsOn ?? []).flatMap((d) =>
         placements.filter((x) => x.taskId === d).map((x) => x.end.getTime()),
       );
-      const depEnd = Math.max(plan.notBefore.getTime(), ...depEnds);
+      // never earlier than the day's original first session (keeps preferred-period placement)
+      const depEnd = Math.max(plan.notBefore.getTime(), original[0]!.start.getTime(), ...depEnds);
       const blockers = occ.map((o) => expandInterval(o, prefs.minBreakMinutes));
       const free = subtractIntervals(day.windows, blockers)
         .map((w) => clampInterval(w, { start: new Date(depEnd), end: plan.cutoff }))
@@ -695,9 +699,14 @@ function reorderByDifficulty(placements: Placement[], ctx: ReorderCtx): void {
       occ.push({ start, end });
     }
     if (!ok) continue;
+    const pref = ctx.preferredRanges(date as LocalDate);
     for (const r of relaid) {
       r.p.start = r.start;
       r.p.end = r.end;
+      const inPreferred = pref.some((x) => x.start.getTime() <= r.start.getTime() && x.end.getTime() >= r.end.getTime());
+      r.p.reasons = r.p.reasons.filter((m) => m.key !== "scheduler.session.preferredPeriod");
+      if (inPreferred) r.p.reasons.unshift(msg("scheduler.session.preferredPeriod"));
+      r.p.reasons.push(msg("scheduler.session.taskOrder", { order: prefs.taskOrder }));
     }
   }
 }

@@ -37,10 +37,10 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const supabase = getSupabase();
   const [status, setStatus] = useState<AuthStatus>(supabase ? "loading" : "unconfigured");
   const [session, setSession] = useState<Session | null>(null);
-  const [profile, setProfileState] = useState<ProfileRow | null>(null);
-  const [profileStatus, setProfileStatus] = useState<ProfileStatus>("idle");
-  const [onboardedFallback, setOnboardedFallback] = useState<boolean | null>(null);
   const [recovery, setRecovery] = useState(false);
+  /** Profile load state, tagged with the user it belongs to so a user switch never shows stale data. */
+  const [loaded, setLoaded] = useState<{ userId: string; status: "ready" | "error"; profile: ProfileRow | null } | null>(null);
+  const [reloadNonce, setReloadNonce] = useState(0);
 
   useEffect(() => {
     if (!supabase) return;
@@ -54,11 +54,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       setSession(next);
       setStatus(next ? "signed_in" : "signed_out");
       if (event === "PASSWORD_RECOVERY") setRecovery(true);
-      if (event === "SIGNED_OUT") {
-        setRecovery(false);
-        setProfileState(null);
-        setProfileStatus("idle");
-      }
+      if (event === "SIGNED_OUT") setRecovery(false);
     });
     return () => {
       alive = false;
@@ -68,29 +64,37 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   const userId = session?.user.id ?? null;
 
-  const refreshProfile = useCallback(async () => {
-    if (!userId) return;
-    setProfileStatus("loading");
-    setOnboardedFallback(cachedOnboarded(userId));
-    try {
-      setProfileState(await fetchProfile(userId));
-      setProfileStatus("ready");
-    } catch {
-      setProfileStatus("error");
-    }
-  }, [userId]);
-
   useEffect(() => {
-    if (userId) void refreshProfile();
-  }, [userId, refreshProfile]);
+    if (!userId) return;
+    let alive = true;
+    fetchProfile(userId).then(
+      (p) => alive && setLoaded({ userId, status: "ready", profile: p }),
+      () => alive && setLoaded((prev) => ({ userId, status: "error", profile: prev?.userId === userId ? prev.profile : null })),
+    );
+    return () => {
+      alive = false;
+    };
+  }, [userId, reloadNonce]);
 
-  const setProfile = useCallback((p: ProfileRow) => {
-    setProfileState(p);
-    setProfileStatus("ready");
+  const current = loaded && loaded.userId === userId ? loaded : null;
+  const profile = current?.profile ?? null;
+  const profileStatus: ProfileStatus = !userId ? "idle" : current ? current.status : "loading";
+
+  const refreshProfile = useCallback(async () => {
+    setReloadNonce((n) => n + 1);
   }, []);
 
+  const setProfile = useCallback(
+    (p: ProfileRow) => setLoaded({ userId: p.id, status: "ready", profile: p }),
+    [],
+  );
+
+  // While the profile is loading/unreachable, use the last known value (kv-store) so onboarded
+  // students aren't sent back to onboarding when offline.
   const onboarded =
-    profileStatus === "ready" ? Boolean(profile?.onboarding_completed_at) : Boolean(onboardedFallback);
+    profileStatus === "ready"
+      ? Boolean(profile?.onboarding_completed_at)
+      : Boolean(userId && cachedOnboarded(userId));
 
   const value = useMemo<AuthContextValue>(
     () => ({

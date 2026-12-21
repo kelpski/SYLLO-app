@@ -1,4 +1,4 @@
-import { createContext, useContext, useEffect, useState, useSyncExternalStore, type ReactNode } from "react";
+import { createContext, useContext, useEffect, useMemo, useSyncExternalStore, type ReactNode } from "react";
 
 import { SqliteCacheStore, SqliteQueueStore } from "./sqliteStore";
 import { SyncEngine } from "./syncEngine";
@@ -9,23 +9,25 @@ const OfflineContext = createContext<SyncEngine | null>(null);
 
 /** Creates one SyncEngine per signed-in user; tears it down on sign-out / user switch. */
 export function OfflineProvider({ userId, children }: { userId: string | null; children: ReactNode }) {
-  const [engine, setEngine] = useState<SyncEngine | null>(null);
+  // Constructing an engine has no side effects; subscriptions start in the effect below.
+  const engine = useMemo(
+    () =>
+      userId
+        ? new SyncEngine({
+            userId,
+            store: new SqliteQueueStore(),
+            cache: new SqliteCacheStore(),
+            transport: httpTransport,
+          })
+        : null,
+    [userId],
+  );
 
   useEffect(() => {
-    if (!userId) {
-      setEngine(null);
-      return;
-    }
-    const e = new SyncEngine({
-      userId,
-      store: new SqliteQueueStore(),
-      cache: new SqliteCacheStore(),
-      transport: httpTransport,
-    });
-    e.start();
-    setEngine(e);
-    return () => e.stop();
-  }, [userId]);
+    if (!engine) return;
+    engine.start();
+    return () => engine.stop();
+  }, [engine]);
 
   return <OfflineContext.Provider value={engine}>{children}</OfflineContext.Provider>;
 }
