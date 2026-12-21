@@ -1,0 +1,10 @@
+{
+  "name": "@syllo/types",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": { ".": "./src/index.ts" },
+  "scripts": { "typecheck": "tsc --noEmit" },
+  "dependencies": { "zod": "catalog:" },
+  "devDependencies": { "@syllo/config": "workspace:*", "typescript": "catalog:", "@types/node": "catalog:" }
+}
