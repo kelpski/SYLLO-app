@@ -77,7 +77,8 @@ export default function SignUp() {
   };
 
   const openDoc = (path: "terms" | "privacy") => {
-    if (env.marketingUrl) void WebBrowser.openBrowserAsync(`${env.marketingUrl}/${path}`);
+    // Same URLs as the web app: `${APP_MARKETING_URL}/{locale}/terms|privacy`.
+    if (env.marketingUrl) void WebBrowser.openBrowserAsync(`${env.marketingUrl}/${locale}/${path}`);
   };
 
   return (

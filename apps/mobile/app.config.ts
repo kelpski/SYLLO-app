@@ -88,13 +88,6 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
       backgroundColor: "#635BFF",
     },
     predictiveBackGestureEnabled: true,
-    intentFilters: [
-      {
-        action: "VIEW",
-        data: [{ scheme: "syllo", host: "auth" }],
-        category: ["BROWSABLE", "DEFAULT"],
-      },
-    ],
   },
   web: { favicon: "./assets/images/favicon.png", output: "single" },
   plugins: [

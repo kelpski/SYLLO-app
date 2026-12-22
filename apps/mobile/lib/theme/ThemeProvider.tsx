@@ -2,7 +2,7 @@
  * Theme: system / light / dark preference (persisted), resolved colour scheme, semantic colour
  * object for style props, NativeWind CSS variables for `className`, and reduced-motion state.
  *
- * TODO(stage2): also persist the preference to `profiles.theme` so it follows the user across
+ * TODO(stage2): sync the preference with `user_preferences.theme` (onboarding already writes it) so it follows the user across
  * devices (the local value stays the source of truth for first paint).
  */
 import type { ThemePreference } from "@syllo/types";

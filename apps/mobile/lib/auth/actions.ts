@@ -11,14 +11,12 @@ import { Platform } from "react-native";
 import { getSupabase } from "../supabase";
 import { parseAuthCallback } from "./callback";
 import { authErrorKey, type AuthErrorKey } from "./errors";
+import { PRIVACY_VERSION, TERMS_VERSION } from "./profile";
 
 WebBrowser.maybeCompleteAuthSession();
 
 export type AuthResult<T = object> = ({ ok: true } & T) | { ok: false; error: AuthErrorKey };
 
-/** Consent document versions recorded at sign-up. TODO(stage2): from `@syllo/auth` config. */
-export const TERMS_VERSION = "2026-12";
-export const PRIVACY_VERSION = "2026-12";
 
 export function authRedirectUrl(next?: "reset"): string {
   return Linking.createURL("auth/callback", next ? { queryParams: { next } } : undefined);
@@ -56,8 +54,8 @@ export async function signUp(input: SignUpInput): Promise<AuthResult<{ needsVeri
     password: input.password,
     options: {
       emailRedirectTo: authRedirectUrl(),
-      // Read by the `handle_new_user` trigger to create the profile row.
-      // TODO(stage2): confirm metadata keys with the database migration.
+      // `handle_new_user` reads preferred_name / locale / timezone / birth_year into `profiles`.
+      // The consent fields are written to `consent_records` when onboarding completes.
       data: {
         preferred_name: input.preferredName.trim(),
         birth_year: input.birthYear,

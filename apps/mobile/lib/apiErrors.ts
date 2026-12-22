@@ -2,23 +2,24 @@
  * Typed error model for the Syllo server API (`apps/web` → `/api/v1/*`). Pure (no RN imports)
  * so it can be unit-tested and reused by the offline sync engine.
  *
- * Assumed server envelope: `{ "error": { "code": string, "message": string, "details"?: unknown } }`.
- * TODO(stage2): import the error-code enum + envelope schema from `@syllo/api`/`@syllo/types`
- *               once the web API agent publishes them, and delete the local copy.
+ * Server envelope (docs/deployment/web.md §6): `{ "error": { "code", "message", "details?", "requestId" } }`.
+ * Server codes mirror `packages/api/src/errors.ts`; `offline`, `timeout` and `unknown` are
+ * client-only. TODO(stage2): import `API_ERROR_CODES` from `@syllo/api` (client-safe export)
+ * instead of this local copy.
  */
 export const API_ERROR_CODES = [
   "unauthorized",
   "forbidden",
   "not_found",
   "validation_failed",
-  "version_conflict",
+  "conflict",
   "rate_limited",
   "unavailable",
   "requires_configuration",
   "subscription_required",
   "offline",
   "timeout",
-  "server_error",
+  "internal",
   "unknown",
 ] as const;
 export type ApiErrorCode = (typeof API_ERROR_CODES)[number];
@@ -43,7 +44,7 @@ export class ApiError extends Error {
       this.code === "timeout" ||
       this.code === "rate_limited" ||
       this.code === "unavailable" ||
-      this.code === "server_error"
+      this.code === "internal"
     );
   }
 }
@@ -61,12 +62,12 @@ export function codeFromStatus(status: number): ApiErrorCode {
   if (status === 402) return "subscription_required";
   if (status === 403) return "forbidden";
   if (status === 404) return "not_found";
-  if (status === 409) return "version_conflict";
+  if (status === 409) return "conflict";
   if (status === 400 || status === 422) return "validation_failed";
   if (status === 429) return "rate_limited";
   if (status === 501) return "requires_configuration";
   if (status === 503 || status === 502 || status === 504) return "unavailable";
-  if (status >= 500) return "server_error";
+  if (status >= 500) return "internal";
   return "unknown";
 }
 
@@ -95,6 +96,6 @@ export function errorFromResponse(
     status,
     e?.details,
     parseRetryAfter(headers.get("retry-after")),
-    headers.get("x-request-id"),
+    typeof e?.requestId === "string" ? e.requestId : headers.get("x-request-id"),
   );
 }

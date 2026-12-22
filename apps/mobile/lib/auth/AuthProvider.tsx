@@ -11,7 +11,7 @@ import type { Session, User } from "@supabase/supabase-js";
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
 
 import { getSupabase } from "../supabase";
-import { cachedOnboarded, fetchProfile, type ProfileRow } from "./profile";
+import { cachedOnboarded, fetchProfile, type ProfileRow, type ProfileState } from "./profile";
 
 export type AuthStatus = "unconfigured" | "loading" | "signed_out" | "signed_in";
 export type ProfileStatus = "idle" | "loading" | "ready" | "error";
@@ -21,6 +21,8 @@ export interface AuthContextValue {
   session: Session | null;
   user: User | null;
   profile: ProfileRow | null;
+  /** Terms + Privacy consent is on record (consent_records). */
+  hasAcceptedTerms: boolean;
   profileStatus: ProfileStatus;
   /** True once onboarding is complete (server value, or last known value while offline). */
   onboarded: boolean;
@@ -28,7 +30,7 @@ export interface AuthContextValue {
   recovery: boolean;
   setRecovery: (v: boolean) => void;
   refreshProfile: () => Promise<void>;
-  setProfile: (p: ProfileRow) => void;
+  setProfile: (p: ProfileState) => void;
 }
 
 const AuthContext = createContext<AuthContextValue | null>(null);
@@ -39,7 +41,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const [session, setSession] = useState<Session | null>(null);
   const [recovery, setRecovery] = useState(false);
   /** Profile load state, tagged with the user it belongs to so a user switch never shows stale data. */
-  const [loaded, setLoaded] = useState<{ userId: string; status: "ready" | "error"; profile: ProfileRow | null } | null>(null);
+  const [loaded, setLoaded] = useState<{ userId: string; status: "ready" | "error"; state: ProfileState | null } | null>(null);
   const [reloadNonce, setReloadNonce] = useState(0);
 
   useEffect(() => {
@@ -68,8 +70,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     if (!userId) return;
     let alive = true;
     fetchProfile(userId).then(
-      (p) => alive && setLoaded({ userId, status: "ready", profile: p }),
-      () => alive && setLoaded((prev) => ({ userId, status: "error", profile: prev?.userId === userId ? prev.profile : null })),
+      (p) => alive && setLoaded({ userId, status: "ready", state: p }),
+      () => alive && setLoaded((prev) => ({ userId, status: "error", state: prev?.userId === userId ? prev.state : null })),
     );
     return () => {
       alive = false;
@@ -77,7 +79,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   }, [userId, reloadNonce]);
 
   const current = loaded && loaded.userId === userId ? loaded : null;
-  const profile = current?.profile ?? null;
+  const profile = current?.state?.profile ?? null;
+  const hasAcceptedTerms = current?.state?.hasAcceptedTerms ?? false;
   const profileStatus: ProfileStatus = !userId ? "idle" : current ? current.status : "loading";
 
   const refreshProfile = useCallback(async () => {
@@ -85,7 +88,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const setProfile = useCallback(
-    (p: ProfileRow) => setLoaded({ userId: p.id, status: "ready", profile: p }),
+    (p: ProfileState) => setLoaded({ userId: p.profile?.user_id ?? "", status: "ready", state: p }),
     [],
   );
 
@@ -102,6 +105,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       session,
       user: session?.user ?? null,
       profile,
+      hasAcceptedTerms,
       profileStatus,
       onboarded,
       recovery,
@@ -109,7 +113,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       refreshProfile,
       setProfile,
     }),
-    [status, session, profile, profileStatus, onboarded, recovery, refreshProfile, setProfile],
+    [status, session, profile, hasAcceptedTerms, profileStatus, onboarded, recovery, refreshProfile, setProfile],
   );
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;

@@ -295,7 +295,7 @@ export class MutationQueue {
             status: "conflict",
             conflict: { serverVersion: outcome.serverVersion, serverRow: outcome.serverRow, detectedAt: this.now() },
             lastError: "This item was changed on another device.",
-            lastErrorCode: "version_conflict",
+            lastErrorCode: "conflict",
             updatedAt: this.now(),
           });
           blocked.add(key);

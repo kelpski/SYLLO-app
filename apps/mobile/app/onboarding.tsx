@@ -22,11 +22,14 @@ import { useTheme } from "@/lib/theme/ThemeProvider";
 export default function Onboarding() {
   const { t, locale, setLocale } = useI18n();
   const { preference, setPreference } = useTheme();
-  const { user, profile, profileStatus, refreshProfile, setProfile } = useAuth();
+  const { user, profile, hasAcceptedTerms, profileStatus, refreshProfile, setProfile } = useAuth();
   const meta = (user?.user_metadata ?? {}) as { preferred_name?: string; full_name?: string; birth_year?: number; terms_accepted_at?: string };
 
   const needsBirthYear = !(profile?.birth_year ?? meta.birth_year);
-  const needsConsent = !(profile?.terms_accepted_at ?? meta.terms_accepted_at);
+  // Email sign-ups accepted the Terms on the sign-up form (stored in metadata); OAuth sign-ups
+  // accept here. Either way the consent is written to `consent_records` on completion.
+  const acceptedAtSignUp = Boolean(meta.terms_accepted_at);
+  const needsConsent = !hasAcceptedTerms && !acceptedAtSignUp;
 
   const [name, setName] = useState(profile?.preferred_name ?? meta.preferred_name ?? meta.full_name?.split(" ")[0] ?? "");
   const [birthYear, setBirthYear] = useState("");
@@ -67,7 +70,7 @@ export default function Onboarding() {
         locale,
         timezone: deviceTimeZone(),
         theme: preference,
-        consentAcceptedAt: needsConsent ? new Date().toISOString() : null,
+        recordConsent: !hasAcceptedTerms,
       });
       setProfile(row); // navigator switches to the tabs
     } catch {

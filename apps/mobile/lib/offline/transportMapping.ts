@@ -8,7 +8,7 @@
  *   delete  DELETE /api/v1/<collection>/<id>?base_version=<n>
  *   header  Idempotency-Key: <mutation.id>
  *   success { data: { ...row, version } }
- *   409     { error: { code: "version_conflict", details: { current: { ...row, version } } } }
+ *   409     { error: { code: "conflict", details: { current: { ...row, version } } } }
  */
 import { ApiError } from "../apiErrors";
 import { isVersionConflict } from "./backoff";
@@ -77,7 +77,7 @@ export function resultFromError(m: Mutation, e: unknown): TransportResult {
       return { kind: "offline" };
     case "unauthorized":
       return { kind: "auth" };
-    case "version_conflict": {
+    case "conflict": {
       const current =
         e.details && typeof e.details === "object" && "current" in e.details
           ? ((e.details as { current: unknown }).current as Row | null)
@@ -96,7 +96,7 @@ export function resultFromError(m: Mutation, e: unknown): TransportResult {
     case "unavailable":
     case "timeout":
       return { kind: "retry", error: e.message, code: e.code, retryAfterMs: e.retryAfterMs, global: true };
-    case "server_error":
+    case "internal":
     case "unknown":
       return { kind: "retry", error: e.message, code: e.code, retryAfterMs: e.retryAfterMs };
     case "requires_configuration":

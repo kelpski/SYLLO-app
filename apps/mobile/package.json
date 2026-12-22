@@ -13,8 +13,8 @@
     "lint": "eslint .",
     "test": "vitest run",
     "test:watch": "vitest",
-    "doctor": "expo-doctor",
-    "export:smoke": "expo export --platform android --output-dir dist --no-minify"
+    "doctor": "npx expo-doctor",
+    "export:smoke": "expo export --platform android --output-dir dist"
   },
   "dependencies": {
     "@expo-google-fonts/inter": "^0.4.3",
@@ -62,10 +62,5 @@
     "eslint-config-expo": "~58.0.4",
     "typescript": "catalog:",
     "vitest": "catalog:"
-  },
-  "expo": {
-    "install": {
-      "exclude": []
-    }
   }
 }

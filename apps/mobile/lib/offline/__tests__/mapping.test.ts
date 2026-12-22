@@ -54,12 +54,12 @@ describe("transport mapping", () => {
   });
 
   it("turns a 409 with a newer server row into a conflict", () => {
-    const e = new ApiError("version_conflict", "changed", 409, { current: { id: "t1", version: 4 } });
+    const e = new ApiError("conflict", "changed", 409, { current: { id: "t1", version: 4 } });
     expect(resultFromError(base, e)).toEqual({ kind: "conflict", serverVersion: 4, serverRow: { id: "t1", version: 4 } });
   });
 
   it("does not report a conflict the versions do not support", () => {
-    const e = new ApiError("version_conflict", "?", 409, { current: { id: "t1", version: 2 } });
+    const e = new ApiError("conflict", "?", 409, { current: { id: "t1", version: 2 } });
     expect(resultFromError(base, e)).toMatchObject({ kind: "fatal" });
   });
 
