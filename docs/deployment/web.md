@@ -15,8 +15,9 @@ The web app is a Next.js 16 (App Router) application that also hosts the server 
 | `APP_MARKETING_URL` | server | yes | e.g. `https://syllo.example`. Legal links point to `${APP_MARKETING_URL}/{locale}/terms` and `/privacy`. |
 | `CRON_SECRET` | server | for `/api/v1/cron/*` | Sent by the scheduler as `Authorization: Bearer <secret>`. |
 | `SYLLO_DEMO_MODE` | server | no | `true` shows the demo sign-in button. **Ignored when `NODE_ENV=production`.** |
-| `SYLLO_DEMO_EMAIL`, `SYLLO_DEMO_PASSWORD` | server | with demo mode | Credentials of the fictional demo student created by `supabase/seed`. Development only. |
-| `OPENAI_*`, `STRIPE_*`, `EKLASE_*`, … | server | later phases | See the root `.env.example`. `/api/v1/health` reports which are configured (never their values). |
+| `SYLLO_DEMO_EMAIL`, `SYLLO_DEMO_PASSWORD` | server | no | Override the seeded demo student (`demo@syllo.dev` / `syllo-demo-2026`, see `supabase/seed/seed.sql`). Never used when `NODE_ENV=production`. |
+| `EKLASE_INTEGRATION_ENABLED`, `GOOGLE_CALENDAR_CLIENT_*`, `MICROSOFT_CLIENT_*` | server | no | Only drive the honest status shown in onboarding and Settings → Integrations (no connection flow yet). |
+| `OPENAI_*`, `STRIPE_*`, … | server | later phases | See the root `.env.example`. `/api/v1/health` reports which are configured (never their values). |
 
 Local development: copy the root `.env.example` to `apps/web/.env.local` and fill the Supabase
 values (a local stack from `supabase start` prints them).
@@ -140,3 +141,37 @@ message instead of a generic failure.
 - [ ] Supabase redirect URLs contain only production/staging hosts.
 - [ ] `SYLLO_DEMO_MODE` unset in production (it is ignored there anyway).
 - [ ] Apple client secret renewal reminder.
+
+## 8. Realtime sync
+
+The web app subscribes (one channel per signed-in student, filtered by `user_id`) to
+`postgres_changes` on the tables migration `0010` publishes — `tasks`, `task_subtasks`,
+`subjects`, `calendar_events`, `study_sessions` — and invalidates the matching TanStack Query
+caches (`components/shell/realtime-sync.tsx`). `recurring_events` and `school_lessons` are not
+published yet; they refresh on window focus / navigation. Add them to the publication and to
+`TABLE_KEYS` in `lib/data/queries.ts` together. RLS applies to change feeds.
+
+## 9. Demo mode (development only)
+
+1. `supabase db reset` loads `supabase/seed/seed.sql` (fictional student *Kristofers*).
+2. Set `SYLLO_DEMO_MODE=true` in `apps/web/.env.local`.
+3. The sign-in page shows **Open the demo account**, which signs in as `demo@syllo.dev`.
+   The button and action are inert when `NODE_ENV=production`.
+
+## 10. Tests
+
+| Command | What |
+| --- | --- |
+| `pnpm --filter @syllo/web test` | Vitest unit tests (route policy, CSP, i18n, calendar/RRULE expansion, task filters, dashboard maths, colour tokens) |
+| `pnpm --filter @syllo/web e2e` | Playwright E2E (registration, onboarding, subject, homework, completion). **Skipped unless `E2E_SUPABASE_URL` is set**; needs a local stack with email confirmation off. Optional `E2E_SUPABASE_ANON_KEY`, `E2E_BASE_URL` (reuse a running server), `E2E_PORT`. |
+
+## 11. Implementation notes
+
+- UI comes from `@syllo/ui` / `@syllo/design-tokens` (`app/globals.css`). `app/runtime-colors.css`
+  re-declares subject and priority colour variables because Tailwind only inlines
+  `@theme inline` values into utilities, while components reference them by name at runtime.
+- Strings come from `@syllo/i18n`; web-only keys live in `apps/web/messages/extra.{en,lv}.json`
+  and take precedence (`lib/i18n/core.ts`).
+- Client data access goes through `@syllo/database` repositories with the browser Supabase
+  client (RLS enforced). `lib/data/queries.ts` wraps `useQuery` so hydration never sees cached
+  data the server HTML could not contain.

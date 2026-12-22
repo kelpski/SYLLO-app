@@ -8,10 +8,17 @@ export function getCronSecret(): string | undefined {
   return process.env.CRON_SECRET?.trim() || undefined;
 }
 
-/** Credentials of the fictional demo student (supabase/seed). Development only. */
+/** Seeded fictional demo student (supabase/seed/seed.sql). Never exists in production. */
+export const SEEDED_DEMO_ACCOUNT = { email: "demo@syllo.dev", password: "syllo-demo-2026" } as const;
+
+/**
+ * Credentials of the fictional demo student. Development only: callers must also check
+ * isDemoModeEnabled(). SYLLO_DEMO_EMAIL / SYLLO_DEMO_PASSWORD override the seeded defaults.
+ */
 export function getDemoCredentials(): { email: string; password: string } | null {
-  const email = process.env.SYLLO_DEMO_EMAIL?.trim();
-  const password = process.env.SYLLO_DEMO_PASSWORD?.trim();
-  if (!email || !password) return null;
-  return { email, password };
+  if (process.env.NODE_ENV === "production") return null;
+  return {
+    email: process.env.SYLLO_DEMO_EMAIL?.trim() || SEEDED_DEMO_ACCOUNT.email,
+    password: process.env.SYLLO_DEMO_PASSWORD?.trim() || SEEDED_DEMO_ACCOUNT.password,
+  };
 }

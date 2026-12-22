@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
-import { BookOpen } from "lucide-react";
-import { BeingBuilt } from "@/components/being-built";
+import { SubjectsManager } from "@/components/subjects/subjects-manager";
 import { getT } from "@/lib/i18n/server";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -8,7 +7,6 @@ export async function generateMetadata(): Promise<Metadata> {
   return { title: t("nav.subjects") };
 }
 
-// TODO(stage2): replace with the real subjects feature.
-export default function Page() {
-  return <BeingBuilt navKey="subjects" icon={BookOpen} descriptionKey="placeholder.subjects" />;
+export default function SubjectsPage() {
+  return <SubjectsManager />;
 }

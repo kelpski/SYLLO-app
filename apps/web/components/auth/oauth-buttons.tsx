@@ -6,11 +6,11 @@ import { oauthSignInAction } from "@/app/(auth)/actions";
 import { IDLE } from "@/lib/auth/form-state";
 import { useT } from "@/lib/i18n/client";
 import type { ProviderAvailability } from "@/lib/supabase/auth-settings";
-import { buttonClasses } from "../ui/button";
-import { Spinner } from "../ui/spinner";
 import { FormMessage } from "./form-message";
 import { AppleIcon, GoogleIcon } from "./provider-icons";
 import { useFormStatus } from "react-dom";
+import { Spinner } from "@syllo/ui";
+import { buttonClasses } from "@/lib/ui-helpers";
 
 const ICONS: Record<OAuthProvider, (p: { className?: string }) => React.JSX.Element> = {
   google: GoogleIcon,

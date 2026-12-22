@@ -1,12 +1,11 @@
 import "server-only";
 
 import { createServerClient } from "@supabase/ssr";
-import type { SupabaseClient } from "@supabase/supabase-js";
+import type { Database, SylloClient } from "@syllo/database";
 import { cookies } from "next/headers";
 import { getPublicSupabaseEnv } from "../env";
 
-// TODO(stage2): type with `Database` from @syllo/database.
-export type ServerSupabaseClient = SupabaseClient;
+export type ServerSupabaseClient = SylloClient;
 
 /**
  * Server Supabase client bound to the request cookies (Server Components, Server Actions,
@@ -18,7 +17,7 @@ export async function getSupabaseServerClient(): Promise<ServerSupabaseClient | 
   const env = getPublicSupabaseEnv();
   if (!env) return null;
   const cookieStore = await cookies();
-  return createServerClient(env.url, env.anonKey, {
+  return createServerClient<Database>(env.url, env.anonKey, {
     cookies: {
       getAll() {
         return cookieStore.getAll();

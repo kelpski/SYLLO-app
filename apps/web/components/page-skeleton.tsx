@@ -1,5 +1,5 @@
-import { Skeleton } from "./ui/skeleton";
 
+import { Skeleton } from "@syllo/ui";
 /** Shared `loading.tsx` skeleton for app routes. */
 export default function PageSkeleton() {
   return (

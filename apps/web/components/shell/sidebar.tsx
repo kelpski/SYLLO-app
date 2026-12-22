@@ -3,11 +3,10 @@
 import { ChevronsLeft, ChevronsRight, Crown } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { Avatar, cn, IconButton, Logo, Tooltip } from "@syllo/ui";
+import { useAppSession } from "@/components/app-session";
 import { activeNavItem, NAV_ITEMS, type NavItem } from "@/lib/nav";
 import { useT } from "@/lib/i18n/client";
-import { cn } from "../ui/cn";
-import { Logo } from "../ui/logo";
-import type { ShellUser } from "./types";
 
 const SECTIONS: { id: NavItem["section"]; key?: string }[] = [
   { id: "plan", key: "nav.sectionPlan" },
@@ -15,6 +14,10 @@ const SECTIONS: { id: NavItem["section"]; key?: string }[] = [
   { id: "insights", key: "nav.sectionInsights" },
   { id: "system" },
 ];
+
+export function displayName(session: ReturnType<typeof useAppSession>): string {
+  return session.profile.preferred_name ?? session.email?.split("@")[0] ?? "Syllo";
+}
 
 export function SidebarNav({ collapsed, onNavigate }: { collapsed: boolean; onNavigate?: () => void }) {
   const t = useT();
@@ -25,27 +28,33 @@ export function SidebarNav({ collapsed, onNavigate }: { collapsed: boolean; onNa
       {SECTIONS.map((section) => (
         <div key={section.id} className="space-y-0.5">
           {section.key && !collapsed ? (
-            <p className="px-2.5 pb-1 text-[11px] font-semibold uppercase tracking-[0.08em] text-foreground-muted">{t(section.key)}</p>
+            <p className="px-2.5 pb-1 text-overline uppercase text-foreground-muted">{t(section.key)}</p>
           ) : null}
           {NAV_ITEMS.filter((i) => i.section === section.id).map((item) => {
             const isActive = active?.href === item.href;
             const Icon = item.icon;
-            return (
+            const link = (
               <Link
                 key={item.href}
                 href={item.href}
                 onClick={onNavigate}
                 aria-current={isActive ? "page" : undefined}
-                title={collapsed ? t(`nav.${item.key}`) : undefined}
                 className={cn(
-                  "group flex h-9 items-center gap-3 rounded-xl px-2.5 text-sm font-medium transition-colors",
+                  "group flex h-9 items-center gap-3 rounded-[10px] px-2.5 text-small font-medium transition-colors",
                   collapsed && "justify-center px-0",
                   isActive ? "bg-primary-soft text-primary-text" : "text-foreground-secondary hover:bg-hover hover:text-foreground",
                 )}
               >
-                <Icon aria-hidden className={cn("h-[18px] w-[18px] shrink-0", isActive ? "text-primary-text" : "text-foreground-muted group-hover:text-foreground")} />
+                <Icon aria-hidden className={cn("size-[18px] shrink-0", isActive ? "text-primary-text" : "text-foreground-muted group-hover:text-foreground")} />
                 {collapsed ? <span className="sr-only">{t(`nav.${item.key}`)}</span> : <span className="truncate">{t(`nav.${item.key}`)}</span>}
               </Link>
+            );
+            return collapsed ? (
+              <Tooltip key={item.href} content={t(`nav.${item.key}`)} side="right">
+                {link}
+              </Tooltip>
+            ) : (
+              link
             );
           })}
         </div>
@@ -54,22 +63,23 @@ export function SidebarNav({ collapsed, onNavigate }: { collapsed: boolean; onNa
   );
 }
 
-export function SidebarProfile({ user, collapsed }: { user: ShellUser; collapsed: boolean }) {
+export function SidebarProfile({ collapsed, plan }: { collapsed: boolean; plan: "free" | "pro" }) {
   const t = useT();
+  const session = useAppSession();
+  const name = displayName(session);
   return (
     <div className="border-t border-border p-3">
-      <Link
-        href="/settings"
-        className={cn("flex items-center gap-3 rounded-xl p-2 hover:bg-hover", collapsed && "justify-center p-1.5")}
-        title={collapsed ? user.displayName : undefined}
-      >
-        <Avatar user={user} />
-        {collapsed ? null : (
+      <Link href="/settings" className={cn("flex items-center gap-3 rounded-[12px] p-2 hover:bg-hover", collapsed && "justify-center p-1.5")}>
+        <Avatar name={name} size="sm" />
+        {collapsed ? (
+          <span className="sr-only">{name}</span>
+        ) : (
           <span className="min-w-0 flex-1">
-            <span className="block truncate text-sm font-medium text-foreground">{user.displayName}</span>
-            <span className="flex items-center gap-1 text-xs text-foreground-muted">
-              <Crown aria-hidden className="h-3 w-3" />
-              {user.plan === "pro" ? "Syllo Pro" : t("shell.planFree")}
+            <span className="block truncate text-small font-medium text-foreground">{name}</span>
+            <span className="flex items-center gap-1 text-caption text-foreground-muted">
+              <Crown aria-hidden className="size-3" />
+              {plan === "pro" ? t("subscription.plans.pro.name") : t("shell.planFree")}
+              {session.profile.is_demo ? <span className="ml-1 rounded bg-warning-soft px-1 text-warning-text">Demo</span> : null}
             </span>
           </span>
         )}
@@ -78,21 +88,7 @@ export function SidebarProfile({ user, collapsed }: { user: ShellUser; collapsed
   );
 }
 
-export function Avatar({ user, size = "md" }: { user: ShellUser; size?: "sm" | "md" }) {
-  return (
-    <span
-      aria-hidden
-      className={cn(
-        "grid shrink-0 place-items-center rounded-full bg-gradient-to-br from-[#635BFF] to-[#B8A5FF] font-semibold text-white",
-        size === "sm" ? "h-7 w-7 text-xs" : "h-8 w-8 text-[13px]",
-      )}
-    >
-      {user.initials}
-    </span>
-  );
-}
-
-export function DesktopSidebar({ user, collapsed, onToggle }: { user: ShellUser; collapsed: boolean; onToggle: () => void }) {
+export function DesktopSidebar({ collapsed, onToggle, plan }: { collapsed: boolean; onToggle: () => void; plan: "free" | "pro" }) {
   const t = useT();
   return (
     <aside
@@ -103,31 +99,21 @@ export function DesktopSidebar({ user, collapsed, onToggle }: { user: ShellUser;
     >
       <div className={cn("flex h-16 items-center px-4", collapsed ? "justify-center" : "justify-between")}>
         <Link href="/overview" aria-label="Syllo">
-          <Logo collapsed={collapsed} />
+          <Logo size={26} showWordmark={!collapsed} />
         </Link>
         {collapsed ? null : (
-          <button
-            type="button"
-            onClick={onToggle}
-            aria-label={t("shell.collapseSidebar")}
-            className="grid h-8 w-8 place-items-center rounded-lg text-foreground-muted hover:bg-hover hover:text-foreground"
-          >
-            <ChevronsLeft aria-hidden className="h-4 w-4" />
-          </button>
+          <IconButton size="sm" label={t("shell.collapseSidebar")} onClick={onToggle}>
+            <ChevronsLeft />
+          </IconButton>
         )}
       </div>
       {collapsed ? (
-        <button
-          type="button"
-          onClick={onToggle}
-          aria-label={t("shell.expandSidebar")}
-          className="mx-auto mb-2 grid h-8 w-8 place-items-center rounded-lg text-foreground-muted hover:bg-hover hover:text-foreground"
-        >
-          <ChevronsRight aria-hidden className="h-4 w-4" />
-        </button>
+        <IconButton size="sm" className="mx-auto mb-2" label={t("shell.expandSidebar")} onClick={onToggle}>
+          <ChevronsRight />
+        </IconButton>
       ) : null}
       <SidebarNav collapsed={collapsed} />
-      <SidebarProfile user={user} collapsed={collapsed} />
+      <SidebarProfile collapsed={collapsed} plan={plan} />
     </aside>
   );
 }

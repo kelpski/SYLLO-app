@@ -15,7 +15,8 @@
   "dependencies": {
     "@syllo/auth": "workspace:*",
     "@supabase/supabase-js": "catalog:",
-    "zod": "catalog:"
+    "zod": "catalog:",
+    "@syllo/database": "workspace:*"
   },
   "devDependencies": {
     "@syllo/config": "workspace:*",

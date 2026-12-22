@@ -1,5 +1,5 @@
 import { createServerClient } from "@supabase/ssr";
-import type { SupabaseClient } from "@supabase/supabase-js";
+import type { Database, SylloClient } from "@syllo/database";
 import type { NextRequest, NextResponse } from "next/server";
 import type { PublicSupabaseEnv } from "../env";
 
@@ -7,7 +7,7 @@ export const ONBOARDED_COOKIE = "syllo-onb";
 
 export interface ProxySession {
   userId: string | null;
-  supabase: SupabaseClient;
+  supabase: SylloClient;
 }
 
 /**
@@ -20,7 +20,7 @@ export async function refreshSession(
   env: PublicSupabaseEnv,
   onCookies: (cookies: { name: string; value: string; options: object }[], headers: Record<string, string>) => void,
 ): Promise<ProxySession> {
-  const supabase = createServerClient(env.url, env.anonKey, {
+  const supabase = createServerClient<Database>(env.url, env.anonKey, {
     cookies: {
       getAll() {
         return request.cookies.getAll();
@@ -45,8 +45,7 @@ const MISSING_RELATION_CODES = new Set(["42P01", "PGRST205", "PGRST204", "42703"
  * Reads `profiles.onboarding_completed_at`. Returns null (unknown) when the table/column does
  * not exist yet (fresh dev database) or the query fails, so routing never hard-blocks on it.
  */
-export async function readOnboardingComplete(supabase: SupabaseClient, userId: string): Promise<boolean | null> {
-  // TODO(stage2): use the typed profiles repository from @syllo/database.
+export async function readOnboardingComplete(supabase: SylloClient, userId: string): Promise<boolean | null> {
   const { data, error } = await supabase
     .from("profiles")
     .select("onboarding_completed_at")
@@ -57,7 +56,7 @@ export async function readOnboardingComplete(supabase: SupabaseClient, userId: s
     return null;
   }
   if (!data) return false;
-  return (data as { onboarding_completed_at: string | null }).onboarding_completed_at !== null;
+  return data.onboarding_completed_at !== null;
 }
 
 export function applyCookies(

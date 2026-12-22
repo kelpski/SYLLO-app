@@ -5,10 +5,10 @@ import { AuthHeading } from "@/components/auth/auth-heading";
 import { FormMessage, useFieldError } from "@/components/auth/form-message";
 import { PasswordInput } from "@/components/auth/password-input";
 import { SubmitButton } from "@/components/auth/submit-button";
-import { describedBy, Field } from "@/components/ui/field";
 import { IDLE } from "@/lib/auth/form-state";
 import { useT } from "@/lib/i18n/client";
 import { resetPasswordAction } from "../actions";
+import { Field } from "@syllo/ui";
 
 export function ResetPasswordForm() {
   const t = useT();
@@ -28,8 +28,6 @@ export function ResetPasswordForm() {
             minLength={10}
             maxLength={72}
             required
-            aria-invalid={Boolean(pw)}
-            aria-describedby={describedBy("password", pw, true)}
           />
         </Field>
         <Field id="confirmPassword" label={t("auth.reset.confirmPassword")} error={confirm}>
@@ -38,8 +36,6 @@ export function ResetPasswordForm() {
             name="confirmPassword"
             autoComplete="new-password"
             required
-            aria-invalid={Boolean(confirm)}
-            aria-describedby={describedBy("confirmPassword", confirm)}
           />
         </Field>
         <FormMessage state={state} />

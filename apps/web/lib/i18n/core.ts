@@ -1,59 +1,79 @@
 /**
- * Tiny temporary translation helper.
- * TODO(stage2): replace with @syllo/i18n catalogues + next-intl.
+ * Translation layer: the shared @syllo/i18n catalogues (ICU MessageFormat) plus web-only
+ * keys in `messages/extra.{en,lv}.json`, which take precedence. Missing keys fall back to
+ * English, then to the key itself.
  */
-import en from "../../messages/en.json";
-import lv from "../../messages/lv.json";
+import { getMessage, intlLocale, isLocale as isPackageLocale, locales, resolveLocale } from "@syllo/i18n";
+import { IntlMessageFormat } from "intl-messageformat";
+import extraEn from "../../messages/extra.en.json";
+import extraLv from "../../messages/extra.lv.json";
 
-export const LOCALES = ["en", "lv"] as const;
-export type Locale = (typeof LOCALES)[number];
+export const LOCALES = locales;
+export type Locale = (typeof locales)[number];
 export const DEFAULT_LOCALE: Locale = "lv";
 export const LOCALE_COOKIE = "syllo-locale";
 
-export type Messages = typeof en;
-export const MESSAGES: Record<Locale, Messages> = { en, lv: lv as Messages };
+export const EXTRA_MESSAGES: Record<Locale, unknown> = { en: extraEn, lv: extraLv };
 
-export type TranslateVars = Record<string, string | number>;
+export type TranslateVars = Record<string, string | number | boolean | Date | null | undefined>;
 export type Translate = (key: string, vars?: TranslateVars) => string;
 
-export function isLocale(value: unknown): value is Locale {
-  return typeof value === "string" && (LOCALES as readonly string[]).includes(value);
-}
+export const isLocale = (value: unknown): value is Locale => isPackageLocale(value);
 
-function lookup(messages: unknown, key: string): string | undefined {
-  let node: unknown = messages;
+function lookup(tree: unknown, key: string): string | undefined {
+  let node: unknown = tree;
   for (const part of key.split(".")) {
-    if (node && typeof node === "object" && part in node) node = (node as Record<string, unknown>)[part];
+    if (node && typeof node === "object" && part in (node as Record<string, unknown>)) node = (node as Record<string, unknown>)[part];
     else return undefined;
   }
   return typeof node === "string" ? node : undefined;
 }
 
+/** Raw message for a key in one locale (extra catalogue first). */
+export function rawMessage(locale: Locale, key: string): string | undefined {
+  return lookup(EXTRA_MESSAGES[locale], key) ?? getMessage(locale, key);
+}
+
+const cache = new Map<string, IntlMessageFormat | null>();
+
+function format(locale: Locale, key: string, message: string, vars?: TranslateVars): string {
+  const cacheKey = `${locale}\u0000${key}`;
+  let compiled = cache.get(cacheKey);
+  if (compiled === undefined) {
+    try {
+      compiled = new IntlMessageFormat(message, intlLocale[locale], undefined, { ignoreTag: true });
+    } catch {
+      compiled = null; // malformed ICU: show the raw message rather than crash
+    }
+    cache.set(cacheKey, compiled);
+  }
+  if (!compiled) return message;
+  try {
+    const out = compiled.format(vars as Record<string, string | number | boolean | Date | null | undefined>);
+    return Array.isArray(out) ? out.join("") : String(out);
+  } catch {
+    return message;
+  }
+}
+
+/** Simple `{name}` interpolation (kept for callers that build strings manually). */
 export function interpolate(template: string, vars?: TranslateVars): string {
   if (!vars) return template;
-  return template.replace(/\{(\w+)\}/g, (match, name: string) => (name in vars ? String(vars[name]) : match));
+  return template.replace(/\{(\w+)\}/g, (m, name: string) => (name in vars ? String(vars[name]) : m));
 }
 
-/** Creates `t()` for a locale; falls back to English, then to the key itself. */
 export function createTranslator(locale: Locale): Translate {
-  const primary = MESSAGES[locale];
-  return (key, vars) => interpolate(lookup(primary, key) ?? lookup(MESSAGES.en, key) ?? key, vars);
+  return (key, vars) => {
+    const own = rawMessage(locale, key);
+    if (own !== undefined) return format(locale, key, own, vars);
+    const fallback = rawMessage("en", key);
+    if (fallback !== undefined) return format("en", key, fallback, vars);
+    return key;
+  };
 }
 
-/** Picks the best supported locale from an Accept-Language header. */
 export function negotiateLocale(acceptLanguage: string | null | undefined): Locale {
-  if (!acceptLanguage) return DEFAULT_LOCALE;
-  const ranked = acceptLanguage
-    .split(",")
-    .map((part) => {
-      const [tag, ...params] = part.trim().split(";");
-      const q = params.find((p) => p.trim().startsWith("q="));
-      return { tag: (tag ?? "").toLowerCase(), q: q ? Number(q.trim().slice(2)) || 0 : 1 };
-    })
-    .sort((a, b) => b.q - a.q);
-  for (const { tag } of ranked) {
-    const base = tag.split("-")[0];
-    if (isLocale(base)) return base;
-  }
-  return DEFAULT_LOCALE;
+  return resolveLocale(acceptLanguage);
 }
+
+export { intlLocale };

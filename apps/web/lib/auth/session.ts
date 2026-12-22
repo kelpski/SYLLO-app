@@ -2,7 +2,7 @@ import "server-only";
 
 import { redirect } from "next/navigation";
 import { cache } from "react";
-import type { ShellUser } from "@/components/shell/types";
+import { defaultProfile, type AppSession } from "../data/defaults";
 import { getSupabaseServerClient } from "../supabase/server";
 
 export interface CurrentUser {
@@ -28,24 +28,29 @@ export async function requireUser(next = "/overview"): Promise<CurrentUser> {
   return user;
 }
 
-function initialsOf(name: string): string {
-  const parts = name.trim().split(/\s+/).filter(Boolean);
-  const letters = parts.length > 1 ? [parts[0]![0], parts[parts.length - 1]![0]] : [parts[0]?.[0], parts[0]?.[1]];
-  return letters.filter(Boolean).join("").toUpperCase() || "S";
-}
-
-/** Data the app shell needs. Profile lookups tolerate a missing table during development. */
-export const getShellUser = cache(async (): Promise<ShellUser> => {
-  const user = await requireUser();
+/** Profile + preferences for the signed-in student; tolerant of a fresh/missing database. */
+export const getAppSession = cache(async (next = "/overview"): Promise<AppSession> => {
+  const user = await requireUser(next);
   const supabase = await getSupabaseServerClient();
-  let preferredName: string | null = null;
+  const appMeta = (user.claims.app_metadata ?? {}) as { providers?: unknown };
+  const providers = Array.isArray(appMeta.providers) ? appMeta.providers.filter((p): p is string => typeof p === "string") : [];
+  let profile = defaultProfile();
+  let preferences: AppSession["preferences"] = null;
   if (supabase) {
-    // TODO(stage2): use the typed profiles repository from @syllo/database.
-    const { data } = await supabase.from("profiles").select("preferred_name").eq("user_id", user.id).maybeSingle();
-    preferredName = (data as { preferred_name?: string | null } | null)?.preferred_name ?? null;
+    const [p, prefs] = await Promise.all([
+      supabase.from("profiles").select("*").eq("user_id", user.id).maybeSingle(),
+      supabase.from("user_preferences").select("*").eq("user_id", user.id).maybeSingle(),
+    ]);
+    if (p.data) {
+      const { preferred_name, country, grade_level, school_name, timezone, locale, grading_system, birth_year, onboarding_step, onboarding_completed_at, is_demo } = p.data;
+      profile = { preferred_name, country, grade_level, school_name, timezone, locale, grading_system, birth_year, onboarding_step, onboarding_completed_at, is_demo };
+    }
+    preferences = prefs.data ?? null;
   }
-  const meta = (user.claims.user_metadata ?? {}) as { preferred_name?: unknown; full_name?: unknown; name?: unknown };
-  const fromMeta = [meta.preferred_name, meta.full_name, meta.name].find((v): v is string => typeof v === "string" && v.trim().length > 0);
-  const displayName = preferredName ?? fromMeta ?? user.email?.split("@")[0] ?? "Syllo";
-  return { id: user.id, email: user.email, displayName, initials: initialsOf(displayName), plan: "free" };
+  if (!profile.preferred_name) {
+    const meta = (user.claims.user_metadata ?? {}) as Record<string, unknown>;
+    const fromMeta = [meta.preferred_name, meta.full_name, meta.name].find((v): v is string => typeof v === "string" && v.trim().length > 0);
+    if (fromMeta) profile = { ...profile, preferred_name: fromMeta.trim().split(/\s+/)[0] ?? fromMeta };
+  }
+  return { userId: user.id, email: user.email, providers, profile, preferences };
 });

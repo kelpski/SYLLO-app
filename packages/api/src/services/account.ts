@@ -9,7 +9,7 @@ type AnyClient = SupabaseClient<any, any, any>;
 
 /**
  * Private storage buckets whose objects live under `<user_id>/…`.
- * TODO(stage2): replace with the bucket list exported by @syllo/database (supabase/migrations).
+ * Mirrors the private buckets created in supabase/migrations/20261221000010_storage_realtime.sql.
  */
 export const USER_STORAGE_BUCKETS = ["imports", "documents", "attachments", "avatars"] as const;
 

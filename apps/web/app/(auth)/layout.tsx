@@ -2,9 +2,9 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { AuthShowcase } from "@/components/auth/auth-showcase";
 import { LanguageSwitcher } from "@/components/language-switcher";
-import { Logo } from "@/components/ui/logo";
 import { getLegalUrl } from "@/lib/env";
 import { getT } from "@/lib/i18n/server";
+import { Logo } from "@syllo/ui";
 
 export default async function AuthLayout({ children }: { children: ReactNode }) {
   const { t, locale } = await getT();

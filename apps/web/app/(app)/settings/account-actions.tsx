@@ -5,12 +5,9 @@ import { useEffect, useRef, useState } from "react";
 import { ApiClientError, createApiClient } from "@syllo/api/client";
 import { PasswordInput } from "@/components/auth/password-input";
 import { Alert } from "@/components/ui/alert";
-import { Button } from "@/components/ui/button";
-import { Field } from "@/components/ui/field";
-import { Input } from "@/components/ui/input";
-import { Spinner } from "@/components/ui/spinner";
 import { useT } from "@/lib/i18n/client";
 import type { Translate } from "@/lib/i18n/core";
+import { Button, Field, Input, Spinner } from "@syllo/ui";
 
 const api = createApiClient({ baseUrl: typeof window === "undefined" ? "http://localhost" : window.location.origin });
 

@@ -6,11 +6,10 @@ import { useActionState } from "react";
 import { AuthHeading } from "@/components/auth/auth-heading";
 import { FormMessage, useFieldError } from "@/components/auth/form-message";
 import { SubmitButton } from "@/components/auth/submit-button";
-import { describedBy, Field } from "@/components/ui/field";
-import { Input } from "@/components/ui/input";
 import { IDLE } from "@/lib/auth/form-state";
 import { useT } from "@/lib/i18n/client";
 import { forgotPasswordAction } from "../actions";
+import { Field, Input } from "@syllo/ui";
 
 export function ForgotPasswordForm({ disabled }: { disabled: boolean }) {
   const t = useT();
@@ -40,8 +39,6 @@ export function ForgotPasswordForm({ disabled }: { disabled: boolean }) {
               inputMode="email"
               required
               defaultValue={values?.email}
-              aria-invalid={Boolean(emailError)}
-              aria-describedby={describedBy("email", emailError)}
             />
           </Field>
           <FormMessage state={state} />

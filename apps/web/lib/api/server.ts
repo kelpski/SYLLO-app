@@ -1,7 +1,7 @@
 import "server-only";
 
 import { createServerClient } from "@supabase/ssr";
-import type { SupabaseClient } from "@supabase/supabase-js";
+import type { Database, SylloClient } from "@syllo/database";
 import { ApiError, createApi, createLogger, MemoryRateLimiter, userFromClaims, type ResolvedSession } from "@syllo/api";
 import { bearerTokenFromHeaders } from "@syllo/auth";
 import { cookies } from "next/headers";
@@ -9,8 +9,7 @@ import { getPublicSupabaseEnv } from "../env";
 import { getCronSecret } from "../env.server";
 import { createClientForAccessToken } from "../supabase/token";
 
-// TODO(stage2): replace SupabaseClient with SupabaseClient<Database> from @syllo/database.
-export type ApiSupabaseClient = SupabaseClient;
+export type ApiSupabaseClient = SylloClient;
 
 /** Process-wide limiter. TODO(stage2): swap for a shared store (see packages/api rate-limit.ts). */
 export const rateLimiter = new MemoryRateLimiter();
@@ -36,7 +35,7 @@ export async function resolveSession(request: Request): Promise<ResolvedSession<
   if (request.headers.get("authorization")) return null; // malformed or non-bearer credentials
 
   const cookieStore = await cookies();
-  const supabase = createServerClient(env.url, env.anonKey, {
+  const supabase = createServerClient<Database>(env.url, env.anonKey, {
     cookies: {
       getAll: () => cookieStore.getAll(),
       setAll: (toSet) => {

@@ -9,14 +9,13 @@ import { FormMessage, useFieldError } from "@/components/auth/form-message";
 import { OAuthButtons } from "@/components/auth/oauth-buttons";
 import { PasswordInput } from "@/components/auth/password-input";
 import { SubmitButton } from "@/components/auth/submit-button";
-import { describedBy, Field } from "@/components/ui/field";
-import { Input } from "@/components/ui/input";
 import { IDLE } from "@/lib/auth/form-state";
 import { useT } from "@/lib/i18n/client";
 import type { ProviderAvailability } from "@/lib/supabase/auth-settings";
 import { demoSignInAction, signInAction } from "../actions";
 import { FlaskConical } from "lucide-react";
-import { buttonClasses } from "@/components/ui/button";
+import { Field, Input } from "@syllo/ui";
+import { buttonClasses } from "@/lib/ui-helpers";
 
 export function SignInForm({
   next,
@@ -55,29 +54,21 @@ export function SignInForm({
             inputMode="email"
             required
             defaultValue={values?.email}
-            aria-invalid={Boolean(emailError)}
-            aria-describedby={describedBy("email", emailError)}
           />
         </Field>
-        <Field
-          id="password"
-          label={t("auth.signIn.password")}
-          error={passwordError}
-          trailing={
-            <Link href="/forgot-password" className="text-[13px] font-medium text-primary-text hover:underline">
-              {t("auth.signIn.forgotPassword")}
-            </Link>
-          }
-        >
+        <Field id="password" label={t("auth.signIn.password")} error={passwordError}>
           <PasswordInput
             id="password"
             name="password"
             autoComplete="current-password"
             required
-            aria-invalid={Boolean(passwordError)}
-            aria-describedby={describedBy("password", passwordError)}
           />
         </Field>
+        <div className="-mt-1 flex justify-end">
+          <Link href="/forgot-password" className="text-small font-medium text-primary-text hover:underline">
+            {t("auth.signIn.forgotPassword")}
+          </Link>
+        </div>
         <FormMessage state={state} />
         <SubmitButton className="w-full" pendingLabel={t("auth.signIn.submitting")} disabled={disabled}>
           {t("auth.signIn.submit")}

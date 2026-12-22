@@ -3,7 +3,7 @@
 import { Eye, EyeOff } from "lucide-react";
 import { useState, type InputHTMLAttributes } from "react";
 import { useT } from "@/lib/i18n/client";
-import { Input } from "../ui/input";
+import { Input } from "@syllo/ui";
 
 export function PasswordInput(props: Omit<InputHTMLAttributes<HTMLInputElement>, "type">) {
   const t = useT();

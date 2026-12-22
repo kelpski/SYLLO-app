@@ -5,7 +5,7 @@ import { useTransition } from "react";
 import { setLocaleAction } from "@/lib/i18n/actions";
 import { LOCALES } from "@/lib/i18n/core";
 import { useLocale, useT } from "@/lib/i18n/client";
-import { cn } from "./ui/cn";
+import { cn } from "@syllo/ui";
 
 export function LanguageSwitcher({ className }: { className?: string }) {
   const t = useT();

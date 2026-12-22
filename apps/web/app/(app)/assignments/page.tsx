@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
-import { ListChecks } from "lucide-react";
-import { BeingBuilt } from "@/components/being-built";
+import { Suspense } from "react";
+import PageSkeleton from "@/components/page-skeleton";
+import { AssignmentsView } from "@/components/tasks/assignments-view";
 import { getT } from "@/lib/i18n/server";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -8,7 +9,10 @@ export async function generateMetadata(): Promise<Metadata> {
   return { title: t("nav.assignments") };
 }
 
-// TODO(stage2): replace with the real assignments feature.
-export default function Page() {
-  return <BeingBuilt navKey="assignments" icon={ListChecks} descriptionKey="placeholder.assignments" />;
+export default function AssignmentsPage() {
+  return (
+    <Suspense fallback={<PageSkeleton />}>
+      <AssignmentsView />
+    </Suspense>
+  );
 }

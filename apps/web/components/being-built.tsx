@@ -1,16 +1,14 @@
 import { ArrowLeft, type LucideIcon } from "lucide-react";
 import Link from "next/link";
+import { Badge, Button, Card, EmptyState } from "@syllo/ui";
 import { getT } from "@/lib/i18n/server";
 import { PageHeader } from "./page-header";
-import { buttonClasses } from "./ui/button";
-import { Card } from "./ui/card";
-import { EmptyState } from "./ui/empty-state";
 
 /**
- * TEMPORARY — TODO(stage2): every page using this is replaced by the real feature.
+ * TEMPORARY — TODO(stage2B): pages using this are replaced by the real feature.
  * Honest "being built" state instead of fake data.
  */
-export async function BeingBuilt({ navKey, icon, descriptionKey }: { navKey: string; icon: LucideIcon; descriptionKey: string }) {
+export async function BeingBuilt({ navKey, icon: Icon, descriptionKey }: { navKey: string; icon: LucideIcon; descriptionKey: string }) {
   const { t } = await getT();
   const name = t(`nav.${navKey}`);
   return (
@@ -18,17 +16,21 @@ export async function BeingBuilt({ navKey, icon, descriptionKey }: { navKey: str
       <PageHeader title={name} />
       <Card>
         <EmptyState
-          icon={icon}
-          badge={t("placeholder.badge")}
-          title={t("placeholder.title", { feature: name })}
+          icon={<Icon />}
+          title={
+            <span className="flex flex-col items-center gap-2">
+              <Badge variant="primary">{t("placeholder.badge")}</Badge>
+              {t("placeholder.title", { feature: name })}
+            </span>
+          }
           description={t(descriptionKey)}
-          action={
-            navKey === "overview" ? undefined : (
-              <Link href="/overview" className={buttonClasses("outline")}>
-                <ArrowLeft aria-hidden className="h-4 w-4" />
+          actions={
+            <Button asChild variant="outline">
+              <Link href="/overview">
+                <ArrowLeft aria-hidden />
                 {t("placeholder.back")}
               </Link>
-            )
+            </Button>
           }
         />
       </Card>

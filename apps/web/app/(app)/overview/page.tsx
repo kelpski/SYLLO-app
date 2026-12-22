@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
-import { LayoutDashboard } from "lucide-react";
-import { BeingBuilt } from "@/components/being-built";
+import { OverviewDashboard } from "@/components/overview/overview-dashboard";
 import { getT } from "@/lib/i18n/server";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -8,7 +7,6 @@ export async function generateMetadata(): Promise<Metadata> {
   return { title: t("nav.overview") };
 }
 
-// TODO(stage2): replace with the real overview feature.
-export default function Page() {
-  return <BeingBuilt navKey="overview" icon={LayoutDashboard} descriptionKey="placeholder.overview" />;
+export default function OverviewPage() {
+  return <OverviewDashboard />;
 }

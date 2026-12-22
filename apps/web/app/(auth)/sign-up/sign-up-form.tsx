@@ -10,12 +10,11 @@ import { OAuthButtons } from "@/components/auth/oauth-buttons";
 import { PasswordInput } from "@/components/auth/password-input";
 import { SubmitButton } from "@/components/auth/submit-button";
 import { Checkbox } from "@/components/ui/checkbox";
-import { describedBy, Field } from "@/components/ui/field";
-import { Input } from "@/components/ui/input";
 import { IDLE } from "@/lib/auth/form-state";
 import { useLocale, useT } from "@/lib/i18n/client";
 import type { ProviderAvailability } from "@/lib/supabase/auth-settings";
 import { signUpAction } from "../actions";
+import { Field, Input } from "@syllo/ui";
 
 export function SignUpForm({
   next,
@@ -75,8 +74,6 @@ export function SignUpForm({
               maxLength={50}
               required
               defaultValue={values?.firstName}
-              aria-invalid={Boolean(e.firstName)}
-              aria-describedby={describedBy("firstName", e.firstName)}
             />
           </Field>
           <Field id="birthYear" label={t("auth.signUp.birthYear")} error={e.birthYear}>
@@ -90,8 +87,6 @@ export function SignUpForm({
               required
               value={birthYear}
               onChange={(ev) => setBirthYear(ev.target.value.replace(/\D/g, "").slice(0, 4))}
-              aria-invalid={Boolean(e.birthYear)}
-              aria-describedby={describedBy("birthYear", e.birthYear)}
             />
           </Field>
         </div>
@@ -116,8 +111,6 @@ export function SignUpForm({
             inputMode="email"
             required
             defaultValue={values?.email}
-            aria-invalid={Boolean(e.email)}
-            aria-describedby={describedBy("email", e.email)}
           />
         </Field>
         <Field id="password" label={t("auth.signIn.password")} hint={t("auth.signUp.passwordHint")} error={e.password}>
@@ -128,8 +121,6 @@ export function SignUpForm({
             minLength={10}
             maxLength={72}
             required
-            aria-invalid={Boolean(e.password)}
-            aria-describedby={describedBy("password", e.password, true)}
           />
         </Field>
 

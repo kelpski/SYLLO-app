@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { Button } from "@syllo/ui";
 import { AuthHeading } from "@/components/auth/auth-heading";
 import { ConfigNotice } from "@/components/auth/config-notice";
-import { buttonClasses } from "@/components/ui/button";
 import { getT } from "@/lib/i18n/server";
 import { getSupabaseServerClient } from "@/lib/supabase/server";
 import { ResetPasswordForm } from "./reset-password-form";
@@ -23,9 +23,9 @@ export default async function ResetPasswordPage() {
     return (
       <div className="space-y-7">
         <AuthHeading title={t("auth.reset.expiredTitle")} subtitle={t("auth.reset.expired")} />
-        <Link href="/forgot-password" className={buttonClasses("primary", "lg", "w-full")}>
-          {t("auth.reset.requestNew")}
-        </Link>
+        <Button asChild size="lg" fullWidth>
+          <Link href="/forgot-password">{t("auth.reset.requestNew")}</Link>
+        </Button>
       </div>
     );
   }

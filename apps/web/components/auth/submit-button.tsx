@@ -1,8 +1,7 @@
 "use client";
 
 import { useFormStatus } from "react-dom";
-import { Button, type ButtonProps } from "../ui/button";
-import { Spinner } from "../ui/spinner";
+import { Button, Spinner, type ButtonProps } from "@syllo/ui";
 
 export function SubmitButton({ children, pendingLabel, ...props }: ButtonProps & { pendingLabel: string }) {
   const { pending } = useFormStatus();

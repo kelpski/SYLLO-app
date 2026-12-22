@@ -1,37 +1,35 @@
 "use client";
 
-import { Command } from "cmdk";
-import { LogOut, Monitor, Moon, Sun } from "lucide-react";
+import { CalendarPlus, ClipboardPlus, LogOut, Monitor, Moon, Sun } from "lucide-react";
 import { useRouter } from "next/navigation";
-import { useEffect, useRef } from "react";
+import { useRef } from "react";
+import {
+  CommandEmpty,
+  CommandGroup,
+  CommandInput,
+  CommandItem,
+  CommandList,
+  CommandPalette as PaletteDialog,
+  CommandShortcut,
+  SubjectDot,
+  useCommandPaletteShortcut,
+} from "@syllo/ui";
+import { useSubjects, useTasks } from "@/lib/data/queries";
 import { NAV_ITEMS } from "@/lib/nav";
 import { useT } from "@/lib/i18n/client";
+import { hexToColorKey } from "@/lib/subjects/appearance";
 import { applyTheme } from "@/lib/theme-client";
+import { useQuickAdd } from "./quick-add";
 
-const itemCls =
-  "flex cursor-pointer items-center gap-3 rounded-xl px-3 py-2.5 text-sm text-foreground-secondary data-[selected=true]:bg-hover data-[selected=true]:text-foreground";
-const groupCls =
-  "px-1 py-1 [&_[cmdk-group-heading]]:px-3 [&_[cmdk-group-heading]]:pb-1.5 [&_[cmdk-group-heading]]:pt-2 [&_[cmdk-group-heading]]:text-[11px] [&_[cmdk-group-heading]]:font-semibold [&_[cmdk-group-heading]]:uppercase [&_[cmdk-group-heading]]:tracking-[0.08em] [&_[cmdk-group-heading]]:text-foreground-muted";
-
-/**
- * ⌘K / Ctrl+K palette: navigation + a few real actions.
- * TODO(stage2): add search over assignments, subjects and events via @syllo/database.
- */
+/** ⌘K palette: navigation, actions, and search over the student's assignments and subjects. */
 export function CommandPalette({ open, onOpenChange }: { open: boolean; onOpenChange: (open: boolean) => void }) {
   const t = useT();
   const router = useRouter();
+  const quickAdd = useQuickAdd();
   const signOutForm = useRef<HTMLFormElement>(null);
-
-  useEffect(() => {
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key.toLowerCase() === "k" && (e.metaKey || e.ctrlKey)) {
-        e.preventDefault();
-        onOpenChange(!open);
-      }
-    };
-    document.addEventListener("keydown", onKey);
-    return () => document.removeEventListener("keydown", onKey);
-  }, [open, onOpenChange]);
+  useCommandPaletteShortcut(() => onOpenChange(!open));
+  const tasks = useTasks("all", { enabled: open });
+  const subjects = useSubjects();
 
   const run = (fn: () => void) => {
     onOpenChange(false);
@@ -41,56 +39,69 @@ export function CommandPalette({ open, onOpenChange }: { open: boolean; onOpenCh
   return (
     <>
       <form ref={signOutForm} action="/auth/sign-out" method="post" className="hidden" />
-      <Command.Dialog
-        open={open}
-        onOpenChange={onOpenChange}
-        label={t("palette.title")}
-        overlayClassName="fixed inset-0 z-50 bg-overlay backdrop-blur-[2px]"
-        contentClassName="fixed left-1/2 top-[14vh] z-50 w-[min(640px,calc(100vw-2rem))] -translate-x-1/2 overflow-hidden rounded-2xl border border-border bg-popover shadow-lg"
-      >
-        <Command.Input
-          placeholder={t("palette.placeholder")}
-          className="h-14 w-full border-b border-border bg-transparent px-5 text-[15px] text-foreground placeholder:text-foreground-disabled focus:outline-none"
-        />
-        <Command.List className="max-h-[min(420px,60vh)] overflow-y-auto p-1.5">
-          <Command.Empty className="px-4 py-10 text-center text-sm text-foreground-muted">{t("palette.empty")}</Command.Empty>
-          <Command.Group heading={t("palette.groupNavigate")} className={groupCls}>
+      <PaletteDialog open={open} onOpenChange={onOpenChange} label={t("palette.title")}>
+        <CommandInput placeholder={t("palette.placeholder")} />
+        <CommandList>
+          <CommandEmpty>{t("palette.empty")}</CommandEmpty>
+          <CommandGroup heading={t("palette.groupActions")}>
+            <CommandItem value={t("shellWeb.newAssignment")} onSelect={() => run(() => quickAdd.open())}>
+              <ClipboardPlus />
+              {t("shellWeb.newAssignment")}
+              <CommandShortcut>N</CommandShortcut>
+            </CommandItem>
+            <CommandItem value={t("shellWeb.newEvent")} onSelect={() => run(() => router.push("/calendar?new=event"))}>
+              <CalendarPlus />
+              {t("shellWeb.newEvent")}
+            </CommandItem>
+            {(["light", "dark", "system"] as const).map((mode) => {
+              const Icon = mode === "light" ? Sun : mode === "dark" ? Moon : Monitor;
+              const label = `${t("palette.toggleTheme")}: ${t(mode === "light" ? "shell.themeLight" : mode === "dark" ? "shell.themeDark" : "shell.themeSystem")}`;
+              return (
+                <CommandItem key={mode} value={label} onSelect={() => run(() => applyTheme(mode))}>
+                  <Icon />
+                  {label}
+                </CommandItem>
+              );
+            })}
+            <CommandItem value={t("palette.signOut")} onSelect={() => run(() => signOutForm.current?.requestSubmit())}>
+              <LogOut />
+              {t("palette.signOut")}
+            </CommandItem>
+          </CommandGroup>
+          <CommandGroup heading={t("palette.groupNavigate")}>
             {NAV_ITEMS.map((item) => {
               const Icon = item.icon;
               return (
-                <Command.Item
-                  key={item.href}
-                  value={`${t(`nav.${item.key}`)} ${item.href}`}
-                  keywords={item.keywords ?? []}
-                  onSelect={() => run(() => router.push(item.href))}
-                  className={itemCls}
-                >
-                  <Icon aria-hidden className="h-4 w-4 text-foreground-muted" />
+                <CommandItem key={item.href} value={`${t(`nav.${item.key}`)} ${item.href}`} keywords={item.keywords ?? []} onSelect={() => run(() => router.push(item.href))}>
+                  <Icon />
                   {t(`nav.${item.key}`)}
-                </Command.Item>
+                </CommandItem>
               );
             })}
-          </Command.Group>
-          <Command.Group heading={t("palette.groupActions")} className={groupCls}>
-            <Command.Item value={`${t("palette.toggleTheme")} ${t("shell.themeLight")}`} onSelect={() => run(() => applyTheme("light"))} className={itemCls}>
-              <Sun aria-hidden className="h-4 w-4 text-foreground-muted" />
-              {t("palette.toggleTheme")}: {t("shell.themeLight")}
-            </Command.Item>
-            <Command.Item value={`${t("palette.toggleTheme")} ${t("shell.themeDark")}`} onSelect={() => run(() => applyTheme("dark"))} className={itemCls}>
-              <Moon aria-hidden className="h-4 w-4 text-foreground-muted" />
-              {t("palette.toggleTheme")}: {t("shell.themeDark")}
-            </Command.Item>
-            <Command.Item value={`${t("palette.toggleTheme")} ${t("shell.themeSystem")}`} onSelect={() => run(() => applyTheme("system"))} className={itemCls}>
-              <Monitor aria-hidden className="h-4 w-4 text-foreground-muted" />
-              {t("palette.toggleTheme")}: {t("shell.themeSystem")}
-            </Command.Item>
-            <Command.Item value={t("palette.signOut")} onSelect={() => run(() => signOutForm.current?.requestSubmit())} className={itemCls}>
-              <LogOut aria-hidden className="h-4 w-4 text-foreground-muted" />
-              {t("palette.signOut")}
-            </Command.Item>
-          </Command.Group>
-        </Command.List>
-      </Command.Dialog>
+          </CommandGroup>
+          {(subjects.data ?? []).length > 0 ? (
+            <CommandGroup heading={t("nav.subjects")}>
+              {subjects.data!.map((s) => (
+                <CommandItem key={s.id} value={`subject ${s.name} ${s.id}`} onSelect={() => run(() => router.push(`/assignments?subject=${s.id}`))}>
+                  <SubjectDot color={hexToColorKey(s.color, s.name)} />
+                  {s.name}
+                </CommandItem>
+              ))}
+            </CommandGroup>
+          ) : null}
+          {(tasks.data ?? []).length > 0 ? (
+            <CommandGroup heading={t("nav.assignments")}>
+              {tasks.data!.slice(0, 50).map((task) => (
+                <CommandItem key={task.id} value={`task ${task.title} ${task.id}`} onSelect={() => run(() => router.push(`/assignments/${task.id}`))}>
+                  <ClipboardPlus />
+                  <span className="truncate">{task.title}</span>
+                  {task.due_date ? <CommandShortcut>{task.due_date}</CommandShortcut> : null}
+                </CommandItem>
+              ))}
+            </CommandGroup>
+          ) : null}
+        </CommandList>
+      </PaletteDialog>
     </>
   );
 }

@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { AlertTriangle, CheckCircle2, Info, XCircle } from "lucide-react";
-import { cn } from "./cn";
+import { cn } from "@syllo/ui";
 
 const tones = {
   info: { cls: "bg-ai-soft text-ai-text border-ai/30", Icon: Info },

@@ -1,46 +1,13 @@
 @import "tailwindcss";
-@import "./theme-temp.css";
+@import "@syllo/ui/styles.css";
+@import "./runtime-colors.css";
 
-/* Packages are consumed as TS source; let Tailwind see their class names. */
+/* Workspace packages are consumed as TS source; make sure Tailwind scans them. */
 @source "../../../packages/ui/src";
-
-@theme {
-  --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
-}
+@source "../";
 
 @layer base {
   html {
-    -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
-    text-rendering: optimizeLegibility;
+    scroll-padding-top: 5rem;
   }
-  body {
-    @apply bg-background text-foreground font-sans;
-  }
-  ::selection {
-    background: color-mix(in srgb, var(--syllo-primary) 28%, transparent);
-  }
-  :focus-visible {
-    outline: 2px solid var(--syllo-ring);
-    outline-offset: 2px;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    transition-duration: 0.01ms !important;
-  }
-}
-
-@keyframes syllo-shimmer {
-  from { background-position: -200% 0; }
-  to { background-position: 200% 0; }
-}
-.syllo-skeleton {
-  background: linear-gradient(90deg, var(--syllo-hover) 25%, var(--syllo-background-secondary) 50%, var(--syllo-hover) 75%);
-  background-size: 200% 100%;
-  animation: syllo-shimmer 1.6s ease-in-out infinite;
 }

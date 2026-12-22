@@ -39,7 +39,7 @@
       "createAccount": "Create an account",
       "demo": "Open the demo account",
       "demoHint": "Development only · fictional Latvian student data",
-      "demoUnavailable": "Demo mode is enabled but SYLLO_DEMO_EMAIL / SYLLO_DEMO_PASSWORD are not set, or the demo seed has not been loaded.",
+      "demoUnavailable": "Couldn't open the demo account. Load the development seed (supabase db reset) and try again.",
       "sessionExpired": "Your session ended. Please sign in again.",
       "signedOut": "You've been signed out.",
       "accountDeleted": "Your account and data have been deleted."
@@ -174,7 +174,8 @@
     "sectionPlan": "Plan",
     "sectionStudy": "Study",
     "sectionInsights": "Insights",
-    "more": "More"
+    "more": "More",
+    "import": "Smart Import"
   },
   "shell": {
     "search": "Search or jump to…",
@@ -222,7 +223,8 @@
     "examPrep": "Revision plans and practice that count down to each test.",
     "focus": "Distraction-free study sessions with a timer and breaks.",
     "analytics": "Study time, workload and grade trends over time.",
-    "integrations": "Connect E-klase, calendars and other school tools."
+    "integrations": "Connect E-klase, calendars and other school tools.",
+    "import": "Turn screenshots, photos, PDFs and copied text into assignments and timetables. You’ll review everything before it’s saved."
   },
   "onboarding": {
     "metaTitle": "Welcome",
@@ -271,5 +273,406 @@
     "notFoundBody": "The page you're looking for doesn't exist or has moved.",
     "goHome": "Go to overview",
     "reference": "Reference: {id}"
+  },
+  "tasksPage": {
+    "form": {
+      "description": "Only the title is required. Syllo uses the rest to prioritise and plan.",
+      "timeNeedsDate": "Add a due date to set a time.",
+      "minutesHint": "Minutes",
+      "customLabel": "Type name",
+      "details": "Details"
+    },
+    "select": "Select “{title}”",
+    "dueInHours": "Due in {hours, plural, one {# hour} other {# hours}}",
+    "created": "Added",
+    "notesPlaceholder": "Anything you want to remember…",
+    "aiSoon": "AI help is available soon.",
+    "history": "History",
+    "noHistory": "No changes recorded yet.",
+    "historyActions": {
+      "created": "Created",
+      "updated": "Edited",
+      "completed": "Completed",
+      "reopened": "Reopened",
+      "archived": "Archived",
+      "deleted": "Deleted",
+      "restored": "Restored"
+    },
+    "actors": {
+      "user": "You",
+      "ai": "Syllo AI",
+      "import": "Import",
+      "sync": "Sync",
+      "system": "Syllo"
+    },
+    "toasts": {
+      "duplicated": "Assignment duplicated"
+    },
+    "bulk": {
+      "done": "{count, plural, one {# assignment updated} other {# assignments updated}}",
+      "failed": "{count, plural, one {# couldn’t be changed} other {# couldn’t be changed}}",
+      "confirmTitle": "Apply to the selected assignments?",
+      "confirmComplete": "Mark {count, plural, one {# assignment} other {# assignments}} as complete?",
+      "confirmArchive": "Archive {count, plural, one {# assignment} other {# assignments}}?",
+      "confirmDelete": "Delete {count, plural, one {# assignment} other {# assignments}}? You can restore them for 30 days.",
+      "confirmMove": "Move {count, plural, one {# assignment} other {# assignments}} to {subject}?",
+      "confirmDue": "Set the due date of {count, plural, one {# assignment} other {# assignments}} to {date}?",
+      "confirmClearDue": "Remove the due date from {count, plural, one {# assignment} other {# assignments}}?",
+      "clearDue": "No due date"
+    },
+    "noPriority": "No priority yet",
+    "dueOnDate": "{date}",
+    "subtitle": "Everything you need to hand in, sorted by what matters most.",
+    "viewsLabel": "Assignment views",
+    "searchPlaceholder": "Search assignments…",
+    "groupBy": "Group by",
+    "groups": {
+      "none": "No grouping",
+      "date": "Group by date",
+      "subject": "Group by subject",
+      "priority": "Group by priority",
+      "category": "Group by type"
+    },
+    "emptyView": "Nothing here right now.",
+    "emptyHint": "Add an assignment, or import from a screenshot once Smart Import is available.",
+    "clearFiltersHint": "Try removing a filter or changing your search.",
+    "clearFilters": "Clear filters",
+    "detailTitle": "Assignment details",
+    "due": {
+      "any": "Any",
+      "with": "Has a due date",
+      "without": "No due date"
+    },
+    "assessmentsOnly": "Tests and assessments only",
+    "shortcuts": {
+      "new": "New assignment",
+      "search": "Search",
+      "move": "Move up / down",
+      "select": "Select",
+      "complete": "Complete / reopen",
+      "open": "Open details",
+      "delete": "Delete",
+      "clear": "Clear selection",
+      "palette": "Command palette"
+    }
+  },
+  "shellWeb": {
+    "offline": "You're offline. You can browse what's loaded; changes need a connection.",
+    "shortcutsTitle": "Keyboard shortcuts",
+    "newAssignment": "New assignment",
+    "newEvent": "New event",
+    "import": "Smart Import"
+  },
+  "subjectsPage": {
+    "subtitle": "Colours and icons follow each subject everywhere in Syllo.",
+    "add": "Add subject",
+    "edit": "Edit subject",
+    "formDescription": "Syllo suggests a colour and icon from the name — change them any time.",
+    "fields": {
+      "name": "Name",
+      "shortName": "Short name"
+    },
+    "noDetails": "No teacher or room yet",
+    "noOpenTasks": "No open assignments",
+    "showArchived": "Show archived",
+    "archived": "Archived subjects",
+    "noArchived": "No archived subjects.",
+    "moveUp": "Move up",
+    "moveDown": "Move down",
+    "emptyTitle": "Add your first subject",
+    "emptyBody": "Subjects connect your assignments, lessons and grades. Start with the ones you have this year.",
+    "confirmDeleteTitle": "Delete this subject?",
+    "confirmDeleteBody": "“{name}” moves to the trash for 30 days. Its assignments are kept without a subject.",
+    "toasts": {
+      "created": "Subject added",
+      "updated": "Subject saved",
+      "archived": "Subject archived",
+      "restored": "Subject restored",
+      "deleted": "Subject deleted",
+      "reordered": "Order saved"
+    },
+    "colors": {
+      "indigo": "Indigo",
+      "violet": "Violet",
+      "orchid": "Orchid",
+      "rose": "Rose",
+      "coral": "Coral",
+      "tangerine": "Tangerine",
+      "amber": "Amber",
+      "lime": "Lime",
+      "green": "Green",
+      "teal": "Teal",
+      "cyan": "Cyan",
+      "sky": "Sky",
+      "blue": "Blue",
+      "slate": "Slate",
+      "sand": "Sand"
+    }
+  },
+  "cal": {
+    "viewLabel": "Calendar view",
+    "show": "Show",
+    "kinds": {
+      "lesson": "Lessons",
+      "event": "Events",
+      "recurring": "Regular commitments",
+      "session": "Study sessions",
+      "deadline": "Deadlines"
+    },
+    "formDescription": "Personal plans help Syllo find realistic study time.",
+    "seriesNote": "Changes apply to every occurrence in this series.",
+    "externalReadOnly": "Synced from another calendar — edit it there.",
+    "date": "Date",
+    "startDate": "Starts",
+    "endDate": "Ends",
+    "repeatOnlyNew": "Repeating can be set when you create an event.",
+    "flexible": "Flexible",
+    "flexibleHint": "Syllo may suggest moving it.",
+    "protected": "Protected time",
+    "protectedHint": "Never plan studying over it.",
+    "deleteBody": "“{title}” will be removed from your calendar.",
+    "deleteSeriesBody": "Remove only this occurrence, or the whole series?",
+    "toasts": {
+      "created": "Event added",
+      "updated": "Event saved",
+      "deleted": "Event removed",
+      "moved": "Moved to {time}"
+    },
+    "confirmMoveTitle": "Move a fixed event?",
+    "confirmMoveBody": "“{title}” is marked as fixed. Move it to {time}?",
+    "moveAnyway": "Move anyway",
+    "dragHint": "Double-click an empty slot to add an event. Drag your own events to move them, or drag their bottom edge to change the length.",
+    "emptyAgenda": "Nothing in the next two weeks.",
+    "setupHint": "Your calendar is empty. Add your timetable and regular commitments so Syllo can plan around them.",
+    "addTimetable": "Add timetable",
+    "editTimetable": "Edit timetable"
+  },
+  "dash": {
+    "hidePanel": "Hide side panel",
+    "showPanel": "Show side panel",
+    "ringValue": "{done} of {total} done today",
+    "doneLabel": "done",
+    "overdueCount": "{count, plural, one {# overdue assignment} other {# overdue assignments}}",
+    "remainingTime": "About {duration} of work left",
+    "noEstimates": "Add time estimates to see how much is left.",
+    "plusUnestimated": "(+{count} without an estimate)",
+    "noTimetable": "Add your timetable to see your next lesson here.",
+    "prioritiesEmpty": "No open assignments. Add one when you get new homework.",
+    "daysLeft": "{count, plural, one {day left} other {days left}}",
+    "start": {
+      "title": "Let’s get your week in shape",
+      "body": "Syllo works with what you add. Three quick steps and your plan starts to fill in.",
+      "subjects": "Add your subjects",
+      "subjectsBody": "They connect homework, lessons and grades.",
+      "timetable": "Add your timetable",
+      "timetableBody": "So Syllo knows when you’re in school.",
+      "task": "Add your first assignment",
+      "taskBody": "Homework, a test or a project — anything with a deadline.",
+      "honest": "Nothing here is invented: every item comes from what you add or import."
+    }
+  },
+  "onboardingWeb": {
+    "country": "Country",
+    "headline": "Let’s make school easier.",
+    "subtitle": "A few questions and Syllo is ready to organise your homework, tests and week. It takes about three minutes.",
+    "subjectsEditLater": "You can change colours, icons, teachers and rooms later in Subjects.",
+    "demo": {
+      "label": "Example of the Syllo planner",
+      "caption": "Example content — your own assignments appear once you add them.",
+      "task1": "Exercises 4–12",
+      "task2": "Prepare for the test",
+      "task3": "Essay draft"
+    },
+    "steps": {
+      "welcome": "Welcome",
+      "personal": "About you",
+      "academic": "Subjects",
+      "school": "School info",
+      "calendar": "Your week",
+      "study": "Study style",
+      "notifications": "Reminders",
+      "plan": "First plan"
+    },
+    "academicTitle": "Your subjects and school year",
+    "academicSubtitle": "Pick what you study this year, then confirm your school year and grading.",
+    "schoolTitle": "Connect your school information",
+    "schoolSubtitle": "Bring in your timetable and homework — or add them yourself.",
+    "importSoon": "Smart Import (screenshots, pasted text and files) arrives in the next update. You can open it now to see what it will do.",
+    "importOption": {
+      "screenshot": "Screenshot",
+      "paste": "Paste text",
+      "timetable": "Upload timetable",
+      "manual": "Enter manually"
+    },
+    "calendarTitle": "Your week outside school",
+    "calendarSubtitle": "Add regular commitments and sleep so Syllo never plans over them.",
+    "planTitle": "Your first plan",
+    "planSubtitle": "Here’s what Syllo knows so far. Planning gets smarter as you add assignments.",
+    "summary": {
+      "subjects": "{count, plural, =0 {No subjects yet} one {# subject} other {# subjects}}",
+      "lessons": "{count, plural, =0 {No timetable yet} one {# lesson a week} other {# lessons a week}}",
+      "commitments": "{count, plural, =0 {No regular commitments} one {# regular commitment} other {# regular commitments}}"
+    },
+    "planHonest": "Syllo doesn’t invent homework. Add your first assignment on the overview, or import it when Smart Import is ready.",
+    "finish": "Go to my overview",
+    "finishing": "Setting up…",
+    "welcomeLanguage": "Language"
+  },
+  "timetable": {
+    "title": "School timetable",
+    "subtitle": "Your regular weekly lessons. Changes save automatically.",
+    "needSubjects": "Add your subjects first, then build your timetable.",
+    "addLesson": "Add lesson",
+    "showWeekend": "Show Saturday and Sunday"
+  },
+  "commitments": {
+    "title": "Regular commitments",
+    "none": "No regular commitments yet.",
+    "added": "Commitment added",
+    "pickDays": "Pick at least one day.",
+    "days": "Days"
+  },
+  "availability": {
+    "title": "Sleep and free time",
+    "wake": "Wake-up time"
+  },
+  "notificationsWeb": {
+    "allCategories": "Fine-tune every notification type",
+    "delivery": "Reminders are delivered by the Syllo mobile app (push) and, for the weekly report, by email. Quiet hours are always respected."
+  },
+  "academic": {
+    "title": "School year",
+    "termName": "School year",
+    "goals": "Goals",
+    "goalsHint": "Optional — e.g. “Get an 8 in Mathematics” or “Hand everything in on time”.",
+    "goalPlaceholder": "Add a goal"
+  },
+  "settingsWeb": {
+    "dateFormat": "Date format",
+    "sections": {
+      "account": "Account",
+      "academic": "Academic",
+      "planning": "Planning",
+      "integrations": "Integrations",
+      "appearance": "Appearance",
+      "notifications": "Notifications",
+      "region": "Language & region",
+      "subscription": "Subscription",
+      "privacy": "Privacy & data",
+      "support": "Support"
+    },
+    "profile": "Profile",
+    "manageSubjects": "Manage subjects",
+    "integrationsBody": "What Syllo can connect to today, and what’s still on the way.",
+    "timezoneBody": "Deadlines and reminders follow this time zone.",
+    "password": "Password",
+    "passwordBody": "Use at least 10 characters.",
+    "changePassword": "Change password",
+    "passwordChanged": "Password updated",
+    "reauthNeeded": "For your security, sign out and sign in again, then change your password.",
+    "reducedMotion": "Reduce motion",
+    "reducedMotionBody": "Turns off animations across Syllo on this account.",
+    "subjectColors": "Subject colours",
+    "subjectColorsBody": "Colours are used for lessons, assignments and calendar blocks.",
+    "periodEnds": "Current period ends {date}",
+    "billingSoon": "Upgrades open in a later update.",
+    "billingNotConfigured": "Payments aren’t configured on this server yet.",
+    "version": "App version",
+    "versionBody": "Include this when reporting a problem.",
+    "feedback": "Send feedback",
+    "feedbackKind": "Feedback type",
+    "feedbackKinds": {
+      "idea": "Idea",
+      "bug": "Something’s broken",
+      "praise": "Praise",
+      "other": "Other"
+    },
+    "feedbackPlaceholder": "What would make Syllo better for you?",
+    "sendFeedback": "Send",
+    "feedbackThanks": "Thanks — we read every message."
+  },
+  "integrationsWeb": {
+    "names": {
+      "eklase": "E-klase",
+      "google_calendar": "Google Calendar",
+      "outlook": "Outlook / Microsoft 365",
+      "ics": "Calendar file (.ics)",
+      "google_classroom": "Google Classroom",
+      "mykoob": "Mykoob"
+    },
+    "status": {
+      "available": "Available",
+      "requires_configuration": "Requires configuration",
+      "planned": "Coming later",
+      "unavailable": "Unavailable"
+    },
+    "details": {
+      "eklase": {
+        "unavailable": "Automatic E-klase synchronisation is currently unavailable. You can import your school information using screenshots or copied text.",
+        "requires_configuration": "E-klase access is enabled but the server is missing its client credentials.",
+        "planned": "E-klase sync is being prepared and will appear here once authorised.",
+        "available": "Connected."
+      },
+      "google_calendar": {
+        "requires_configuration": "Needs GOOGLE_CALENDAR_CLIENT_ID and GOOGLE_CALENDAR_CLIENT_SECRET on the server.",
+        "planned": "Configured on the server — the connection flow arrives in a later update.",
+        "available": "Connected.",
+        "unavailable": "Unavailable."
+      },
+      "outlook": {
+        "requires_configuration": "Needs MICROSOFT_CLIENT_ID and MICROSOFT_CLIENT_SECRET on the server.",
+        "planned": "Configured on the server — the connection flow arrives in a later update.",
+        "available": "Connected.",
+        "unavailable": "Unavailable."
+      },
+      "ics": {
+        "planned": "Import a calendar file with Smart Import (coming soon).",
+        "available": "Available.",
+        "requires_configuration": "Requires configuration.",
+        "unavailable": "Unavailable."
+      },
+      "google_classroom": {
+        "planned": "Planned for a later release.",
+        "available": "Available.",
+        "requires_configuration": "Requires configuration.",
+        "unavailable": "Unavailable."
+      },
+      "mykoob": {
+        "planned": "Planned for a later release.",
+        "available": "Available.",
+        "requires_configuration": "Requires configuration.",
+        "unavailable": "Unavailable."
+      }
+    }
+  },
+  "privacyWeb": {
+    "connected": "Connected services",
+    "noConnections": "No calendars or school accounts are connected.",
+    "stored": "What Syllo stores about you",
+    "aiTitle": "AI and data preferences",
+    "aiEnabled": "Use AI features",
+    "aiEnabledHint": "Assistant, summaries and Smart Import send the relevant text to our AI provider. Nothing is used to train models.",
+    "aiGrades": "Let AI see my grades",
+    "aiGradesHint": "Helps with revision advice. Off by default.",
+    "retainUploads": "Keep import uploads",
+    "retainUploadsHint": "Otherwise screenshots and files are deleted after import.",
+    "hideWidgets": "Hide details in widgets",
+    "hideWidgetsHint": "Home-screen widgets show counts instead of titles.",
+    "session": "This session",
+    "signedInAt": "Signed in",
+    "tables": {
+      "subjects": "Subjects",
+      "tasks": "Assignments",
+      "task_subtasks": "Steps",
+      "calendar_events": "Events",
+      "recurring_events": "Regular commitments",
+      "school_lessons": "Timetable lessons",
+      "study_sessions": "Study sessions",
+      "grades": "Grades",
+      "documents": "Documents",
+      "flashcards": "Flashcards",
+      "ai_conversations": "AI conversations",
+      "import_batches": "Imports"
+    }
   }
 }
