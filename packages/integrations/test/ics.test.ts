@@ -205,3 +205,10 @@ describe("exportIcs", () => {
     expect(unfoldLines(folded)[0]).toBe("SUMMARY:" + "ā".repeat(60));
   });
 });
+
+describe("wallTimeToInstant", () => {
+  it("picks the earlier instant in the autumn overlap", async () => {
+    const { wallTimeToInstant } = await import("../src/tz");
+    expect(wallTimeToInstant(2026, 10, 25, 3, 30, 0, "Europe/Riga").toISOString()).toBe("2026-10-25T00:30:00.000Z");
+  });
+});

@@ -24,20 +24,12 @@ export function wallTimeToInstant(
   timeZone: string,
 ): Date {
   const utcGuess = Date.UTC(y, mo - 1, d, h, mi, s);
-  const off1 = tzOffset(timeZone, new Date(utcGuess));
-  if (Number.isNaN(off1)) throw new RangeError(`Unknown time zone ${timeZone}`);
-  let ts = utcGuess - off1 * 60_000;
-  const off2 = tzOffset(timeZone, new Date(ts));
-  if (off2 !== off1) {
-    const alt = utcGuess - off2 * 60_000;
-    // Overlap: both valid → prefer the earlier instant. Gap: neither maps back → use the later offset.
-    const altValid = tzOffset(timeZone, new Date(alt)) === off2;
-    const tsValid = tzOffset(timeZone, new Date(ts)) === off1;
-    if (altValid && tsValid) ts = Math.min(ts, alt);
-    else if (altValid) ts = alt;
-    else ts = utcGuess - Math.min(off1, off2) * 60_000;
-  }
-  return new Date(ts);
+  // Candidate offsets around the wall time; a candidate is valid if it maps back to itself.
+  const offsets = [...new Set([-86_400_000, 0, 86_400_000].map((d) => tzOffset(timeZone, new Date(utcGuess + d))))];
+  if (offsets.some((o) => Number.isNaN(o))) throw new RangeError(`Unknown time zone ${timeZone}`);
+  const valid = offsets.map((o) => utcGuess - o * 60_000).filter((t, i) => tzOffset(timeZone, new Date(t)) === offsets[i]);
+  // Overlap → earliest valid instant; gap → none valid → shift forward by the gap.
+  return new Date(valid.length ? Math.min(...valid) : utcGuess - Math.min(...offsets) * 60_000);
 }
 
 export interface WallParts {

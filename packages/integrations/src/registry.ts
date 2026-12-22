@@ -78,7 +78,7 @@ export function getIntegrationCatalog(env: EnvLike, options: CatalogOptions = {}
     entry("google_calendar", "calendar", google.availability, google.reason, ALL, "two_way"),
     entry("outlook_calendar", "calendar", ms.availability, ms.reason, ALL, "two_way"),
     options.platform === undefined || mobile
-      ? entry("device_calendar", "calendar", mobile ? "available" : "available", null, ["ios", "android"], "two_way")
+      ? entry("device_calendar", "calendar", "available", null, ["ios", "android"], "two_way")
       : entry("device_calendar", "calendar", "unavailable", { key: "integrations.device_calendar.mobileOnly" }, ["ios", "android"], "two_way"),
     entry("eklase", "school", eklase.availability, eklase.reason),
     entry("mykoob", "school", "planned", { key: "integrations.mykoob.planned" }),
