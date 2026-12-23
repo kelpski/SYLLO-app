@@ -1,6 +1,6 @@
 "use client";
 
-import { softDeleteDocument, updateDocument, type DocumentRow, type FolderRow } from "@syllo/database";
+import { softDeleteDocument, updateDocument, type DocumentRow, type FolderRow, type TablesUpdate } from "@syllo/database";
 import {
   Badge,
   Button,
@@ -104,6 +104,7 @@ export function MaterialsLibrary() {
 
   useEffect(() => {
     if (!debounced) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- clears the result of a finished external search
       setSearch(null);
       return;
     }
@@ -164,7 +165,7 @@ export function MaterialsLibrary() {
 
   const selectedDocs = (docs.data ?? []).filter((d) => selected.has(d.id));
 
-  const applyBulk = async (patch: (d: DocumentRow) => Partial<DocumentRow>) => {
+  const applyBulk = async (patch: (d: DocumentRow) => TablesUpdate<"documents">) => {
     await run(() => Promise.all(selectedDocs.map((d) => updateDocument(db, d.id, patch(d)))), "materials.toasts.updated");
     setBulk(null);
     setSelected(new Set());

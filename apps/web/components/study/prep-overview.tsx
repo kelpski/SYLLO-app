@@ -233,8 +233,8 @@ function TargetCard({
           {st("prep.practiceTest")}
         </Button>
         {target.task ? (
-          <Button asChild size="sm" variant="ghost" leadingIcon={<Timer />}>
-            <Link href={`/focus?taskId=${target.task.id}`}>{st("prep.focus")}</Link>
+          <Button asChild size="sm" variant="ghost">
+            <Link href={`/focus?taskId=${target.task.id}`}><Timer /> {st("prep.focus")}</Link>
           </Button>
         ) : null}
       </div>

@@ -313,6 +313,7 @@ function TestRunner({ quizId, explain, onClose }: { quizId: string; explain: Exp
 
   // Time limit: submit automatically when it runs out (computed from timestamps).
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- time limit reached: submit once
     if (remaining === 0 && attempt && !finished) void submit();
     // eslint-disable-next-line react-hooks/exhaustive-deps -- submit reads the latest answers
   }, [remaining === 0]);

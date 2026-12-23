@@ -128,7 +128,7 @@ export function DocumentWorkspace({ id }: { id: string }) {
   };
 
   const viewer = () => {
-    if (urlError) return <p className="p-6 text-small text-foreground-secondary">{st("viewer.fileError")}</p>;
+    if (urlError && (d.kind === "pdf" || d.kind === "image") && !showText) return <p className="p-6 text-small text-foreground-secondary">{st("viewer.fileError")}</p>;
     if (d.kind === "pdf" && !showText) {
       return url ? <PdfViewer url={url} page={page} onPageChange={setPage} /> : <Skeleton className="m-4 h-[60vh]" />;
     }
@@ -171,8 +171,8 @@ export function DocumentWorkspace({ id }: { id: string }) {
   return (
     <div className="mx-auto flex h-[calc(100dvh-7rem)] max-w-[1600px] flex-col">
       <header className="mb-3 flex flex-wrap items-center gap-3">
-        <Button asChild variant="ghost" size="sm" leadingIcon={<ArrowLeft />}>
-          <Link href="/study-materials">{st("materials.title")}</Link>
+        <Button asChild variant="ghost" size="sm">
+          <Link href="/study-materials"><ArrowLeft /> {st("materials.title")}</Link>
         </Button>
         <h1 className="min-w-0 flex-1 truncate text-h3 font-semibold">{d.title}</h1>
         <SubjectLabel subject={subject} className="text-small text-foreground-secondary" />
@@ -184,8 +184,8 @@ export function DocumentWorkspace({ id }: { id: string }) {
           </Button>
         ) : null}
         {url ? (
-          <Button asChild size="sm" variant="ghost" leadingIcon={<Download />}>
-            <a href={url} download={d.title} rel="noopener">
+          <Button asChild size="sm" variant="ghost">
+            <a href={url} download={d.title} rel="noopener"><Download /> 
               {st("common.actions.download")}
             </a>
           </Button>

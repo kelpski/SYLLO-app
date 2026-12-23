@@ -1,14 +1,18 @@
 import type { Metadata } from "next";
-import { GraduationCap } from "lucide-react";
-import { BeingBuilt } from "@/components/being-built";
-import { getT } from "@/lib/i18n/server";
+import { Suspense } from "react";
+import PageSkeleton from "@/components/page-skeleton";
+import { ExamPrepHub } from "@/components/study/exam-prep-hub";
+import { getST } from "@/lib/study/server/i18n";
 
 export async function generateMetadata(): Promise<Metadata> {
-  const { t } = await getT();
-  return { title: t("nav.examPrep") };
+  const { st } = await getST();
+  return { title: st("prep.title") };
 }
 
-// TODO(stage2): replace with the real examPrep feature.
-export default function Page() {
-  return <BeingBuilt navKey="examPrep" icon={GraduationCap} descriptionKey="placeholder.examPrep" />;
+export default function ExamPrepPage() {
+  return (
+    <Suspense fallback={<PageSkeleton />}>
+      <ExamPrepHub />
+    </Suspense>
+  );
 }

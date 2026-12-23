@@ -1,14 +1,18 @@
 import type { Metadata } from "next";
-import { Timer } from "lucide-react";
-import { BeingBuilt } from "@/components/being-built";
-import { getT } from "@/lib/i18n/server";
+import { Suspense } from "react";
+import PageSkeleton from "@/components/page-skeleton";
+import { FocusMode } from "@/components/study/focus-mode";
+import { getST } from "@/lib/study/server/i18n";
 
 export async function generateMetadata(): Promise<Metadata> {
-  const { t } = await getT();
-  return { title: t("nav.focus") };
+  const { st } = await getST();
+  return { title: st("focus.title") };
 }
 
-// TODO(stage2): replace with the real focus feature.
-export default function Page() {
-  return <BeingBuilt navKey="focus" icon={Timer} descriptionKey="placeholder.focus" />;
+export default function FocusPage() {
+  return (
+    <Suspense fallback={<PageSkeleton />}>
+      <FocusMode />
+    </Suspense>
+  );
 }

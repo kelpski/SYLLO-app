@@ -28,10 +28,12 @@ export function PdfViewer({ url, page, onPageChange, onPageCount }: { url: strin
   const [rendering, setRendering] = useState(false);
   const [pageInput, setPageInput] = useState(String(page));
 
+  // eslint-disable-next-line react-hooks/set-state-in-effect -- keep the page box in sync with navigation
   useEffect(() => setPageInput(String(page)), [page]);
 
   useEffect(() => {
     let cancelled = false;
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- reset before loading a new file
     setDoc(null);
     setError(false);
     (async () => {

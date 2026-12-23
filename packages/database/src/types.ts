@@ -841,6 +841,9 @@ export type Database = {
       }
       documents: {
         Row: {
+          ai_summary: Json | null
+          ai_summary_generated_at: string | null
+          ai_summary_locale: Database["public"]["Enums"]["locale"] | null
           content_hash: string | null
           created_at: string
           deleted_at: string | null
@@ -865,6 +868,9 @@ export type Database = {
           version: number
         }
         Insert: {
+          ai_summary?: Json | null
+          ai_summary_generated_at?: string | null
+          ai_summary_locale?: Database["public"]["Enums"]["locale"] | null
           content_hash?: string | null
           created_at?: string
           deleted_at?: string | null
@@ -889,6 +895,9 @@ export type Database = {
           version?: number
         }
         Update: {
+          ai_summary?: Json | null
+          ai_summary_generated_at?: string | null
+          ai_summary_locale?: Database["public"]["Enums"]["locale"] | null
           content_hash?: string | null
           created_at?: string
           deleted_at?: string | null
@@ -1281,9 +1290,11 @@ export type Database = {
           category: string | null
           comment: string | null
           created_at: string
+          exclusion_reason: string | null
           graded_on: string
           grading_system: Database["public"]["Enums"]["grading_system"]
           id: string
+          is_excluded: boolean
           is_predicted: boolean
           max_value: number | null
           raw_value: string | null
@@ -1303,9 +1314,11 @@ export type Database = {
           category?: string | null
           comment?: string | null
           created_at?: string
+          exclusion_reason?: string | null
           graded_on?: string
           grading_system?: Database["public"]["Enums"]["grading_system"]
           id?: string
+          is_excluded?: boolean
           is_predicted?: boolean
           max_value?: number | null
           raw_value?: string | null
@@ -1325,9 +1338,11 @@ export type Database = {
           category?: string | null
           comment?: string | null
           created_at?: string
+          exclusion_reason?: string | null
           graded_on?: string
           grading_system?: Database["public"]["Enums"]["grading_system"]
           id?: string
+          is_excluded?: boolean
           is_predicted?: boolean
           max_value?: number | null
           raw_value?: string | null
@@ -1973,6 +1988,7 @@ export type Database = {
           id: string
           origin: Database["public"]["Enums"]["content_origin"]
           subject_id: string | null
+          task_id: string | null
           time_limit_seconds: number | null
           title: string
           updated_at: string
@@ -1987,6 +2003,7 @@ export type Database = {
           id?: string
           origin?: Database["public"]["Enums"]["content_origin"]
           subject_id?: string | null
+          task_id?: string | null
           time_limit_seconds?: number | null
           title: string
           updated_at?: string
@@ -2001,6 +2018,7 @@ export type Database = {
           id?: string
           origin?: Database["public"]["Enums"]["content_origin"]
           subject_id?: string | null
+          task_id?: string | null
           time_limit_seconds?: number | null
           title?: string
           updated_at?: string
@@ -2027,6 +2045,13 @@ export type Database = {
             columns: ["subject_id"]
             isOneToOne: false
             referencedRelation: "subjects"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "quizzes_task_id_fkey"
+            columns: ["task_id"]
+            isOneToOne: false
+            referencedRelation: "tasks"
             referencedColumns: ["id"]
           },
         ]

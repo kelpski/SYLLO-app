@@ -132,7 +132,7 @@ export function UploadDialog({
           await removeDocumentFile(db, path); // never leave orphaned files
           throw e;
         }
-        if (taskId) await linkDocumentToTask(db, doc, taskId).catch(() => undefined);
+        if (taskId) await linkDocumentToTask(db, { ...doc, storage_path: path }, taskId).catch(() => undefined);
         setState(item.key, "processing");
         await api.post(`/api/v1/documents/${doc.id}/process`).catch(() => undefined);
         setState(item.key, "done");

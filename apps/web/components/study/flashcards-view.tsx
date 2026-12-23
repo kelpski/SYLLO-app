@@ -390,6 +390,9 @@ function DeckDetail({ deck, onEdit, onDeleted, subjectName }: { deck: FlashcardD
   );
 }
 
+/** Wall-clock reader for event handlers (kept outside render). */
+const wallClock = () => Date.now();
+
 export const ratingName = (q: number): ReviewRating => (q >= 5 ? "easy" : q === 4 ? "good" : q === 3 ? "hard" : "again");
 
 function CardDialog({ card, onClose, onSave }: { card: FlashcardRow | null; onClose: () => void; onSave: (front: string, back: string, hint: string | null) => Promise<void> }) {
@@ -475,13 +478,13 @@ function ReviewSession({ cards, onExit }: { cards: FlashcardRow[]; onExit: () =>
     setBusy(true);
     try {
       const next = scheduleReview(card, rating, { now: new Date(), timeZone });
-      const res = await recordFlashcardReview(db, card, { rating: next.rating, next: next.schedule, durationMs: Date.now() - shownAt });
+      const res = await recordFlashcardReview(db, card, { rating: next.rating, next: next.schedule, durationMs: wallClock() - shownAt });
       setReviewed((n) => n + 1);
       setCounts((c) => ({ ...c, [rating]: c[rating] + 1 }));
       // "Again" cards come back later in this session (with their fresh version).
       setQueue((q) => (rating === "again" ? [...q.slice(1), res.card] : q.slice(1)));
       setRevealed(false);
-      setShownAt(Date.now());
+      setShownAt(wallClock());
     } catch (e) {
       toast({ title: st(errorKey(e)), variant: "error" });
       setQueue((q) => q.slice(1));
