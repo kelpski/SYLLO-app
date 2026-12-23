@@ -927,5 +927,75 @@
       "not_configured": "Google Calendar isn't configured on the server",
       "error": "Google Calendar couldn't be connected"
     }
+  },
+  "billing": {
+    "proRequired": "This is part of Syllo Pro.",
+    "gate": {
+      "title": "{feature} is part of Syllo Pro",
+      "body": "Your tasks, calendar, imports and reminders stay free. Pro adds deeper study tools and higher AI limits.",
+      "cta": "See Pro"
+    },
+    "features": {
+      "tasks": "Unlimited assignments, tests and deadlines",
+      "calendar": "Timetable and personal calendar",
+      "imports": "Smart Import (screenshots, text, PDF, .ics)",
+      "priority": "Automatic priorities",
+      "reminders": "Reminders",
+      "widgets": "Widgets",
+      "stats": "Statistics and insights",
+      "assistant": "AI assistant",
+      "studyTools": "AI flashcards and study tools",
+      "autoScheduling": "Automatic study scheduling",
+      "workloadForecast": "Workload forecast",
+      "examPrep": "Personalised exam preparation",
+      "practiceTests": "Practice tests",
+      "documentAnalysis": "Document summaries and questions",
+      "gradeSimulation": "Grade simulations",
+      "durationEstimates": "Time estimates"
+    },
+    "level": {
+      "true": "included",
+      "extended": "higher limits",
+      "advanced": "advanced"
+    },
+    "states": {
+      "notConfigured": "Web payments aren't set up on this server yet, so upgrading here isn't possible right now. Nothing is charged."
+    },
+    "alreadyPro": "You already have Syllo Pro.",
+    "noWebSubscription": "There is no web subscription to manage. App Store and Google Play subscriptions are managed in the store.",
+    "checkout": {
+      "success": "Thanks! Your Pro plan activates as soon as the payment is confirmed.",
+      "cancelled": "Checkout cancelled — nothing was charged."
+    },
+    "billedByStore": "Billed via the App Store / Google Play",
+    "interval": {
+      "month": "monthly",
+      "year": "yearly"
+    },
+    "overlap": "You have Pro through more than one store. To avoid paying twice, cancel one of them.",
+    "manageInStore": "Manage or cancel this subscription in the App Store or Google Play on your phone.",
+    "usageTitle": "Your AI usage",
+    "usage": {
+      "chat": "Assistant messages",
+      "imports": "AI imports",
+      "generations": "Study tools"
+    },
+    "period": "Billing period",
+    "monthly": "Monthly",
+    "yearly": "Yearly",
+    "yearlyPerMonth": "That's {price} a month, billed yearly.",
+    "continueToPayment": "Continue to secure payment",
+    "freeStaysFree": "Core organisation stays free forever. Cancel any time; Pro stays active until the end of the paid period.",
+    "restoreNote": "Bought Pro in the iPhone or Android app? Sign in with the same account — it applies here automatically. Use “Restore purchases” in the app if it doesn't show up.",
+    "graceNotice": "Your last payment didn't go through. Pro stays active until {date} while the store retries — update your payment method to keep it.",
+    "canceledUntil": "Pro is cancelled and stays active until {date}. After that you're on the free plan; your data stays.",
+    "ended": {
+      "past_due": "Your Pro payment failed and the grace period has ended. You're on the free plan — nothing was deleted.",
+      "expired": "Your Pro plan has ended. You're on the free plan — nothing was deleted.",
+      "canceled": "Your Pro plan was cancelled. You're on the free plan — nothing was deleted."
+    },
+    "resetsDaily": "Resets daily",
+    "resetsMonthly": "Resets monthly",
+    "cancelBeforeDelete": "Your web subscription couldn't be cancelled, so the account wasn't deleted. Try again in a moment."
   }
 }

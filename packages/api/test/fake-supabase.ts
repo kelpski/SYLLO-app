@@ -10,6 +10,10 @@ const UNIQUE: Record<string, string[][]> = {
   tasks: [["user_id", "idempotency_key"]],
   calendar_events: [["connection_id", "external_calendar_id", "external_event_id"]],
   ai_action_logs: [["confirmation_token"]],
+  billing_events: [["provider", "provider_event_id"]],
+  subscriptions: [["provider", "provider_subscription_id"]],
+  subscription_entitlements: [["user_id", "entitlement", "source"]],
+  billing_customers: [["user_id", "provider"], ["provider", "provider_customer_id"]],
 };
 
 const DEFAULTS: Record<string, Row> = {
@@ -20,6 +24,9 @@ const DEFAULTS: Record<string, Row> = {
   notifications: { status: "scheduled" },
   ai_action_logs: { status: "previewed" },
   study_plan_versions: { accepted_at: null, superseded_at: null, input_snapshot: {} },
+  subscriptions: { plan: "pro", cancel_at_period_end: false, grace_period_ends_at: null, ended_at: null, canceled_at: null, current_period_start: null, current_period_end: null, provider_event_at: null, metadata: {}, billing_interval: null },
+  subscription_entitlements: { is_active: true, expires_at: null, subscription_id: null },
+  billing_events: { status: "received", error: null, processed_at: null },
 };
 
 export class FakeDb {
@@ -69,6 +76,7 @@ class Query implements PromiseLike<{ data: unknown; error: unknown; count?: numb
   private payload: Row[] = [];
   private patch: Row = {};
   private onConflict: string[] | null = null;
+  private ignoreDuplicates = false;
   private returning = false;
   private singleMode: "one" | "maybe" | null = null;
   private orderBy: Array<[string, boolean]> = [];
@@ -89,10 +97,11 @@ class Query implements PromiseLike<{ data: unknown; error: unknown; count?: numb
     this.payload = Array.isArray(rows) ? rows : [rows];
     return this;
   }
-  upsert(rows: Row | Row[], opts?: { onConflict?: string }) {
+  upsert(rows: Row | Row[], opts?: { onConflict?: string; ignoreDuplicates?: boolean }) {
     this.op = "upsert";
     this.payload = Array.isArray(rows) ? rows : [rows];
     this.onConflict = opts?.onConflict?.split(",") ?? ["id"];
+    this.ignoreDuplicates = opts?.ignoreDuplicates === true;
     return this;
   }
   update(patch: Row) {
@@ -202,6 +211,7 @@ class Query implements PromiseLike<{ data: unknown; error: unknown; count?: numb
           .find(Boolean);
         if (clash) {
           if (this.op === "upsert") {
+            if (this.ignoreDuplicates) continue;
             Object.assign(clash, raw, { updated_at: new Date().toISOString() });
             result.push(clash);
             continue;

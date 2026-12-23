@@ -1,3 +1,4 @@
+import { requireEntitlement } from "@syllo/api/server";
 import { generateInsights, type HistorySession, type HistoryTask } from "@syllo/planning-engine";
 import type { TaskType } from "@syllo/types";
 import { z } from "zod";
@@ -19,6 +20,8 @@ export const GET = createHandler({
   schema: query,
   rateLimit: { limit: 60, windowMs: 60_000 },
   handler: async ({ input, user, supabase }) => {
+    // Learning-pattern insights are advanced analytics (Pro); basic stats stay free.
+    await requireEntitlement({ user, supabase }, "analytics.advanced");
     const now = new Date();
     const since = new Date(now.getTime() - input.windowDays * 86_400_000).toISOString();
     const [profile, tasks, sessions, grades] = await Promise.all([

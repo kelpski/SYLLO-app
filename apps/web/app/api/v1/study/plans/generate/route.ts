@@ -1,3 +1,4 @@
+import { requireEntitlement } from "@syllo/api/server";
 import { generateRevisionPlan } from "@syllo/ai";
 import { ApiError } from "@syllo/api";
 import { addDaysLocal, todayIn } from "@syllo/utils";
@@ -31,6 +32,7 @@ export const POST = createHandler({
   schema: body,
   rateLimit: { limit: 6, windowMs: 60_000 },
   handler: async ({ input, user, supabase }) => {
+    await requireEntitlement({ user, supabase }, "exam_prep.personalised");
     let a: { assessmentId: string | null; taskId: string | null; title: string; subject_id: string | null; scheduled_on: string | null; description: string | null; topics: string[] };
     if (input.assessmentId) {
       const { data } = await supabase.from("assessments").select("*").eq("id", input.assessmentId).maybeSingle();

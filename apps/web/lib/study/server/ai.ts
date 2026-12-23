@@ -13,6 +13,7 @@ import {
   type UsageKind,
 } from "@syllo/ai";
 import { ApiError, type AuthenticatedUser } from "@syllo/api";
+import { getEntitlements, planLimits, requireEntitlement, type Entitlement } from "@syllo/api/server";
 import type { Enums, SylloClient } from "@syllo/database";
 import { getSupabaseAdminClient } from "@/lib/supabase/admin";
 
@@ -45,8 +46,10 @@ export interface AiContext {
  */
 export async function prepareAi(
   ctx: { user: AuthenticatedUser; supabase: SylloClient },
-  options: { counter: UsageKind; kind: AiUsageKindDb; locale?: "en" | "lv" },
+  options: { counter: UsageKind; kind: AiUsageKindDb; locale?: "en" | "lv"; entitlement?: Entitlement },
 ): Promise<AiContext> {
+  // Pro features are enforced before any model call (never trust the client).
+  if (options.entitlement) await requireEntitlement(ctx, options.entitlement);
   const config = loadAiConfig(process.env);
   const provider = createAiProvider(config);
   if (!provider) {
@@ -57,13 +60,13 @@ export async function prepareAi(
     throw new ApiError("requires_configuration", "AI usage limits need SUPABASE_SERVICE_ROLE_KEY.", { details: { reason: "usage_not_configured", messageKey: "ai.states.notConfigured" } });
   }
 
-  const [profile, entitlement] = await Promise.all([
+  const [profile, entitlements] = await Promise.all([
     ctx.supabase.from("profiles").select("timezone, locale, grade_level").eq("user_id", ctx.user.id).maybeSingle(),
-    ctx.supabase.rpc("has_entitlement", { p_entitlement: "pro" }),
+    getEntitlements(ctx.supabase, ctx.user.id),
   ]);
   const timezone = profile.data?.timezone || "Europe/Riga";
   const locale = options.locale ?? (profile.data?.locale === "en" ? "en" : "lv");
-  const plan = !entitlement.error && entitlement.data === true ? "pro" : "free";
+  const plan = entitlements.plan;
   const now = new Date();
   const { day, month } = usagePeriodKeys(now, timezone);
 
@@ -77,9 +80,10 @@ export async function prepareAi(
   else if (options.counter === "import") counters.monthlyImports = used;
   else counters.dailyGenerations = used;
 
-  const check = checkUsage(plan, counters, options.counter, config.limits);
+  // Limits come from the plan config (billing/plans.ts), the same source as /billing/status.
+  const check = checkUsage(plan, counters, options.counter, planLimits(process.env));
   if (!check.allowed) {
-    throw new ApiError("rate_limited", "AI usage limit reached.", {
+    throw new ApiError(plan === "free" ? "subscription_required" : "rate_limited", "AI usage limit reached.", {
       details: { reason: "usage_limit", messageKey: plan === "free" ? "ai.states.limitReachedPro" : "ai.states.limitReached", limit: check.limit, period: check.period },
     });
   }
@@ -121,7 +125,7 @@ export function toApiError(error: unknown): unknown {
 /** Runs an AI step: prepare → call → record usage, mapping failures. */
 export async function withAi<T>(
   ctx: { user: AuthenticatedUser; supabase: SylloClient },
-  options: { counter: UsageKind; kind: AiUsageKindDb; locale?: "en" | "lv" },
+  options: { counter: UsageKind; kind: AiUsageKindDb; locale?: "en" | "lv"; entitlement?: Entitlement },
   run: (ai: AiContext) => Promise<{ result: T; usage: TokenUsage }>,
 ): Promise<T> {
   const ai = await prepareAi(ctx, options);

@@ -19,22 +19,33 @@ export interface TaskFilters {
 
 export const EMPTY_FILTERS: TaskFilters = { query: "", subjectIds: [], types: [], priorities: [], due: "any", assessmentsOnly: false };
 
-export function effectivePriority(task: Pick<TaskRow, "manual_priority" | "priority_level">): PriorityLevel | null {
-  return (task.manual_priority ?? task.priority_level ?? null) as PriorityLevel | null;
+/**
+ * Priority to DISPLAY. The student's manual override wins; otherwise an active task whose due
+ * date has passed is always CRITICAL (spec rule, same as the planning engine), even if the stored
+ * `priority_level` was computed before the deadline passed. Pass `today` (student's local date)
+ * wherever it is known; the stored level is refreshed in the background (PriorityRefresher, cron).
+ */
+export function effectivePriority(
+  task: Pick<TaskRow, "manual_priority" | "priority_level"> & Partial<Pick<TaskRow, "due_date" | "status">>,
+  today?: IsoDate,
+): PriorityLevel | null {
+  if (task.manual_priority) return task.manual_priority as PriorityLevel;
+  if (today && task.due_date && task.due_date < today && (task.status === "todo" || task.status === "in_progress")) return "critical";
+  return (task.priority_level ?? null) as PriorityLevel | null;
 }
 
 function normalize(s: string): string {
   return s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
 }
 
-export function filterTasks(tasks: readonly TaskRow[], f: TaskFilters, subjects: readonly SubjectRow[] = []): TaskRow[] {
+export function filterTasks(tasks: readonly TaskRow[], f: TaskFilters, subjects: readonly SubjectRow[] = [], today?: IsoDate): TaskRow[] {
   const q = normalize(f.query.trim());
   const subjectName = new Map(subjects.map((s) => [s.id, normalize(s.name)]));
   return tasks.filter((task) => {
     if (f.subjectIds.length && !(task.subject_id && f.subjectIds.includes(task.subject_id))) return false;
     if (f.types.length && !f.types.includes(task.task_type as TaskType)) return false;
     if (f.priorities.length) {
-      const p = effectivePriority(task);
+      const p = effectivePriority(task, today);
       if (!p || !f.priorities.includes(p)) return false;
     }
     if (f.due === "with" && !task.due_date) return false;
@@ -80,7 +91,7 @@ export function groupTasks(tasks: readonly TaskRow[], by: GroupBy, ctx: { today:
       if (s) push(`s:${s.id}`, { text: s.name }, task, s.color);
       else push("s:none", { key: "tasks.fields.noSubject" }, task);
     } else if (by === "priority") {
-      const p = effectivePriority(task);
+      const p = effectivePriority(task, ctx.today);
       push(`p:${p ?? "none"}`, p ? { key: `priority.levels.${p}` } : { key: "tasksPage.noPriority" }, task);
     } else if (by === "category") {
       push(`c:${task.task_type}`, { key: `tasks.types.${task.task_type}` }, task);

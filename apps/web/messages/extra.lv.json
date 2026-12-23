@@ -927,5 +927,75 @@
       "not_configured": "Google kalendārs serverī nav konfigurēts",
       "error": "Google kalendāru neizdevās savienot"
     }
+  },
+  "billing": {
+    "proRequired": "Tā ir Syllo Pro iespēja.",
+    "gate": {
+      "title": "{feature} ir Syllo Pro iespēja",
+      "body": "Tavi uzdevumi, kalendārs, imports un atgādinājumi paliek bez maksas. Pro pievieno padziļinātus mācību rīkus un lielākus MI limitus.",
+      "cta": "Skatīt Pro"
+    },
+    "features": {
+      "tasks": "Neierobežoti uzdevumi, pārbaudes darbi un termiņi",
+      "calendar": "Stundu saraksts un personīgais kalendārs",
+      "imports": "Viedais imports (ekrānuzņēmumi, teksts, PDF, .ics)",
+      "priority": "Automātiskas prioritātes",
+      "reminders": "Atgādinājumi",
+      "widgets": "Logrīki",
+      "stats": "Statistika un ieskati",
+      "assistant": "MI asistents",
+      "studyTools": "MI kartītes un mācību rīki",
+      "autoScheduling": "Automātiska mācību plānošana",
+      "workloadForecast": "Slodzes prognoze",
+      "examPrep": "Personalizēta gatavošanās pārbaudes darbiem",
+      "practiceTests": "Prakses testi",
+      "documentAnalysis": "Dokumentu kopsavilkumi un jautājumi",
+      "gradeSimulation": "Atzīmju simulācijas",
+      "durationEstimates": "Laika novērtējumi"
+    },
+    "level": {
+      "true": "iekļauts",
+      "extended": "lielāki limiti",
+      "advanced": "paplašināts"
+    },
+    "states": {
+      "notConfigured": "Maksājumi tīmeklī šajā serverī vēl nav iestatīti, tāpēc šeit pašlaik nevar pāriet uz Pro. Nekas netiek iekasēts."
+    },
+    "alreadyPro": "Tev jau ir Syllo Pro.",
+    "noWebSubscription": "Nav tīmekļa abonementa, ko pārvaldīt. App Store un Google Play abonementus pārvalda veikalā.",
+    "checkout": {
+      "success": "Paldies! Pro plāns aktivizēsies, tiklīdz maksājums būs apstiprināts.",
+      "cancelled": "Apmaksa atcelta — nekas netika iekasēts."
+    },
+    "billedByStore": "Apmaksāts caur App Store / Google Play",
+    "interval": {
+      "month": "katru mēnesi",
+      "year": "katru gadu"
+    },
+    "overlap": "Tev ir Pro vairāk nekā vienā veikalā. Lai nemaksātu divreiz, atcel vienu no tiem.",
+    "manageInStore": "Šo abonementu pārvaldi vai atcel App Store vai Google Play savā telefonā.",
+    "usageTitle": "Tavs MI lietojums",
+    "usage": {
+      "chat": "Asistenta ziņas",
+      "imports": "MI importi",
+      "generations": "Mācību rīki"
+    },
+    "period": "Norēķinu periods",
+    "monthly": "Mēnesī",
+    "yearly": "Gadā",
+    "yearlyPerMonth": "Tas ir {price} mēnesī, apmaksājot reizi gadā.",
+    "continueToPayment": "Turpināt uz drošu apmaksu",
+    "freeStaysFree": "Pamata organizēšana vienmēr paliek bez maksas. Atcel jebkurā laikā; Pro darbojas līdz apmaksātā perioda beigām.",
+    "restoreNote": "Iegādājies Pro iPhone vai Android lietotnē? Pieslēdzies ar to pašu kontu — tas šeit darbosies automātiski. Ja tas neparādās, lietotnē izmanto “Atjaunot pirkumus”.",
+    "graceNotice": "Pēdējais maksājums neizdevās. Pro darbojas līdz {date}, kamēr maksājums tiek atkārtots — atjauno maksājuma veidu, lai to saglabātu.",
+    "canceledUntil": "Pro ir atcelts un darbojas līdz {date}. Pēc tam būs bezmaksas plāns; tavi dati paliek.",
+    "ended": {
+      "past_due": "Pro maksājums neizdevās, un papildu laiks ir beidzies. Tev ir bezmaksas plāns — nekas netika dzēsts.",
+      "expired": "Tavs Pro plāns ir beidzies. Tev ir bezmaksas plāns — nekas netika dzēsts.",
+      "canceled": "Tavs Pro plāns tika atcelts. Tev ir bezmaksas plāns — nekas netika dzēsts."
+    },
+    "resetsDaily": "Atjaunojas katru dienu",
+    "resetsMonthly": "Atjaunojas katru mēnesi",
+    "cancelBeforeDelete": "Tīmekļa abonementu neizdevās atcelt, tāpēc konts netika dzēsts. Mēģini vēlreiz pēc brīža."
   }
 }

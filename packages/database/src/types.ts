@@ -487,6 +487,33 @@ export type Database = {
         }
         Relationships: []
       }
+      billing_customers: {
+        Row: {
+          created_at: string
+          provider: Database["public"]["Enums"]["billing_provider"]
+          provider_customer_id: string
+          updated_at: string
+          user_id: string
+          version: number
+        }
+        Insert: {
+          created_at?: string
+          provider: Database["public"]["Enums"]["billing_provider"]
+          provider_customer_id: string
+          updated_at?: string
+          user_id: string
+          version?: number
+        }
+        Update: {
+          created_at?: string
+          provider?: Database["public"]["Enums"]["billing_provider"]
+          provider_customer_id?: string
+          updated_at?: string
+          user_id?: string
+          version?: number
+        }
+        Relationships: []
+      }
       billing_events: {
         Row: {
           created_at: string
@@ -2651,6 +2678,7 @@ export type Database = {
           product_id: string | null
           provider: Database["public"]["Enums"]["billing_provider"]
           provider_customer_id: string | null
+          provider_event_at: string | null
           provider_subscription_id: string
           status: Database["public"]["Enums"]["subscription_status"]
           trial_ends_at: string | null
@@ -2674,6 +2702,7 @@ export type Database = {
           product_id?: string | null
           provider: Database["public"]["Enums"]["billing_provider"]
           provider_customer_id?: string | null
+          provider_event_at?: string | null
           provider_subscription_id: string
           status: Database["public"]["Enums"]["subscription_status"]
           trial_ends_at?: string | null
@@ -2697,6 +2726,7 @@ export type Database = {
           product_id?: string | null
           provider?: Database["public"]["Enums"]["billing_provider"]
           provider_customer_id?: string | null
+          provider_event_at?: string | null
           provider_subscription_id?: string
           status?: Database["public"]["Enums"]["subscription_status"]
           trial_ends_at?: string | null

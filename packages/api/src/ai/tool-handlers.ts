@@ -16,6 +16,8 @@ import { addDaysLocal, localDateTimeToInstant, startOfLocalDayInstant, todayIn }
 import { applyProposalById, createProposal, getProposal, undoProposalById } from "../planning/service";
 import { calendarEventToEngine, expandRecurringToEngine, lessonsToEngine, loadPlanningState } from "../planning/state";
 import { notFound, ToolHandlerError } from "./errors";
+import { getEntitlements } from "../billing/entitlements";
+import { PLAN_HORIZONS } from "../billing/plans";
 
 export interface ToolHandlerDeps {
   /** RLS-scoped client of the student. */
@@ -80,6 +82,13 @@ const TASK_FIELD_MAP = {
 } as const;
 
 export function createToolHandlers(deps: ToolHandlerDeps): ToolHandlers {
+  const { db: entDb } = deps;
+  /** Plan-dependent planner horizon (Free: a week; Pro: four weeks). */
+  const horizonFor = async (ctx: ToolContext) => ((await getEntitlements(entDb, ctx.userId, ctx.now)).keys.includes("scheduling.advanced") ? PLAN_HORIZONS.schedulingDays.pro : PLAN_HORIZONS.schedulingDays.free);
+  /** Pro-only tools fail with a message the assistant relays (never silently). */
+  const requirePro = async (ctx: ToolContext, key: "practice_tests") => {
+    if (!(await getEntitlements(entDb, ctx.userId, ctx.now)).keys.includes(key)) throw new ToolHandlerError("billing.proRequired");
+  };
   const { db } = deps;
 
   const subjectNames = async (userId: string) =>
@@ -197,13 +206,13 @@ export function createToolHandlers(deps: ToolHandlerDeps): ToolHandlers {
     },
 
     async generateStudyPlan(_input: ToolInput<"generateStudyPlan">, ctx: ToolContext) {
-      const { proposalId, proposal } = await createProposal(db, ctx.userId, { trigger: "assistant", horizonDays: 14 }, ctx.now);
+      const { proposalId, proposal } = await createProposal(db, ctx.userId, { trigger: "assistant", horizonDays: 14, maxHorizonDays: await horizonFor(ctx) }, ctx.now);
       return { previewId: proposalId, creates: proposal.creates.length, moves: proposal.moves.length, removals: proposal.removals.length, unschedulable: proposal.unschedulable, explanation: proposal.explanation };
     },
 
     async previewScheduleChanges(input: ToolInput<"previewScheduleChanges">, ctx: ToolContext) {
       const trigger = input.reason === "missed_session" ? "missed_session" : "assistant";
-      const { proposalId, proposal } = await createProposal(db, ctx.userId, { trigger, horizonDays: 14 }, ctx.now);
+      const { proposalId, proposal } = await createProposal(db, ctx.userId, { trigger, horizonDays: 14, maxHorizonDays: await horizonFor(ctx) }, ctx.now);
       return { previewId: proposalId, creates: proposal.creates.length, moves: proposal.moves.length, removals: proposal.removals.length, unschedulable: proposal.unschedulable, explanation: proposal.explanation };
     },
 
@@ -479,6 +488,7 @@ export function createToolHandlers(deps: ToolHandlerDeps): ToolHandlers {
 
     generateQuiz: {
       async preview(input, ctx) {
+        await requirePro(ctx, "practice_tests");
         if (input.taskId) await ownedTasks(db, ctx.userId, [input.taskId]);
         await ownedSubject(db, ctx.userId, input.subjectId);
         return {
@@ -488,6 +498,7 @@ export function createToolHandlers(deps: ToolHandlerDeps): ToolHandlers {
         };
       },
       async execute(input, ctx) {
+        await requirePro(ctx, "practice_tests");
         if (!deps.provider) throw new ToolHandlerError("ai.errors.notConfigured");
         const material = await gatherMaterial(db, ctx, input);
         const res = await aiQuiz(deps.provider, {

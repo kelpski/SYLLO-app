@@ -21,8 +21,8 @@ export async function readUsageCounters(admin: SylloClient, userId: string, now:
   return { dailyMessages: sum(DB_KINDS.message, true), monthlyImports: sum(DB_KINDS.import, false), dailyGenerations: sum(DB_KINDS.generation, true), day };
 }
 
-/** Throws `rate_limited` / `subscription_required` when the plan's limit is reached. */
-export async function enforceUsage(admin: SylloClient, userId: string, plan: SubscriptionPlan, kind: UsageKind, config: AiConfig, now: Date, timezone: string): Promise<UsageCheck> {
+/** Throws `rate_limited` / `subscription_required` when the plan's limit is reached. Limits come from billing/plans.ts `planLimits`. */
+export async function enforceUsage(admin: SylloClient, userId: string, plan: SubscriptionPlan, kind: UsageKind, config: Pick<AiConfig, "limits">, now: Date, timezone: string): Promise<UsageCheck> {
   const counters = await readUsageCounters(admin, userId, now, timezone);
   const check = checkUsage(plan, counters, kind, config.limits);
   if (!check.allowed) {

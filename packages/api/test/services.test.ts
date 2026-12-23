@@ -140,3 +140,20 @@ describe("notification cron planner", () => {
     expect(new Set(keys).size).toBe(keys.length);
   });
 });
+
+describe("priority recalculation", () => {
+  it("persists CRITICAL for a task whose deadline passed and reports the next time-based change", async () => {
+    const { recalculatePriorities } = await import("../src/planning/service");
+    const fake = new FakeDb({
+      profiles: [{ user_id: U, timezone: "Europe/Riga", locale: "lv" }],
+      tasks: [
+        { id: "t-over", user_id: U, title: "Vocabulary unit 5", subject_id: null, task_type: "homework", status: "todo", due_date: "2026-12-21", due_time: null, estimated_minutes: 20, deleted_at: null, tags: [], progress_percent: 0, priority_level: "medium", priority_score: 30, priority_explanation: {}, manual_priority: null, created_at: now.toISOString() },
+        { id: "t-next", user_id: U, title: "Eseja", subject_id: null, task_type: "assignment", status: "todo", due_date: "2027-01-05", due_time: null, estimated_minutes: 60, deleted_at: null, tags: [], progress_percent: 0, priority_level: null, priority_score: null, priority_explanation: null, manual_priority: null, created_at: now.toISOString() },
+      ],
+    });
+    const res = await recalculatePriorities(fake.client(U), U, now);
+    expect(fake.table("tasks").find((t) => t.id === "t-over")!.priority_level).toBe("critical");
+    expect(res.nextChangeAt).not.toBeNull();
+    expect(Date.parse(res.nextChangeAt!)).toBeGreaterThan(now.getTime());
+  });
+});

@@ -1,5 +1,5 @@
 import { explainConcept, generateSubtasks } from "@syllo/ai";
-import { ApiError, enforceUsage, recordUsage } from "@syllo/api/server";
+import { ApiError, enforceUsage, getEntitlements, recordUsage } from "@syllo/api/server";
 import { estimateDuration, type DurationSample } from "@syllo/planning-engine";
 import type { TaskType } from "@syllo/types";
 import { z } from "zod";
@@ -24,10 +24,16 @@ export const POST = createHandler({
     if (!task) throw new ApiError("not_found", "Task not found.");
 
     if (input.action === "estimate") {
+      // Personalised estimates (from the student's own history) are Pro; Free gets the typical time.
+      const personalised = (await getEntitlements(supabase, user.id)).keys.includes("durations.personalised");
+      if (!personalised) {
+        const estimate = estimateDuration({ type: task.task_type as TaskType, difficulty: task.difficulty, subjectId: task.subject_id, baseMinutes: task.estimated_minutes }, []);
+        return { action: "estimate", estimate, usedAi: false, personalised: false };
+      }
       const { data: done } = await supabase.from("tasks").select("subject_id, task_type, estimated_minutes, actual_minutes, completed_at").eq("user_id", user.id).eq("status", "completed").not("actual_minutes", "is", null).not("estimated_minutes", "is", null).order("completed_at", { ascending: false }).limit(200);
       const history: DurationSample[] = (done ?? []).map((d) => ({ subjectId: d.subject_id, type: d.task_type as TaskType, estimatedMinutes: d.estimated_minutes!, actualMinutes: d.actual_minutes!, ...(d.completed_at ? { completedAt: new Date(d.completed_at) } : {}) }));
       const estimate = estimateDuration({ type: task.task_type as TaskType, difficulty: task.difficulty, subjectId: task.subject_id, baseMinutes: task.estimated_minutes }, history);
-      return { action: "estimate", estimate, usedAi: false };
+      return { action: "estimate", estimate, usedAi: false, personalised: true };
     }
 
     const { config, provider } = requireAi();

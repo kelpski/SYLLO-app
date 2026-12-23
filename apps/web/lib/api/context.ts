@@ -2,6 +2,7 @@ import "server-only";
 
 import { createAiProvider, loadAiConfig, type AiConfig, type AiProvider } from "@syllo/ai";
 import { ApiError, type AuthenticatedUser } from "@syllo/api";
+import { getEntitlements, planLimits } from "@syllo/api/server";
 import type { SylloClient } from "@syllo/database";
 import { getSupabaseAdminClient } from "@/lib/supabase/admin";
 
@@ -13,21 +14,22 @@ export interface StudentContext {
 }
 
 export async function loadStudentContext(supabase: SylloClient, user: AuthenticatedUser): Promise<StudentContext> {
-  const [profile, entitlement] = await Promise.all([
+  const [profile, entitlements] = await Promise.all([
     supabase.from("profiles").select("timezone, locale, preferred_name").eq("user_id", user.id).maybeSingle(),
-    supabase.rpc("has_entitlement", { p_entitlement: "pro" }),
+    getEntitlements(supabase, user.id),
   ]);
   return {
     timezone: profile.data?.timezone || "Europe/Riga",
     locale: profile.data?.locale === "en" ? "en" : "lv",
     firstName: profile.data?.preferred_name?.split(/\s+/)[0] ?? null,
-    plan: !entitlement.error && entitlement.data === true ? "pro" : "free",
+    plan: entitlements.plan,
   };
 }
 
 /** AI provider or null when OPENAI_API_KEY (etc.) is not configured. */
 export function getAi(): { config: AiConfig; provider: AiProvider | null } {
-  const config = loadAiConfig(process.env);
+  // Usage limits always come from the plan config (billing/plans.ts).
+  const config = { ...loadAiConfig(process.env), limits: planLimits(process.env) };
   return { config, provider: createAiProvider(config) };
 }
 

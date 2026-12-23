@@ -10,7 +10,7 @@ declare
     'ai_conversations','ai_messages','ai_action_logs','ai_usage','import_batches','import_candidates',
     'school_connections','sync_logs','notifications','notification_preferences','device_tokens',
     'packing_items','subscriptions','subscription_entitlements','consent_records','feedback','audit_logs',
-    'billing_events'];
+    'billing_events','billing_customers'];
   t text;
   missing text[];
   no_rls text[];
@@ -50,7 +50,7 @@ begin
 
   -- server-only tables have no client write privileges
   foreach t in array array['subscriptions','subscription_entitlements','ai_usage','ai_action_logs','audit_logs',
-                           'billing_events','sync_logs','task_history'] loop
+                           'billing_events','sync_logs','task_history','billing_customers'] loop
     assert not has_table_privilege('authenticated', 'public.' || t, 'INSERT')
        and not has_table_privilege('authenticated', 'public.' || t, 'UPDATE')
        and not has_table_privilege('authenticated', 'public.' || t, 'DELETE'),

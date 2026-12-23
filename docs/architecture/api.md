@@ -125,6 +125,22 @@ sessions still where the proposal put them.
 | GET | `/integrations/google/authorize?returnTo=&format=redirect\|json` | 303 to Google (PKCE + signed state cookie) or `requires_configuration` |
 | GET | `/integrations/google/callback` | stores tokens encrypted (`EncryptedTokenVault`, AES-GCM, `INTEGRATION_TOKEN_ENCRYPTION_KEY`) in `calendar_connections.credentials_ref`, first sync, 303 back with `?google=connected\|denied\|error` |
 
+## Billing (see `docs/architecture/billing.md`)
+
+| Method | Path | Body | Result |
+|---|---|---|---|
+| GET | `/billing/status` | — | `{plan, status, periodEnd, cancelAtPeriodEnd, inGracePeriod, graceEndsAt, provider, billingInterval, overlapping, entitlements[], usage: {chat, imports, generations: {used, limit, remaining, period}}}` |
+| POST | `/billing/checkout` | `{period: monthly\|yearly}` | `{url}` (Stripe Checkout); `conflict` when already Pro; `requires_configuration` without Stripe env |
+| POST | `/billing/portal` | — | `{url}` (Stripe Billing Portal); `not_found` without a web customer |
+| POST | `/webhooks/stripe` | raw Stripe event + `Stripe-Signature` | `{received, status\|duplicate}`; 401 on a bad signature, 503 on processing errors (Stripe retries) |
+| POST | `/webhooks/revenuecat` | `{event}` + `Authorization: <REVENUECAT_WEBHOOK_AUTH>` | same as above |
+
+Pro-only endpoints answer `subscription_required` (HTTP 402) with `details.entitlement` (e.g.
+`practice_tests`, `documents.analysis`, `analytics.advanced`, `scheduling.advanced`,
+`workload.advanced`, `exam_prep.personalised`). AI limits on Free also answer
+`subscription_required`, with `details.messageKey` and no `entitlement`. `POST /planning/recalculate`
+also returns `nextChangeAt`, the next time a priority level changes only because time passes.
+
 ## Account (stage 1)
 
 `GET /me`, `DELETE /account`, `GET /account/export`, `POST /account/sign-out-all`, `GET /health`.

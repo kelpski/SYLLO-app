@@ -32,7 +32,7 @@ export const TaskRowItem = forwardRef<HTMLLIElement, TaskRowProps>(function Task
   const f = useFormat();
   const done = task.status === "completed";
   const overdue = isTaskOverdue(task, today);
-  const priority = effectivePriority(task);
+  const priority = effectivePriority(task, today);
   const color = subject ? hexToColorKey(subject.color, subject.name) : null;
   const isAssessment = ASSESSMENT_TASK_TYPES.includes(task.task_type as TaskType);
 

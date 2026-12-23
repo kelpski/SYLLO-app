@@ -145,7 +145,7 @@ export function AssignmentsView() {
   const subjectsQuery = useSubjects(true);
   const subjects = useMemo(() => subjectsQuery.data ?? [], [subjectsQuery.data]);
   const subjectById = useMemo(() => new Map(subjects.map((s) => [s.id, s])), [subjects]);
-  const visible = useMemo(() => filterTasks(tasksQuery.data ?? [], filters, subjects), [tasksQuery.data, filters, subjects]);
+  const visible = useMemo(() => filterTasks(tasksQuery.data ?? [], filters, subjects, today), [tasksQuery.data, filters, subjects, today]);
   const groups = groupTasks(visible, groupBy, { today, subjects });
   const flat = groups.flatMap((g) => g.tasks);
   const selectedTasks = flat.filter((task) => selected.has(task.id));

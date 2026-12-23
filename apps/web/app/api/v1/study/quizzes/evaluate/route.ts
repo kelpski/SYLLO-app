@@ -1,3 +1,4 @@
+import { requireEntitlement } from "@syllo/api/server";
 import { ApiError } from "@syllo/api";
 import { z } from "zod";
 import { createHandler } from "@/lib/api/server";
@@ -21,6 +22,7 @@ export const POST = createHandler({
   schema: body,
   rateLimit: { limit: 30, windowMs: 60_000 },
   handler: async ({ input, user, supabase }) => {
+    await requireEntitlement({ user, supabase }, "practice_tests");
     const { data: q } = await supabase.from("quiz_questions").select("id, question_type, prompt, correct_answer").eq("id", input.questionId).maybeSingle();
     if (!q) throw new ApiError("not_found", "Question not found.");
     if (q.question_type !== "open") throw new ApiError("validation_failed", "Only open-ended answers are evaluated by AI.");

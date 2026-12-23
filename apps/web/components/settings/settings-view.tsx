@@ -1,7 +1,8 @@
 "use client";
 
-import { updateSubject, updateUserPreferences, unwrap } from "@syllo/database";
-import { useQuery } from "@/lib/data/queries";
+import type { PlanPrices } from "@syllo/api/plans";
+import { SubscriptionSection } from "@/components/billing/subscription-section";
+import { updateSubject, updateUserPreferences } from "@syllo/database";
 import {
   Bell,
   BookOpen,
@@ -60,7 +61,6 @@ import { ColorPicker, SubjectBadgeIcon } from "@/components/subjects/appearance-
 import { DeleteAccount, ExportData, SignOutEverywhere } from "@/app/(app)/settings/account-actions";
 import { errorKey, useInvalidate, useSubjects } from "@/lib/data/queries";
 import { useSupabase } from "@/lib/data/supabase-browser";
-import { useFormat } from "@/lib/format";
 import { useT } from "@/lib/i18n/client";
 import type { IntegrationStatus } from "@/lib/integrations-status";
 import { applyReducedMotion } from "@/lib/motion-pref";
@@ -84,7 +84,7 @@ type SectionId = (typeof SECTIONS)[number]["id"];
 export interface SettingsServerProps {
   theme: ThemePreference;
   integrations: IntegrationStatus[];
-  paymentsConfigured: boolean;
+  billing: { checkoutConfigured: boolean; portalConfigured: boolean; prices: PlanPrices };
   appVersion: string;
 }
 
@@ -194,7 +194,7 @@ export function SettingsView(props: SettingsServerProps) {
               </Block>
             </>
           )}
-          {section === "subscription" && <SubscriptionSection paymentsConfigured={props.paymentsConfigured} />}
+          {section === "subscription" && <SubscriptionSection {...props.billing} />}
           {section === "privacy" && (
             <>
               <PrivacyCenter />
@@ -387,38 +387,6 @@ function AppearanceSection({ theme }: { theme: ThemePreference }) {
         )}
       </Block>
     </>
-  );
-}
-
-function SubscriptionSection({ paymentsConfigured }: { paymentsConfigured: boolean }) {
-  const t = useT();
-  const f = useFormat();
-  const db = useSupabase();
-  const data = useQuery({
-    queryKey: ["subscription"],
-    queryFn: async () => {
-      const [subs, ents] = await Promise.all([
-        db.from("subscriptions").select("*").order("created_at", { ascending: false }).limit(1),
-        db.from("subscription_entitlements").select("*").eq("is_active", true),
-      ]);
-      return { subscription: unwrap(subs, "subscriptions.list")[0] ?? null, entitlements: unwrap(ents, "entitlements.list") };
-    },
-  });
-  const sub = data.data?.subscription ?? null;
-  const pro = (data.data?.entitlements ?? []).some((e) => e.entitlement === "pro" && (!e.expires_at || new Date(e.expires_at) > new Date()));
-  return (
-    <Block title={t("subscription.title")}>
-      <Row title={pro ? t("subscription.plans.pro.name") : t("subscription.plans.free.name")} description={pro ? t("subscription.plans.pro.description") : t("subscription.plans.free.description")}>
-        <div className="flex flex-col items-end gap-1">
-          {sub ? <Badge variant={sub.status === "active" || sub.status === "trialing" ? "success" : "warning"}>{t(`subscription.status.${sub.status}`)}</Badge> : <Badge>{t("subscription.plans.free.price")}</Badge>}
-          {sub?.current_period_end ? <span className="text-caption text-foreground-muted">{t("settingsWeb.periodEnds", { date: f.date(sub.current_period_end, "long") })}</span> : null}
-        </div>
-      </Row>
-      <Row title={t("subscription.upgrade")} description={paymentsConfigured ? t("settingsWeb.billingSoon") : t("settingsWeb.billingNotConfigured")}>
-        {/* TODO(stage2B): Stripe Checkout / customer portal via /api/v1/billing. */}
-        <Button disabled>{t("common.actions.upgrade")}</Button>
-      </Row>
-    </Block>
   );
 }
 

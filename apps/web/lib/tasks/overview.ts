@@ -46,8 +46,8 @@ export function topPriorities(tasks: readonly TaskRow[], today: IsoDate, limit =
       const ao = a.due_date && a.due_date < today ? 0 : 1;
       const bo = b.due_date && b.due_date < today ? 0 : 1;
       if (ao !== bo) return ao - bo;
-      const ap = RANK.get(effectivePriority(a) ?? ("" as never)) ?? 9;
-      const bp = RANK.get(effectivePriority(b) ?? ("" as never)) ?? 9;
+      const ap = RANK.get(effectivePriority(a, today) ?? ("" as never)) ?? 9;
+      const bp = RANK.get(effectivePriority(b, today) ?? ("" as never)) ?? 9;
       if (ap !== bp) return ap - bp;
       return (a.due_date ?? "9999").localeCompare(b.due_date ?? "9999");
     })

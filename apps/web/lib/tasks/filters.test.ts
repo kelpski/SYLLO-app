@@ -33,3 +33,19 @@ describe("task filters", () => {
     expect(groupTasks(tasks, "priority", { today: "2026-12-22", subjects }).map((g) => g.id)).toEqual(["p:high", "p:low", "p:none"]);
   });
 });
+
+describe("displayed priority is never stale", () => {
+  it("an active task past its due date shows CRITICAL even if the stored level is older", async () => {
+    const { effectivePriority } = await import("./filters");
+    const stale = task({ id: 9, due_date: "2026-12-22", priority_level: "medium" });
+    expect(effectivePriority(stale, "2026-12-23")).toBe("critical");
+    expect(effectivePriority(stale, "2026-12-22")).toBe("medium"); // due today: stored level
+    expect(effectivePriority(task({ id: 10, due_date: "2026-12-22", priority_level: "medium", status: "completed" }), "2026-12-23")).toBe("medium");
+    expect(effectivePriority(task({ id: 11, due_date: "2026-12-22", priority_level: "medium", manual_priority: "low" }), "2026-12-23")).toBe("low");
+  });
+  it("priority filters and grouping use the derived level", () => {
+    const stale = task({ id: 12, due_date: "2026-12-20", priority_level: "medium" });
+    expect(filterTasks([stale], { ...EMPTY_FILTERS, priorities: ["critical"] }, [], "2026-12-23")).toHaveLength(1);
+    expect(groupTasks([stale], "priority", { today: "2026-12-23", subjects: [] }).map((g) => g.id)).toEqual(["p:critical"]);
+  });
+});

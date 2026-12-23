@@ -1,5 +1,6 @@
 "use client";
 
+import { isProRequired, ProUpgradeCard } from "@/components/billing/pro-upgrade-card";
 import type { Insight } from "@syllo/planning-engine";
 import { Button, Card, DateInput, SegmentedControl } from "@syllo/ui";
 import { CalendarClock, CheckCircle2, Clock, GraduationCap, Hourglass, Lightbulb, TriangleAlert } from "lucide-react";
@@ -169,7 +170,9 @@ export function AnalyticsDashboard() {
           <h2 className="flex items-center gap-2 text-body font-semibold">
             <Lightbulb aria-hidden className="size-4 text-warning" /> {st("analytics.insights")}
           </h2>
-          {insights.isPending ? (
+          {insights.isError && isProRequired(insights.error) ? (
+            <ProUpgradeCard feature="stats" compact />
+          ) : insights.isPending ? (
             <p className="text-small text-foreground-muted">{st("common.states.loading")}</p>
           ) : (insights.data?.insights ?? []).length === 0 ? (
             <p className="text-small text-foreground-secondary">{st("analytics.insightsEmpty")}</p>

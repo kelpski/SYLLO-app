@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { loadBillingConfig, planPrices, stripeCheckoutConfigured } from "@syllo/api/server";
 import { cookies } from "next/headers";
 import { Suspense } from "react";
 import PageSkeleton from "@/components/page-skeleton";
@@ -14,13 +15,18 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default async function SettingsPage() {
   const theme = parseTheme((await cookies()).get(THEME_COOKIE)?.value);
+  const billing = loadBillingConfig(process.env);
   const version = process.env.VERCEL_GIT_COMMIT_SHA?.slice(0, 7) ?? process.env.npm_package_version ?? "dev";
   return (
     <Suspense fallback={<PageSkeleton />}>
       <SettingsView
         theme={theme}
         integrations={integrationStatuses()}
-        paymentsConfigured={Boolean(process.env.STRIPE_SECRET_KEY && process.env.STRIPE_PRICE_PRO_MONTHLY)}
+        billing={{
+          checkoutConfigured: stripeCheckoutConfigured(billing.stripe),
+          portalConfigured: Boolean(billing.stripe.secretKey),
+          prices: planPrices(process.env),
+        }}
         appVersion={`web ${version}`}
       />
     </Suspense>

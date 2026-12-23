@@ -109,7 +109,7 @@ export function TaskDetail({ taskId, onClose, onDeleted }: { taskId: string; onC
   const done = task.status === "completed";
   const archived = task.status === "archived";
   const overdue = isTaskOverdue(task, today);
-  const priority = effectivePriority(task);
+  const priority = effectivePriority(task, today);
   const subjectColor = task.subject ? hexToColorKey(task.subject.color, task.subject.name) : null;
   const steps = task.task_subtasks;
   const stepsDone = steps.filter((s) => s.is_completed).length;

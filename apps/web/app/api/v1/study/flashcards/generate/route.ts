@@ -1,3 +1,4 @@
+import { requireEntitlement } from "@syllo/api/server";
 import { generateFlashcards } from "@syllo/ai";
 import { ApiError } from "@syllo/api";
 import { z } from "zod";
@@ -29,6 +30,9 @@ export const POST = createHandler({
   schema: body,
   rateLimit: { limit: 10, windowMs: 60_000 },
   handler: async ({ input, user, supabase }) => {
+    // Cards from a document are document analysis; large decks are advanced flashcards (Pro).
+    if (input.documentId) await requireEntitlement({ user, supabase }, "documents.analysis");
+    if (input.count > 20) await requireEntitlement({ user, supabase }, "flashcards.advanced");
     let material: string | null = null;
     let label = "study material";
     let subjectId = input.subjectId ?? null;

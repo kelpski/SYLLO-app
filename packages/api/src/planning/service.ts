@@ -14,6 +14,7 @@ import {
   explainPriority,
   forecastWorkload,
   isFixedSession,
+  nextPriorityChangeAt,
   proposeReschedule,
   recommendForFreeTime,
   shouldRecalculate,
@@ -44,7 +45,7 @@ export function prioritiesFor(state: PlanningState): PriorityResult[] {
 }
 
 /** Recomputes and persists priority fields for open tasks; only changed rows are written. */
-export async function recalculatePriorities(db: SylloClient, userId: string, now = new Date()): Promise<{ updated: number; total: number }> {
+export async function recalculatePriorities(db: SylloClient, userId: string, now = new Date()): Promise<{ updated: number; total: number; nextChangeAt: string | null }> {
   const state = await loadPlanningState(db, userId, { now, horizonDays: 30 });
   const results = prioritiesFor(state);
   const rowById = new Map(state.taskRows.map((t) => [t.id, t] as const));
@@ -69,7 +70,14 @@ export async function recalculatePriorities(db: SylloClient, userId: string, now
       .eq("user_id", userId);
     if (!error) updated++;
   }
-  return { updated, total: results.length };
+  // Earliest instant a level changes only because time passes (e.g. a deadline is crossed):
+  // clients and the cron schedule the next recalculation for then, so stored levels never go stale.
+  let next: number | null = null;
+  for (const task of state.tasks) {
+    const at = nextPriorityChangeAt(task, { now, timezone: state.timezone });
+    if (at && (next === null || at.getTime() < next)) next = at.getTime();
+  }
+  return { updated, total: results.length, nextChangeAt: next === null ? null : new Date(next).toISOString() };
 }
 
 export { shouldRecalculate };
@@ -170,8 +178,10 @@ async function storeProposal(db: SylloClient, userId: string, trigger: ProposalT
   return version;
 }
 
-export async function createProposal(db: SylloClient, userId: string, input: { trigger: ProposalTrigger; horizonDays?: number }, now = new Date()) {
-  const horizonDays = Math.min(Math.max(input.horizonDays ?? 14, 1), 28);
+export async function createProposal(db: SylloClient, userId: string, input: { trigger: ProposalTrigger; horizonDays?: number; maxHorizonDays?: number }, now = new Date()) {
+  // Free plans schedule a week ahead; Pro (scheduling.advanced) up to four weeks.
+  const max = Math.min(28, input.maxHorizonDays ?? 28);
+  const horizonDays = Math.min(Math.max(input.horizonDays ?? Math.min(14, max), 1), max);
   const state = await loadPlanningState(db, userId, { now, horizonDays, lookbackDays: 2 });
   const out = proposeReschedule({ now, tasks: state.tasks, events: state.events, sessions: state.sessions, preferences: state.preferences, horizonDays, changes: changesForTrigger(input.trigger, state) });
   const proposal = serializeProposal(out.proposal, out.schedule);

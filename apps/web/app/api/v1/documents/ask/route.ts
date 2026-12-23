@@ -1,3 +1,4 @@
+import { requireEntitlement } from "@syllo/api/server";
 import { ApiError } from "@syllo/api";
 import { z } from "zod";
 import { createHandler } from "@/lib/api/server";
@@ -20,6 +21,7 @@ export const POST = createHandler({
   schema: body,
   rateLimit: { limit: 20, windowMs: 60_000 },
   handler: async ({ input, user, supabase }) => {
+    await requireEntitlement({ user, supabase }, "documents.analysis");
     const chunks = await retrieveChunks(supabase, input.question, input.documentIds);
     if (chunks.length === 0) {
       throw new ApiError("validation_failed", "No matching text in your materials.", { details: { reason: "no_material" } });

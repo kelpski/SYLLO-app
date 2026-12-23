@@ -1,3 +1,4 @@
+import { requireEntitlement } from "@syllo/api/server";
 import { summariseDocument } from "@syllo/ai";
 import { z } from "zod";
 import { createHandler } from "@/lib/api/server";
@@ -17,6 +18,7 @@ export const POST = createHandler({
   schema: body,
   rateLimit: { limit: 10, windowMs: 60_000 },
   handler: async ({ params: raw, input, user, supabase, logger }) => {
+    await requireEntitlement({ user, supabase }, "documents.analysis");
     const { id } = params.parse(raw);
     const material = await loadDocumentMaterial(supabase, id);
     const subject = await subjectName(supabase, material.subjectId);

@@ -1,4 +1,5 @@
-import { deleteAccount } from "@syllo/api";
+import { ApiError, deleteAccount } from "@syllo/api";
+import { createStripeApi, loadBillingConfig } from "@syllo/api/server";
 import { deleteAccountSchema } from "@syllo/auth";
 import { createHandler } from "@/lib/api/server";
 import { getSupabaseAdminClient } from "@/lib/supabase/admin";
@@ -18,6 +19,20 @@ export const DELETE = createHandler({
   input: "json",
   rateLimit: { limit: 5, windowMs: 15 * 60_000 },
   handler: async ({ user, input, supabase, via, logger }) => {
+    // Stop web billing first: a deleted account must never keep being charged.
+    const stripe = createStripeApi(loadBillingConfig(process.env).stripe);
+    const admin = getSupabaseAdminClient();
+    if (stripe && admin) {
+      const { data: subs } = await admin.from("subscriptions").select("provider_subscription_id, status").eq("user_id", user.id).eq("provider", "stripe").in("status", ["active", "trialing", "past_due", "in_grace_period"]);
+      for (const s of subs ?? []) {
+        try {
+          await stripe.cancelSubscription(s.provider_subscription_id);
+        } catch (error) {
+          logger.error("account.delete.stripe_cancel_failed", { error: error instanceof Error ? error.message : String(error) });
+          throw new ApiError("unavailable", "Your subscription could not be cancelled, so the account was not deleted. Try again later.", { details: { messageKey: "billing.cancelBeforeDelete" } });
+        }
+      }
+    }
     const result = await deleteAccount({
       user,
       input,

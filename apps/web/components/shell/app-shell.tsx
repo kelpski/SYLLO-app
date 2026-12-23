@@ -9,6 +9,7 @@ import { CommandPalette } from "./command-palette";
 import { MobileTabBar, NavDrawer } from "./mobile-nav";
 import { ConnectionBanner } from "./offline";
 import { QuickAddProvider } from "./quick-add";
+import { PriorityRefresher } from "./priority-refresher";
 import { RealtimeSync } from "./realtime-sync";
 import { DesktopSidebar } from "./sidebar";
 import { Topbar } from "./topbar";
@@ -62,6 +63,7 @@ export function AppShell({
         <MobileTabBar onMore={() => setDrawerOpen(true)} />
         <CommandPalette open={paletteOpen} onOpenChange={setPaletteOpen} />
         <RealtimeSync userId={session.userId} />
+        <PriorityRefresher />
       </div>
     </QuickAddProvider>
   );

@@ -1,5 +1,7 @@
 "use client";
 
+import { isProRequired, ProUpgradeCard } from "@/components/billing/pro-upgrade-card";
+import { useHasEntitlement } from "@/lib/billing/status";
 import { Badge, Button, Card, Textarea, useToast } from "@syllo/ui";
 import { BookOpenCheck, FileQuestion, Send, Sparkles } from "lucide-react";
 import { useState } from "react";
@@ -36,8 +38,11 @@ export function AskPanel({ documentIds, titles, onCite }: { documentIds: readonl
   const [history, setHistory] = useState<Answer[]>([]);
   const [loading, setLoading] = useState(false);
   const [configMissing, setConfigMissing] = useState(false);
+  const [needsPro, setNeedsPro] = useState(false);
+  const hasAnalysis = useHasEntitlement("documents.analysis");
 
   if (status.data?.ai === "requires_configuration" || configMissing) return <AiRequiresConfiguration />;
+  if (needsPro || hasAnalysis === false) return <ProUpgradeCard feature="documentAnalysis" compact />;
 
   const ask = async () => {
     const q = question.trim();
@@ -49,6 +54,7 @@ export function AskPanel({ documentIds, titles, onCite }: { documentIds: readonl
       setQuestion("");
     } catch (e) {
       if (isRequiresConfiguration(e)) setConfigMissing(true);
+      else if (isProRequired(e)) setNeedsPro(true);
       else toast({ title: st(apiErrorKey(e)), variant: "error" });
     } finally {
       setLoading(false);
@@ -179,10 +185,14 @@ export function SummaryPanel({
   const [fresh, setFresh] = useState<StoredSummary | null>(null);
   const [loading, setLoading] = useState(false);
   const [configMissing, setConfigMissing] = useState(false);
+  const [needsPro, setNeedsPro] = useState(false);
+  const hasAnalysis = useHasEntitlement("documents.analysis");
   const data = fresh ?? stored;
   const aiAvailable = status.data?.ai !== "requires_configuration" && !configMissing;
 
   if (!data && !aiAvailable) return <AiRequiresConfiguration />;
+  // A summary generated earlier stays readable; generating a new one needs Pro.
+  if (!data && (needsPro || hasAnalysis === false)) return <ProUpgradeCard feature="documentAnalysis" compact />;
   if (!data && !hasText) return <InfoNote>{st("materials.processing.no_text")}</InfoNote>;
 
   const generate = async () => {
@@ -193,6 +203,7 @@ export function SummaryPanel({
       onSaved();
     } catch (e) {
       if (isRequiresConfiguration(e)) setConfigMissing(true);
+      else if (isProRequired(e)) setNeedsPro(true);
       else toast({ title: st(apiErrorKey(e)), variant: "error" });
     } finally {
       setLoading(false);

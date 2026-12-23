@@ -21,7 +21,9 @@ The web app is a Next.js 16 (App Router) application that also hosts the server 
 | `INTEGRATION_TOKEN_ENCRYPTION_KEY` (+ `_ID`, `_PREVIOUS`, `_PREVIOUS_ID` for rotation) | server | for calendar connections | AES-GCM key for OAuth tokens (stored encrypted in `calendar_connections.credentials_ref`); also signs the OAuth state cookie. |
 | `EXPO_ACCESS_TOKEN`, `EXPO_PUSH_SECURITY_ENABLED` | server | for push | Used by `/api/v1/cron/notifications`. Without push, reminders still appear in the in-app inbox. |
 | `EKLASE_INTEGRATION_ENABLED`, `MICROSOFT_CLIENT_*` | server | no | Drive the honest status in Integrations (no connection flow for them yet). |
-| `STRIPE_*`, … | server | later phases | See the root `.env.example`. `/api/v1/health` reports which are configured (never their values). |
+| `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET`, `STRIPE_PRICE_PRO_MONTHLY`, `STRIPE_PRICE_PRO_YEARLY` | server | for web payments | Webhook endpoint: `${NEXT_PUBLIC_SITE_URL}/api/v1/webhooks/stripe`. Subscribe it to `checkout.session.completed`, `customer.subscription.*` and `invoice.payment_failed` / `invoice.paid`. Enable the Billing Portal (cancel, update payment method, switch price). |
+| `REVENUECAT_WEBHOOK_AUTH` | server | for app-store purchases | Paste the same value as the RevenueCat webhook "Authorization header". URL: `/api/v1/webhooks/revenuecat`. The app must log in to RevenueCat with the Supabase user id. |
+| `BILLING_GRACE_DAYS` (default 7), `BILLING_PRO_MONTHLY_EUR` (4.99), `BILLING_PRO_YEARLY_EUR` (39.99) | server | no | Grace after a failed renewal, and the display prices. Keep the prices equal to the Stripe / App Store prices. |
 
 Local development: copy the root `.env.example` to `apps/web/.env.local` and fill the Supabase
 values (a local stack from `supabase start` prints them).
