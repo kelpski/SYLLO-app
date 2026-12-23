@@ -7,11 +7,10 @@ import * as T from "./timer";
 /**
  * React binding for the focus timer. Re-renders once per second only while a segment runs and
  * re-derives everything from timestamps on foreground, so it is exact after backgrounding.
- * TODO(stage2): sync finished sessions to `study_sessions` via the offline queue; drive the
- * Live Activity (`createLiveActivity`) and schedule the phase-end local notification from
- * `view.endsAt`.
+ * One shared instance lives in <FocusTimerProvider> (focus screen, widgets and the Live Activity
+ * all read the same state).
  */
-export function useFocusTimer() {
+function useFocusTimerState() {
   const [state, setState] = useState<T.TimerState>(T.initialTimerState);
   const [now, setNow] = useState(() => Date.now());
   const [ready, setReady] = useState(false);
@@ -73,3 +72,5 @@ export function useFocusTimer() {
     reset: () => act(() => T.reset()),
   };
 }
+
+export const useFocusTimerStateInternal = useFocusTimerState;

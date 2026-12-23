@@ -19,7 +19,7 @@ export interface TaskDraft {
   origin: "ai" | "server" | "device" | "manual";
 }
 
-const TYPE_KEYWORDS: Array<[RegExp, TaskType]> = [
+const TYPE_KEYWORDS: [RegExp, TaskType][] = [
   [/\b(eksām\w*|exam\w*)/i, "exam"],
   [/\b(kontroldarb\w*|ieskait\w*|test\w*|quiz\w*)/i, "test"],
   [/\b(referāt\w*|prezentācij\w*|presentation\w*|uzstāšan\w*)/i, "presentation"],
@@ -33,7 +33,7 @@ const fold = (s: string) => s.normalize("NFD").replace(/\p{M}/gu, "").toLowerCas
 
 export function parseLocally(
   text: string,
-  ctx: { now: Date; timeZone: string; subjects: ReadonlyArray<{ id: string; name: string; short_name?: string | null }> },
+  ctx: { now: Date; timeZone: string; subjects: readonly { id: string; name: string; short_name?: string | null }[] },
 ): TaskDraft {
   let title = text.trim();
   const date = resolveFirstDate(title, { now: ctx.now, timezone: ctx.timeZone, weekStart: 1 });

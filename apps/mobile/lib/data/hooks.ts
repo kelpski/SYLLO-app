@@ -60,12 +60,11 @@ export function usePendingMutations(): Mutation[] {
   useEffect(() => {
     let alive = true;
     void engine?.queue.list().then((l) => alive && setList(l));
-    if (!engine) setList([]);
     return () => {
       alive = false;
     };
   }, [engine, status.pendingCount, status.conflictCount, status.failedCount, status.lastSyncedAt]);
-  return list;
+  return engine ? list : [];
 }
 
 export function usePreferences() {

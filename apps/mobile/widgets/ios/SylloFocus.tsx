@@ -1,0 +1,29 @@
+import { HStack, Image, Spacer, Text, VStack } from "@expo/ui/swift-ui";
+import { font, foregroundStyle, lineLimit, monospacedDigit, widgetURL } from "@expo/ui/swift-ui/modifiers";
+import { createWidget, type WidgetEnvironment } from "expo-widgets";
+
+import type { SnapshotProps } from "./SylloToday";
+
+function SylloFocus(props: SnapshotProps, env: WidgetEnvironment) {
+  "widget";
+  const s = props.snapshot;
+  const f = s && s.signedIn ? s.activeFocusSession : null;
+  const fg = env.colorScheme === "dark" ? "#F5F7FF" : "#111827";
+  return (
+    <VStack alignment="leading" spacing={6} modifiers={[widgetURL("syllo://focus")]}>
+      <HStack spacing={6}>
+        <Image systemName="timer" color="#635BFF" size={14} />
+        <Text modifiers={[font({ size: 12, weight: "semibold" }), foregroundStyle("#635BFF")]}>{s ? s.labels.focus : "Syllo"}</Text>
+      </HStack>
+      <Spacer />
+      {f && f.status !== "paused" && f.endsAt ? (
+        <Text date={new Date(f.endsAt)} dateStyle="timer" modifiers={[font({ size: 30, weight: "semibold", design: "rounded" }), foregroundStyle(fg), monospacedDigit()]} />
+      ) : (
+        <Image systemName={f ? "pause.circle" : "play.circle.fill"} color="#635BFF" size={34} />
+      )}
+      <Text modifiers={[font({ size: 12 }), lineLimit(1)]}>{f ? f.taskTitle ?? "" : s ? s.labels.startFocus : ""}</Text>
+    </VStack>
+  );
+}
+
+export const focusWidget = createWidget<SnapshotProps>("SylloFocus", SylloFocus);

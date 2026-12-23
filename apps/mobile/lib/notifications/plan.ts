@@ -49,7 +49,7 @@ export interface LocalPlanInput {
   lessons: readonly CalendarItem[];
   subjects: ReadonlyMap<string, SubjectRow>;
   /** OS-scheduled notifications with our dedupe keys (identifier) and fire dates. */
-  existing: ReadonlyArray<{ identifier: string; fireAt: string | null; category: string | null }>;
+  existing: readonly { identifier: string; fireAt: string | null; category: string | null }[];
   categories?: readonly NotificationCategory[];
 }
 

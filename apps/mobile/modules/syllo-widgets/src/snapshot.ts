@@ -43,6 +43,8 @@ export interface WidgetTaskItem {
   /** Optional local due time `HH:mm`. */
   dueTime: string | null;
   isAssessment: boolean;
+  /** Pre-localised due text ("rīt", "Today 14:00"). */
+  dueLabel: string;
   /** Deep link opened when tapped, e.g. `syllo://tasks/<id>`. */
   url: string;
 }
@@ -62,6 +64,7 @@ export interface WidgetDeadline {
   dueDate: string;
   kind: "homework" | "assessment" | "project" | "other";
   daysLeft: number;
+  dueLabel: string;
   url: string;
 }
 
@@ -86,6 +89,8 @@ export interface WidgetWorkloadDay {
   /** Planned minutes of school work that day. */
   minutes: number;
   level: "light" | "moderate" | "heavy" | "overloaded";
+  /** Short weekday label ("P", "Mon"). */
+  label: string;
 }
 
 export interface WidgetFocusSession {
@@ -118,6 +123,29 @@ export interface WidgetSnapshot {
   recommendation: WidgetRecommendation | null;
   weeklyWorkload: WidgetWorkloadDay[];
   activeFocusSession: WidgetFocusSession | null;
+  /** Pre-localised UI strings (widgets have no i18n runtime). */
+  labels: WidgetLabels;
+  /** Task ids completed from an interactive widget, awaiting the app (reconciled on open). */
+  completedIds: string[];
+}
+
+export interface WidgetLabels {
+  today: string;
+  nextLesson: string;
+  deadlines: string;
+  progress: string;
+  recommendation: string;
+  workload: string;
+  focus: string;
+  noLessons: string;
+  nothingDue: string;
+  allDone: string;
+  signIn: string;
+  hidden: string;
+  startFocus: string;
+  updated: string;
+  tasksLeft: string;
+  room: string;
 }
 
 export const LIMITS = { topPriorities: 5, deadlines: 6, weeklyWorkload: 7, title: 80 } as const;
@@ -160,7 +188,7 @@ export function prepareSnapshot(input: WidgetSnapshot, labels: { hiddenTask: str
 }
 
 /** Signed-out / wiped state: widgets must not keep showing the previous student's data. */
-export function emptySnapshot(locale: "en" | "lv", now: Date, localDate: string): WidgetSnapshot {
+export function emptySnapshot(locale: "en" | "lv", now: Date, localDate: string, labels?: WidgetLabels): WidgetSnapshot {
   return {
     version: WIDGET_SNAPSHOT_VERSION,
     locale,
@@ -175,6 +203,8 @@ export function emptySnapshot(locale: "en" | "lv", now: Date, localDate: string)
     recommendation: null,
     weeklyWorkload: [],
     activeFocusSession: null,
+    labels: labels ?? { today: "", nextLesson: "", deadlines: "", progress: "", recommendation: "", workload: "", focus: "", noLessons: "", nothingDue: "", allDone: "", signIn: "", hidden: "", startFocus: "", updated: "", tasksLeft: "", room: "" },
+    completedIds: [],
   };
 }
 

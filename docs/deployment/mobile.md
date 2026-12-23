@@ -21,6 +21,8 @@ Copy `apps/mobile/.env.example` → `apps/mobile/.env`.
 | `SYLLO_APP_GROUP` | build | no | iOS App Group, default `group.app.syllo.shared`. |
 | `SYLLO_APPLE_TEAM_ID` | build | for widgets | Team id used to sign the widget extension. |
 | `SYLLO_WIDGETS` | build | no | `1` adds the iOS widget extension + Android Glance receivers (on in `preview`/`production` EAS profiles). |
+| `SYLLO_SHARE_INTENT` | build | no | `1` adds the share-sheet target (iOS share extension, Android intent filters) so content shared from other apps opens Smart Import. Off by default — see §6. |
+| `EXPO_PUBLIC_DEMO_MODE` | public | no | `true` shows a demo sign-in for the seeded fictional student (`demo@syllo.dev`). Only honoured in `__DEV__` builds. |
 | `EAS_PROJECT_ID`, `EAS_OWNER` | build | for EAS | From `eas init`. |
 
 Never put secrets in `EXPO_PUBLIC_*` — they are compiled into the bundle.
@@ -30,7 +32,8 @@ Never put secrets in `EXPO_PUBLIC_*` — they are compiled into the bundle.
 ```bash
 pnpm install                                  # from the repo root (serialise with flock in CI agents)
 pnpm --filter @syllo/mobile typecheck
-pnpm --filter @syllo/mobile test              # vitest: offline queue, focus timer, auth, widget snapshot
+pnpm --filter @syllo/mobile test              # vitest: queue replay via repositories, conflicts, planning model,
+                                              # dashboard layout, notifications, widget snapshot, i18n coverage …
 pnpm --filter @syllo/mobile lint
 pnpm --filter @syllo/mobile export:smoke      # bundles the Android JS (no native SDK needed)
 ```
@@ -81,22 +84,59 @@ rather than committing them. Replace `submit.production.ios.ascAppId` before `ea
 - Route guard (`app/_layout.tsx`, `Stack.Protected`): signed out → `(auth)`; password recovery →
   `reset-password`; onboarding incomplete → `onboarding`; else `(app)` tabs.
 
-## 5. Offline data
+## 5. Data, offline and planning
 
-`lib/offline/` — SQLite (`syllo-offline.db`, expo-sqlite) holds a per-user **mutation queue**
-and **snapshot cache**. Mutations carry a UUID idempotency key (`Idempotency-Key` header),
-replay in order with exponential backoff, and a server row `version` newer than the change's
-`base_version` (HTTP 409 `conflict`) is parked for the student to resolve — never discarded.
-Signing out wipes the user's cache and (after a warning) unsynced changes.
+- **Reads** go straight to Supabase through the `@syllo/database` repositories (RLS) via
+  `lib/data/useQuery` — cache-first (SQLite snapshot per user and key), then network; refetch on
+  invalidation, reconnect and foreground. Cached: tasks, subtasks, subjects, timetable, commitments,
+  events and study sessions per window, preferences, availability, notification preferences,
+  grades, terms and the notification inbox (spec §24).
+- **Writes** go through the offline **mutation queue** (`lib/offline/`, SQLite) and are replayed
+  **through the repositories** (`createRepoTransport` + `createSupabaseRepos`): creates use the
+  mutation id as `idempotency_key`; updates pass `expectedVersion`; `stale_version` becomes a
+  conflict carrying the current server row, resolved on *Settings → Changes to review* (keep mine /
+  use the other version). Nothing is discarded silently.
+- **Planning** is computed on the device with `@syllo/planning-engine` (priorities, daily summary,
+  predicted finish, recommendation, workload, insights, grades) so Home works offline. Rescheduling
+  proposals use the server (`/api/v1/planning/proposals`, apply/undo) so every device shares one plan;
+  after reconnecting the app asks the server to recalculate stored priorities.
+- Signing out wipes the user's cache and (after a warning) unsynced changes.
 
-## 6. Widgets & App Groups
+### Server API used by the app
 
+`/api/v1/ai/chat` (SSE, streamed with `expo/fetch`), `/ai/actions/{id}/confirm|decline|undo`,
+`/ai/conversations`, `/tasks/parse` (falls back to an on-device parser), `/imports` (multipart or
+JSON) + review/confirm/delete, `/planning/*`, `/devices` (falls back to the `register_device_token`
+RPC), `/account` export/delete (export falls back to the `export_my_data` RPC). Every screen shows an
+honest state for `offline`, `requires_configuration`, `unavailable`, `subscription_required` and
+`rate_limited`.
+
+### Notifications
+
+Permission is asked in onboarding with an explanation. Categories `task` (Mark as done, Remind me
+later) and `session` (Start now, Remind me later); taps open `syllo://` deep links. When this device
+has no registered push token (or is offline), reminders are planned locally with
+`@syllo/notifications` `planNotifications` (session, homework, test and lesson reminders,
+deduplicated by key); focus-phase ends are always local. Push tokens need `EAS_PROJECT_ID`.
+
+## 6. Widgets, Live Activity, share sheet & App Groups
+
+- **Layouts:** `widgets/ios/*.tsx` (SwiftUI via `@expo/ui`): Today, Next lesson, Upcoming deadlines,
+  Daily progress, Recommendation, Weekly workload, Focus. `widgets/android/*.tsx` (Glance): Today,
+  Deadlines, Progress, Focus (the others are iOS-only for now). Focus Live Activity:
+  `widgets/ios/FocusActivity.tsx`; Android shows an ongoing notification instead.
+- **Refresh:** `lib/widgets/useWidgetSync` rebuilds the snapshot (`lib/widgets/buildSnapshot.ts`) when
+  data changes and when the app goes to the background; widgets do not update in real time.
+- **Interactive completion (iOS 17+):** ticking a task on *Today* hides it on the widget and records
+  its id in `completedIds`; the app turns those into real completions when it is next opened.
+- **Share sheet:** `expo-share-intent` (SDK 58, v9) behind `SYLLO_SHARE_INTENT=1`. Its README notes
+  EAS credential setup expects a single extension target, and Syllo already has the widget
+  extension, so it is off in the EAS profiles until both are verified together on a real build.
 - **Rendering:** the official `expo-widgets` (SDK 58) config plugin generates the iOS WidgetKit
   extension (`ExpoWidgetsTarget`, bundle id `<app id>.widgets`, ActivityKit Live Activities) and
   Android Jetpack Glance receivers. Layouts are written in JSX with `@expo/ui` components marked
-  with the `'widget'` directive (`widgets/*.tsx`, stage 2) — no hand-written native targets.
-- **Widgets configured:** `SylloToday` (small/medium/large), `SylloDeadlines` (medium/large/
-  lock-screen rectangular), `SylloNextLesson` (lock-screen accessories, iOS only).
+  with the `'widget'` directive — no hand-written native targets.
+- **Widgets configured:** see `app.config.ts` (`w(...)` list with sizes and `initialLayout` paths).
 - **Data:** the app publishes a `WidgetSnapshot` (`modules/syllo-widgets/src/snapshot.ts`):
   today summary, top priorities, next lesson, deadlines, progress, recommendation, weekly
   workload, active focus session, `lastUpdated`, `hideSensitive`. With `hideSensitive` names,
@@ -116,3 +156,9 @@ Signing out wipes the user's cache and (after a warning) unsynced changes.
 - [ ] App Group exists and is attached to both iOS identifiers.
 - [ ] Replace placeholder icon/splash in `assets/images` with final brand assets.
 - [ ] `pnpm --filter @syllo/mobile typecheck test lint export:smoke` green.
+
+## 8. Not verified here
+
+No iOS/Android SDK is available in the build environment: native builds, widget rendering, Live
+Activities, push delivery, speech recognition and the share extension compile in config/JS
+(`expo prebuild`, `expo export` for both platforms) but have not been run on devices.

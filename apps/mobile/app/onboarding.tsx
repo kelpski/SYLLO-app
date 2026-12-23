@@ -1,138 +1,86 @@
 /**
- * Stage-1 onboarding: the essentials needed before the app is usable (name, age gate and
- * consent for OAuth sign-ups, language, appearance), saved to `profiles`.
- * TODO(stage2): full 8-step onboarding (school & grade, subjects, timetable import,
- * study preferences, notifications, integrations) per DEVELOPMENT_PLAN Phase 1.
+ * 8-step onboarding (same rows and step tracking as the web: `profiles.onboarding_step`,
+ * `onboarding_completed_at`). Needs a connection (it writes your profile) — offline it says so.
  */
-import type { ThemePreference } from "@syllo/types";
+import { updateProfile } from "@syllo/database";
+import { LogOut } from "lucide-react-native";
 import { useState } from "react";
-import { View } from "react-native";
+import { KeyboardAvoidingView, Platform, ScrollView, View } from "react-native";
+import Animated, { FadeInRight } from "react-native-reanimated";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 
-import { AuthScaffold, FormMessage } from "@/components/auth/AuthScaffold";
-import { Button, Checkbox, ErrorState, Input, SegmentedControl, Text } from "@/components/ui";
+import { AcademicStep, CalendarStep, NotificationsStep, PersonalStep, PlanStep, SchoolStep, StudyStep, WelcomeStep } from "@/components/onboarding/Steps";
 import { Screen } from "@/components/layout/Screen";
+import { ErrorState, IconButton, OfflineBanner, Text } from "@/components/ui";
 import { signOut } from "@/lib/auth/actions";
 import { useAuth } from "@/lib/auth/AuthProvider";
-import { completeOnboarding } from "@/lib/auth/profile";
-import { validateBirthYear, validatePreferredName } from "@/lib/auth/validation";
-import { deviceTimeZone } from "@/lib/dates";
-import { useI18n, type Locale } from "@/lib/i18n";
+import { markOnboarded, setOnboardingStep } from "@/lib/auth/profile";
+import { useT } from "@/lib/i18n";
+import { ONBOARDING_STEPS, resumeStep } from "@/lib/onboarding";
+import { requireSupabase } from "@/lib/supabase";
 import { useTheme } from "@/lib/theme/ThemeProvider";
 
 export default function Onboarding() {
-  const { t, locale, setLocale } = useI18n();
-  const { preference, setPreference } = useTheme();
-  const { user, profile, hasAcceptedTerms, profileStatus, refreshProfile, setProfile } = useAuth();
-  const meta = (user?.user_metadata ?? {}) as { preferred_name?: string; full_name?: string; birth_year?: number; terms_accepted_at?: string };
-
-  const needsBirthYear = !(profile?.birth_year ?? meta.birth_year);
-  // Email sign-ups accepted the Terms on the sign-up form (stored in metadata); OAuth sign-ups
-  // accept here. Either way the consent is written to `consent_records` on completion.
-  const acceptedAtSignUp = Boolean(meta.terms_accepted_at);
-  const needsConsent = !hasAcceptedTerms && !acceptedAtSignUp;
-
-  const [name, setName] = useState(profile?.preferred_name ?? meta.preferred_name ?? meta.full_name?.split(" ")[0] ?? "");
-  const [birthYear, setBirthYear] = useState("");
-  const [consent, setConsent] = useState(false);
-  const [errors, setErrors] = useState<{ name?: string; birthYear?: string; consent?: string }>({});
-  const [saveError, setSaveError] = useState<string | null>(null);
-  const [saving, setSaving] = useState(false);
+  const t = useT();
+  const insets = useSafeAreaInsets();
+  const { colors, reducedMotion } = useTheme();
+  const { user, profile, profileStatus, refreshProfile } = useAuth();
+  const [localStep, setStep] = useState(() => resumeStep(profile?.onboarding_step));
+  // Resume where the student left off on any device (profiles.onboarding_step).
+  const step = Math.max(localStep, resumeStep(profile?.onboarding_step));
 
   if (profileStatus === "error" && !profile) {
     return (
       <Screen>
-        <ErrorState
-          message={t("onboarding.saveFailed")}
-          onRetry={() => void refreshProfile()}
-          secondaryAction={{ label: t("settings.signOut"), onPress: () => void signOut() }}
-        />
+        <ErrorState message={t("onboarding.saveFailed")} onRetry={() => void refreshProfile()} secondaryAction={{ label: t("settings.signOut"), onPress: () => void signOut() }} />
       </Screen>
     );
   }
 
-  const submit = async () => {
+  const go = (next: number) => {
+    setStep(next);
+    void setOnboardingStep(requireSupabase(), next).catch(() => undefined);
+  };
+  const next = () => go(Math.min(step + 1, ONBOARDING_STEPS.length - 1));
+  const back = step > 0 ? () => go(step - 1) : undefined;
+  const finish = async () => {
     if (!user) return;
-    const n = validatePreferredName(name);
-    const y = needsBirthYear ? validateBirthYear(birthYear) : null;
-    const next = {
-      name: n ? t(n) : undefined,
-      birthYear: y ? t(y) : undefined,
-      consent: needsConsent && !consent ? t("validation.consentRequired") : undefined,
-    };
-    setErrors(next);
-    setSaveError(null);
-    if (next.name || next.birthYear || next.consent) return;
-    setSaving(true);
-    try {
-      const row = await completeOnboarding(user.id, {
-        preferredName: name,
-        birthYear: needsBirthYear ? Number.parseInt(birthYear, 10) : null,
-        locale,
-        timezone: deviceTimeZone(),
-        theme: preference,
-        recordConsent: !hasAcceptedTerms,
-      });
-      setProfile(row); // navigator switches to the tabs
-    } catch {
-      setSaveError(t("onboarding.saveFailed"));
-    } finally {
-      setSaving(false);
-    }
+    await updateProfile(requireSupabase(), { onboarding_completed_at: new Date().toISOString(), onboarding_step: ONBOARDING_STEPS.length });
+    await markOnboarded(user.id);
+    await refreshProfile(); // navigator switches to the tabs
   };
 
+  const id = ONBOARDING_STEPS[step]!;
+  const content = {
+    welcome: <WelcomeStep onNext={next} />,
+    personal: <PersonalStep onNext={next} onBack={back} />,
+    academic: <AcademicStep onNext={next} onBack={back} />,
+    school: <SchoolStep onNext={next} onBack={back} />,
+    calendar: <CalendarStep onNext={next} onBack={back} />,
+    study: <StudyStep onNext={next} onBack={back} />,
+    notifications: <NotificationsStep onNext={next} onBack={back} />,
+    plan: <PlanStep onBack={back} onFinish={finish} />,
+  }[id];
+
   return (
-    <AuthScaffold title={t("onboarding.title")} subtitle={t("onboarding.subtitle")}>
-      <FormMessage text={saveError} />
-      <Input label={t("auth.signUp.name")} value={name} onChangeText={setName} error={errors.name} maxLength={40} autoComplete="given-name" />
-      {needsBirthYear ? (
-        <Input
-          label={t("auth.signUp.birthYear")}
-          value={birthYear}
-          onChangeText={(v) => setBirthYear(v.replace(/\D/g, "").slice(0, 4))}
-          error={errors.birthYear}
-          hint={t("auth.signUp.birthYearHint")}
-          keyboardType="number-pad"
-          maxLength={4}
-        />
-      ) : null}
-      <View style={{ gap: 8 }}>
-        <Text variant="footnote" tone="muted">
-          {t("onboarding.language")}
-        </Text>
-        <SegmentedControl<Locale>
-          value={locale}
-          onChange={setLocale}
-          options={[
-            { value: "lv", label: t("language.lv") },
-            { value: "en", label: t("language.en") },
-          ]}
-        />
-      </View>
-      <View style={{ gap: 8 }}>
-        <Text variant="footnote" tone="muted">
-          {t("onboarding.appearance")}
-        </Text>
-        <SegmentedControl<ThemePreference>
-          value={preference}
-          onChange={setPreference}
-          options={[
-            { value: "system", label: t("theme.system") },
-            { value: "light", label: t("theme.light") },
-            { value: "dark", label: t("theme.dark") },
-          ]}
-        />
-      </View>
-      {needsConsent ? (
-        <View style={{ gap: 6 }}>
-          <Checkbox checked={consent} onChange={setConsent} label={t("auth.signUp.consent")} celebrate={false} />
-          {errors.consent ? (
-            <Text variant="footnote" tone="danger">
-              {errors.consent}
-            </Text>
-          ) : null}
+    <KeyboardAvoidingView style={{ flex: 1, backgroundColor: colors.background }} behavior={Platform.OS === "ios" ? "padding" : undefined}>
+      <View style={{ paddingTop: insets.top + 8, paddingHorizontal: 20, gap: 10 }}>
+        <View style={{ flexDirection: "row", alignItems: "center", gap: 8 }}>
+          <Text variant="caption" tone="muted" style={{ flex: 1 }}>{t("onboarding.progress", { current: step + 1, total: ONBOARDING_STEPS.length })}</Text>
+          <IconButton icon={LogOut} size={34} accessibilityLabel={t("settings.signOut")} onPress={() => void signOut()} />
         </View>
-      ) : null}
-      <Button title={t("onboarding.cta")} loading={saving} onPress={() => void submit()} haptic="press" fullWidth />
-    </AuthScaffold>
+        <View accessibilityRole="progressbar" accessibilityValue={{ min: 1, max: ONBOARDING_STEPS.length, now: step + 1 }} style={{ flexDirection: "row", gap: 4 }}>
+          {ONBOARDING_STEPS.map((s, i) => (
+            <View key={s} style={{ flex: 1, height: 4, borderRadius: 2, backgroundColor: i <= step ? colors.primary : colors.border }} />
+          ))}
+        </View>
+        <OfflineBanner />
+      </View>
+      <ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={{ padding: 20, paddingBottom: insets.bottom + 32 }}>
+        <Animated.View key={id} entering={reducedMotion ? undefined : FadeInRight.duration(220)}>
+          {content}
+        </Animated.View>
+      </ScrollView>
+    </KeyboardAvoidingView>
   );
 }

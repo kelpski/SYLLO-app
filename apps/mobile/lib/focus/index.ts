@@ -1,3 +1,3 @@
 export * from "./timer";
-export { useFocusTimer } from "./useFocusTimer";
+export { FocusTimerProvider, useFocusTimer } from "./FocusTimerProvider";
 export { loadTimer, saveTimer } from "./store";

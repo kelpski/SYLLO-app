@@ -11,6 +11,7 @@ import type { ConfigContext, ExpoConfig } from "expo/config";
  *   SYLLO_APP_GROUP        override iOS App Group           (default group.app.syllo.shared)
  *   SYLLO_APPLE_TEAM_ID    Apple team id (needed for the widget extension signing)
  *   SYLLO_WIDGETS          "1" to add the iOS widget extension + Android Glance receivers
+ *   SYLLO_SHARE_INTENT     "1" to add the iOS share extension / Android share intent filters
  *   EAS_PROJECT_ID         EAS project id (for updates / push tokens)
  */
 
@@ -27,32 +28,32 @@ const EAS_PROJECT_ID = process.env.EAS_PROJECT_ID;
 const name = variant === "production" ? "Syllo" : variant === "preview" ? "Syllo (Preview)" : "Syllo (Dev)";
 
 /**
- * Widgets rendered by `expo-widgets` (WidgetKit on iOS, Jetpack Glance on Android).
- * Layouts live in `widgets/*.tsx` (stage 2). Snapshot contract: `modules/syllo-widgets/src/snapshot.ts`.
+ * Widgets rendered by `expo-widgets` (WidgetKit on iOS, Jetpack Glance on Android). Layouts:
+ * `widgets/ios/*.tsx` and `widgets/android/*.tsx`. Snapshot contract:
+ * `modules/syllo-widgets/src/snapshot.ts`. Widgets without an Android layout are iOS-only.
  */
+type Fam = "systemSmall" | "systemMedium" | "systemLarge" | "accessoryCircular" | "accessoryRectangular" | "accessoryInline";
+const w = (name: string, displayName: string, description: string, families: Fam[], android: null | { cells: [number, number] }) => ({
+  name,
+  displayName,
+  description,
+  ios: { supportedFamilies: families, initialLayout: `./widgets/ios/${name}.tsx` },
+  android: android
+    ? { minWidth: android.cells[0] * 55, minHeight: android.cells[1] * 55, targetCellWidth: android.cells[0], targetCellHeight: android.cells[1], resizeMode: "both" as const, initialLayout: `./widgets/android/${name}.tsx` }
+    : null,
+});
 const widgets = [
-  {
-    name: "SylloToday",
-    displayName: "Today",
-    description: "Your next lesson, top priorities and today's progress.",
-    ios: { supportedFamilies: ["systemSmall", "systemMedium", "systemLarge"] as const },
-    android: { minWidth: 110, minHeight: 110, targetCellWidth: 2, targetCellHeight: 2, resizeMode: "both" as const },
-  },
-  {
-    name: "SylloDeadlines",
-    displayName: "Deadlines",
-    description: "Upcoming homework and assessments.",
-    ios: { supportedFamilies: ["systemMedium", "systemLarge", "accessoryRectangular"] as const },
-    android: { minWidth: 250, minHeight: 110, targetCellWidth: 4, targetCellHeight: 2, resizeMode: "both" as const },
-  },
-  {
-    name: "SylloNextLesson",
-    displayName: "Next lesson",
-    description: "The lesson coming up next, on your Lock Screen.",
-    ios: { supportedFamilies: ["accessoryRectangular", "accessoryInline", "accessoryCircular"] as const },
-    android: null,
-  },
+  w("SylloToday", "Today", "Your next lesson, top priorities and today's progress.", ["systemSmall", "systemMedium", "systemLarge"], { cells: [2, 2] }),
+  w("SylloNextLesson", "Next lesson", "The lesson coming up next.", ["accessoryRectangular", "accessoryInline", "accessoryCircular", "systemSmall"], null),
+  w("SylloDeadlines", "Upcoming deadlines", "Homework and tests coming up.", ["systemMedium", "systemLarge", "accessoryRectangular"], { cells: [4, 2] }),
+  w("SylloProgress", "Daily progress", "How much of today is done.", ["systemSmall", "accessoryCircular"], { cells: [2, 2] }),
+  w("SylloRecommendation", "Recommendation", "What Syllo suggests doing next.", ["systemSmall", "systemMedium"], null),
+  w("SylloWorkload", "Weekly workload", "Planned study time for the next 7 days.", ["systemMedium"], null),
+  w("SylloFocus", "Focus", "Your running focus session, or start one.", ["systemSmall"], { cells: [2, 2] }),
 ];
+
+/** Share-sheet target (adds an iOS share extension). See docs/deployment/mobile.md (EAS note). */
+const SHARE_INTENT_ENABLED = process.env.SYLLO_SHARE_INTENT === "1";
 
 export default ({ config }: ConfigContext): ExpoConfig => ({
   ...config,
@@ -99,6 +100,23 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
     "expo-apple-authentication",
     ["expo-secure-store", { configureAndroidBackup: true }],
     "expo-sqlite",
+    "expo-font",
+    ["expo-notifications", { icon: "./assets/images/adaptive-icon-monochrome.png", color: "#635BFF", defaultChannel: "reminders" }],
+    ["expo-calendar", { calendarPermission: "Syllo reads your calendar events so it never plans study time over them." }],
+    [
+      "expo-image-picker",
+      {
+        photosPermission: "Syllo reads the screenshots or photos you choose to import homework and timetables.",
+        cameraPermission: "Syllo uses the camera to photograph homework or timetables you want to import.",
+      },
+    ],
+    [
+      "expo-speech-recognition",
+      {
+        microphonePermission: "Syllo uses the microphone only while you dictate a message to Syllo AI.",
+        speechRecognitionPermission: "Syllo turns your dictated message into text.",
+      },
+    ],
     [
       "expo-splash-screen",
       {
@@ -123,6 +141,18 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
           ] as [string, unknown],
         ]
       : []),
+    ...(SHARE_INTENT_ENABLED
+      ? [
+          [
+            "expo-share-intent",
+            {
+              iosActivationRules: { NSExtensionActivationSupportsText: true, NSExtensionActivationSupportsWebURLWithMaxCount: 1, NSExtensionActivationSupportsImageWithMaxCount: 5, NSExtensionActivationSupportsFileWithMaxCount: 1 },
+              androidIntentFilters: ["text/*", "image/*", "application/pdf"],
+              iosAppGroupIdentifier: APP_GROUP,
+            },
+          ] as [string, unknown],
+        ]
+      : []),
   ],
   experiments: {
     typedRoutes: true,
@@ -132,6 +162,7 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
     appVariant: variant,
     appGroup: APP_GROUP,
     widgetsEnabled: WIDGETS_ENABLED,
+    shareIntentEnabled: SHARE_INTENT_ENABLED,
     ...(EAS_PROJECT_ID ? { eas: { projectId: EAS_PROJECT_ID } } : {}),
   },
 });

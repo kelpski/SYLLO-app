@@ -17,10 +17,10 @@ export interface ProposalChange {
 }
 
 export interface PlanningProposal {
-  moves?: Array<{ sessionId: string; taskId: string | null; from: { start: string; end: string }; to: { start: string; end: string } }>;
-  creates?: Array<{ id: string; taskId: string | null; start: string; end: string }>;
-  removals?: Array<{ id: string; taskId: string | null; start: string; end: string }>;
-  explanation?: Array<{ key: string; params?: Record<string, string | number> }>;
+  moves?: { sessionId: string; taskId: string | null; from: { start: string; end: string }; to: { start: string; end: string } }[];
+  creates?: { id: string; taskId: string | null; start: string; end: string }[];
+  removals?: { id: string; taskId: string | null; start: string; end: string }[];
+  explanation?: { key: string; params?: Record<string, string | number> }[];
   impact?: Record<string, unknown>;
   conflicts?: unknown[];
 }

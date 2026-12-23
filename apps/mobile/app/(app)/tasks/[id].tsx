@@ -42,7 +42,7 @@ export default function TaskDetail() {
   const subtasksQ = useSubtasks();
   const subjects = useSubjects();
   const task = id ? tasksQ.byId.get(id) : undefined;
-  const subtasks = (id ? subtasksQ.byTask.get(id) : undefined) ?? [];
+  const subtasks = useMemo(() => (id ? subtasksQ.byTask.get(id) : undefined) ?? [], [id, subtasksQ.byTask]);
   const [newStep, setNewStep] = useState("");
   const [editingTitle, setEditingTitle] = useState<string | null>(null);
 

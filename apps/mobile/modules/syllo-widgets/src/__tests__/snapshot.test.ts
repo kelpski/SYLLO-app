@@ -14,6 +14,7 @@ const base: WidgetSnapshot = {
     dueDate: "2026-12-22",
     dueTime: null,
     isAssessment: false,
+    dueLabel: "rīt",
     url: `syllo://tasks/t${i}`,
   })),
   nextLesson: { subject: math, startsAt: "2026-12-21T08:00:00Z", endsAt: "2026-12-21T08:40:00Z", room: "204", url: "syllo://calendar" },

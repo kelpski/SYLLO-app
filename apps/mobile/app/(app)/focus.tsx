@@ -149,7 +149,7 @@ export default function Focus() {
     }
   };
 
-  const focusedMinutes = Math.round(totalFocusMs(s, Date.now()) / 60_000);
+  const focusedMinutes = Math.round(v.totalFocusMs / 60_000);
 
   return (
     <Screen edgeTop={false}>

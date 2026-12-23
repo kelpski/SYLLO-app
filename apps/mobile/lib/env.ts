@@ -19,6 +19,9 @@ export const env = {
   appVariant: (Constants.expoConfig?.extra?.appVariant as string | undefined) ?? "development",
   appGroup: (Constants.expoConfig?.extra?.appGroup as string | undefined) ?? "group.app.syllo.shared",
   widgetsEnabled: Boolean(Constants.expoConfig?.extra?.widgetsEnabled),
+  shareIntentEnabled: Boolean(Constants.expoConfig?.extra?.shareIntentEnabled),
+  /** Development-only demo sign-in (also requires __DEV__). */
+  demoMode: process.env.EXPO_PUBLIC_DEMO_MODE === "true",
 } as const;
 
 export interface ConfigIssue {

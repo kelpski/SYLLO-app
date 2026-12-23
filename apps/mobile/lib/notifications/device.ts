@@ -8,6 +8,7 @@ import Constants from "expo-constants";
 import * as Device from "expo-device";
 import * as Linking from "expo-linking";
 import * as Notifications from "expo-notifications";
+import { AndroidImportance } from "expo-notifications";
 import { Platform } from "react-native";
 
 import { api, isApiError } from "../api";
@@ -45,8 +46,8 @@ export async function setupNotificationCategories(labels: { complete: string; sn
     { identifier: "snooze", buttonTitle: labels.snooze, options: { opensAppToForeground: false } },
   ]);
   if (Platform.OS === "android") {
-    await Notifications.setNotificationChannelAsync("reminders", { name: "Reminders", importance: Notifications.AndroidImportance.HIGH });
-    await Notifications.setNotificationChannelAsync("focus", { name: "Focus", importance: Notifications.AndroidImportance.LOW });
+    await Notifications.setNotificationChannelAsync("reminders", { name: "Reminders", importance: AndroidImportance.HIGH });
+    await Notifications.setNotificationChannelAsync("focus", { name: "Focus", importance: AndroidImportance.LOW });
   }
 }
 
@@ -77,7 +78,7 @@ export async function registerForPush(locale: "lv" | "en"): Promise<PushRegistra
   }
 }
 
-export async function scheduledSyllo(): Promise<Array<{ identifier: string; fireAt: string | null; category: string | null }>> {
+export async function scheduledSyllo(): Promise<{ identifier: string; fireAt: string | null; category: string | null }[]> {
   if (Platform.OS === "web") return [];
   const all = await Notifications.getAllScheduledNotificationsAsync();
   return all.map((n) => {

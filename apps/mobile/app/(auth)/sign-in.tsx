@@ -8,6 +8,7 @@ import { Button, Input, Text } from "@/components/ui";
 import { signInWithPassword } from "@/lib/auth/actions";
 import type { AuthErrorKey } from "@/lib/auth/errors";
 import { validateEmail } from "@/lib/auth/validation";
+import { env } from "@/lib/env";
 import { useT } from "@/lib/i18n";
 import { useTheme } from "@/lib/theme/ThemeProvider";
 
@@ -98,6 +99,17 @@ export default function SignIn() {
         <View style={{ flex: 1, height: 1, backgroundColor: colors.border }} />
       </View>
       <SocialSignIn onError={setFormError} />
+      {__DEV__ && env.demoMode ? (
+        <Button
+          title={t("mobile.demo.signIn")}
+          variant="ghost"
+          onPress={() => {
+            // Development only: the fictional seeded student (supabase/seed). Never in production builds.
+            setEmail("demo@syllo.dev");
+            void signInWithPassword("demo@syllo.dev", "syllo-demo-2026").then((r) => !r.ok && setFormError(r.error));
+          }}
+        />
+      ) : null}
     </AuthScaffold>
   );
 }
