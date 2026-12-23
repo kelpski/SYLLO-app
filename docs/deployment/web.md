@@ -16,8 +16,12 @@ The web app is a Next.js 16 (App Router) application that also hosts the server 
 | `CRON_SECRET` | server | for `/api/v1/cron/*` | Sent by the scheduler as `Authorization: Bearer <secret>`. |
 | `SYLLO_DEMO_MODE` | server | no | `true` shows the demo sign-in button. **Ignored when `NODE_ENV=production`.** |
 | `SYLLO_DEMO_EMAIL`, `SYLLO_DEMO_PASSWORD` | server | no | Override the seeded demo student (`demo@syllo.dev` / `syllo-demo-2026`, see `supabase/seed/seed.sql`). Never used when `NODE_ENV=production`. |
-| `EKLASE_INTEGRATION_ENABLED`, `GOOGLE_CALENDAR_CLIENT_*`, `MICROSOFT_CLIENT_*` | server | no | Only drive the honest status shown in onboarding and Settings → Integrations (no connection flow yet). |
-| `OPENAI_*`, `STRIPE_*`, … | server | later phases | See the root `.env.example`. `/api/v1/health` reports which are configured (never their values). |
+| `OPENAI_API_KEY` (+ optional `OPENAI_BASE_URL`, `OPENAI_*_MODEL`, `AI_*` limits) | server | for AI | Assistant, image import, task explain/break-down. Without it those show an honest "not configured" state; pasted-text and PDF import, NL quick add (lexicon) and all planning keep working. |
+| `GOOGLE_CALENDAR_CLIENT_ID`, `GOOGLE_CALENDAR_CLIENT_SECRET` | server | for Google Calendar | OAuth redirect URI: `${NEXT_PUBLIC_SITE_URL}/api/v1/integrations/google/callback`. |
+| `INTEGRATION_TOKEN_ENCRYPTION_KEY` (+ `_ID`, `_PREVIOUS`, `_PREVIOUS_ID` for rotation) | server | for calendar connections | AES-GCM key for OAuth tokens (stored encrypted in `calendar_connections.credentials_ref`); also signs the OAuth state cookie. |
+| `EXPO_ACCESS_TOKEN`, `EXPO_PUSH_SECURITY_ENABLED` | server | for push | Used by `/api/v1/cron/notifications`. Without push, reminders still appear in the in-app inbox. |
+| `EKLASE_INTEGRATION_ENABLED`, `MICROSOFT_CLIENT_*` | server | no | Drive the honest status in Integrations (no connection flow for them yet). |
+| `STRIPE_*`, … | server | later phases | See the root `.env.example`. `/api/v1/health` reports which are configured (never their values). |
 
 Local development: copy the root `.env.example` to `apps/web/.env.local` and fill the Supabase
 values (a local stack from `supabase start` prints them).
@@ -94,8 +98,12 @@ message instead of a generic failure.
 3. Add the environment variables above for *Production* and *Preview*. Use a separate Supabase
    project for previews if possible.
 4. Region: `fra1` (Frankfurt) — closest to Latvia and to an EU Supabase project.
-5. Cron (later phases): add `vercel.json` crons hitting `/api/v1/cron/*`; Vercel sends
-   `Authorization: Bearer $CRON_SECRET` automatically.
+5. Cron: `apps/web/vercel.json` schedules `/api/v1/cron/notifications` (every 15 min — plans
+   reminders per student, upserts by dedupe key, sends due pushes) and `/api/v1/cron/purge` (daily
+   03:17 UTC — retention). Vercel sends `Authorization: Bearer $CRON_SECRET` automatically; both
+   routes need `SUPABASE_SERVICE_ROLE_KEY`. The full `/api/v1` contract is in
+   `docs/architecture/api.md`. Sub-daily crons need a Vercel Pro plan; on Hobby use Supabase
+   `pg_cron` + `pg_net` (or any scheduler) to call the same URLs with the bearer secret.
 
 ## 4. Domains (`app.syllo.example`)
 

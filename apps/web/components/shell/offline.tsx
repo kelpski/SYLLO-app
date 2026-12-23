@@ -20,6 +20,6 @@ export function useOnline(): boolean {
 export function ConnectionBanner() {
   const t = useT();
   const online = useOnline();
-  // TODO(stage2B): offline mutation queue; for now writes need a connection and say so.
+  // Writes need a connection and the banner says so (no offline mutation queue on the web yet).
   return <OfflineBanner offline={!online} message={t("shellWeb.offline")} />;
 }

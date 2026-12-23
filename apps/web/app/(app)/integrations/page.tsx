@@ -1,14 +1,21 @@
 import type { Metadata } from "next";
-import { Plug } from "lucide-react";
-import { BeingBuilt } from "@/components/being-built";
+import { Suspense } from "react";
+import { IntegrationsPage } from "@/components/integrations/integrations-page";
+import PageSkeleton from "@/components/page-skeleton";
 import { getT } from "@/lib/i18n/server";
+import { integrationStatuses } from "@/lib/integrations-status";
 
 export async function generateMetadata(): Promise<Metadata> {
   const { t } = await getT();
   return { title: t("nav.integrations") };
 }
 
-// TODO(stage2): replace with the real integrations feature.
+export const dynamic = "force-dynamic";
+
 export default function Page() {
-  return <BeingBuilt navKey="integrations" icon={Plug} descriptionKey="placeholder.integrations" />;
+  return (
+    <Suspense fallback={<PageSkeleton />}>
+      <IntegrationsPage catalog={integrationStatuses()} />
+    </Suspense>
+  );
 }

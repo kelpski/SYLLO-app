@@ -8,6 +8,22 @@ import { timingSafeEqualString } from "./crypto";
 export type AuthMode = "public" | "user" | "cron" | "webhook";
 
 /** Verified identity extracted from a Supabase access token. */
+const AI_ERROR_KEYS: Record<string, string> = {
+  not_configured: "notConfigured",
+  timeout: "timeout",
+  rate_limited: "rateLimited",
+  provider_unavailable: "providerUnavailable",
+  invalid_request: "invalidRequest",
+  content_filtered: "contentFiltered",
+  invalid_output: "invalidOutput",
+  aborted: "aborted",
+};
+
+/** Duck-typed so @syllo/api does not depend on @syllo/ai at the handler level. */
+function isAiError(error: unknown): error is Error & { code: string; retryable: boolean } {
+  return error instanceof Error && (error.name === "AiProviderError" || error.name === "AiUnavailableError") && typeof (error as { code?: unknown }).code === "string";
+}
+
 export interface AuthenticatedUser {
   id: string;
   email: string | null;
@@ -244,6 +260,11 @@ export function createApi<TClient>(deps: ApiDependencies<TClient>) {
           apiError = error;
         } else if (error instanceof z.ZodError) {
           apiError = new ApiError("validation_failed", MESSAGES.validation_failed!, { details: zodDetails(error) });
+        } else if (isAiError(error)) {
+          // Provider failures (timeouts, 5xx, rejected requests) are an honest "unavailable", not a crash.
+          logger.warn("ai provider error", { error, userId });
+          const code = error.code === "rate_limited" ? "rate_limited" : error.code === "not_configured" ? "requires_configuration" : "unavailable";
+          apiError = new ApiError(code, "The AI service could not complete this request.", { details: { reason: error.code, messageKey: `ai.errors.${AI_ERROR_KEYS[error.code] ?? "providerUnavailable"}`, retryable: error.retryable } });
         } else {
           logger.error("unhandled error", { error, userId });
           apiError = new ApiError("internal", MESSAGES.internal!);

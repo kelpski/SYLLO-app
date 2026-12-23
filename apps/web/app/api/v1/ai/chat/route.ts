@@ -10,6 +10,9 @@ const body = z.object({
   conversationId: z.uuid().optional(),
   message: z.string().trim().min(1).max(8_000),
   attachments: z.array(z.object({ storagePath: z.string().min(3).max(500), mimeType: z.string().min(3).max(120) })).max(4).optional(),
+  /** Mobile: images inline as base64 (≤ 10 MB each, PNG/JPEG/WebP/HEIC). Not stored unless keepImages. */
+  images: z.array(z.object({ mimeType: z.string().min(3).max(60), data: z.string().min(16).max(14_000_000) })).max(4).optional(),
+  keepImages: z.boolean().optional(),
 });
 
 /**
@@ -21,6 +24,7 @@ export const POST = createHandler({
   name: "ai.chat",
   auth: "user",
   schema: body,
+  maxBodyBytes: 60 * 1024 * 1024,
   rateLimit: { limit: 20, windowMs: 60_000 },
   handler: async ({ input, user, supabase, request, logger }) => {
     const { config, provider } = requireAi();
@@ -40,6 +44,8 @@ export const POST = createHandler({
       conversationId: input.conversationId,
       message: input.message,
       attachments: input.attachments ?? [],
+      inlineImages: input.images ?? [],
+      keepInlineImages: input.keepImages ?? false,
       signal: request.signal,
     });
     // Pull the first event before responding so usage/ownership errors return a normal JSON error.

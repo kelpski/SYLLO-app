@@ -1,6 +1,6 @@
 "use client";
 
-import { Bell, CalendarPlus, ChevronRight, ClipboardPlus, LogOut, Menu, Plus, Search, Settings, Timer } from "lucide-react";
+import { CalendarPlus, ChevronRight, ClipboardPlus, LogOut, Menu, Plus, Search, Settings, Timer } from "lucide-react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useRef, useSyncExternalStore } from "react";
@@ -15,14 +15,12 @@ import {
   DropdownMenuTrigger,
   IconButton,
   Kbd,
-  Popover,
-  PopoverContent,
-  PopoverTrigger,
 } from "@syllo/ui";
 import type { ThemePreference } from "@syllo/types";
 import { useAppSession } from "@/components/app-session";
 import { activeNavItem } from "@/lib/nav";
 import { useT } from "@/lib/i18n/client";
+import { NotificationsPopover } from "@/components/notifications/notifications-popover";
 import { useQuickAdd } from "./quick-add";
 import { displayName } from "./sidebar";
 import { ThemeCycleButton, ThemeSegmented } from "./theme-toggle";
@@ -100,18 +98,7 @@ export function Topbar({ theme, onOpenPalette, onOpenDrawer }: { theme: ThemePre
           <Plus />
         </IconButton>
 
-        {/* TODO(stage2B): notifications from @syllo/notifications (the table is server-written). */}
-        <Popover>
-          <PopoverTrigger asChild>
-            <IconButton label={t("shell.notifications")}>
-              <Bell />
-            </IconButton>
-          </PopoverTrigger>
-          <PopoverContent align="end" className="w-80 p-0">
-            <p className="border-b border-border px-4 py-3 text-small font-semibold">{t("shell.notifications")}</p>
-            <p className="px-4 py-8 text-center text-small text-foreground-muted">{t("shell.notificationsEmpty")}</p>
-          </PopoverContent>
-        </Popover>
+        <NotificationsPopover />
 
         <ThemeCycleButton initial={theme} />
 

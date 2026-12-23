@@ -1,3 +1,4 @@
+import { IMPORT_SOURCES, sniffMimeType } from "@syllo/integrations";
 /**
  * One assistant chat turn as a stream of client events (sent as SSE by the route).
  * Persists the conversation (ai_conversations, RLS client) and messages (ai_messages,
@@ -58,9 +59,38 @@ export interface ChatTurnInput {
   conversationId?: string | undefined;
   message: string;
   attachments?: readonly ChatAttachment[];
+  /** Images sent inline (mobile): base64 without the `data:` prefix. Not stored unless `keepInlineImages`. */
+  inlineImages?: readonly InlineImage[];
+  /** Store inline images in the private `attachments` bucket (`<uid>/assistant/…`). Default false. */
+  keepInlineImages?: boolean;
   /** Set when the turn was started from imported content (Smart Import "ask about this"). */
   untrustedText?: { label: string; text: string } | null;
   signal?: AbortSignal;
+}
+
+export interface InlineImage {
+  mimeType: string;
+  data: string;
+}
+
+/** Same limits as Smart Import screenshot uploads: types, 10 MB each, magic-byte check. */
+export const INLINE_IMAGE_LIMITS = { mimeTypes: IMPORT_SOURCES.screenshot.mimeTypes, maxBytes: IMPORT_SOURCES.screenshot.maxSize, maxImages: 4 } as const;
+
+/** Validates inline images and returns their decoded bytes; throws `validation_failed` otherwise. */
+export function decodeInlineImages(images: readonly InlineImage[]): Array<{ mimeType: string; bytes: Uint8Array; base64: string }> {
+  if (images.length > INLINE_IMAGE_LIMITS.maxImages) throw new ApiError("validation_failed", "Too many images.", { details: { messageKey: "import.errors.tooManyFiles", params: { max: INLINE_IMAGE_LIMITS.maxImages } } });
+  return images.map((img, i) => {
+    const base64 = img.data.replace(/^data:[^;]+;base64,/, "").replace(/\s+/g, "");
+    if (!/^[A-Za-z0-9+/]*={0,2}$/.test(base64) || base64.length === 0) throw new ApiError("validation_failed", "Image data is not valid base64.", { details: { index: i } });
+    const approxBytes = Math.floor((base64.length * 3) / 4);
+    if (approxBytes > INLINE_IMAGE_LIMITS.maxBytes) throw new ApiError("validation_failed", "Image is too large.", { details: { index: i, messageKey: "import.errors.fileTooLarge", params: { maxMb: 10 } } });
+    const bytes = new Uint8Array(Buffer.from(base64, "base64"));
+    const sniffed = sniffMimeType(bytes.slice(0, 64));
+    if (!(INLINE_IMAGE_LIMITS.mimeTypes as readonly string[]).includes(img.mimeType) || (sniffed && sniffed !== img.mimeType && !(sniffed.startsWith("image/hei") && img.mimeType.startsWith("image/hei"))) || !sniffed) {
+      throw new ApiError("validation_failed", "Unsupported image type.", { details: { index: i, messageKey: "import.errors.unsupportedType" } });
+    }
+    return { mimeType: img.mimeType, bytes, base64 };
+  });
 }
 
 const ATTACHMENT_BUCKETS = ["imports", "documents", "attachments"] as const;
@@ -115,7 +145,16 @@ export async function* runChatTurn(input: ChatTurnInput): AsyncGenerator<ChatStr
     created = true;
   }
 
-  const { images, texts } = input.attachments?.length ? await resolveAttachments(admin, userId, input.attachments) : { images: [], texts: [] };
+  const inline = input.inlineImages?.length ? decodeInlineImages(input.inlineImages) : [];
+  if ((input.attachments?.length ?? 0) + inline.length > 5) throw new ApiError("validation_failed", "Too many attachments.", { details: { messageKey: "import.errors.tooManyFiles", params: { max: 5 } } });
+  const { images, texts } = input.attachments?.length ? await resolveAttachments(admin, userId, input.attachments) : { images: [] as UserContentPart[], texts: [] as Array<{ label: string; text: string }> };
+  for (const img of inline) {
+    images.push({ type: "image", base64: img.base64, mimeType: img.mimeType, detail: "high" });
+    if (input.keepInlineImages) {
+      const ext = img.mimeType.split("/")[1] ?? "img";
+      await admin.storage.from("attachments").upload(`${userId}/assistant/${crypto.randomUUID()}.${ext}`, img.bytes, { contentType: img.mimeType, upsert: false });
+    }
+  }
   const historyRows = created
     ? []
     : ((await admin.from("ai_messages").select("role, content").eq("conversation_id", conversationId).eq("user_id", userId).in("role", ["user", "assistant"]).order("created_at", { ascending: false }).limit(20)).data ?? []).reverse();

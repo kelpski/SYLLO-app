@@ -42,6 +42,9 @@ export const POST = createHandler({
       text = parsed.data.text;
       retainUpload = parsed.data.retainUpload ?? false;
     }
+    // PDFs: read the text layer on the server (no vision AI needed). Scans without text get an honest error.
+    let extractedText: string | null = null;
+    if (kind === "pdf" && files.length) extractedText = await pdfText(files);
     const student = await loadStudentContext(supabase, user);
     const { config, provider } = getAi();
     const now = new Date();
@@ -61,10 +64,27 @@ export const POST = createHandler({
           await recordUsage(admin!, user.id, "import_extraction", now, student.timezone, usage ?? {});
         },
       },
-      { kind, text, files, retainUpload },
+      { kind, text, files, retainUpload, extractedText },
     );
   },
 });
+
+async function pdfText(files: ImportFile[]): Promise<string | null> {
+  try {
+    const { extractText, getDocumentProxy } = await import("unpdf");
+    const parts: string[] = [];
+    for (const f of files.slice(0, 3)) {
+      if (f.bytes.length < 5 || String.fromCharCode(...f.bytes.slice(0, 5)) !== "%PDF-") continue;
+      const pdf = await getDocumentProxy(new Uint8Array(f.bytes));
+      const { text } = await extractText(pdf, { mergePages: true });
+      parts.push(Array.isArray(text) ? text.join("\n") : text);
+    }
+    const joined = parts.join("\n\n").replace(/[ \t]+\n/g, "\n").trim();
+    return joined.length >= 20 ? joined : null;
+  } catch {
+    return null;
+  }
+}
 
 /** Import history (most recent first). */
 export const GET = createHandler({

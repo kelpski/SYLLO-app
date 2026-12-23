@@ -187,6 +187,12 @@ describe("textbook references", () => {
 describe("date and time hints", () => {
   it("weekday cases", () => {
     expect(extractDateHints("līdz piektdienai")[0]).toMatchObject({ kind: "weekday", weekday: 5, role: "due" });
+    // Inflected "tomorrow" forms: līdz rītdienai (by tomorrow), uz rītdienu (for tomorrow).
+    expect(extractDateHints("līdz rītdienai")[0]).toMatchObject({ kind: "tomorrow", role: "due" });
+    expect(extractDateHints("uz rītdienu")[0]).toMatchObject({ kind: "tomorrow" });
+    expect(extractDateHints("līdz parītdienai")[0]).toMatchObject({ kind: "day_after_tomorrow" });
+    // "rīts" (morning) must still not be read as tomorrow.
+    expect(extractDateHints("labs rīts")).toHaveLength(0);
     expect(extractDateHints("nākamajā otrdienā")[0]).toMatchObject({ kind: "weekday", weekday: 2, next: true });
     expect(extractDateHints("next Monday")[0]).toMatchObject({ kind: "weekday", weekday: 1, next: true });
   });

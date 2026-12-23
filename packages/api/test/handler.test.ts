@@ -26,6 +26,20 @@ async function body(res: Response) {
 }
 
 describe("createHandler", () => {
+  it("maps AI provider failures to an honest unavailable error", async () => {
+    class AiProviderError extends Error {
+      override readonly name = "AiProviderError";
+      readonly code = "provider_unavailable";
+      readonly retryable = true;
+    }
+    const h = api().createHandler({ name: "t", auth: "public", handler: () => { throw new AiProviderError("boom"); } });
+    const res = await h(new Request("http://x/api"));
+    expect(res.status).toBe(503);
+    const b = await body(res);
+    expect(b.error.code).toBe("unavailable");
+    expect(b.error.details.messageKey).toBe("ai.errors.providerUnavailable");
+  });
+
   it("public routes return { data } with a request id", async () => {
     const h = api().createHandler({ name: "t", auth: "public", handler: () => ({ ok: true }) });
     const res = await h(new Request("http://x/api"));

@@ -1,6 +1,5 @@
 @import "tailwindcss";
 @import "@syllo/ui/styles.css";
-@import "./runtime-colors.css";
 
 /* Workspace packages are consumed as TS source; make sure Tailwind scans them. */
 @source "../../../packages/ui/src";

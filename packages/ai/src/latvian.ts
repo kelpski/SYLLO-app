@@ -449,10 +449,10 @@ export function extractDateHints(text: string): DateHint[] {
   };
   const raw = (i: number, len: number) => text.slice(i, i + len);
 
-  for (const m of f.matchAll(re(`${WS}(parit|day\\s+after\\s+tomorrow|aizparit)${WE}`))) {
+  for (const m of f.matchAll(re(`${WS}(parit|paritdien\\w*|day\\s+after\\s+tomorrow|aizparit)${WE}`))) {
     push({ kind: "day_after_tomorrow", raw: raw(m.index!, m[0].length), role: roleBefore(f, m.index!) }, m.index!);
   }
-  for (const m of f.matchAll(re(`${WS}(rit|ritdien|tomorrow|tmrw|tmr)${WE}`))) {
+  for (const m of f.matchAll(re(`${WS}(rit|ritdien\\w*|tomorrow|tmrw|tmr)${WE}`))) {
     // "rīt" vs "rīts" (morning) is handled by the word-end guard.
     if (/after\s+$/.test(f.slice(Math.max(0, m.index! - 7), m.index!))) continue;
     push({ kind: "tomorrow", raw: raw(m.index!, m[0].length), role: roleBefore(f, m.index!) }, m.index!);
@@ -617,7 +617,7 @@ export function resolveDateHint(hint: DateHint, today: string): string | null {
 
 // ── Topics ───────────────────────────────────────────────────────────────────
 
-const DATE_WORDS = re(`${WS}(rit|parit|sodien|pirmdien\\w*|otrdien\\w*|tresdien\\w*|ceturtdien\\w*|piektdien\\w*|sestdien\\w*|svetdien\\w*|tomorrow|today|monday|tuesday|wednesday|thursday|friday|saturday|sunday|next\\s+week|nakam\\w*)${WE}`);
+const DATE_WORDS = re(`${WS}(rit|ritdien\\w*|parit|paritdien\\w*|sodien|pirmdien\\w*|otrdien\\w*|tresdien\\w*|ceturtdien\\w*|piektdien\\w*|sestdien\\w*|svetdien\\w*|tomorrow|today|monday|tuesday|wednesday|thursday|friday|saturday|sunday|next\\s+week|nakam\\w*)${WE}`);
 
 export function extractTopics(text: string): string[] {
   const f = fold(text);

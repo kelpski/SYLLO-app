@@ -161,7 +161,8 @@
       "sections": "Sadaļas",
       "examQuestions": "Iespējamie jautājumi pārbaudes darbā",
       "truncated": "Fails ir garš, tāpēc apkopota tikai tā pirmā daļa.",
-      "injectionNote": "Šajā failā ir teksts, kas uzrunā AI. Syllo to ignorēja un izmantoja tikai kā materiālu."
+      "injectionNote": "Šajā failā ir teksts, kas uzrunā AI. Syllo to ignorēja un izmantoja tikai kā materiālu.",
+      "generatedOn": "Izveidots {date}"
     },
     "flashcards": {
       "decks": "Kavas",
@@ -473,7 +474,9 @@
       "enterTarget": "Ievadi mērķa vidējo atzīmi no 1 līdz 10.",
       "goalFromSettings": "Tavs saglabātais mērķis šajā priekšmetā ir {target}.",
       "impactTitle": "Nākamā darba ietekme",
-      "impactHint": "Prognozētā vidējā atzīme katrai iespējamajai nākamā darba atzīmei ar iepriekš norādīto svaru."
+      "impactHint": "Prognozētā vidējā atzīme katrai iespējamajai nākamā darba atzīmei ar iepriekš norādīto svaru.",
+      "excludedToast": "Izslēgta no vidējās",
+      "includedToast": "Atkal iekļauta vidējā"
     },
     "analytics": {
       "title": "Analītika",

@@ -1,7 +1,7 @@
 import { weekBounds } from "@syllo/database";
 import { addDays, addMonths, startOfMonth, type IsoDate } from "../time";
 
-export const CALENDAR_VIEWS = ["day", "threeDay", "week", "month", "agenda"] as const;
+export const CALENDAR_VIEWS = ["day", "threeDay", "week", "month", "agenda", "workload"] as const;
 export type CalendarViewMode = (typeof CALENDAR_VIEWS)[number];
 
 export function visibleRange(view: CalendarViewMode, anchor: IsoDate, weekStart: number): { from: IsoDate; to: IsoDate; days: IsoDate[] } {
@@ -22,6 +22,10 @@ export function visibleRange(view: CalendarViewMode, anchor: IsoDate, weekStart:
     }
     case "agenda":
       return { from: anchor, to: addDays(anchor, 13), days: list(anchor, 14) };
+    case "workload": {
+      const { start } = weekBounds(anchor, weekStart);
+      return { from: start, to: addDays(start, 13), days: list(start, 14) };
+    }
   }
 }
 
@@ -36,6 +40,7 @@ export function stepAnchor(view: CalendarViewMode, anchor: IsoDate, direction: 1
     case "month":
       return addMonths(anchor, direction);
     case "agenda":
+    case "workload":
       return addDays(anchor, 14 * direction);
   }
 }

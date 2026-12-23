@@ -33,6 +33,8 @@ export interface CreateImportInput {
   text?: string;
   files?: ImportFile[];
   retainUpload?: boolean;
+  /** Text layer of an uploaded PDF (extracted by the caller). Lets PDFs import without vision AI. */
+  extractedText?: string | null;
 }
 
 export interface ImportDeps {
@@ -141,7 +143,10 @@ export async function createImport(deps: ImportDeps, input: CreateImportInput): 
       files.map((f) => f.bytes.slice(0, 64)),
     );
     if (!v.ok) throw new ApiError("validation_failed", "The files cannot be imported.", { details: { messageKey: v.error.key, params: v.error.params ?? {} } });
-    if (!deps.provider) {
+    if (input.kind === "pdf" && !input.extractedText?.trim()) {
+      throw new ApiError("unavailable", "This PDF has no readable text (it may be a scan). Import screenshots of the pages instead.", { details: { messageKey: "import.errors.pdfUnavailable" } });
+    }
+    if (!deps.provider && input.kind !== "pdf") {
       throw new ApiError("requires_configuration", "Image and PDF import need the AI provider (OPENAI_API_KEY). Paste the text instead.", { details: { messageKey: "import.errors.aiRequired" } });
     }
     bytesForHash = concat(files.map((f) => f.bytes));
@@ -183,13 +188,12 @@ export async function createImport(deps: ImportDeps, input: CreateImportInput): 
     const subjects = unwrap(await db.from("subjects").select("id, name").eq("user_id", userId).is("deleted_at", null), "imports.subjects") as KnownSubject[];
     const resolveDate = (text: string) => resolveFirstDate(text, { now: deps.now, timezone: deps.timezone })?.date ?? null;
     let result: ExtractFromImportResult;
+    const textInput = input.kind === "pdf" ? (input.extractedText ?? "").slice(0, 50_000) : input.text;
+    const textLike = input.kind === "text" || input.kind === "pdf";
     if (deps.provider) {
       await deps.beforeAiExtraction?.();
-      if (input.kind === "pdf") {
-        throw new ApiError("unavailable", "PDF text extraction is not available yet. Import screenshots of the pages instead.", { details: { messageKey: "import.errors.pdfUnavailable" } });
-      }
       const images =
-        input.kind === "text"
+        textLike
           ? []
           : await Promise.all(
               paths.map(async (p, i) => {
@@ -197,18 +201,24 @@ export async function createImport(deps: ImportDeps, input: CreateImportInput): 
                 return signed.data ? { url: signed.data.signedUrl, mimeType: input.files![i]!.type } : { base64: Buffer.from(input.files![i]!.bytes).toString("base64"), mimeType: input.files![i]!.type };
               }),
             );
-      result = await extractFromImport({
-        provider: deps.provider,
-        ...(input.kind === "text" ? { text: input.text } : { images }),
-        now: deps.now,
-        timezone: deps.timezone,
-        locale: deps.locale,
-        knownSubjects: subjects,
-        resolveDate,
-      });
-      await deps.afterAiExtraction?.(result.usage ? { inputTokens: result.usage.inputTokens, outputTokens: result.usage.outputTokens } : null);
+      try {
+        result = await extractFromImport({
+          provider: deps.provider,
+          ...(textLike ? { text: textInput } : { images }),
+          now: deps.now,
+          timezone: deps.timezone,
+          locale: deps.locale,
+          knownSubjects: subjects,
+          resolveDate,
+        });
+      } catch (error) {
+        // Pasted text still has a deterministic path when the AI provider fails; images do not.
+        if (!textLike) throw error;
+        result = await extractFromTextWithoutAi(textInput ?? "", { now: deps.now, timezone: deps.timezone, locale: deps.locale, knownSubjects: subjects });
+      }
+      if (result.source === "ai") await deps.afterAiExtraction?.(result.usage ? { inputTokens: result.usage.inputTokens, outputTokens: result.usage.outputTokens } : null);
     } else {
-      result = await extractFromTextWithoutAi(input.text ?? "", { now: deps.now, timezone: deps.timezone, locale: deps.locale, knownSubjects: subjects });
+      result = await extractFromTextWithoutAi(textInput ?? "", { now: deps.now, timezone: deps.timezone, locale: deps.locale, knownSubjects: subjects });
     }
 
     const existing = unwrap(await db.from("tasks").select("*").eq("user_id", userId).is("deleted_at", null).in("status", ["todo", "in_progress", "completed"]), "imports.tasks") as TaskRow[];

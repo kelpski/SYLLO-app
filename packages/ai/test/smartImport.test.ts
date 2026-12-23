@@ -181,6 +181,27 @@ describe("extractFromImport", () => {
 });
 
 describe("extractFromTextWithoutAi", () => {
+  it("keeps a line that only names a subject and a deadline", async () => {
+    const r = await extractFromTextWithoutAi("Angļu valoda: Vocabulary unit 5 līdz rītdienai", {
+      now: "2026-12-21T10:00:00Z",
+      timezone: "Europe/Riga",
+      locale: "lv",
+      knownSubjects: [...subjects, { id: "s-en", name: "Angļu valoda" }],
+    });
+    expect(r.candidates).toHaveLength(1);
+    expect(r.candidates[0]).toMatchObject({ kind: "homework", subjectId: "s-en", dueDate: "2026-12-22" });
+  });
+
+  it("still skips greetings and lines without a subject, task or date", async () => {
+    const r = await extractFromTextWithoutAi("Labdien, klase!\nRīt būs saulains laiks.", {
+      now: "2026-12-21T10:00:00Z",
+      timezone: "Europe/Riga",
+      locale: "lv",
+      knownSubjects: subjects,
+    });
+    expect(r.candidates).toHaveLength(0);
+  });
+
   it("extracts low-confidence candidates deterministically", async () => {
     const r = await extractFromTextWithoutAi(
       "Piektdien PD latviešu valodā par darbības vārdiem.\nUz pirmdienu jāizpilda 5. un 6. uzdevums 87. lpp.\nLabdien, klase!",

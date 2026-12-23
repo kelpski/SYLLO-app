@@ -358,11 +358,14 @@ export async function extractFromTextWithoutAi(
   for (const line of lines) {
     const type = detectTaskType(line);
     const refs = extractTextbookReferences(line);
-    if (!type && refs.length === 0) continue;
+    const subject = detectSubject(line, options.knownSubjects);
+    const hints = extractDateHints(line);
+    // Keep a line that names a task type or textbook reference, or one that pairs a subject
+    // with a date ("Angļu valoda: Vocabulary unit 5 līdz rītdienai").
+    if (!type && refs.length === 0 && !(subject && hints.length > 0)) continue;
     const taskType = type?.taskType ?? "homework";
     const isAssessment = (ASSESSMENT_TASK_TYPES as readonly string[]).includes(taskType);
-    const subject = detectSubject(line, options.knownSubjects);
-    const dates = extractDateHints(line).map((h) => ({ text: h.raw, date: resolveDateHint(h, today), dateRole: hintRole(h, isAssessment) }));
+    const dates = hints.map((h) => ({ text: h.raw, date: resolveDateHint(h, today), dateRole: hintRole(h, isAssessment) }));
     candidates.push({
       kind: isAssessment ? "assessment" : "homework",
       subject: subject?.name ?? null,

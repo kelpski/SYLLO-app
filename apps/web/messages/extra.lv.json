@@ -513,7 +513,7 @@
       "lessons": "{count, plural, =0 {Vēl nav stundu saraksta} zero {# stundas nedēļā} one {# stunda nedēļā} other {# stundas nedēļā}}",
       "commitments": "{count, plural, =0 {Nav regulāru nodarbju} zero {# regulāras nodarbes} one {# regulāra nodarbe} other {# regulāras nodarbes}}"
     },
-    "planHonest": "Syllo neizdomā mājasdarbus. Pievieno savu pirmo uzdevumu pārskatā vai importē to, kad būs gatava viedā importēšana.",
+    "planHonest": "Syllo neizdomā mājasdarbus. Pievieno pirmos uzdevumus (vai importē tos), tad ļauj Syllo saplānot mācību laiku ap stundām — katru izmaiņu tu pārskati pats.",
     "finish": "Uz manu pārskatu",
     "finishing": "Iestata…",
     "welcomeLanguage": "Valoda"
@@ -604,7 +604,8 @@
       "available": "Pieejams",
       "requires_configuration": "Nepieciešama konfigurācija",
       "planned": "Vēlāk",
-      "unavailable": "Nav pieejams"
+      "unavailable": "Nav pieejams",
+      "requires_partnership": "Vajag sadarbību"
     },
     "details": {
       "eklase": {
@@ -673,6 +674,258 @@
       "flashcards": "Kartītes",
       "ai_conversations": "AI sarunas",
       "import_batches": "Imports"
+    }
+  },
+  "apiErrors": {
+    "requiresConfiguration": "Šī funkcija serverī vēl nav konfigurēta.",
+    "subscriptionRequired": "Šodienas bezmaksas limits ir sasniegts. Syllo Pro to palielina.",
+    "rateLimited": "Pārāk daudz pieprasījumu — mēģini pēc brīža.",
+    "network": "Nav savienojuma. Pārbaudi internetu un mēģini vēlreiz.",
+    "unauthorized": "Sesija ir beigusies. Pieslēdzies vēlreiz.",
+    "notFound": "Šis vienums vairs nepastāv.",
+    "validation": "Pieprasījumā kaut kas nav derīgs.",
+    "conflict": "Tas jau ir izdarīts vai pa to laiku mainīts.",
+    "unavailable": "Pašlaik tas nav pieejams.",
+    "generic": "Kaut kas nogāja greizi. Mēģini vēlreiz."
+  },
+  "ai": {
+    "preview": {
+      "createTask": "Izveidot uzdevumu “{title}”",
+      "updateTasks": "{count, plural, one {Mainīt # uzdevumu} other {Mainīt # uzdevumus}}",
+      "completeTasks": "{count, plural, one {Atzīmēt # uzdevumu kā paveiktu} other {Atzīmēt # uzdevumus kā paveiktus}}",
+      "deleteTasks": "{count, plural, one {Dzēst # uzdevumu} other {Dzēst # uzdevumus}}",
+      "applySchedule": "Atjaunot plānu: pārvietoti {moves}, pievienoti {creates}, noņemti {removals}",
+      "createReminder": "Izveidot atgādinājumu",
+      "createSubtasks": "{count, plural, one {Pievienot # soli uzdevumam “{title}”} other {Pievienot # soļus uzdevumam “{title}”}}",
+      "generateFlashcards": "Izveidot {count} kartītes",
+      "generateQuiz": "Izveidot testu ar {count} jautājumiem"
+    },
+    "result": {
+      "taskCreated": "Izveidots “{title}”",
+      "tasksUpdated": "{count, plural, one {Atjaunots # uzdevums} other {Atjaunoti # uzdevumi}}",
+      "tasksCompleted": "{count, plural, one {Paveikts # uzdevums} other {Paveikti # uzdevumi}}",
+      "tasksDeleted": "{count, plural, one {Dzēsts # uzdevums} other {Dzēsti # uzdevumi}}",
+      "scheduleApplied": "Plāns atjaunots",
+      "reminderCreated": "Atgādinājums izveidots",
+      "subtasksCreated": "{count, plural, one {Pievienots # solis} other {Pievienoti # soļi}}",
+      "flashcardsCreated": "Saglabātas {count} kartītes",
+      "quizCreated": "Saglabāts tests ar {count} jautājumiem"
+    },
+    "undo": {
+      "done": "Atsaukts"
+    },
+    "tools": {
+      "notFound": "Šis vienums tavā kontā netika atrasts.",
+      "alreadyApplied": "Šis plāns jau ir piemērots.",
+      "reminderInPast": "Atgādinājuma laiks jau ir pagājis.",
+      "requiresConfiguration": "Tam vajag MI, kas serverī nav konfigurēts."
+    },
+    "errors": {
+      "streamFailed": "Atbilde tika pārtraukta. Mēģini vēlreiz."
+    }
+  },
+  "import": {
+    "errors": {
+      "aiRequired": "Attēlu un PDF lasīšanai vajag MI pakalpojumu, kas nav konfigurēts. Ielīmē tekstu.",
+      "pdfUnavailable": "Šim PDF nav nolasāma teksta (tas var būt skenējums). Importē lapu ekrānuzņēmumus vai ielīmē tekstu.",
+      "tooLarge": "Augšupielāde ir pārāk liela."
+    }
+  },
+  "integrations": {
+    "errors": {
+      "encryptionKeyMissing": "Kalendāru savienojumiem serverī vajag INTEGRATION_TOKEN_ENCRYPTION_KEY."
+    },
+    "ics": {
+      "errors": {
+        "noFile": "Izvēlies .ics failu.",
+        "tooLarge": "Kalendāra fails ir pārāk liels (maks. 5 MB)."
+      }
+    }
+  },
+  "planWeb": {
+    "generatePlan": "Izveidot plānu",
+    "imBehind": "Esmu atpalicis",
+    "planHint": "Syllo plāno mācību laiku ap stundām un tavu brīvo laiku. Katru izmaiņu tu apstiprini pats.",
+    "recommended": "Ieteicams tālāk",
+    "openTask": "Atvērt",
+    "freeTimeTitle": "Man ir brīvs laiks",
+    "freeTimeHint": "Izvēlies, cik ilgi — Syllo ieteiks, kas der.",
+    "freeTimeNothing": "Nekas atvērts neder — izbaudi pauzi.",
+    "customMinutes": "Minūtes",
+    "noChanges": "Tavs plāns jau der",
+    "noChangesHint": "Pašlaik nav ko pārvietot.",
+    "insufficientTime": "Ne viss paspēj līdz termiņam",
+    "shortfall": "“{title}” pietrūkst apmēram {minutes} min.",
+    "insufficientHint": "Atbrīvo laiku, palūdz skolotājam pagarinājumu vai samazini novērtējumu.",
+    "fixedNote": "Stundas, kalendāra notikumi un sesijas, ko pats esi nofiksējis vai ievietojis, netiek pārvietotas.",
+    "studySession": "Mācību sesija",
+    "skippedFixed": "{count, plural, one {Saglabāta # fiksēta sesija} other {Saglabātas # fiksētas sesijas}}",
+    "workloadView": "Slodze",
+    "workloadTotal": "Ieplānots {duration} mācību",
+    "rebalance": "Izlīdzināt",
+    "dailyLimit": "Dienas limits",
+    "workloadBalanced": "Tava slodze ir līdzsvarota",
+    "workloadBalancedHint": "Neviena diena nepārsniedz tavu dienas mācību limitu.",
+    "suggestions": "Ieteikumi"
+  },
+  "notifWeb": {
+    "unreadLabel": "{count, plural, one {Paziņojumi, # nelasīts} other {Paziņojumi, # nelasīti}}"
+  },
+  "quickAddWeb": {
+    "label": "Apraksti saviem vārdiem",
+    "placeholder": "piem. Matemātikas mājasdarbs uz piektdienu, 87. lpp. 5.–6. uzdevums",
+    "fill": "Aizpildīt",
+    "usedAi": "Nolasīja MI",
+    "usedLexicon": "Pamata nolasīšana",
+    "review": "Pārbaudi laukus zemāk un saglabā.",
+    "missing": "Vēl trūkst: {fields}",
+    "check": "Lūdzu, pārbaudi",
+    "fields": {
+      "title": "nosaukums",
+      "subject": "priekšmets",
+      "taskType": "veids",
+      "dueDate": "termiņš",
+      "dueTime": "laiks",
+      "estimatedMinutes": "ilgums"
+    }
+  },
+  "taskAi": {
+    "materials": "Mācību materiāli",
+    "socratic": "Vadi mani ar padomiem, nevis atbildēm",
+    "hints": "Padomi",
+    "checkYourself": "Pārbaudi sevi",
+    "addAll": "Pievienot visus soļus",
+    "added": "Pievienots",
+    "stepsAdded": "{count, plural, one {Pievienots # solis} other {Pievienoti # soļi}}",
+    "estimate": "Apmēram {duration}",
+    "estimatePersonal": "Pēc {count} taviem pabeigtajiem uzdevumiem",
+    "estimateDefault": "Tipisks laiks šādam darbam",
+    "useEstimate": "Izmantot šo novērtējumu"
+  },
+  "assistantWeb": {
+    "conversations": "Sarunas",
+    "searchChats": "Meklēt sarunās",
+    "noChats": "Sarunu vēl nav.",
+    "noMatches": "Nav atbilstošu sarunu.",
+    "untitled": "Jauna saruna",
+    "rename": "Pārdēvēt",
+    "deleteTitle": "Dzēst šo sarunu?",
+    "deleteBody": "“{title}” tiks izņemta no vēstures.",
+    "hello": "Sveiks! Kā varu palīdzēt?",
+    "helloHint": "Jautā par uzdevumiem, saplāno nedēļu vai lūdz kaut ko izskaidrot.",
+    "unavailableHint": "Asistentam vajag MI pakalpojumu (un servera atslēgu), kas nav konfigurēti. Viss pārējais Syllo strādā arī bez tā.",
+    "altAssignments": "Pievienot uzdevumus",
+    "altImport": "Importēt ielīmētu tekstu",
+    "altPlan": "Skatīt slodzi",
+    "attachType": "Pievieno attēlus vai teksta failus. PDF izmanto mācību materiālos.",
+    "uploadFailed": "Failu neizdevās augšupielādēt.",
+    "privacy": "Nedalies ar citu cilvēku personas datiem. Izmaiņām vienmēr vajag tavu apstiprinājumu.",
+    "documents": "Dokumenti",
+    "showDocs": "Rādīt dokumentus",
+    "hideDocs": "Paslēpt dokumentus",
+    "openLibrary": "Bibliotēka",
+    "noDocs": "Dokumentu vēl nav",
+    "noDocsHint": "Augšupielādē pierakstus vai PDF sadaļā Mācību materiāli.",
+    "useInChat": "Izmantot",
+    "docsHint": "Apstrādātus dokumentus var izmantot kā kontekstu jautājumam.",
+    "change": {
+      "create": "Jauns",
+      "update": "Izmaiņa",
+      "delete": "Dzēst",
+      "move": "Pārvietot",
+      "complete": "Atzīmēt paveiktu"
+    },
+    "impact": {
+      "deletions": "{count, plural, one {# dzēšana} other {# dzēšanas}}",
+      "deadlines": "{count, plural, one {Mainās # termiņš} other {Mainās # termiņi}}",
+      "protected": "Skar {count} fiksētas saistības"
+    },
+    "tools": {
+      "getTasks": "Skatos tavus uzdevumus…",
+      "getTaskDetails": "Lasu uzdevumu…",
+      "createTask": "Gatavoju jaunu uzdevumu…",
+      "updateTask": "Gatavoju izmaiņas…",
+      "completeTask": "Atzīmēju kā paveiktu…",
+      "deleteTask": "Gatavoju dzēšanu…",
+      "getCalendar": "Pārbaudu kalendāru…",
+      "getAvailableTime": "Meklēju brīvo laiku…",
+      "getUpcomingAssessments": "Pārbaudu gaidāmos pārbaudes darbus…",
+      "generateStudyPlan": "Veidoju mācību plānu…",
+      "previewScheduleChanges": "Sagatavoju plāna izmaiņas…",
+      "applyScheduleChanges": "Piemēroju plānu…",
+      "createReminder": "Gatavoju atgādinājumu…",
+      "getSubjectProgress": "Pārbaudu priekšmeta progresu…",
+      "searchStudyMaterials": "Meklēju tavos materiālos…",
+      "generateFlashcards": "Veidoju kartītes…",
+      "generateQuiz": "Veidoju testu…",
+      "createSubtasks": "Sadalu soļos…",
+      "getStudyStatistics": "Skatos tavu mācību statistiku…"
+    }
+  },
+  "importWeb": {
+    "upload": "Augšupielādēt",
+    "whatKind": "Ko tu importē?",
+    "retain": "Saglabāt oriģinālo failu pēc importēšanas",
+    "filesNeedAi": "Ekrānuzņēmumu un foto lasīšanai vajag MI pakalpojumu, kas šajā serverī nav konfigurēts. PDF ar teksta slāni un ielīmēts teksts joprojām strādā ar Syllo iebūvēto lasītāju.",
+    "privacy": "Faili tiek glabāti privāti un izdzēsti pēc apstiprināšanas, ja vien tu tos nesaglabā.",
+    "extract": "Atrast uzdevumus",
+    "history": "Importu vēsture",
+    "noHistory": "Vēl nekas nav importēts.",
+    "selected": "Izvēlēti: {count}",
+    "confirmCount": "{count, plural, one {Pievienot # vienumu} other {Pievienot # vienumus}}",
+    "readByAi": "Nolasīja MI",
+    "readBasic": "Pamata nolasīšana",
+    "othersInfo": "Ekrānuzņēmumos var būt citu cilvēku informācija — importē tikai to, kas ir tavs, pārējo noņem.",
+    "unmatchedSubject": "“{name}” — nav starp taviem priekšmetiem",
+    "minutes": "min",
+    "viewTasks": "Skatīt uzdevumus",
+    "importMore": "Importēt vēl",
+    "status": {
+      "uploaded": "Augšupielādēts",
+      "processing": "Apstrādā",
+      "review": "Gaida pārbaudi",
+      "confirmed": "Pievienots",
+      "cancelled": "Atcelts",
+      "failed": "Neizdevās"
+    }
+  },
+  "integrationsPage": {
+    "subtitle": "Ienes skolas informāciju Syllo. Katrs savienojums godīgi parāda, vai tas ir pieejams.",
+    "categories": {
+      "school": "Skolu sistēmas",
+      "calendar": "Kalendāri",
+      "input": "Veidi, kā pievienot informāciju"
+    },
+    "importIcs": "Importēt .ics",
+    "connect": "Savienot",
+    "reconnect": "Savienot no jauna",
+    "open": "Atvērt",
+    "twoWay": "Divvirzienu",
+    "connections": "Tavi savienojumi",
+    "noConnections": "Neviens kalendārs vēl nav savienots.",
+    "lastSync": "sinhronizēts {when}",
+    "icsDone": "{count, plural, one {Importēts # notikums no “{name}”} other {Importēti # notikumi no “{name}”}}",
+    "openCalendar": "Atvērt kalendāru",
+    "providers": {
+      "google": "Google kalendārs",
+      "microsoft": "Outlook",
+      "apple": "Apple kalendārs",
+      "ics": "Kalendāra fails",
+      "device": "Ierīces kalendārs"
+    },
+    "connStatus": {
+      "pending": "Gaida",
+      "active": "Aktīvs",
+      "requires_reauth": "Jāsavieno no jauna",
+      "error": "Kļūda",
+      "revoked": "Atvienots"
+    },
+    "google": {
+      "connected": "Google kalendārs savienots",
+      "denied": "Google piekļuve netika piešķirta",
+      "invalid_state": "Savienojuma laiks beidzās — mēģini vēlreiz",
+      "not_configured": "Google kalendārs serverī nav konfigurēts",
+      "error": "Google kalendāru neizdevās savienot"
     }
   }
 }

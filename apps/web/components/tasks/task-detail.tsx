@@ -12,11 +12,8 @@ import {
 import {
   Archive,
   ArchiveRestore,
-  BookOpenCheck,
-  Brain,
   CalendarClock,
   Copy,
-  FileQuestion,
   History,
   Lock,
   Pencil,
@@ -24,7 +21,6 @@ import {
   Sparkles,
   Timer,
   Trash2,
-  Wand2,
   X,
 } from "lucide-react";
 import Link from "next/link";
@@ -45,7 +41,6 @@ import {
   Slider,
   SubjectChip,
   Textarea,
-  Tooltip,
   cn,
 } from "@syllo/ui";
 import { useRegion } from "@/components/app-session";
@@ -56,6 +51,7 @@ import { useT } from "@/lib/i18n/client";
 import { hexToColorKey } from "@/lib/subjects/appearance";
 import { daysBetweenDates, effectivePriority } from "@/lib/tasks/filters";
 import { useTaskActions } from "@/lib/tasks/use-task-actions";
+import { TaskAiActions } from "./task-ai-actions";
 import { localIsoDate, zonedTimeToInstant } from "@/lib/time";
 import { useNow } from "@/lib/use-now";
 import { TaskFormDialog } from "./task-form-dialog";
@@ -78,13 +74,6 @@ function suggestedSteps(value: Json | null): string[] {
 }
 
 /** AI actions are wired in stage 2B (packages/ai); until then they are visibly unavailable. */
-const AI_ACTIONS = [
-  { key: "tasks.actions.breakDown", icon: Wand2 },
-  { key: "tasks.actions.explain", icon: Brain },
-  { key: "tasks.actions.estimateTime", icon: Timer },
-  { key: "tasks.actions.generateFlashcards", icon: BookOpenCheck },
-  { key: "tasks.actions.generateQuiz", icon: FileQuestion },
-] as const;
 
 export function TaskDetail({ taskId, onClose, onDeleted }: { taskId: string; onClose?: () => void; onDeleted?: () => void }) {
   const t = useT();
@@ -345,25 +334,7 @@ export function TaskDetail({ taskId, onClose, onDeleted }: { taskId: string; onC
         />
       </section>
 
-      {/* TODO(stage2B): enable through @syllo/ai with server-side tool confirmation. */}
-      <section className="space-y-2">
-        <h3 className="flex items-center gap-1.5 text-label">
-          <Sparkles aria-hidden className="size-4 text-ai-text" />
-          {t("ai.name")}
-        </h3>
-        <div className="flex flex-wrap gap-2">
-          {AI_ACTIONS.map(({ key, icon: Icon }) => (
-            <Tooltip key={key} content={t("tasksPage.aiSoon")}>
-              <span>
-                <Button size="sm" variant="secondary" disabled leadingIcon={<Icon />}>
-                  {t(key)}
-                </Button>
-              </span>
-            </Tooltip>
-          ))}
-        </div>
-        <p className="text-caption text-foreground-muted">{t("tasksPage.aiSoon")}</p>
-      </section>
+      <TaskAiActions task={task} stepCount={steps.length} />
 
       <section className="space-y-2">
         <h3 className="flex items-center gap-1.5 text-label">

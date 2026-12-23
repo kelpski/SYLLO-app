@@ -1,5 +1,6 @@
 "use client";
 
+import { GeneratePlanButton } from "@/components/planning/proposal-dialog";
 import { updateProfile } from "@syllo/database";
 import { AnimatePresence, motion } from "motion/react";
 import { ArrowLeft, ArrowRight, ClipboardPaste, FileUp, Image as ImageIcon, LogOut, PencilLine, Sparkles } from "lucide-react";
@@ -70,7 +71,7 @@ export function OnboardingFlow({ initialStep, integrations }: { initialStep: num
     school: <SchoolStep integrations={integrations} back={back} onNext={next} />,
     calendar: (
       <StepShell title={t("onboardingWeb.calendarTitle")} subtitle={t("onboardingWeb.calendarSubtitle")}>
-        <IntegrationsList statuses={integrations} only={["google_calendar", "outlook"]} />
+        <IntegrationsList statuses={integrations} only={["google_calendar", "outlook_calendar", "ics_import"]} />
         <section className="space-y-3">
           <h3 className="text-h4">{t("commitments.title")}</h3>
           <CommitmentsEditor />
@@ -291,7 +292,7 @@ function PlanStep({ back, onFinished }: { back?: ReactNode; onFinished: () => vo
           ))}
         </ul>
         <p className="text-small text-foreground-secondary">{t("onboardingWeb.planHonest")}</p>
-        {/* TODO(stage2B): generate the first study plan with @syllo/planning-engine and show it here. */}
+        <GeneratePlanButton label={t("planWeb.generatePlan")} size="sm" />
       </Card>
       <div className="flex items-center justify-between">
         {back ?? <span />}

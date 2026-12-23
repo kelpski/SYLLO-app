@@ -23,7 +23,7 @@ export function isTypingTarget(target: EventTarget | null): boolean {
 /**
  * Global "add assignment" dialog. Opens from the top bar, the command palette, ⌘N / Ctrl+N
  * (where the browser allows it) and the single key "n".
- * TODO(stage2B): natural-language quick add via @syllo/ai.
+ * Creation mode starts with a natural-language bar (`/api/v1/tasks/parse`) that fills the form for review.
  */
 export function QuickAddProvider({ children }: { children: ReactNode }) {
   const [state, setState] = useState<{ open: boolean; defaults: Partial<TaskFormValues> }>({ open: false, defaults: {} });

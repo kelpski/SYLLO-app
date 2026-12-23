@@ -513,7 +513,7 @@
       "lessons": "{count, plural, =0 {No timetable yet} one {# lesson a week} other {# lessons a week}}",
       "commitments": "{count, plural, =0 {No regular commitments} one {# regular commitment} other {# regular commitments}}"
     },
-    "planHonest": "Syllo doesn’t invent homework. Add your first assignment on the overview, or import it when Smart Import is ready.",
+    "planHonest": "Syllo doesn’t invent homework. Add your first assignments (or import them), then let Syllo plan study time around your lessons — you review every change.",
     "finish": "Go to my overview",
     "finishing": "Setting up…",
     "welcomeLanguage": "Language"
@@ -604,7 +604,8 @@
       "available": "Available",
       "requires_configuration": "Requires configuration",
       "planned": "Coming later",
-      "unavailable": "Unavailable"
+      "unavailable": "Unavailable",
+      "requires_partnership": "Needs partnership"
     },
     "details": {
       "eklase": {
@@ -673,6 +674,258 @@
       "flashcards": "Flashcards",
       "ai_conversations": "AI conversations",
       "import_batches": "Imports"
+    }
+  },
+  "apiErrors": {
+    "requiresConfiguration": "This feature isn't configured on the server yet.",
+    "subscriptionRequired": "You've reached today's free limit. Syllo Pro raises it.",
+    "rateLimited": "Too many requests — try again in a moment.",
+    "network": "No connection. Check your internet and try again.",
+    "unauthorized": "Your session has ended. Sign in again.",
+    "notFound": "That item no longer exists.",
+    "validation": "Something in the request isn't valid.",
+    "conflict": "This was already done or changed in the meantime.",
+    "unavailable": "This isn't available right now.",
+    "generic": "Something went wrong. Try again."
+  },
+  "ai": {
+    "preview": {
+      "createTask": "Create the assignment “{title}”",
+      "updateTasks": "{count, plural, one {Change # assignment} other {Change # assignments}}",
+      "completeTasks": "{count, plural, one {Mark # assignment as done} other {Mark # assignments as done}}",
+      "deleteTasks": "{count, plural, one {Delete # assignment} other {Delete # assignments}}",
+      "applySchedule": "Update your plan: {moves} moved, {creates} added, {removals} removed",
+      "createReminder": "Create a reminder",
+      "createSubtasks": "{count, plural, one {Add # step to “{title}”} other {Add # steps to “{title}”}}",
+      "generateFlashcards": "Make {count} flashcards",
+      "generateQuiz": "Make a {count}-question quiz"
+    },
+    "result": {
+      "taskCreated": "Created “{title}”",
+      "tasksUpdated": "{count, plural, one {# assignment updated} other {# assignments updated}}",
+      "tasksCompleted": "{count, plural, one {# assignment done} other {# assignments done}}",
+      "tasksDeleted": "{count, plural, one {# assignment deleted} other {# assignments deleted}}",
+      "scheduleApplied": "Your plan was updated",
+      "reminderCreated": "Reminder created",
+      "subtasksCreated": "{count, plural, one {# step added} other {# steps added}}",
+      "flashcardsCreated": "{count} flashcards saved",
+      "quizCreated": "Quiz with {count} questions saved"
+    },
+    "undo": {
+      "done": "Undone"
+    },
+    "tools": {
+      "notFound": "That item wasn't found in your account.",
+      "alreadyApplied": "This plan was already applied.",
+      "reminderInPast": "The reminder time is in the past.",
+      "requiresConfiguration": "This needs AI, which isn't configured on the server."
+    },
+    "errors": {
+      "streamFailed": "The answer was interrupted. Try again."
+    }
+  },
+  "import": {
+    "errors": {
+      "aiRequired": "Reading images and PDFs needs the AI provider, which isn't configured. Paste the text instead.",
+      "pdfUnavailable": "This PDF has no readable text (it may be a scan). Import screenshots of the pages or paste the text.",
+      "tooLarge": "The upload is too large."
+    }
+  },
+  "integrations": {
+    "errors": {
+      "encryptionKeyMissing": "Calendar connections need INTEGRATION_TOKEN_ENCRYPTION_KEY on the server."
+    },
+    "ics": {
+      "errors": {
+        "noFile": "Choose an .ics file.",
+        "tooLarge": "The calendar file is too large (max 5 MB)."
+      }
+    }
+  },
+  "planWeb": {
+    "generatePlan": "Generate plan",
+    "imBehind": "I'm behind",
+    "planHint": "Syllo plans study sessions around lessons and your free time. You review every change.",
+    "recommended": "Recommended next",
+    "openTask": "Open",
+    "freeTimeTitle": "I have free time",
+    "freeTimeHint": "Pick how long you have — Syllo suggests what fits.",
+    "freeTimeNothing": "Nothing open fits — enjoy the break.",
+    "customMinutes": "Minutes",
+    "noChanges": "Your plan already works",
+    "noChangesHint": "There's nothing to move right now.",
+    "insufficientTime": "Not everything fits before the deadline",
+    "shortfall": "“{title}” is about {minutes} min short.",
+    "insufficientHint": "Free up time, ask your teacher for an extension or lower the estimate.",
+    "fixedNote": "Lessons, calendar events and sessions you locked or placed yourself are never moved.",
+    "studySession": "Study session",
+    "skippedFixed": "{count, plural, one {# fixed session kept} other {# fixed sessions kept}}",
+    "workloadView": "Workload",
+    "workloadTotal": "{duration} of study planned",
+    "rebalance": "Rebalance",
+    "dailyLimit": "Daily limit",
+    "workloadBalanced": "Your workload looks balanced",
+    "workloadBalancedHint": "No day goes over your daily study limit.",
+    "suggestions": "Suggestions"
+  },
+  "notifWeb": {
+    "unreadLabel": "{count, plural, one {Notifications, # unread} other {Notifications, # unread}}"
+  },
+  "quickAddWeb": {
+    "label": "Describe it in your own words",
+    "placeholder": "e.g. Maths homework for Friday, p. 87 exercises 5–6",
+    "fill": "Fill in",
+    "usedAi": "Read by AI",
+    "usedLexicon": "Basic reading",
+    "review": "Check the fields below, then save.",
+    "missing": "Still missing: {fields}",
+    "check": "Please check",
+    "fields": {
+      "title": "title",
+      "subject": "subject",
+      "taskType": "type",
+      "dueDate": "due date",
+      "dueTime": "time",
+      "estimatedMinutes": "duration"
+    }
+  },
+  "taskAi": {
+    "materials": "Study materials",
+    "socratic": "Guide me with hints instead of answers",
+    "hints": "Hints",
+    "checkYourself": "Check yourself",
+    "addAll": "Add all steps",
+    "added": "Added",
+    "stepsAdded": "{count, plural, one {# step added} other {# steps added}}",
+    "estimate": "About {duration}",
+    "estimatePersonal": "Based on {count} of your finished assignments",
+    "estimateDefault": "Typical time for this kind of work",
+    "useEstimate": "Use this estimate"
+  },
+  "assistantWeb": {
+    "conversations": "Conversations",
+    "searchChats": "Search chats",
+    "noChats": "No conversations yet.",
+    "noMatches": "No matching chats.",
+    "untitled": "New conversation",
+    "rename": "Rename",
+    "deleteTitle": "Delete this conversation?",
+    "deleteBody": "“{title}” will be removed from your history.",
+    "hello": "Hi! How can I help?",
+    "helloHint": "Ask about your assignments, plan your week or get something explained.",
+    "unavailableHint": "The assistant needs the AI provider (and the server key), which aren't configured. Everything else in Syllo works without it.",
+    "altAssignments": "Add assignments",
+    "altImport": "Import pasted text",
+    "altPlan": "See your workload",
+    "attachType": "Attach images or text files. For PDFs, use your study materials.",
+    "uploadFailed": "The file couldn't be uploaded.",
+    "privacy": "Don't share other people's personal details. Changes always ask for your confirmation.",
+    "documents": "Documents",
+    "showDocs": "Show documents",
+    "hideDocs": "Hide documents",
+    "openLibrary": "Library",
+    "noDocs": "No documents yet",
+    "noDocsHint": "Upload notes or PDFs in Study materials.",
+    "useInChat": "Use",
+    "docsHint": "Processed documents can be used as context for your question.",
+    "change": {
+      "create": "New",
+      "update": "Change",
+      "delete": "Delete",
+      "move": "Move",
+      "complete": "Mark done"
+    },
+    "impact": {
+      "deletions": "{count, plural, one {# deletion} other {# deletions}}",
+      "deadlines": "{count, plural, one {# deadline changes} other {# deadlines change}}",
+      "protected": "Touches {count} fixed commitments"
+    },
+    "tools": {
+      "getTasks": "Looking at your assignments…",
+      "getTaskDetails": "Reading the assignment…",
+      "createTask": "Preparing a new assignment…",
+      "updateTask": "Preparing changes…",
+      "completeTask": "Marking as done…",
+      "deleteTask": "Preparing deletion…",
+      "getCalendar": "Checking your calendar…",
+      "getAvailableTime": "Finding free time…",
+      "getUpcomingAssessments": "Checking upcoming tests…",
+      "generateStudyPlan": "Building a study plan…",
+      "previewScheduleChanges": "Previewing schedule changes…",
+      "applyScheduleChanges": "Applying the plan…",
+      "createReminder": "Preparing a reminder…",
+      "getSubjectProgress": "Checking subject progress…",
+      "searchStudyMaterials": "Searching your materials…",
+      "generateFlashcards": "Making flashcards…",
+      "generateQuiz": "Making a quiz…",
+      "createSubtasks": "Breaking it into steps…",
+      "getStudyStatistics": "Looking at your study stats…"
+    }
+  },
+  "importWeb": {
+    "upload": "Upload",
+    "whatKind": "What are you importing?",
+    "retain": "Keep the original file after importing",
+    "filesNeedAi": "Reading screenshots and photos needs the AI provider, which isn't configured on this server. PDFs with a text layer and pasted text still work with Syllo's built-in reader.",
+    "privacy": "Files are stored privately and deleted after you confirm, unless you keep them.",
+    "extract": "Find assignments",
+    "history": "Import history",
+    "noHistory": "Nothing imported yet.",
+    "selected": "{count} selected",
+    "confirmCount": "{count, plural, one {Add # item} other {Add # items}}",
+    "readByAi": "Read by AI",
+    "readBasic": "Basic reading",
+    "othersInfo": "Screenshots can contain other people's information — only import what's yours, and remove the rest.",
+    "unmatchedSubject": "“{name}” — not one of your subjects",
+    "minutes": "min",
+    "viewTasks": "View assignments",
+    "importMore": "Import more",
+    "status": {
+      "uploaded": "Uploaded",
+      "processing": "Processing",
+      "review": "Waiting for review",
+      "confirmed": "Added",
+      "cancelled": "Cancelled",
+      "failed": "Failed"
+    }
+  },
+  "integrationsPage": {
+    "subtitle": "Bring your school information into Syllo. Each connection shows honestly whether it's available.",
+    "categories": {
+      "school": "School systems",
+      "calendar": "Calendars",
+      "input": "Ways to add information"
+    },
+    "importIcs": "Import .ics",
+    "connect": "Connect",
+    "reconnect": "Reconnect",
+    "open": "Open",
+    "twoWay": "Two-way",
+    "connections": "Your connections",
+    "noConnections": "No calendars connected yet.",
+    "lastSync": "synced {when}",
+    "icsDone": "{count, plural, one {# event imported from “{name}”} other {# events imported from “{name}”}}",
+    "openCalendar": "Open calendar",
+    "providers": {
+      "google": "Google Calendar",
+      "microsoft": "Outlook",
+      "apple": "Apple Calendar",
+      "ics": "Calendar file",
+      "device": "Device calendar"
+    },
+    "connStatus": {
+      "pending": "Pending",
+      "active": "Active",
+      "requires_reauth": "Reconnect needed",
+      "error": "Error",
+      "revoked": "Disconnected"
+    },
+    "google": {
+      "connected": "Google Calendar connected",
+      "denied": "Google access wasn't granted",
+      "invalid_state": "The connection expired — try again",
+      "not_configured": "Google Calendar isn't configured on the server",
+      "error": "Google Calendar couldn't be connected"
     }
   }
 }

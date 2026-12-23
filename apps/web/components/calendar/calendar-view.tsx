@@ -1,5 +1,7 @@
 "use client";
 
+import { GeneratePlanButton } from "@/components/planning/proposal-dialog";
+import { WorkloadChart, WorkloadOverview } from "@/components/planning/workload";
 import { updateCalendarEvent, updateStudySession } from "@syllo/database";
 import { AlertTriangle, BookOpen, CalendarClock, ChevronLeft, ChevronRight, Filter, Lock, Plus, Repeat } from "lucide-react";
 import Link from "next/link";
@@ -426,7 +428,7 @@ export function CalendarView() {
             size="sm"
             value={view}
             onValueChange={(v) => nav({ view: v })}
-            options={CALENDAR_VIEWS.map((v) => ({ value: v, label: t(`calendar.views.${v}`) }))}
+            options={CALENDAR_VIEWS.map((v) => ({ value: v, label: v === "workload" ? t("planWeb.workloadView") : t(`calendar.views.${v}`) }))}
           />
           <Popover>
             <PopoverTrigger asChild>
@@ -464,6 +466,7 @@ export function CalendarView() {
               ) : null}
             </PopoverContent>
           </Popover>
+          <GeneratePlanButton label={t("planWeb.generatePlan")} size="sm" />
           <Button size="sm" leadingIcon={<Plus />} onClick={() => setDialog({ mode: "create", date: anchor < today && view !== "day" ? today : anchor })}>
             {t("calendar.actions.addEvent")}
           </Button>
@@ -492,10 +495,17 @@ export function CalendarView() {
           monthGrid()
         ) : view === "agenda" ? (
           agenda()
+        ) : view === "workload" ? (
+          <WorkloadOverview from={range.from} to={range.to} />
         ) : (
           timeGrid(range.days)
         )}
       </Card>
+      {view === "week" || view === "threeDay" ? (
+        <div className="px-1">
+          <WorkloadChart from={range.from} to={range.to} compact />
+        </div>
+      ) : null}
       <p className="text-caption text-foreground-muted">{t("cal.dragHint")}</p>
 
       <EventDialog target={activeDialog} onOpenChange={(o) => !o && closeDialog()} />

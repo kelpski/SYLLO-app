@@ -24,7 +24,7 @@ work must happen on the server (AI, secrets, service-role tables, multi-step wri
 
 | Method | Path | Body / query | Result |
 |---|---|---|---|
-| POST | `/ai/chat` | `{conversationId?, message, attachments?: [{storagePath, mimeType}]}` | **SSE** stream (below) |
+| POST | `/ai/chat` | `{conversationId?, message, attachments?: [{storagePath, mimeType}], images?: [{mimeType, data}], keepImages?}` | **SSE** stream (below) |
 | POST | `/ai/actions/{id}/confirm` | `{token}` | `ToolExecutionResult` (`executed`, with `undo` when available) |
 | POST | `/ai/actions/{id}/decline` | `{token}` | `{declined}` |
 | POST | `/ai/actions/{id}/undo` | — | `{ok, message}`; `conflict` when not undoable / window passed |
@@ -32,6 +32,18 @@ work must happen on the server (AI, secrets, service-role tables, multi-step wri
 | GET | `/ai/conversations/{id}` | — | `{conversation, messages}` |
 | PATCH | `/ai/conversations/{id}` | `{title}` | `{conversation}` |
 | DELETE | `/ai/conversations/{id}` | — | `{deleted}` (soft delete) |
+
+Attachments come in two forms, which can be combined (at most 5 in total):
+
+- **Stored files (web)**: `attachments[].storagePath` = `<bucket>/<uid>/…` in a private bucket
+  (`attachments`, `imports` or `documents`); ownership is checked. Images are passed to the model
+  through a 5-minute signed URL; text files are read; documents use their extracted chunks.
+- **Inline images (mobile)**: `images[] = {mimeType, data}` with base64 `data` (a `data:` prefix is
+  accepted). The limits match Smart Import screenshot uploads: PNG/JPEG/WebP/HEIC, at most 10 MB
+  each, at most 4 images, and the declared type must match the file's magic bytes. Inline images go
+  to the model for this turn only and are **not stored**, unless `keepImages: true`, in which case
+  they are saved privately under `attachments/<uid>/assistant/`. They are never written to
+  `ai_messages` either way. The request body limit for this route is 60 MB.
 
 `/ai/chat` streams `text/event-stream`; every event is `data: <json>\n\n` with `type`:
 
@@ -51,8 +63,10 @@ content run as `untrusted_content`: mutating tools are rejected, whatever the co
 
 ## Tasks
 
-| POST | `/tasks/parse` | `{text, locale?}` | `{draft, hints, usedAi}` — never saves. Lexicon fallback without AI. |
+| Method | Path | Body | Result |
 |---|---|---|---|
+| POST | `/tasks/parse` | `{text, locale?}` | `{draft, hints, usedAi}` — never saves. Lexicon fallback without AI or when the provider fails. |
+| POST | `/tasks/{id}/ai` | `{action: explain\|breakDown\|estimate, question?, socratic?}` | explanation / suggested steps (saved only when the student adds them) / personalised estimate (no AI needed) |
 
 ## Smart Import
 
@@ -65,12 +79,13 @@ content run as `untrusted_content`: mutating tools are rejected, whatever the co
 | DELETE | `/imports/{id}` | — | `{cancelled}` |
 | POST | `/imports/ics` | multipart `file` (.ics) | `{connectionId, calendarName, imported, warnings, stats}` |
 
-Uploads are validated (type sniffing, size, count) and stored in the private `imports` bucket under
+Web and mobile both send multipart `files[]` (a `files` field is also accepted), `kind` and
+`retainUpload` (`"true"`/`"false"`). Uploads are validated (type sniffing, size, count) and stored in the private `imports` bucket under
 `<uid>/<batch>/`. Identical content (SHA-256 `content_hash`) reuses the earlier batch. Candidates
 get duplicate detection against existing tasks (`findDuplicate`). Confirming is idempotent
 (`tasks.idempotency_key = candidate id`), merges never overwrite the task's `locked_fields`, and
 originals are deleted afterwards unless `retain_upload`. Without AI, pasted text uses the
-deterministic extractor; images/PDFs return `requires_configuration`. ICS events are upserted on
+deterministic extractor. PDFs are read from their text layer on the server (`unpdf`), so they work with or without AI; scanned PDFs without text return `unavailable`. Images without AI return `requires_configuration`. ICS events are upserted on
 `(connection_id, external_calendar_id, external_event_id)`, so re-imports update in place.
 
 ## Planning

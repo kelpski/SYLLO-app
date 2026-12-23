@@ -1,5 +1,6 @@
 "use client";
 
+import { BackpackCard, FreeTimeCard, PlanActionsCard, PredictedFinish, RecommendationCard } from "@/components/planning/today-panels";
 import { greetingKeyFor, hourInZone } from "@syllo/i18n";
 import {
   ArrowRight,
@@ -146,7 +147,7 @@ export function OverviewDashboard() {
                   {summary.remainingMinutes > 0 ? t("dash.remainingTime", { duration: f.duration(summary.remainingMinutes) }) : summary.remaining ? t("dash.noEstimates") : t("dashboard.completion.daySubtitle")}
                   {summary.unestimated && summary.remainingMinutes > 0 ? ` ${t("dash.plusUnestimated", { count: summary.unestimated })}` : ""}
                 </p>
-                {/* TODO(stage2B): predicted finish time from @syllo/planning-engine (shown only when computed). */}
+                <PredictedFinish />
               </div>
             </Card>
 
@@ -189,6 +190,11 @@ export function OverviewDashboard() {
             </Card>
           </div>
 
+          <div className="grid gap-6 lg:grid-cols-2">
+            <RecommendationCard />
+            <PlanActionsCard />
+          </div>
+
           <Card>
             <CardHeader className="flex-row items-center justify-between">
               <CardTitle>{t("dashboard.priorities.title")}</CardTitle>
@@ -223,7 +229,6 @@ export function OverviewDashboard() {
                   ))}
                 </ul>
               )}
-              {/* TODO(stage2B): "Recommended next" card from the planning engine + AI explanation. Hidden until real. */}
             </CardContent>
           </Card>
 
@@ -303,6 +308,8 @@ export function OverviewDashboard() {
 
         {panelOpen ? (
           <aside className="space-y-6">
+            <FreeTimeCard />
+            <BackpackCard />
             <Card>
               <CardHeader>
                 <CardTitle>{t("dashboard.quickActions.title")}</CardTitle>

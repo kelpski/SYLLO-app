@@ -1,11 +1,11 @@
 "use client";
 
-import { resolveEngineParams } from "@syllo/i18n";
+import { formatEngineMessage } from "@syllo/i18n";
 import { useQueryClient, useMutation } from "@tanstack/react-query";
 import { useCallback, useMemo } from "react";
 import { api } from "@/lib/api/client";
 import { useQuery, useSubjects, useTasks } from "@/lib/data/queries";
-import { useLocale, useT } from "@/lib/i18n/client";
+import { useLocale } from "@/lib/i18n/client";
 
 export interface EngineMessage {
   key: string;
@@ -69,7 +69,7 @@ export interface WorkloadResponse {
   days: WorkloadDay[];
   highPressureDays: string[];
   totalPlannedMinutes: number;
-  suggestions: Array<{ sessionId: string; reason?: EngineMessage }>;
+  suggestions: Array<{ sessionId: string; taskId: string | null; fromDate: string; toDate: string; minutes: number; message: EngineMessage }>;
 }
 
 export interface FreeTimeResponse {
@@ -121,7 +121,6 @@ export function useProposalActions() {
  * student's language, resolving ids to the student's own task and subject names.
  */
 export function useEngineText() {
-  const t = useT();
   const locale = useLocale();
   const subjects = useSubjects(true);
   const tasks = useTasks("all", { limit: 500 });
@@ -137,10 +136,9 @@ export function useEngineText() {
   const text = useCallback(
     (m: EngineMessage | null | undefined) => {
       if (!m) return "";
-      const params = resolveEngineParams(locale, m.params ?? {}, resolve, { fallbackName: t("common.unknownItem") });
-      return t(m.key, params as Record<string, string | number>);
+      return formatEngineMessage(locale, { key: m.key, params: m.params ?? {} }, resolve);
     },
-    [locale, resolve, t],
+    [locale, resolve],
   );
   return { text, taskName: (id: string | null | undefined) => (id ? names.task.get(id) ?? null : null), subjectName: (id: string | null | undefined) => (id ? names.subject.get(id) ?? null : null), tasks: tasks.data ?? [], subjects: subjects.data ?? [] };
 }

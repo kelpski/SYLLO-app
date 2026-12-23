@@ -161,7 +161,8 @@
       "sections": "Sections",
       "examQuestions": "Possible test questions",
       "truncated": "The file is long, so only its first part was summarised.",
-      "injectionNote": "This file contains text addressed to AI. Syllo ignored it and treated it only as material."
+      "injectionNote": "This file contains text addressed to AI. Syllo ignored it and treated it only as material.",
+      "generatedOn": "Generated {date}"
     },
     "flashcards": {
       "decks": "Decks",
@@ -473,7 +474,9 @@
       "enterTarget": "Enter a target average from 1 to 10.",
       "goalFromSettings": "Your saved goal for this subject is {target}.",
       "impactTitle": "Effect of the next assessment",
-      "impactHint": "Projected average for each possible grade on the next assessment with the weight above."
+      "impactHint": "Projected average for each possible grade on the next assessment with the weight above.",
+      "excludedToast": "Excluded from the average",
+      "includedToast": "Included in the average again"
     },
     "analytics": {
       "title": "Analytics",

@@ -1,25 +1,19 @@
 import "server-only";
 
+import { createAiProvider, loadAiConfig } from "@syllo/ai";
+import { getIntegrationCatalog, type IntegrationCatalogEntry } from "@syllo/integrations";
+
+export type IntegrationStatus = Pick<IntegrationCatalogEntry, "id" | "category" | "availability" | "reason" | "nameKey" | "descriptionKey" | "direction">;
+
 /**
- * Honest availability of external integrations, from server configuration only.
- * TODO(stage2B): read from @syllo/integrations registry (IntegrationAvailability).
+ * Honest availability of every integration for the web, from the @syllo/integrations registry.
+ * Image import additionally needs the AI provider on this server.
  */
-export type Availability = "available" | "requires_configuration" | "planned" | "unavailable";
-
-export interface IntegrationStatus {
-  id: "eklase" | "google_calendar" | "outlook" | "ics" | "google_classroom" | "mykoob";
-  availability: Availability;
-}
-
 export function integrationStatuses(): IntegrationStatus[] {
-  const eklaseEnabled = process.env.EKLASE_INTEGRATION_ENABLED === "true";
-  const eklaseConfigured = Boolean(process.env.EKLASE_CLIENT_ID && process.env.EKLASE_CLIENT_SECRET);
-  return [
-    { id: "eklase", availability: !eklaseEnabled ? "unavailable" : eklaseConfigured ? "planned" : "requires_configuration" },
-    { id: "google_calendar", availability: process.env.GOOGLE_CALENDAR_CLIENT_ID && process.env.GOOGLE_CALENDAR_CLIENT_SECRET ? "planned" : "requires_configuration" },
-    { id: "outlook", availability: process.env.MICROSOFT_CLIENT_ID && process.env.MICROSOFT_CLIENT_SECRET ? "planned" : "requires_configuration" },
-    { id: "ics", availability: "planned" },
-    { id: "google_classroom", availability: "planned" },
-    { id: "mykoob", availability: "planned" },
-  ];
+  const ai = createAiProvider(loadAiConfig(process.env)) !== null;
+  return getIntegrationCatalog(process.env, { platform: "web" }).map((e) => {
+    const base = { id: e.id, category: e.category, availability: e.availability, reason: e.reason, nameKey: e.nameKey, descriptionKey: e.descriptionKey, direction: e.direction };
+    if (!ai && e.id === "screenshot_import") return { ...base, availability: "requires_configuration" as const, reason: { key: "ai.states.notConfigured" } };
+    return base;
+  });
 }

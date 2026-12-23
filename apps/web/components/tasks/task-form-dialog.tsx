@@ -1,5 +1,6 @@
 "use client";
 
+import { NaturalLanguageBar, type NaturalParseResult } from "./natural-language-bar";
 import { createTask, updateTask, type TaskRow } from "@syllo/database";
 import { TASK_TYPES, type TaskType } from "@syllo/types";
 import {
@@ -50,17 +51,17 @@ export interface TaskFormValues {
 
 function fromTask(task: TaskRow | null, defaults: Partial<TaskFormValues>): TaskFormValues {
   return {
-    title: task?.title ?? "",
+    title: task?.title ?? defaults.title ?? "",
     subjectId: task?.subject_id ?? defaults.subjectId ?? NONE,
     taskType: (task?.task_type ?? defaults.taskType ?? "homework") as TaskType,
     customLabel: task?.custom_type_label ?? "",
     dueDate: task?.due_date ?? defaults.dueDate ?? "",
-    dueTime: task?.due_time?.slice(0, 5) ?? "",
-    estimatedMinutes: task?.estimated_minutes != null ? String(task.estimated_minutes) : "",
+    dueTime: task?.due_time?.slice(0, 5) ?? defaults.dueTime ?? "",
+    estimatedMinutes: task?.estimated_minutes != null ? String(task.estimated_minutes) : (defaults.estimatedMinutes ?? ""),
     difficulty: task?.difficulty != null ? String(task.difficulty) : "",
     importance: task?.importance != null ? String(task.importance) : "",
-    description: task?.description ?? "",
-    notes: task?.notes ?? "",
+    description: task?.description ?? defaults.description ?? "",
+    notes: task?.notes ?? defaults.notes ?? "",
   };
 }
 
@@ -98,6 +99,8 @@ function TaskFormBody({ onOpenChange, task = null, defaults = {}, onSaved }: Tas
   const [formError, setFormError] = useState<string | null>(null);
   // One idempotency key per dialog opening: double-submits and retries create one task.
   const [idempotencyKey] = useState(() => crypto.randomUUID());
+  const [parsed, setParsed] = useState<NaturalParseResult | null>(null);
+  const flagged = (field: string) => (parsed && (parsed.uncertain.includes(field) || parsed.missing.includes(field)) ? t("quickAddWeb.check") : undefined);
 
   const set = <K extends keyof TaskFormValues>(key: K, value: TaskFormValues[K]) => setValues((v) => ({ ...v, [key]: value }));
 
@@ -134,7 +137,7 @@ function TaskFormBody({ onOpenChange, task = null, defaults = {}, onSaved }: Tas
     try {
       const saved = task
         ? await updateTask(db, task.id, payload, { expectedVersion: task.version })
-        : await createTask(db, { ...payload, source: "manual", idempotency_key: idempotencyKey });
+        : await createTask(db, { ...payload, source: parsed ? "natural_language" : "manual", ...(parsed ? { original_instructions: parsed.original } : {}), idempotency_key: idempotencyKey });
       await invalidate("tasks", "task", "calendar");
       toast({ title: task ? t("tasks.toasts.updated") : t("tasks.toasts.created"), variant: "success" });
       onSaved?.(saved);
@@ -162,7 +165,15 @@ function TaskFormBody({ onOpenChange, task = null, defaults = {}, onSaved }: Tas
             void submit();
           }}
         >
-          <Field label={t("tasks.fields.title")} error={errors.title} required>
+          {!task ? (
+            <NaturalLanguageBar
+              onParsed={(r) => {
+                setParsed(r);
+                setValues((v) => ({ ...v, ...r.values, subjectId: r.values.subjectId ?? v.subjectId }));
+              }}
+            />
+          ) : null}
+          <Field label={t("tasks.fields.title")} error={errors.title} hint={flagged("title")} required>
             <Input
               autoFocus
               value={values.title}
@@ -172,7 +183,7 @@ function TaskFormBody({ onOpenChange, task = null, defaults = {}, onSaved }: Tas
             />
           </Field>
           <div className="grid gap-4 sm:grid-cols-2">
-            <Field label={t("tasks.fields.subject")}>
+            <Field label={t("tasks.fields.subject")} hint={flagged("subject")}>
               <Select value={values.subjectId} onValueChange={(v) => set("subjectId", v)}>
                 <SelectTrigger aria-label={t("tasks.fields.subject")}>
                   <SelectValue />
@@ -211,7 +222,7 @@ function TaskFormBody({ onOpenChange, task = null, defaults = {}, onSaved }: Tas
             </Field>
           ) : null}
           <div className="grid gap-4 sm:grid-cols-3">
-            <Field label={t("tasks.fields.dueDate")} error={errors.dueDate}>
+            <Field label={t("tasks.fields.dueDate")} error={errors.dueDate} hint={flagged("dueDate")}>
               <DateInput value={values.dueDate} min={task ? undefined : today} onValueChange={(v) => set("dueDate", v)} />
             </Field>
             <Field label={t("tasks.fields.dueTime")} hint={t("common.states.optional")}>
