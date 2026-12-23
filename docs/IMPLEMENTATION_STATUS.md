@@ -1,92 +1,102 @@
 # Implementation status
 
-Legend: ✅ done & tested · 🟡 partial / in progress · ⏳ not started · 🔒 blocked on external access/credentials
+Legend: ✅ built & tested locally · 🟡 partial · ⏳ not started · 🔒 blocked on external access/credentials
 
-_Last updated: Phase 1 kick-off._
+_Last updated: 23 Dec 2026, after web stage 2B, the web study environment and mobile stage 2._
+
+**How things were tested.** 941 unit tests across 13 packages and 8 SQL test files run against a
+local PostgreSQL 16. Web and mobile were checked against a mock Supabase (and a mock OpenAI server
+for web). **Nothing has yet run against a real Supabase project, a real OpenAI key, or on a real
+phone.** See "Needed to go live" at the bottom.
 
 ## Phase 1 — Foundation
 | Item | Status | Notes |
 | --- | --- | --- |
-| Monorepo (Turborepo, pnpm, TS strict) | ✅ | `pnpm-workspace.yaml` catalog pins shared versions |
-| Architecture / plan / env example | ✅ | ARCHITECTURE.md, DEVELOPMENT_PLAN.md, .env.example |
-| Shared domain enums (`@syllo/types`) | ✅ | |
-| Database schema + RLS + migrations | 🟡 | |
-| Dev seed (demo student) | 🟡 | |
-| RLS isolation tests | 🟡 | local Postgres 16 + auth shim |
-| Design tokens + web UI kit | 🟡 | |
-| i18n (en, lv) | 🟡 | |
-| Web app shell + auth | 🟡 | |
-| Mobile app shell + auth | 🟡 | |
-| Onboarding (8 steps) | ⏳ | |
-| Light / dark / system themes | 🟡 | |
+| Monorepo (Turborepo, pnpm, TS strict) | ✅ | |
+| Shared enums + DB enum parity check | ✅ | `@syllo/types` |
+| Database schema, RLS, migrations (13) | ✅ | 50 tables; isolation tests across 40+ tables |
+| Dev seed (demo student) | ✅ | refuses to run when `app.environment=production` |
+| Design tokens, web UI kit, logo | ✅ | WCAG AA contrast enforced by tests |
+| i18n (en, lv) | ✅ | ~1,400 keys; Latvian needs native-speaker review |
+| Auth: email, Google, Apple, reset, verify, sign out everywhere, delete account | ✅ | web + mobile; providers show "not configured" until set up in Supabase |
+| Onboarding (8 steps) | ✅ | web + mobile, writes real rows only |
+| Themes (system/light/dark), reduced motion | ✅ | |
 
 ## Phase 2 — Core academic application
 | Item | Status | Notes |
 | --- | --- | --- |
-| Home dashboard (web + mobile) | ⏳ | |
-| Subjects | ⏳ | |
-| Tasks: views, details, subtasks | ⏳ | |
-| Calendar views + manual events | ⏳ | |
-| Priority engine | 🟡 | `@syllo/planning-engine` |
-| Basic notifications | 🟡 | `@syllo/notifications` planner |
-| Cross-device sync (Realtime) | ⏳ | |
+| Home dashboard | ✅ | web + mobile |
+| Subjects | ✅ | |
+| Tasks: views, details, subtasks, bulk edit | ✅ | original instructions read-only |
+| Calendar: day/3-day/week/month/agenda/timetable/workload | ✅ | drag only flexible own items |
+| Priority engine | ✅ | deterministic, explained |
+| Notifications | ✅ | planner + cron + Expo push; in-app popover |
+| Cross-device sync (Realtime) | ✅ | |
 
 ## Phase 3 — Intelligent planning
 | Item | Status | Notes |
 | --- | --- | --- |
-| Availability + scheduler + conflicts | 🟡 | engine |
-| Rescheduling proposals + undo | 🟡 | engine |
-| Workload forecasting, free-time predictor | 🟡 | engine |
-| Planning UI | ⏳ | |
+| Scheduler, conflicts, workload, free-time predictor | ✅ | |
+| Rescheduling proposals with accept/undo | ✅ | never moves fixed/external events |
+| Recovery mode, quick availability, backpack | ✅ | |
 
 ## Phase 4 — AI
 | Item | Status | Notes |
 | --- | --- | --- |
-| AI provider abstraction + safety | 🟡 | `@syllo/ai` |
-| Assistant tools + confirmation policy | 🟡 | |
-| NL task creation | 🟡 | |
-| Smart Import + review + duplicates | 🟡 | |
-| Assistant UI | ⏳ | |
+| Assistant (streaming, tools, confirmations, undo) | ✅ | 🔒 needs `OPENAI_API_KEY` to run for real |
+| Natural-language task creation | ✅ | offline lexicon fallback |
+| Smart Import (screenshots, PDF, text) + review + duplicates | ✅ | text/PDF text layer work without AI |
+| Prompt-injection and PII safeguards | ✅ | |
 
 ## Phase 5 — Native mobile
 | Item | Status | Notes |
 | --- | --- | --- |
-| Offline cache + mutation queue | 🟡 | |
-| Focus timer | 🟡 | |
-| iOS / Android widgets | 🟡 | groundwork |
-| Push notifications | ⏳ | |
-| Share extension | ⏳ | |
-| Live Activities | ⏳ | |
+| Offline cache, mutation queue, conflict review | ✅ | |
+| Focus timer + Live Activity | 🟡 | built; untested on device |
+| Widgets (7 iOS, 4 Android) | 🟡 | built; untested on device |
+| Push notifications | 🟡 | built; untested on device |
+| Share extension | 🟡 | built behind `SYLLO_SHARE_INTENT=1`, needs one device build |
+| Device calendar | 🟡 | built; untested on device |
 
 ## Phase 6 — Study environment
 | Item | Status | Notes |
 | --- | --- | --- |
-| Grades + simulator | 🟡 | engine |
-| Spaced repetition | 🟡 | engine |
-| Documents, flashcards, quizzes UI | ⏳ | |
-| Recovery mode, backpack | 🟡 | engine |
+| Document library, viewer, search, AI Q&A | ✅ | web; image text needs AI |
+| Flashcards (SM-2), practice tests, exam prep | ✅ | web + mobile insights |
+| Grades + simulator, analytics, insights | ✅ | |
 
 ## Phase 7 — Marketing website (`SYLLO-website`)
 | Item | Status | Notes |
 | --- | --- | --- |
-| All 13 sections + footer + legal pages | 🟡 | |
+| All sections, demos, legal drafts, SEO, en/lv | ✅ | live at https://kelpski.github.io/SYLLO-website/ |
+| App links (Sign in / Get started) | 🔒 | need the web app deployed |
 
 ## Phase 8 — Monetisation & launch
 | Item | Status | Notes |
 | --- | --- | --- |
-| Stripe / RevenueCat / entitlements | ⏳ | |
-| Sentry, privacy controls | ⏳ | |
+| Stripe / RevenueCat / entitlements | ⏳ | DB tables + `has_entitlement()` exist |
+| Sentry, shared rate limiter | ⏳ | |
+| Security, accessibility, performance review | ⏳ | |
 
 ## Phase 9 — External integrations
 | Item | Status | Notes |
 | --- | --- | --- |
-| E-klase | 🔒 | needs official authorised access; flag-gated provider interface |
-| Google Calendar / Outlook | 🟡 | requires OAuth credentials |
-| Mykoob, Classroom, Teams, Moodle | ⏳ | planned |
+| Calendar file (.ics) import | ✅ | |
+| Google Calendar | 🟡 | built; 🔒 needs OAuth credentials |
+| Outlook | 🟡 | provider built; no UI flow yet |
+| Google Classroom | ⏳ | possible today: needs Google OAuth verification + school admin approval |
+| E-klase, Mykoob | 🔒 | no public API; need partnership agreements — see `docs/integrations/partner-outreach.md` |
+
+## Needed to go live
+- A Supabase project (run `supabase db push`, set `app.environment=production`, enable Google/Apple auth).
+- `OPENAI_API_KEY`, `SUPABASE_SERVICE_ROLE_KEY`, `INTEGRATION_TOKEN_ENCRYPTION_KEY`, `CRON_SECRET`.
+- Hosting for the web app (e.g. Vercel; the 15-minute cron needs Vercel Pro or `pg_cron`).
+- Apple Developer and Google Play accounts; an EAS build to test on real phones.
+- Legal review of privacy policy, terms, minors' consent; native Latvian review of copy.
 
 ## Items requiring legal review
 - Lawful basis for processing minors' educational data (GDPR Art. 6/8; Latvia digital consent age 13).
-- Parental consent flow for users below the consent age.
-- Data processing agreements: Supabase, OpenAI, Stripe, RevenueCat, Expo, Sentry.
-- Any school integration agreement (E-klase) before enabling sync.
+- Parental consent flow for users below the consent age (currently blocked with a clear message).
+- Data processing agreements: Supabase, OpenAI, Stripe, RevenueCat, Expo, Sentry, Vercel.
+- Any school integration agreement (E-klase, Mykoob) before enabling sync.
 - Draft Privacy Policy, Terms, Cookie Policy, Subscription terms on the marketing site.
