@@ -7,6 +7,14 @@ import type { SnapshotProps } from "./SylloToday";
 function SylloWorkload(props: SnapshotProps, env: WidgetEnvironment) {
   "widget";
   const s = props.snapshot;
+  if (s && s.signedIn && !s.isPro) {
+    return (
+      <VStack spacing={4} modifiers={[widgetURL("syllo://paywall")]}>
+        <Text modifiers={[font({ size: 13, weight: "semibold" }), foregroundStyle("#635BFF")]}>Syllo Pro</Text>
+        <Text modifiers={[font({ size: 12 })]}>{s.labels.proOnly}</Text>
+      </VStack>
+    );
+  }
   const muted = env.colorScheme === "dark" ? "#A0ABC3" : "#64748B";
   const days = s && s.signedIn ? s.weeklyWorkload : [];
   const max = Math.max(60, ...days.map((d) => d.minutes));

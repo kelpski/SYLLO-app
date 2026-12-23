@@ -1,5 +1,7 @@
 import { API_ERROR_CODES as SERVER_ERROR_CODES } from "@syllo/api/errors";
 
+import { emitSubscriptionRequired } from "./billing/upgradeBus";
+
 /**
  * Typed error model for the Syllo server API (`apps/web` → `/api/v1/*`). Pure (no RN imports)
  * so it can be unit-tested and reused by the offline sync engine.
@@ -76,6 +78,8 @@ export function errorFromResponse(
     body && typeof body === "object" && "error" in body ? (body as { error: unknown }).error : undefined;
   const e = envelope && typeof envelope === "object" ? (envelope as Record<string, unknown>) : undefined;
   const code = isKnownCode(e?.code) ? e.code : codeFromStatus(status);
+  // Pro-only endpoint: let the app show the calm upgrade sheet (wherever the call came from).
+  if (code === "subscription_required") emitSubscriptionRequired(typeof e?.details === "object" && e?.details && "feature" in e.details ? String((e.details as { feature: unknown }).feature) : null);
   const message = typeof e?.message === "string" ? e.message : `Request failed (${status})`;
   return new ApiError(
     code,

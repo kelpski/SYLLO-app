@@ -7,6 +7,14 @@ import type { SnapshotProps } from "./SylloToday";
 function SylloFocus(props: SnapshotProps, env: WidgetEnvironment) {
   "widget";
   const s = props.snapshot;
+  if (s && s.signedIn && !s.isPro) {
+    return (
+      <VStack spacing={4} modifiers={[widgetURL("syllo://paywall")]}>
+        <Text modifiers={[font({ size: 13, weight: "semibold" }), foregroundStyle("#635BFF")]}>Syllo Pro</Text>
+        <Text modifiers={[font({ size: 12 })]}>{s.labels.proOnly}</Text>
+      </VStack>
+    );
+  }
   const f = s && s.signedIn ? s.activeFocusSession : null;
   const fg = env.colorScheme === "dark" ? "#F5F7FF" : "#111827";
   return (

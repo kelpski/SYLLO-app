@@ -1,10 +1,14 @@
 /** Widget gallery with install steps. Honest: widgets refresh when Syllo updates them, not live. */
 import { CalendarClock, Gauge, LayoutGrid, Lightbulb, ListChecks, ChartColumn, Timer, type LucideIcon } from "lucide-react-native";
-import { Platform, View } from "react-native";
+import { router } from "expo-router";
+import { Lock } from "lucide-react-native";
+import { Platform, Pressable, View } from "react-native";
 
 import { Screen } from "@/components/layout/Screen";
 import { Card, Checkbox, Text, useToast } from "@/components/ui";
 import { usePreferences } from "@/lib/data/hooks";
+import { useBilling } from "@/lib/billing/BillingProvider";
+import { isWidgetFree } from "@/lib/billing/plans";
 import { env } from "@/lib/env";
 import { useT } from "@/lib/i18n";
 import { savePreference } from "@/lib/preferences";
@@ -25,6 +29,8 @@ export default function Widgets() {
   const toast = useToast();
   const { colors } = useTheme();
   const prefs = usePreferences();
+  const billing = useBilling();
+  const pro = billing.status?.plan === "pro";
   const ios = Platform.OS === "ios";
   return (
     <Screen edgeTop={false}>
@@ -39,14 +45,22 @@ export default function Widgets() {
         <Text variant="caption" tone="subtle">{t("mobile.widgets.refreshNote")}</Text>
       </Card>
       {GALLERY.filter((g) => ios || g.android).map((g) => (
-        <Card key={g.id} style={{ flexDirection: "row", gap: 12, alignItems: "center" }}>
+        <Pressable key={g.id} accessibilityRole="button" disabled={pro || isWidgetFree(g.id)} onPress={() => router.push("/paywall")}>
+        <Card style={{ flexDirection: "row", gap: 12, alignItems: "center", opacity: pro || isWidgetFree(g.id) ? 1 : 0.75 }}>
           <g.icon size={22} color={colors.primary} />
           <View style={{ flex: 1, gap: 2 }}>
             <Text variant="bodyStrong">{t(`mobile.widgets.items.${g.id}.name`)}</Text>
             <Text variant="footnote" tone="muted">{t(`mobile.widgets.items.${g.id}.description`)}</Text>
             <Text variant="caption" tone="subtle">{ios ? g.ios : g.android}</Text>
           </View>
+          {!pro && !isWidgetFree(g.id) ? (
+            <View style={{ alignItems: "center", gap: 2 }}>
+              <Lock size={16} color={colors.primary} />
+              <Text variant="caption" tone="primary">Pro</Text>
+            </View>
+          ) : null}
         </Card>
+        </Pressable>
       ))}
       <Card style={{ gap: 6 }}>
         <Checkbox

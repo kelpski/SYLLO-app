@@ -7,7 +7,7 @@ import { buildCalendarItems, preferencesToEngine } from "../../planning/mappers"
 import { buildTodayModel } from "../../planning/today";
 import { buildWidgetSnapshot } from "../buildSnapshot";
 
-const labels = { today: "Šodien", nextLesson: "Nākamā stunda", deadlines: "Termiņi", progress: "Progress", recommendation: "Ieteikums", workload: "Slodze", focus: "Fokuss", noLessons: "Vairs nav stundu", nothingDue: "Nekas nav jāizdara", allDone: "Viss izdarīts", signIn: "Pieslēdzies", hidden: "Uzdevums", startFocus: "Sākt", updated: "Atjaunots", tasksLeft: "atlikuši", room: "Telpa" };
+const labels = { today: "Šodien", nextLesson: "Nākamā stunda", deadlines: "Termiņi", progress: "Progress", recommendation: "Ieteikums", workload: "Slodze", focus: "Fokuss", noLessons: "Vairs nav stundu", nothingDue: "Nekas nav jāizdara", allDone: "Viss izdarīts", signIn: "Pieslēdzies", hidden: "Uzdevums", startFocus: "Sākt", updated: "Atjaunots", tasksLeft: "atlikuši", room: "Telpa", proOnly: "Syllo Pro" };
 
 describe("widget snapshot builder", () => {
   const now = new Date("2026-12-21T07:00:00Z");
@@ -29,6 +29,7 @@ describe("widget snapshot builder", () => {
     tasks,
     workload: [{ date: "2026-12-21", plannedMinutes: 90, pressure: "normal" } as never],
     hideSensitive: false,
+    isPro: false,
     focus: null,
     labels,
     render: (m: { key: string }) => m.key,

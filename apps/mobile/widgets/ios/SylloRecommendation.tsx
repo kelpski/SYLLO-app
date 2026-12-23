@@ -7,6 +7,14 @@ import type { SnapshotProps } from "./SylloToday";
 function SylloRecommendation(props: SnapshotProps, env: WidgetEnvironment) {
   "widget";
   const s = props.snapshot;
+  if (s && s.signedIn && !s.isPro) {
+    return (
+      <VStack spacing={4} modifiers={[widgetURL("syllo://paywall")]}>
+        <Text modifiers={[font({ size: 13, weight: "semibold" }), foregroundStyle("#635BFF")]}>Syllo Pro</Text>
+        <Text modifiers={[font({ size: 12 })]}>{s.labels.proOnly}</Text>
+      </VStack>
+    );
+  }
   const dark = env.colorScheme === "dark";
   const rec = s && s.signedIn && !s.hideSensitive ? s.recommendation : null;
   return (

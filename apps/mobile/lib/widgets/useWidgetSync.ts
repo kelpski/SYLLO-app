@@ -14,6 +14,7 @@ import { widgetTargets } from "../../widgets/registry";
 import { useAvailability, usePreferences, useSubjects, useSubtasks, useTasks, useTimeZone } from "../data/hooks";
 import { setTaskCompleted } from "../data/mutations";
 import { env } from "../env";
+import { useBilling } from "../billing/BillingProvider";
 import { useFocusTimer } from "../focus";
 import { useI18n } from "../i18n";
 import { useSyncEngine } from "../offline/OfflineProvider";
@@ -34,6 +35,7 @@ export function useWidgetSync() {
   const prefs = usePreferences();
   const availability = useAvailability();
   const focus = useFocusTimer();
+  const billing = useBilling();
   const targets = useMemo(() => (env.widgetsEnabled && Platform.OS !== "web" ? widgetTargets() : {}), []);
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
@@ -61,6 +63,7 @@ export function useWidgetSync() {
       updated: t("mobile.widgets.updated"),
       tasksLeft: t("mobile.widgets.tasksLeft"),
       room: t("calendar.fields.room"),
+      proOnly: t("mobile.billing.widgetProOnly"),
     }),
     [t],
   );
@@ -83,6 +86,7 @@ export function useWidgetSync() {
       tasks: tasksQ.tasks,
       workload,
       hideSensitive: prefs.data?.hide_sensitive_widgets ?? false,
+      isPro: billing.status?.plan === "pro",
       focus: { state: focus.state, view: focus.view, taskTitle: focus.state.taskId ? tasksQ.byId.get(focus.state.taskId)?.title ?? null : null },
       labels,
       render: (m) => tm(m, (kind, id) => (kind === "task" ? tasksQ.byId.get(id)?.title : kind === "subject" ? subjects.byId.get(id)?.name : null)),
@@ -91,7 +95,7 @@ export function useWidgetSync() {
     });
     // focus.view changes every second while running; publish on phase/status changes only.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [model, items, tasksQ.tasks, subtasks.byTask, subjects.byId, prefs.data, availability.data, tz, locale, labels, focus.state.status, focus.state.segment?.kind, focus.view.endsAt]);
+  }, [model, items, tasksQ.tasks, subtasks.byTask, subjects.byId, prefs.data, availability.data, tz, locale, labels, focus.state.status, focus.state.segment?.kind, focus.view.endsAt, billing.status?.plan]);
 
   const publish = useRef<() => void>(() => undefined);
   useEffect(() => {

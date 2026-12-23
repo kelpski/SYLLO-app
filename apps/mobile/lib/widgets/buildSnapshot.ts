@@ -23,6 +23,7 @@ export interface BuildSnapshotInput {
   tasks: readonly TaskRow[];
   workload: readonly WorkloadDay[];
   hideSensitive: boolean;
+  isPro: boolean;
   focus: { state: TimerState; view: TimerView; taskTitle: string | null } | null;
   labels: WidgetLabels;
   /** Renders engine messages (recommendation) in the student's language. */
@@ -118,5 +119,6 @@ export function buildWidgetSnapshot(input: BuildSnapshotInput): WidgetSnapshot {
       : null,
     labels: input.labels,
     completedIds: [],
+    isPro: input.isPro,
   };
 }

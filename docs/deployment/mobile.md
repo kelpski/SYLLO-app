@@ -14,8 +14,9 @@ Copy `apps/mobile/.env.example` → `apps/mobile/.env`.
 | `EXPO_PUBLIC_SUPABASE_URL` | public | yes | Supabase project URL. Missing → the app shows a "configuration required" screen listing the variables (no fake sign-in). |
 | `EXPO_PUBLIC_SUPABASE_ANON_KEY` | public | yes | Supabase anon key (RLS is the security boundary). |
 | `EXPO_PUBLIC_API_URL` | public | for sync/AI | Base URL of `apps/web`; mobile calls `/api/v1/*` with `Authorization: Bearer <supabase access token>`. Missing → API calls fail with `requires_configuration`, queued changes stay on the device. |
-| `EXPO_PUBLIC_MARKETING_URL` | public | recommended | Terms/Privacy links (`/{locale}/terms`, `/{locale}/privacy`), same as web. |
-| `EXPO_PUBLIC_SENTRY_DSN`, `EXPO_PUBLIC_REVENUECAT_*` | public | later phases | Monitoring / in-app purchases. |
+| `EXPO_PUBLIC_MARKETING_URL` | public | recommended | Terms/Privacy links (`/{locale}/terms`, `/{locale}/privacy`), same as web. Defaults to `https://kelpski.github.io/SYLLO-website`. |
+| `EXPO_PUBLIC_REVENUECAT_IOS_KEY`, `EXPO_PUBLIC_REVENUECAT_ANDROID_KEY` | public | for Pro purchases | RevenueCat public SDK keys. Missing → the paywall shows "in-app purchases aren’t set up". |
+| `EXPO_PUBLIC_SENTRY_DSN` | public | later | Monitoring. |
 | `APP_VARIANT` | build | no | `development` (default) · `preview` · `production`. Sets app name and id suffix. |
 | `SYLLO_IOS_BUNDLE_ID`, `SYLLO_ANDROID_PACKAGE` | build | no | Override ids. Defaults: `app.syllo.mobile` (+ `.dev` / `.preview`). |
 | `SYLLO_APP_GROUP` | build | no | iOS App Group, default `group.app.syllo.shared`. |
@@ -149,7 +150,30 @@ deduplicated by key); focus-phase ends are always local. Push tokens need `EAS_P
   enable it for both the app id and `<app id>.widgets`; set `SYLLO_APPLE_TEAM_ID`. EAS
   credentials are configured for both targets automatically by the plugin.
 
-## 7. Release checklist
+## 7. Subscriptions (Syllo Pro)
+
+- `react-native-purchases` 12.5 (autolinked, no config plugin; Android billing permission ships with
+  the library). Configured with the platform key and `appUserID` = Supabase user id; `logIn`/`logOut`
+  follow auth changes so the RevenueCat webhook (`POST /api/v1/webhooks/revenuecat`) maps purchases
+  to the right account.
+- **Truth = server.** `GET /api/v1/billing/status` decides Pro (Stripe *or* RevenueCat); it is cached
+  for offline. RevenueCat customer info only marks Pro as *pending* until the webhook lands; status
+  is refreshed after purchase / restore.
+- Paywall (`/paywall`): current offering's monthly + yearly packages (saving % computed from store
+  prices), purchase, restore, manage in App Store / Google Play, store-required disclosure (price,
+  auto-renewal, cancel ≥24 h before period end, where to cancel) and Terms/Privacy links. Pro is
+  described as a higher AI allowance — never "unlimited".
+- Settings → Subscription: plan, renewal / end date, usage meters, past-due / grace / cancelled
+  states; Stripe subscriptions are labelled as managed on the web.
+- Gating: any `subscription_required` API response opens a calm upgrade sheet; Pro-only widgets
+  (Recommendation, Weekly workload, Focus) show a lock in the gallery and an upgrade note on the
+  widget; learning insights are a Pro teaser. Core organisation is never gated.
+- RevenueCat setup: entitlement `pro`, offering `default` with `$rc_monthly` + `$rc_annual`
+  packages, webhook to `/api/v1/webhooks/revenuecat` with `REVENUECAT_WEBHOOK_AUTH`.
+  `PRO_FEATURES` in `lib/billing/plans.ts` mirrors spec §22 until `PLAN_FEATURES` is published in
+  `packages/api/src/billing/plans.ts`.
+
+## 7b. Release checklist
 
 - [ ] `EXPO_PUBLIC_*` set per EAS environment; no secrets in `EXPO_PUBLIC_*`.
 - [ ] Supabase redirect URLs include `syllo://auth/callback`; Apple client ids include bundle ids.

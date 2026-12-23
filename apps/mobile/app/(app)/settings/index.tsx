@@ -3,7 +3,7 @@ import type { ThemePreference } from "@syllo/types";
 import Constants from "expo-constants";
 import { router } from "expo-router";
 import * as WebBrowser from "expo-web-browser";
-import { Bell, CalendarDays, ChevronRight, GraduationCap, LayoutGrid, LogOut, Shield, SlidersHorizontal, TriangleExclamationPoint, User } from "lucide-react-native";
+import { Bell, CalendarDays, CreditCard, ChevronRight, GraduationCap, LayoutGrid, LogOut, Shield, SlidersHorizontal, TriangleExclamationPoint, User } from "lucide-react-native";
 import { useState } from "react";
 import { Alert, Pressable, View } from "react-native";
 
@@ -11,6 +11,7 @@ import { Screen } from "@/components/layout/Screen";
 import { SyncStatusPill } from "@/components/SyncStatusPill";
 import { Button, Card, Checkbox, SegmentedControl, Text, useToast } from "@/components/ui";
 import { signOut } from "@/lib/auth/actions";
+import { useBilling } from "@/lib/billing/BillingProvider";
 import { useAuth } from "@/lib/auth/AuthProvider";
 import { clearCachedProfile } from "@/lib/auth/profile";
 import { usePreferences } from "@/lib/data/hooks";
@@ -41,6 +42,7 @@ export default function Settings() {
   const { preference, setPreference, setAppReducedMotion } = useTheme();
   const { user, profile } = useAuth();
   const prefs = usePreferences();
+  const billing = useBilling();
   const engine = useSyncEngine();
   const sync = useSyncStatus();
   const toast = useToast();
@@ -87,6 +89,7 @@ export default function Settings() {
         <Row icon={CalendarDays} label={t("settings.sections.integrations")} hint={t("settings.integrations.deviceCalendar.name")} onPress={() => router.push("/settings/calendar")} />
         <Row icon={Bell} label={t("settings.sections.notifications")} onPress={() => router.push("/settings/notifications")} />
         <Row icon={LayoutGrid} label={t("mobile.widgets.title")} onPress={() => router.push("/settings/widgets")} />
+        <Row icon={CreditCard} label={t("settings.sections.subscription")} hint={billing.status ? t(billing.status.plan === "pro" ? "subscription.plans.pro.name" : "subscription.plans.free.name") : undefined} onPress={() => router.push("/settings/subscription")} />
         <Row icon={Shield} label={t("settings.sections.privacy")} onPress={() => router.push("/settings/privacy")} />
       </Card>
       <Card style={{ gap: 12 }}>

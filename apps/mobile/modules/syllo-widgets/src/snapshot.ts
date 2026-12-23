@@ -127,6 +127,8 @@ export interface WidgetSnapshot {
   labels: WidgetLabels;
   /** Task ids completed from an interactive widget, awaiting the app (reconciled on open). */
   completedIds: string[];
+  /** Syllo Pro (from the server's billing status) — Pro-only widgets show an upgrade note otherwise. */
+  isPro: boolean;
 }
 
 export interface WidgetLabels {
@@ -146,6 +148,7 @@ export interface WidgetLabels {
   updated: string;
   tasksLeft: string;
   room: string;
+  proOnly: string;
 }
 
 export const LIMITS = { topPriorities: 5, deadlines: 6, weeklyWorkload: 7, title: 80 } as const;
@@ -203,8 +206,9 @@ export function emptySnapshot(locale: "en" | "lv", now: Date, localDate: string,
     recommendation: null,
     weeklyWorkload: [],
     activeFocusSession: null,
-    labels: labels ?? { today: "", nextLesson: "", deadlines: "", progress: "", recommendation: "", workload: "", focus: "", noLessons: "", nothingDue: "", allDone: "", signIn: "", hidden: "", startFocus: "", updated: "", tasksLeft: "", room: "" },
+    labels: labels ?? { today: "", nextLesson: "", deadlines: "", progress: "", recommendation: "", workload: "", focus: "", noLessons: "", nothingDue: "", allDone: "", signIn: "", hidden: "", startFocus: "", updated: "", tasksLeft: "", room: "", proOnly: "" },
     completedIds: [],
+    isPro: false,
   };
 }
 

@@ -17,6 +17,7 @@ import { ScreenHeader } from "@/components/layout/ScreenHeader";
 import { useNameResolver } from "@/components/home/HomeSections";
 import { Button, Card, EmptyState, SkeletonCard, SubjectDot, Text, useToast } from "@/components/ui";
 import { useAvailability, useGrades, usePreferences, useSessionHistory, useSessions, useSubjects, useSubtasks, useTasks, useTimeZone, useToday } from "@/lib/data/hooks";
+import { useBilling } from "@/lib/billing/BillingProvider";
 import { newId } from "@/lib/data/mutations";
 import { computeInsightStats } from "@/lib/insights/stats";
 import { useI18n } from "@/lib/i18n";
@@ -47,6 +48,7 @@ export default function Insights() {
   const availability = useAvailability();
   const upcoming = useCalendarItems(today, 7);
   const upcomingSessions = useSessions(today, 7);
+  const billing = useBilling();
 
   const stats = useMemo(() => computeInsightStats({ now: new Date(), timeZone: tz, tasks: tasksQ.tasks, sessions: history.data ?? [] }), [tasksQ.tasks, history.data, tz]);
   const workload = useMemo(
@@ -118,7 +120,14 @@ export default function Insights() {
           {learning.length ? (
             <Card style={{ gap: 8, backgroundColor: colors.aiSoft }}>
               <Text variant="h4">{t("mobile.insights.learning")}</Text>
-              {learning.slice(0, 5).map((i, idx) => <Text key={idx} variant="body">• {tm(i.message, resolve)}</Text>)}
+              {billing.gateFor("advanced_insights") === "allowed" ? (
+                learning.slice(0, 5).map((i, idx) => <Text key={idx} variant="body">• {tm(i.message, resolve)}</Text>)
+              ) : (
+                <>
+                  <Text variant="body" tone="muted">{t("mobile.billing.insightsTeaser", { count: learning.length })}</Text>
+                  <Button title={t("subscription.upgrade")} size="sm" variant="secondary" onPress={() => billing.requestUpgrade("advanced_insights")} />
+                </>
+              )}
             </Card>
           ) : null}
         </>

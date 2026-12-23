@@ -9,6 +9,14 @@ function SylloFocus(props: SnapshotProps, env: WidgetEnvironment) {
   const s = props.snapshot;
   const fg = env.colorScheme === "dark" ? "#F5F7FF" : "#111827";
   const f = s && s.signedIn ? s.activeFocusSession : null;
+  if (s && s.signedIn && !s.isPro) {
+    return (
+      <Column modifiers={[fillMaxSize(), paddingAll(12)]}>
+        <Text color="#635BFF" style={{ fontWeight: "700", fontSize: 13 }}>Syllo Pro</Text>
+        <Text color={fg} style={{ fontSize: 12 }}>{s.labels.proOnly}</Text>
+      </Column>
+    );
+  }
   return (
     <Column modifiers={[fillMaxSize(), paddingAll(12)]}>
       <Text color="#635BFF" style={{ fontWeight: "700", fontSize: 13 }}>{s ? s.labels.focus : "Syllo"}</Text>

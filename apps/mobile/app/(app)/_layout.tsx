@@ -1,6 +1,8 @@
 import { Stack } from "expo-router";
 
 import { AppServices } from "@/components/AppServices";
+import { UpgradeSheet } from "@/components/billing/UpgradeSheet";
+import { BillingProvider } from "@/lib/billing/BillingProvider";
 import { QuickAddProvider } from "@/components/quick-add/QuickAddProvider";
 import { FocusTimerProvider } from "@/lib/focus";
 import { useT } from "@/lib/i18n";
@@ -20,9 +22,11 @@ export default function AppLayout() {
     headerTitleStyle: { fontFamily: "Inter_600SemiBold" },
   });
   return (
+    <BillingProvider>
     <FocusTimerProvider>
       <QuickAddProvider>
         <AppServices />
+        <UpgradeSheet />
         <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: colors.background }, animation: reducedMotion ? "none" : "default" }}>
           <Stack.Screen name="(tabs)" />
           <Stack.Screen name="settings" />
@@ -32,8 +36,10 @@ export default function AppLayout() {
           <Stack.Screen name="calendar/new" options={{ ...header(t("calendar.actions.addEvent")), presentation: "modal" }} />
           <Stack.Screen name="import/index" options={header(t("nav.import"))} />
           <Stack.Screen name="import/[id]" options={header(t("nav.import"))} />
+          <Stack.Screen name="paywall" options={{ ...header(t("subscription.plans.pro.name")), presentation: "modal" }} />
         </Stack>
       </QuickAddProvider>
     </FocusTimerProvider>
+    </BillingProvider>
   );
 }

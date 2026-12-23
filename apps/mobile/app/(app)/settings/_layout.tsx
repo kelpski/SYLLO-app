@@ -16,6 +16,7 @@ export default function SettingsLayout() {
       <Stack.Screen name="calendar" options={opts(t("settings.integrations.deviceCalendar.name"))} />
       <Stack.Screen name="notifications" options={opts(t("settings.sections.notifications"))} />
       <Stack.Screen name="privacy" options={opts(t("privacy.title"))} />
+      <Stack.Screen name="subscription" options={opts(t("subscription.title"))} />
       <Stack.Screen name="widgets" options={opts(t("mobile.widgets.title"))} />
       <Stack.Screen name="conflicts" options={opts(t("mobile.conflicts.title"))} />
     </Stack>
