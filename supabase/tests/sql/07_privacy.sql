@@ -58,6 +58,27 @@ end;
 $$;
 
 -- anonymous callers get nothing
+-- Every public table that stores a user's rows must appear in the export (GDPR Art. 15/20),
+-- so a new table can't be forgotten silently.
+do $$
+declare
+  doc jsonb := (select doc from export_result);
+  missing text;
+begin
+  select string_agg(c.table_name, ', ' order by c.table_name) into missing
+  from information_schema.columns c
+  join information_schema.tables tb
+    on tb.table_schema = c.table_schema and tb.table_name = c.table_name and tb.table_type = 'BASE TABLE'
+  where c.table_schema = 'public' and c.column_name = 'user_id'
+    and not (doc -> 'data') ? c.table_name
+    -- Deliberate exception: billing_events is the server-only raw webhook log from Stripe and
+    -- RevenueCat (clients cannot read it). The user's billing state is exported through
+    -- subscriptions, subscription_entitlements and billing_customers. Listed for legal review.
+    and c.table_name not in ('billing_events');
+  assert missing is null, format('tables with user data missing from export_my_data: %s', missing);
+end;
+$$;
+
 do $$
 begin
   perform tests.assert_fails('select public.export_my_data()', '42501', 'export without auth');

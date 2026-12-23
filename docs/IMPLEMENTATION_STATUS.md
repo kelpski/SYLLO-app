@@ -99,4 +99,5 @@ phone.** See "Needed to go live" at the bottom.
 - Parental consent flow for users below the consent age (currently blocked with a clear message).
 - Data processing agreements: Supabase, OpenAI, Stripe, RevenueCat, Expo, Sentry, Vercel.
 - Any school integration agreement (E-klase, Mykoob) before enabling sync.
+- Whether the raw payment webhook log (`billing_events`) must be included in data exports; it is excluded today because the same billing state is exported via `subscriptions`.
 - Draft Privacy Policy, Terms, Cookie Policy, Subscription terms on the marketing site.
