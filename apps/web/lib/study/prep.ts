@@ -65,7 +65,9 @@ export function targetEvidence(
   const linked = input.sessions.filter((s) => !s.deleted_at && ((target.assessmentId && s.assessment_id === target.assessmentId) || (target.task && s.task_id === target.task.id)));
   const completedSessions = linked.filter((s) => s.status === "completed" || (s.actual_minutes ?? 0) > 0);
   const plannedSessions = linked.filter((s) => s.status === "planned" || s.status === "in_progress");
-  const quizIds = new Set(input.quizzes.filter((q) => target.assessmentId && q.assessment_id === target.assessmentId).map((q) => q.id));
+  const quizIds = new Set(
+    input.quizzes.filter((q) => (target.assessmentId && q.assessment_id === target.assessmentId) || (target.task && q.task_id === target.task.id)).map((q) => q.id),
+  );
   const attemptPercents = input.attempts
     .filter((a) => quizIds.has(a.quiz_id))
     .map(attemptPercent)

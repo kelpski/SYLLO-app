@@ -3,7 +3,6 @@ import { ApiError } from "@syllo/api";
 import { z } from "zod";
 import { createHandler } from "@/lib/api/server";
 import { aiQuestionToRow, QUESTION_TYPES } from "@/lib/study/quiz";
-import { ensureAssessmentForTask } from "@/lib/study/repo";
 import { withAi } from "@/lib/study/server/ai";
 import { loadDocumentMaterial, loadTaskMaterial, subjectName } from "@/lib/study/server/material";
 
@@ -43,10 +42,8 @@ export const POST = createHandler({
       label = "assignment";
       subjectId ??= task.subject_id;
       title ??= task.title;
-      if (!assessmentId && ["test", "exam", "summative_assessment", "formative_assessment"].includes(task.task_type)) {
-        const { data: full } = await supabase.from("tasks").select("*").eq("id", task.id).single();
-        if (full) assessmentId = await ensureAssessmentForTask(supabase, full);
-      }
+      // Linked to the task directly (quizzes.task_id); keep a real assessment when the task has one.
+      assessmentId ??= task.assessment_id;
     }
     if (assessmentId) {
       const { data: a } = await supabase.from("assessments").select("title, subject_id, topics, description").eq("id", assessmentId).maybeSingle();
@@ -88,6 +85,7 @@ export const POST = createHandler({
           description: topics.join(", ").slice(0, 1000) || null,
           subject_id: subjectId,
           assessment_id: assessmentId,
+          task_id: input.taskId ?? null,
           document_id: input.documentId ?? null,
           origin: "ai",
           time_limit_seconds: input.timeLimitMinutes ? input.timeLimitMinutes * 60 : null,

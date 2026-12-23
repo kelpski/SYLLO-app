@@ -24,13 +24,12 @@ import {
   summarize,
   type RangePreset,
 } from "@/lib/study/analytics";
-import { gradeTrend, parseExcluded, EXCLUDED_STORAGE_KEY } from "@/lib/study/grades";
+import { gradeTrend } from "@/lib/study/grades";
 import { sk, useAllTasks, useGrades, useSessionsBetween, useStudyApi } from "@/lib/study/queries";
 import { useST } from "@/lib/study/use-st";
 import { hexToColorKey } from "@/lib/subjects/appearance";
 import { addDays, localIsoDate, zonedTimeToInstant, type IsoDate } from "@/lib/time";
 import { useNow } from "@/lib/use-now";
-import { useAppSession } from "@/components/app-session";
 import { BarChart, ChartCard, Heatmap, LineChart, ShareBars } from "./charts";
 import { InfoNote, LoadingCards, QueryError, StatTile, SubjectLabel } from "./common";
 
@@ -45,7 +44,6 @@ export function AnalyticsDashboard() {
   const locale = useLocale();
   const now = useNow();
   const { timeZone, weekStart } = useRegion();
-  const { userId } = useAppSession();
   const api = useStudyApi();
   const today = localIsoDate(now, timeZone);
   const terms = useAcademicTerms();
@@ -79,8 +77,7 @@ export function AnalyticsDashboard() {
   const workload = dailyWorkload(T, S, { from: today, to: addDays(today, 13) }, timeZone);
   const accuracy = durationAccuracy(T, range, timeZone);
   const prep = preparationProgress(T, today);
-  const excluded = typeof window === "undefined" ? new Set<string>() : parseExcluded(localStorage.getItem(EXCLUDED_STORAGE_KEY(userId)));
-  const gTrend = gradeTrend((grades.data ?? []).filter((g) => g.graded_on >= range.from && g.graded_on <= range.to), excluded);
+  const gTrend = gradeTrend((grades.data ?? []).filter((g) => g.graded_on >= range.from && g.graded_on <= range.to));
   const nothing = !hasAnyActivity(T, S);
   const dur = fmt.duration;
   const dayLabel = (d: IsoDate) => fmt.dateOnly(d, "short");

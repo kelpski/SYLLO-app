@@ -8,7 +8,7 @@ import { chunkPages, splitPlainTextPages, type PageText } from "../chunking";
 import { ALLOWED_FILE_TYPES, MAX_DOCUMENT_BYTES, sniffMatches, type AllowedFileType } from "../files";
 import { DOCUMENTS_BUCKET } from "../repo";
 import { prepareAi, toApiError, type AiContext } from "./ai";
-import { extractOfficePages } from "./office";
+import { extractOfficePages } from "../office";
 
 /** Codes stored in documents.processing_error (the UI translates them). */
 export type ProcessingIssue = "no_text" | "vision_requires_configuration" | "unsupported" | "invalid_file" | "too_large" | "extraction_failed";

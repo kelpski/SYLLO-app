@@ -16,7 +16,7 @@ export const POST = createHandler({
   auth: "user",
   schema: body,
   rateLimit: { limit: 10, windowMs: 60_000 },
-  handler: async ({ params: raw, input, user, supabase }) => {
+  handler: async ({ params: raw, input, user, supabase, logger }) => {
     const { id } = params.parse(raw);
     const material = await loadDocumentMaterial(supabase, id);
     const subject = await subjectName(supabase, material.subjectId);
@@ -38,7 +38,14 @@ export const POST = createHandler({
         sections: res.data.sections.map((s) => ({ ...s, pageRefs: s.pageRefs.filter(valid) })),
         definitions: res.data.definitions.map((d) => ({ ...d, pageRef: d.pageRef !== null && valid(d.pageRef) ? d.pageRef : null })),
       };
-      return { result: { summary: data, aiGenerated: true, model: res.model, truncated: material.truncated, generatedAt: new Date().toISOString() }, usage: res.usage };
+      const generatedAt = new Date().toISOString();
+      // Cache on the document (RLS: the student's own row) so every device sees the same summary.
+      const { error } = await supabase
+        .from("documents")
+        .update({ ai_summary: { summary: data, truncated: material.truncated, model: res.model, aiGenerated: true }, ai_summary_locale: ai.locale, ai_summary_generated_at: generatedAt })
+        .eq("id", id);
+      if (error) logger.warn("summary cache write failed", { code: error.code });
+      return { result: { summary: data, aiGenerated: true, model: res.model, truncated: material.truncated, generatedAt, saved: !error }, usage: res.usage };
     });
   },
 });

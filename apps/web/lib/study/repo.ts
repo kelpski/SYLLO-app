@@ -105,31 +105,6 @@ export async function listAssessments(db: SylloClient): Promise<AssessmentRow[]>
   return unwrap(await db.from("assessments").select("*").order("scheduled_on", { ascending: true, nullsFirst: false }).limit(500), "assessments.list");
 }
 
-/**
- * Practice tests and revision plans attach to `assessments`. When the student prepares for a
- * test that only exists as a task, an assessment row is created from the task and linked to it.
- */
-export async function ensureAssessmentForTask(db: SylloClient, task: TaskRow): Promise<string> {
-  if (task.assessment_id) return task.assessment_id;
-  const created = unwrap(
-    await db
-      .from("assessments")
-      .insert({
-        title: task.title.slice(0, 300),
-        subject_id: task.subject_id,
-        assessment_type: task.task_type,
-        scheduled_on: task.due_date,
-        scheduled_time: task.due_time,
-        description: task.description,
-      })
-      .select("id")
-      .single(),
-    "assessments.fromTask",
-  );
-  assertOk(await db.from("tasks").update({ assessment_id: created.id }).eq("id", task.id), "tasks.linkAssessment");
-  return created.id;
-}
-
 export async function listSessionsBetween(db: SylloClient, from: Date, to: Date): Promise<StudySessionRow[]> {
   return unwrap(
     await db.from("study_sessions").select("*").is("deleted_at", null).gte("starts_at", from.toISOString()).lt("starts_at", to.toISOString()).order("starts_at").limit(5000),

@@ -41,7 +41,7 @@ import {
   useStudyPlans,
 } from "@/lib/study/queries";
 import { daysUntil } from "@/lib/study/readiness";
-import { acceptPlanVersion, ensureAssessmentForTask } from "@/lib/study/repo";
+import { acceptPlanVersion } from "@/lib/study/repo";
 import { useST } from "@/lib/study/use-st";
 import { localIsoDate, type IsoDate } from "@/lib/time";
 import { useNow } from "@/lib/use-now";
@@ -74,7 +74,12 @@ export function PrepOverview({ onPracticeTest }: { onPracticeTest: (t: PrepTarge
     targets.map((t) => t.assessmentId).filter((x): x is string => Boolean(x)),
     targets.map((t) => t.task?.id).filter((x): x is string => Boolean(x)),
   );
-  const planByAssessment = useMemo(() => new Map((plans.data ?? []).filter((p) => p.assessment_id).map((p) => [p.assessment_id!, p])), [plans.data]);
+  /** A target's plan: by its assessment, else by its task (study_plans.task_id). */
+  const planFor_ = useMemo(() => {
+    const byAssessment = new Map((plans.data ?? []).filter((p) => p.assessment_id).map((p) => [p.assessment_id!, p]));
+    const byTask = new Map((plans.data ?? []).filter((p) => p.task_id).map((p) => [p.task_id!, p]));
+    return (t: PrepTarget) => (t.assessmentId ? byAssessment.get(t.assessmentId) : undefined) ?? (t.task ? byTask.get(t.task.id) : undefined);
+  }, [plans.data]);
   const versions = usePlanVersions((plans.data ?? []).map((p) => p.id));
   const versionByPlan = useMemo(() => {
     const m = new Map<string, StudyPlanVersionRow>();
@@ -107,7 +112,7 @@ export function PrepOverview({ onPracticeTest }: { onPracticeTest: (t: PrepTarge
       <InfoNote>{st("ai.disclaimers.readiness")}</InfoNote>
       <ul className="grid gap-4 lg:grid-cols-2">
         {targets.map((t) => {
-          const plan = t.assessmentId ? planByAssessment.get(t.assessmentId) : undefined;
+          const plan = planFor_(t);
           const proposal = plan ? proposalOf(versionByPlan.get(plan.id)) : null;
           const ev = targetEvidence(t, { sessions: sessions.data ?? [], quizzes: quizzes.data ?? [], attempts: attempts.data ?? [], planSessions: proposal?.sessions ?? null });
           return (
@@ -132,7 +137,7 @@ export function PrepOverview({ onPracticeTest }: { onPracticeTest: (t: PrepTarge
           target={planFor}
           subject={planFor.subjectId ? subjectById.get(planFor.subjectId) : undefined}
           version={(() => {
-            const p = planFor.assessmentId ? planByAssessment.get(planFor.assessmentId) : undefined;
+            const p = planFor_(planFor);
             return p ? versionByPlan.get(p.id) ?? null : null;
           })()}
           onClose={() => setPlanFor(null)}
@@ -256,21 +261,15 @@ function RevisionPlanDialog({ target, subject, version, onClose }: { target: Pre
   const [dailyMinutes, setDailyMinutes] = useState("");
   const [scheduling, setScheduling] = useState(false);
   const [configMissing, setConfigMissing] = useState(false);
-  const [assessmentId, setAssessmentId] = useState<string | null>(target.assessmentId);
+  const assessmentId = target.assessmentId;
   const proposal = proposalOf(current ?? undefined);
 
   const generate = async () => {
     setLoading(true);
     try {
-      let aid = assessmentId;
-      if (!aid && target.task) {
-        aid = await ensureAssessmentForTask(db, target.task);
-        setAssessmentId(aid);
-      }
-      if (!aid) return;
       const minutes = Number(dailyMinutes);
       const res = await api.post<{ planId: string; version: StudyPlanVersionRow }>("/api/v1/study/plans/generate", {
-        assessmentId: aid,
+        ...(assessmentId ? { assessmentId } : target.task ? { taskId: target.task.id } : {}),
         locale,
         ...(Number.isFinite(minutes) && minutes >= 10 ? { dailyMinutes: Math.round(minutes) } : {}),
       });

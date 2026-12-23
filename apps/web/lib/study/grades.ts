@@ -19,7 +19,8 @@ export function gradeKind(category: string | null | undefined): GradeKind {
 export const isNumericScale = (s: string): s is GradeScale => s === "lv_10" || s === "percentage";
 
 /** Grades that count numerically (lv_10 or percentage with a value). Others are shown, not averaged. */
-export function toEntries(grades: readonly GradeRow[], excluded: ReadonlySet<string> = new Set()): GradeEntry[] {
+/** Numeric grades as engine entries. Exclusions come from `grades.is_excluded`. */
+export function toEntries(grades: readonly GradeRow[]): GradeEntry[] {
   const out: GradeEntry[] = [];
   for (const g of grades) {
     if (!isNumericScale(g.grading_system) || g.value === null) continue;
@@ -31,7 +32,7 @@ export function toEntries(grades: readonly GradeRow[], excluded: ReadonlySet<str
       weight: g.weight === null ? 1 : Number(g.weight),
       categoryId: g.category,
       kind: gradeKind(g.category),
-      excluded: excluded.has(g.id),
+      excluded: g.is_excluded,
       termId: g.term_id,
     });
   }
@@ -55,9 +56,9 @@ export interface GradeTrendPoint {
 }
 
 /** Chronological LV-10 grade points (summative, not excluded, not predicted). */
-export function gradeTrend(grades: readonly GradeRow[], excluded: ReadonlySet<string> = new Set()): GradeTrendPoint[] {
+export function gradeTrend(grades: readonly GradeRow[]): GradeTrendPoint[] {
   const entries = grades
-    .filter((g) => !g.is_predicted && !excluded.has(g.id) && gradeKind(g.category) === "summative")
+    .filter((g) => !g.is_predicted && !g.is_excluded && gradeKind(g.category) === "summative")
     .map((g) => ({ g, e: toEntries([g])[0] }))
     .filter((x): x is { g: GradeRow; e: GradeEntry } => Boolean(x.e))
     .sort((a, b) => (a.g.graded_on < b.g.graded_on ? -1 : a.g.graded_on > b.g.graded_on ? 1 : a.g.created_at < b.g.created_at ? -1 : 1));
@@ -67,18 +68,6 @@ export function gradeTrend(grades: readonly GradeRow[], excluded: ReadonlySet<st
     sum += v;
     return { date: g.graded_on, value: Math.round(v * 100) / 100, runningAverage: Math.round((sum / (i + 1)) * 100) / 100 };
   });
-}
-
-export const EXCLUDED_STORAGE_KEY = (userId: string) => `syllo.grades.excluded.${userId}`;
-
-export function parseExcluded(raw: string | null): Set<string> {
-  if (!raw) return new Set();
-  try {
-    const v: unknown = JSON.parse(raw);
-    return new Set(Array.isArray(v) ? v.filter((x): x is string => typeof x === "string") : []);
-  } catch {
-    return new Set();
-  }
 }
 
 /** Validates a manual grade value for its scale. Returns an error key or null. */

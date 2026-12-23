@@ -1,9 +1,8 @@
-import "server-only";
-
 import { inflateRawSync } from "node:zlib";
-import type { PageText } from "../chunking";
+import type { PageText } from "./chunking";
 
 /**
+ * Server-side only (node:zlib); kept free of "server-only" so it can be unit-tested.
  * Minimal reader for Office Open XML files (.docx, .pptx): reads the ZIP central directory,
  * inflates the XML parts and keeps their text runs. No macros or embedded objects are touched.
  * .pptx → one page per slide (slide numbers become page numbers); .docx → explicit page breaks.

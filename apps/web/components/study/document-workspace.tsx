@@ -38,7 +38,7 @@ import { STUDY_ROOT, useChunks, useDocument, useDocuments, useDocumentTaskLinks,
 import { linkDocumentToTask, signedDocumentUrl, unlinkDocumentFromTask } from "@/lib/study/repo";
 import { useST } from "@/lib/study/use-st";
 import { AiRequiresConfiguration, NONE, QueryError, SubjectLabel, SubjectSelect } from "./common";
-import { AskPanel, SummaryPanel } from "./document-ai-panel";
+import { AskPanel, SummaryPanel, parseStoredSummary } from "./document-ai-panel";
 import { FlashcardGenerator } from "./flashcard-generator";
 import { StatusBadge } from "./materials-library";
 import { PdfViewer } from "./pdf-viewer";
@@ -231,7 +231,17 @@ export function DocumentWorkspace({ id }: { id: string }) {
               )}
             </TabsContent>
             <TabsContent value="summary" className="mt-3 min-h-0 flex-1 overflow-auto">
-              <SummaryPanel documentId={d.id} docUpdatedAt={d.updated_at} hasText={hasText} onPage={(p) => { setShowText(false); setPage(p); }} />
+              <SummaryPanel
+                key={d.ai_summary_generated_at ?? "none"}
+                documentId={d.id}
+                stored={parseStoredSummary(d.ai_summary, d.ai_summary_generated_at)}
+                hasText={hasText}
+                onPage={(p) => {
+                  setShowText(false);
+                  setPage(p);
+                }}
+                onSaved={() => void invalidate(STUDY_ROOT)}
+              />
             </TabsContent>
             <TabsContent value="generate" className="mt-3 min-h-0 flex-1 space-y-6 overflow-auto">
               {hasText ? (

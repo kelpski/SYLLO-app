@@ -39,13 +39,13 @@ import {
 import { ArrowLeft, Calculator, EyeOff, FlaskConical, GraduationCap, Pencil, Plus, Scale, Trash2, X } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
-import { useAppSession, useRegion } from "@/components/app-session";
+import { useRegion } from "@/components/app-session";
 import { PageHeader } from "@/components/page-header";
 import { errorKey, useAcademicTerms, useInvalidate, useSubjects } from "@/lib/data/queries";
 import { useSupabase } from "@/lib/data/supabase-browser";
 import { useFormat } from "@/lib/format";
 import { useLocale } from "@/lib/i18n/client";
-import { EXCLUDED_STORAGE_KEY, GRADE_CATEGORIES, categoriesFor, gradeKind, parseExcluded, toEntries, validateGradeValue } from "@/lib/study/grades";
+import { GRADE_CATEGORIES, categoriesFor, gradeKind, toEntries, validateGradeValue } from "@/lib/study/grades";
 import { STUDY_ROOT, useAcademicGoals, useGradeWeights, useGrades } from "@/lib/study/queries";
 import { useST } from "@/lib/study/use-st";
 import { localIsoDate, type IsoDate } from "@/lib/time";
@@ -54,23 +54,6 @@ import { InfoNote, LoadingCards, NONE, QueryError, SubjectLabel, SubjectSelect }
 
 const ALL = "__all__";
 
-function useExcluded(userId: string) {
-  const [excluded, setExcluded] = useState<Set<string>>(new Set());
-  useEffect(() => {
-    // eslint-disable-next-line react-hooks/set-state-in-effect -- device-local preference
-    setExcluded(parseExcluded(localStorage.getItem(EXCLUDED_STORAGE_KEY(userId))));
-  }, [userId]);
-  const toggle = (id: string) =>
-    setExcluded((cur) => {
-      const next = new Set(cur);
-      if (next.has(id)) next.delete(id);
-      else next.add(id);
-      localStorage.setItem(EXCLUDED_STORAGE_KEY(userId), JSON.stringify([...next]));
-      return next;
-    });
-  return { excluded, toggle };
-}
-
 const fmtAvg = (v: number | null, locale: string) => (v === null ? "—" : new Intl.NumberFormat(locale, { maximumFractionDigits: 2 }).format(v));
 
 export function GradesManager() {
@@ -78,7 +61,6 @@ export function GradesManager() {
   const locale = useLocale();
   const db = useSupabase();
   const fmt = useFormat();
-  const { userId } = useAppSession();
   const invalidate = useInvalidate();
   const { toast } = useToast();
   const grades = useGrades();
@@ -86,7 +68,6 @@ export function GradesManager() {
   const goals = useAcademicGoals();
   const subjects = useSubjects(true);
   const terms = useAcademicTerms();
-  const { excluded, toggle } = useExcluded(userId);
   const [termId, setTermId] = useState<string>(ALL);
   const [includeFormative, setIncludeFormative] = useState(false);
   const [editing, setEditing] = useState<GradeRow | "new" | null>(null);
@@ -179,7 +160,7 @@ export function GradesManager() {
         <ul className="grid items-start gap-4 lg:grid-cols-2">
           {subjectIds.map((sid) => {
             const rows = official.filter((g) => g.subject_id === sid);
-            const avg = weightedAverage(toEntries(rows, excluded), options(sid));
+            const avg = weightedAverage(toEntries(rows), options(sid));
             const goal = (goals.data ?? []).find((g) => g.subject_id === sid && g.status === "active" && g.target_value !== null);
             const subject = subjectById.get(sid);
             return (
@@ -205,7 +186,7 @@ export function GradesManager() {
                   ) : null}
                   <ul className="divide-y divide-border text-small">
                     {rows.map((g) => {
-                      const isExcluded = excluded.has(g.id);
+                      const isExcluded = g.is_excluded;
                       const formative = gradeKind(g.category) === "formative";
                       return (
                         <li key={g.id} className={cn("flex items-center gap-2 py-1.5", isExcluded && "opacity-50")}>
@@ -217,7 +198,7 @@ export function GradesManager() {
                           {g.weight !== null && Number(g.weight) !== 1 ? <Badge variant="neutral">×{Number(g.weight)}</Badge> : null}
                           {isExcluded ? <Badge variant="warning">{st("grades.excluded")}</Badge> : null}
                           <span className="w-16 text-right text-caption text-foreground-muted">{fmt.dateOnly(g.graded_on as IsoDate, "short")}</span>
-                          <IconButton size="sm" label={isExcluded ? st("grades.include") : st("grades.exclude")} onClick={() => toggle(g.id)} aria-pressed={isExcluded}>
+                          <IconButton size="sm" label={isExcluded ? st("grades.include") : st("grades.exclude")} onClick={() => void run(() => updateGrade(db, g.id, { is_excluded: !isExcluded, exclusion_reason: null }), isExcluded ? "grades.includedToast" : "grades.excludedToast")} aria-pressed={isExcluded}>
                             <EyeOff />
                           </IconButton>
                           <IconButton size="sm" label={st("common.actions.edit")} onClick={() => setEditing(g)}>
@@ -250,7 +231,6 @@ export function GradesManager() {
       <GradeSimulator
         subjects={(subjects.data ?? []).filter((s) => subjectIds.includes(s.id))}
         official={official}
-        excluded={excluded}
         options={options}
         goals={goals.data ?? []}
       />
@@ -478,13 +458,11 @@ function WeightsDialog({ subject, current, onClose, onSave }: { subject: Subject
 function GradeSimulator({
   subjects,
   official,
-  excluded,
   options,
   goals,
 }: {
   subjects: readonly SubjectRow[];
   official: readonly GradeRow[];
-  excluded: ReadonlySet<string>;
   options: (subjectId: string) => GradeOptions;
   goals: readonly { subject_id: string | null; target_value: number | null; status: string }[];
 }) {
@@ -506,7 +484,7 @@ function GradeSimulator({
   }, [subjectId, goal?.target_value]);
 
   if (!subjects.length || !subjectId) return null;
-  const entries = toEntries(official.filter((g) => g.subject_id === subjectId), excluded);
+  const entries = toEntries(official.filter((g) => g.subject_id === subjectId));
   const opts = options(subjectId);
   const hypothetical: GradeEntry[] = hypo
     .map((h, i) => ({ id: `h${i}`, value: Number(h.value.replace(",", ".")), scale: "lv_10" as const, weight: Number(h.weight) > 0 ? Number(h.weight) : 1 }))

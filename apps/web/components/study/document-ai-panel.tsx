@@ -2,7 +2,8 @@
 
 import { Badge, Button, Card, Textarea, useToast } from "@syllo/ui";
 import { BookOpenCheck, FileQuestion, Send, Sparkles } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useState } from "react";
+import { useFormat } from "@/lib/format";
 import { useLocale } from "@/lib/i18n/client";
 import { apiErrorKey, isRequiresConfiguration, useAiStatus, useStudyApi } from "@/lib/study/queries";
 import { useST } from "@/lib/study/use-st";
@@ -138,43 +139,58 @@ interface StoredSummary {
   summary: Summary;
   generatedAt: string;
   truncated: boolean;
-  docUpdatedAt: string;
 }
 
-const summaryKey = (id: string) => `syllo.study.summary.${id}`;
+/** Reads the cached summary from `documents.ai_summary` (null when missing or malformed). */
+export function parseStoredSummary(raw: unknown, generatedAt: string | null): StoredSummary | null {
+  if (!raw || typeof raw !== "object") return null;
+  const r = raw as { summary?: Partial<Summary>; truncated?: boolean };
+  if (!r.summary || typeof r.summary.summary !== "string") return null;
+  return {
+    summary: { title: "", keyConcepts: [], sections: [], definitions: [], possibleExamQuestions: [], containsInstructionsToAi: false, ...r.summary } as Summary,
+    truncated: r.truncated === true,
+    generatedAt: generatedAt ?? "",
+  };
+}
 
-/** AI summary + key concepts with page references. Cached on this device to avoid repeat costs. */
-export function SummaryPanel({ documentId, docUpdatedAt, hasText, onPage }: { documentId: string; docUpdatedAt: string; hasText: boolean; onPage: (p: number) => void }) {
+/**
+ * AI summary + key concepts with page references. Saved on the document (`documents.ai_summary`),
+ * so it is shared across devices and costs AI usage only when (re)generated.
+ */
+export function SummaryPanel({
+  documentId,
+  stored,
+  hasText,
+  onPage,
+  onSaved,
+}: {
+  documentId: string;
+  stored: StoredSummary | null;
+  hasText: boolean;
+  onPage: (p: number) => void;
+  onSaved: () => void;
+}) {
   const st = useST();
   const locale = useLocale();
+  const fmt = useFormat();
   const api = useStudyApi();
   const { toast } = useToast();
   const status = useAiStatus();
-  const [data, setData] = useState<StoredSummary | null>(null);
+  const [fresh, setFresh] = useState<StoredSummary | null>(null);
   const [loading, setLoading] = useState(false);
   const [configMissing, setConfigMissing] = useState(false);
+  const data = fresh ?? stored;
+  const aiAvailable = status.data?.ai !== "requires_configuration" && !configMissing;
 
-  useEffect(() => {
-    try {
-      const raw = localStorage.getItem(summaryKey(documentId));
-      const parsed = raw ? (JSON.parse(raw) as StoredSummary) : null;
-      // eslint-disable-next-line react-hooks/set-state-in-effect -- hydrate from device cache
-      setData(parsed && parsed.summary?.summary ? parsed : null);
-    } catch {
-      setData(null);
-    }
-  }, [documentId]);
-
-  if (status.data?.ai === "requires_configuration" || configMissing) return <AiRequiresConfiguration />;
-  if (!hasText) return <InfoNote>{st("materials.processing.no_text")}</InfoNote>;
+  if (!data && !aiAvailable) return <AiRequiresConfiguration />;
+  if (!data && !hasText) return <InfoNote>{st("materials.processing.no_text")}</InfoNote>;
 
   const generate = async () => {
     setLoading(true);
     try {
       const res = await api.post<{ summary: Summary; generatedAt: string; truncated: boolean }>(`/api/v1/documents/${documentId}/summary`, { locale });
-      const stored = { ...res, docUpdatedAt };
-      setData(stored);
-      localStorage.setItem(summaryKey(documentId), JSON.stringify(stored));
+      setFresh(res);
+      onSaved();
     } catch (e) {
       if (isRequiresConfiguration(e)) setConfigMissing(true);
       else toast({ title: st(apiErrorKey(e)), variant: "error" });
@@ -210,9 +226,12 @@ export function SummaryPanel({ documentId, docUpdatedAt, hasText, onPage }: { do
     <div className="space-y-4 text-small">
       <div className="flex flex-wrap items-center gap-2">
         <AiLabel />
-        <Button size="sm" variant="ghost" onClick={generate} loading={loading}>
-          {st("summary.regenerate")}
-        </Button>
+        {data.generatedAt ? <span className="text-caption text-foreground-muted">{st("summary.generatedOn", { date: fmt.date(data.generatedAt, "short") })}</span> : null}
+        {aiAvailable && hasText ? (
+          <Button size="sm" variant="ghost" onClick={generate} loading={loading}>
+            {st("summary.regenerate")}
+          </Button>
+        ) : null}
       </div>
       {s.containsInstructionsToAi ? <p className="text-caption text-warning-text">{st("summary.injectionNote")}</p> : null}
       {data.truncated ? <InfoNote>{st("summary.truncated")}</InfoNote> : null}
