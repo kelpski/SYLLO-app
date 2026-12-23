@@ -120,12 +120,12 @@ export default function Insights() {
           {learning.length ? (
             <Card style={{ gap: 8, backgroundColor: colors.aiSoft }}>
               <Text variant="h4">{t("mobile.insights.learning")}</Text>
-              {billing.gateFor("advanced_insights") === "allowed" ? (
+              {billing.gateFor("stats") === "allowed" ? (
                 learning.slice(0, 5).map((i, idx) => <Text key={idx} variant="body">• {tm(i.message, resolve)}</Text>)
               ) : (
                 <>
                   <Text variant="body" tone="muted">{t("mobile.billing.insightsTeaser", { count: learning.length })}</Text>
-                  <Button title={t("subscription.upgrade")} size="sm" variant="secondary" onPress={() => billing.requestUpgrade("advanced_insights")} />
+                  <Button title={t("subscription.upgrade")} size="sm" variant="secondary" onPress={() => billing.requestUpgrade("stats")} />
                 </>
               )}
             </Card>
@@ -155,6 +155,8 @@ function Stat({ label, value, hint }: { label: string; value: string; hint?: str
 
 function GradesSection({ grades, loading }: { grades: GradeRow[]; loading: boolean }) {
   const { t, locale } = useI18n();
+  const { gateFor, requestUpgrade } = useBilling();
+  const gateSim = gateFor("gradeSimulation");
   const { scheme } = useTheme();
   const subjects = useSubjects();
   const engine = useSyncEngine();
@@ -212,7 +214,12 @@ function GradesSection({ grades, loading }: { grades: GradeRow[]; loading: boole
           <ChipRow value={newGrade} onChange={setNewGrade} options={[1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((g) => ({ value: g, label: String(g) }))} />
           <Button title={t("grades.addGrade")} icon={Plus} size="sm" variant="secondary" disabled={newGrade == null} onPress={() => void add()} />
           <Text variant="h4">{t("grades.simulator.title")}</Text>
+          {gateSim !== "allowed" ? (
+            <Button title={t("subscription.upgrade")} size="sm" variant="secondary" onPress={() => requestUpgrade("gradeSimulation")} />
+          ) : null}
           <Text variant="footnote" tone="muted">{t("grades.simulator.description")}</Text>
+          {gateSim === "allowed" ? (
+            <>
           <ChipRow value={hypo} onChange={setHypo} options={[null, 4, 5, 6, 7, 8, 9, 10].map((g) => ({ value: g, label: g == null ? t("common.states.none") : String(g) }))} />
           {sim?.projected.average != null ? <Text variant="body">{t("grades.simulator.projected")}: {sim.projected.average}</Text> : null}
           <Text variant="footnote" tone="muted">{t("mobile.grades.target")}</Text>
@@ -221,6 +228,8 @@ function GradesSection({ grades, loading }: { grades: GradeRow[]; loading: boole
             <Text variant="body">
               {need.alreadyAchieved ? t("mobile.grades.alreadyThere") : need.achievable && need.requiredGrade != null ? t("grades.simulator.needed", { grade: need.requiredGrade, target }) : t("grades.simulator.unreachable", { target })}
             </Text>
+          ) : null}
+            </>
           ) : null}
           <Text variant="caption" tone="subtle">{t("grades.simulator.disclaimer")}</Text>
         </>

@@ -19,6 +19,7 @@ import { createSubtask, deleteSubtask, deleteTask, toggleSubtask, updateTask } f
 import { useI18n } from "@/lib/i18n";
 import { useSyncEngine } from "@/lib/offline/OfflineProvider";
 import { taskToEngine } from "@/lib/planning/mappers";
+import { displayPriority } from "@/lib/tasks/displayPriority";
 import { useTaskActions } from "@/lib/tasks/useTaskActions";
 import { useTheme } from "@/lib/theme/ThemeProvider";
 import { radii, subjectVariant, typeScale } from "@/theme/tokens";
@@ -95,7 +96,7 @@ export default function TaskDetail() {
         )}
         <View style={{ flexDirection: "row", alignItems: "center", gap: 10, flexWrap: "wrap" }}>
           <Text variant="footnote" tone="muted">{dueLabel(task, locale, tz, t)}</Text>
-          {priority && !done ? <PriorityBadge level={priority.level} /> : null}
+          {displayPriority(task, today, priority?.level) ? <PriorityBadge level={displayPriority(task, today, priority?.level)!} /> : null}
           {task._pending ? <Text variant="caption" tone="subtle">{t("mobile.tasks.notSynced")}</Text> : null}
         </View>
       </View>

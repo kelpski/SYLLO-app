@@ -8,6 +8,7 @@ import NetInfo from "@react-native-community/netinfo";
 import { useShareIntent } from "expo-share-intent";
 import { router } from "expo-router";
 import { useEffect, useRef } from "react";
+import { AppState } from "react-native";
 
 import { useNotificationPrefs, usePreferences, useSessions, useSubjects, useTasks, useTimeZone, useToday } from "@/lib/data/hooks";
 import { setTaskCompleted } from "@/lib/data/mutations";
@@ -16,7 +17,7 @@ import { useI18n } from "@/lib/i18n";
 import { applyLocalPlan, getPermission, listenForResponses, registerForPush, scheduleLocal, scheduledSyllo, setupNotificationCategories, cancelLocal, type PushRegistration } from "@/lib/notifications/device";
 import { LOCAL_CATEGORIES, planLocalNotifications, preferencesForPlanner } from "@/lib/notifications/plan";
 import { useSyncEngine, useSyncStatus } from "@/lib/offline/OfflineProvider";
-import { recalculate } from "@/lib/planning/api";
+import { recalcDelayMs, recalculate } from "@/lib/planning/api";
 import { useCalendarItems } from "@/lib/planning/useTodayData";
 import { useTheme } from "@/lib/theme/ThemeProvider";
 import { useWidgetSync } from "@/lib/widgets/useWidgetSync";
@@ -95,14 +96,34 @@ export function AppServices() {
     return () => clearTimeout(h);
   }, [tasks.data, tasks.tasks, sessions.sessions, cal.items, prefs.data, notifPrefs.data, sync.online, tz, locale, subjects.byId, tm]);
 
-  // After reconnecting, let the server recompute stored priorities (local ones are always live).
+  // Stored priorities: recalculate on reconnect, on foreground and again at the server's
+  // `nextChangeAt` (when a level changes just because time passes). Local ones are always live.
   useEffect(() => {
+    let timer: ReturnType<typeof setTimeout> | null = null;
+    const run = () => {
+      void recalculate()
+        .then((r) => {
+          if (timer) clearTimeout(timer);
+          const delay = recalcDelayMs(r.nextChangeAt);
+          timer = delay == null ? null : setTimeout(run, delay);
+        })
+        .catch(() => undefined);
+    };
+    run();
     let wasOnline = true;
-    return NetInfo.addEventListener((s) => {
+    const offNet = NetInfo.addEventListener((s) => {
       const online = s.isConnected !== false && s.isInternetReachable !== false;
-      if (online && !wasOnline) void recalculate().catch(() => undefined);
+      if (online && !wasOnline) run();
       wasOnline = online;
     });
+    const app = AppState.addEventListener("change", (s) => {
+      if (s === "active") run();
+    });
+    return () => {
+      offNet();
+      app.remove();
+      if (timer) clearTimeout(timer);
+    };
   }, []);
 
   // Theme / reduced motion follow user_preferences (set on any device).

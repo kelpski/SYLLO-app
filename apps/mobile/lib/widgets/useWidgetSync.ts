@@ -15,6 +15,7 @@ import { useAvailability, usePreferences, useSubjects, useSubtasks, useTasks, us
 import { setTaskCompleted } from "../data/mutations";
 import { env } from "../env";
 import { useBilling } from "../billing/BillingProvider";
+import { gate } from "../billing/plans";
 import { useFocusTimer } from "../focus";
 import { useI18n } from "../i18n";
 import { useSyncEngine } from "../offline/OfflineProvider";
@@ -86,7 +87,7 @@ export function useWidgetSync() {
       tasks: tasksQ.tasks,
       workload,
       hideSensitive: prefs.data?.hide_sensitive_widgets ?? false,
-      isPro: billing.status?.plan === "pro",
+      isPro: gate("widgets", billing.status) === "allowed",
       focus: { state: focus.state, view: focus.view, taskTitle: focus.state.taskId ? tasksQ.byId.get(focus.state.taskId)?.title ?? null : null },
       labels,
       render: (m) => tm(m, (kind, id) => (kind === "task" ? tasksQ.byId.get(id)?.title : kind === "subject" ? subjects.byId.get(id)?.name : null)),

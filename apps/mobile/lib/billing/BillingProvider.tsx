@@ -8,7 +8,7 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useRef, use
 import { api } from "../api";
 import { useAuth } from "../auth/AuthProvider";
 import { useSyncEngine } from "../offline/OfflineProvider";
-import { gate, mapBillingStatus, type BillingStatus, type Gate, type ProFeature } from "./plans";
+import { gate, mapBillingStatus, type BillingStatus, type FeatureId, type Gate } from "./plans";
 import { hasProEntitlement, onCustomerInfo, syncStoreUser } from "./revenuecat";
 import { onSubscriptionRequired } from "./upgradeBus";
 
@@ -20,7 +20,7 @@ interface BillingContextValue {
   pendingPro: boolean;
   refresh: () => Promise<void>;
   setPendingPro: (v: boolean) => void;
-  gateFor: (feature: ProFeature | "core") => Gate;
+  gateFor: (feature: FeatureId) => Gate;
   /** Upgrade sheet requested by a gated action or a `subscription_required` response. */
   upgradeRequest: { feature: string | null; n: number } | null;
   requestUpgrade: (feature?: string | null) => void;

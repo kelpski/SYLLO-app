@@ -30,7 +30,7 @@ export default function Widgets() {
   const { colors } = useTheme();
   const prefs = usePreferences();
   const billing = useBilling();
-  const pro = billing.status?.plan === "pro";
+  const pro = billing.gateFor("widgets") === "allowed";
   const ios = Platform.OS === "ios";
   return (
     <Screen edgeTop={false}>

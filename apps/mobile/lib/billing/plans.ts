@@ -1,15 +1,24 @@
 /**
- * Plans, billing status mapping, gating and price maths. Pure — unit tested.
- *
- * Free keeps all core organisation (tasks, calendar, timetable, planning, focus, offline,
- * notifications, basic widgets, Smart Import within limits). Pro adds the items below (spec §22).
- * TODO(phase8): replace `PRO_FEATURES` with `PLAN_FEATURES` from `packages/api/src/billing/plans.ts`
- * once it is published (not present when this was written).
+ * Billing status mapping, gating and price helpers on top of the shared plan table
+ * (`@syllo/api/plans`, docs/architecture/billing.md). Pure — unit tested.
+ * Core organisation is free and never gated; Pro parts are checked by entitlement.
  */
-export const PRO_FEATURES = ["higher_ai_limits", "advanced_planning", "ai_generation", "advanced_insights", "all_widgets", "higher_import_limits"] as const;
-export type ProFeature = (typeof PRO_FEATURES)[number];
+import { PLAN_FEATURES, yearlySavingPercent as sharedSaving, type Entitlement, type PlanFeature } from "@syllo/api/plans";
 
-/** Widgets free users get; the rest are Pro ("All widgets"). */
+export { PLAN_FEATURES, type PlanFeature };
+
+/** Feature ids from the shared table. */
+export type FeatureId = (typeof PLAN_FEATURES)[number]["id"];
+
+export function featureEntitlement(id: string): Entitlement | null {
+  return PLAN_FEATURES.find((f) => f.id === id)?.entitlement ?? null;
+}
+
+/**
+ * The shared table gates widgets as a whole (`widgets`: basic vs advanced, entitlement
+ * `widgets.premium`) without naming widgets, so the mobile split is: these stay free, the rest
+ * (Recommendation, Weekly workload, Focus) need `widgets.premium`.
+ */
 export const FREE_WIDGETS = ["today", "nextLesson", "deadlines", "progress"] as const;
 
 export interface UsageMeter {
@@ -75,9 +84,15 @@ export type Gate = "allowed" | "upgrade" | "pending";
  * The server (`/billing/status`) is the source of truth. RevenueCat's customer info is only an
  * optimistic hint right after a purchase, until the webhook updates the server ("pending").
  */
-export function gate(feature: ProFeature | "core", status: BillingStatus | null | undefined, optimisticPro = false): Gate {
-  if (feature === "core") return "allowed";
-  if (isPro(status)) return "allowed";
+export function hasEntitlement(status: BillingStatus | null | undefined, entitlement: Entitlement): boolean {
+  if (!status) return false;
+  return status.entitlements.includes(entitlement) || (status.plan === "pro" && (status.entitlements.length === 0 || status.entitlements.includes("pro")));
+}
+
+export function gate(feature: string, status: BillingStatus | null | undefined, optimisticPro = false): Gate {
+  const entitlement = featureEntitlement(feature);
+  if (!entitlement) return "allowed"; // free for everyone (or core)
+  if (hasEntitlement(status, entitlement)) return "allowed";
   return optimisticPro ? "pending" : "upgrade";
 }
 
@@ -85,10 +100,10 @@ export function isWidgetFree(id: string): boolean {
   return (FREE_WIDGETS as readonly string[]).includes(id);
 }
 
-/** Percentage saved by paying yearly vs. 12 × monthly (rounded down, null if no saving). */
+/** Shared saving maths (whole %, floor); null when there is no saving to show. */
 export function yearlySavingPercent(monthlyPrice: number, yearlyPrice: number): number | null {
   if (!(monthlyPrice > 0) || !(yearlyPrice > 0)) return null;
-  const pct = Math.floor((1 - yearlyPrice / (monthlyPrice * 12)) * 100);
+  const pct = sharedSaving(monthlyPrice, yearlyPrice);
   return pct > 0 ? pct : null;
 }
 

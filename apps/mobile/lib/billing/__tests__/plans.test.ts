@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from "vitest";
 
 import { ApiError, errorFromResponse } from "../../apiErrors";
-import { billingState, gate, isWidgetFree, mapBillingStatus, pickPackages, usageFraction, yearlySavingPercent } from "../plans";
+import { PLAN_FEATURES, billingState, gate, isWidgetFree, mapBillingStatus, pickPackages, usageFraction, yearlySavingPercent } from "../plans";
 import { onSubscriptionRequired } from "../upgradeBus";
 
 describe("billing status mapping", () => {
@@ -28,14 +28,21 @@ describe("billing status mapping", () => {
 describe("gating", () => {
   const free = mapBillingStatus({ plan: "free" });
   const pro = mapBillingStatus({ plan: "pro", status: "active" });
-  it("never gates core organisation and trusts the server for Pro", () => {
-    expect(gate("core", free)).toBe("allowed");
-    expect(gate("advanced_insights", free)).toBe("upgrade");
-    expect(gate("advanced_insights", pro)).toBe("allowed");
-    expect(gate("all_widgets", null)).toBe("upgrade");
+  it("never gates core organisation and checks Pro by shared entitlement", () => {
+    for (const core of ["tasks", "calendar", "imports", "priority", "reminders"]) expect(gate(core, free)).toBe("allowed");
+    expect(gate("stats", free)).toBe("upgrade");
+    expect(gate("stats", pro)).toBe("allowed");
+    expect(gate("widgets", null)).toBe("upgrade");
+    const partial = mapBillingStatus({ plan: "free", entitlements: ["widgets.premium"] });
+    expect(gate("widgets", partial)).toBe("allowed");
+    expect(gate("gradeSimulation", partial)).toBe("upgrade");
+    expect(gate("gradeSimulation", mapBillingStatus({ plan: "pro", entitlements: ["pro"] }))).toBe("allowed");
+  });
+  it("every shared feature with an entitlement is gated for free users", () => {
+    for (const f of PLAN_FEATURES) expect(gate(f.id, free)).toBe(f.entitlement ? "upgrade" : "allowed");
   });
   it("treats RevenueCat as an optimistic hint until the webhook lands", () => {
-    expect(gate("ai_generation", free, true)).toBe("pending");
+    expect(gate("studyTools", free, true)).toBe("pending");
   });
   it("keeps the basic widgets free", () => {
     expect(isWidgetFree("today")).toBe(true);
@@ -62,5 +69,17 @@ describe("prices", () => {
     expect(pickPackages([p("ANNUAL"), p("MONTHLY")])).toMatchObject({ monthly: { packageType: "MONTHLY" }, yearly: { packageType: "ANNUAL" } });
     expect(usageFraction({ limit: 20, remaining: 5 })).toBe(0.75);
     expect(usageFraction({ limit: null, remaining: null })).toBeNull();
+  });
+});
+
+describe("priority recalculation timing", async () => {
+  const { recalcDelayMs } = await import("../../planning/recalcDelay");
+  it("schedules the next recalculation at nextChangeAt (clamped)", () => {
+    const now = Date.parse("2026-12-21T10:00:00Z");
+    expect(recalcDelayMs("2026-12-21T11:00:00Z", now)).toBe(3_605_000);
+    expect(recalcDelayMs("2026-12-21T10:00:10Z", now)).toBe(60_000);
+    expect(recalcDelayMs("2026-12-25T10:00:00Z", now)).toBe(12 * 3_600_000);
+    expect(recalcDelayMs(null, now)).toBeNull();
+    expect(recalcDelayMs("nope", now)).toBeNull();
   });
 });

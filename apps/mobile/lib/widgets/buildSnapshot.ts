@@ -14,6 +14,7 @@ import {
 } from "../../modules/syllo-widgets/src/snapshot";
 import type { TimerState, TimerView } from "../focus/timer";
 import type { TodayModel } from "../planning/today";
+import { displayPriority } from "../tasks/displayPriority";
 
 export interface BuildSnapshotInput {
   now: Date;
@@ -73,7 +74,7 @@ export function buildWidgetSnapshot(input: BuildSnapshotInput): WidgetSnapshot {
       id: t.id,
       title: t.title,
       subject: subjectRef(subjects, t.subject_id),
-      priority: model.priorityById.get(t.id)?.level ?? t.priority_level ?? "medium",
+      priority: displayPriority(t, model.date, model.priorityById.get(t.id)?.level) ?? "medium",
       dueDate: t.due_date,
       dueTime: t.due_time ? t.due_time.slice(0, 5) : null,
       isAssessment: assessmentIds.has(t.id),

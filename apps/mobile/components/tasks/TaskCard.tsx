@@ -12,7 +12,8 @@ import { Pressable, View } from "react-native";
 import ReanimatedSwipeable, { SwipeDirection, type SwipeableMethods } from "react-native-gesture-handler/ReanimatedSwipeable";
 
 import { Checkbox, PriorityBadge, SubjectDot, Text } from "@/components/ui";
-import { useSubjects, useTimeZone } from "@/lib/data/hooks";
+import { useSubjects, useTimeZone, useToday } from "@/lib/data/hooks";
+import { displayPriority } from "@/lib/tasks/displayPriority";
 import { useI18n } from "@/lib/i18n";
 import { useTaskActions } from "@/lib/tasks/useTaskActions";
 import { useTheme } from "@/lib/theme/ThemeProvider";
@@ -34,8 +35,10 @@ export function TaskCard({ task, swipeable = true, compact }: { task: Task; swip
   const actions = useTaskActions();
   const ref = useRef<SwipeableMethods>(null);
   const subject = task.subject_id ? byId.get(task.subject_id) : undefined;
+  const today = useToday();
   const done = task.status === "completed";
-  const overdue = !done && task.due_date !== null && task.due_date < new Date().toISOString().slice(0, 10);
+  const overdue = !done && task.due_date !== null && task.due_date < today;
+  const level = displayPriority(task, today);
 
   const body = (
     <Pressable
@@ -92,7 +95,7 @@ export function TaskCard({ task, swipeable = true, compact }: { task: Task; swip
           ) : null}
         </View>
       </View>
-      {task.priority_level && !done ? <PriorityBadge level={task.priority_level} compact /> : null}
+      {level ? <PriorityBadge level={level} compact /> : null}
     </Pressable>
   );
 

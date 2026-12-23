@@ -46,6 +46,14 @@ describe("widget snapshot builder", () => {
     expect(s.labels.today).toBe("Šodien");
   });
 
+  it("applies the shared priority rule (manual wins, overdue is critical)", () => {
+    const over = task({ id: "o", title: "Nokavēts", due_date: "2026-12-18", priority_level: "low" });
+    const manual = task({ id: "m", title: "Manuāls", due_date: "2026-12-18", manual_priority: "medium" });
+    const m2 = buildTodayModel({ now, timeZone: TZ, tasks: [over, manual], subtasksByTask: new Map(), sessions: [], items, preferences: preferencesToEngine(undefined, [], TZ) });
+    const s = buildWidgetSnapshot({ ...base, model: m2, tasks: [over, manual] });
+    expect(Object.fromEntries(s.topPriorities.map((p) => [p.id, p.priority]))).toEqual({ o: "critical", m: "medium" });
+  });
+
   it("includes an active focus session with an absolute end time and redacts it when hidden", () => {
     const st = start({ mode: "focus", durationMs: 25 * 60_000 }, now.getTime());
     const s = buildWidgetSnapshot({ ...base, hideSensitive: true, focus: { state: st, view: view(st, now.getTime()), taskTitle: "Eseja" } });

@@ -7,6 +7,8 @@
 import { api } from "../api";
 import { invalidate } from "../data/queryBus";
 
+export { recalcDelayMs } from "./recalcDelay";
+
 export interface ProposalChange {
   kind: "move" | "create" | "remove";
   sessionId: string | null;
@@ -43,11 +45,19 @@ export async function undoProposal(id: string) {
   return r;
 }
 
-export async function recalculate() {
-  const r = await api.post<unknown>("/planning/recalculate");
-  invalidate("tasks", "sessions");
-  return r;
+/** `{ updated, total, nextChangeAt }` (packages/api planning/service.ts). */
+export interface RecalculateResult {
+  updated: number;
+  total: number;
+  nextChangeAt: string | null;
 }
+
+export async function recalculate(): Promise<RecalculateResult> {
+  const r = await api.post<Partial<RecalculateResult> | null>("/planning/recalculate");
+  invalidate("tasks", "sessions");
+  return { updated: r?.updated ?? 0, total: r?.total ?? 0, nextChangeAt: typeof r?.nextChangeAt === "string" ? r.nextChangeAt : null };
+}
+
 
 export const planningApi = {
   workload: () => api.get<unknown>("/planning/workload"),
