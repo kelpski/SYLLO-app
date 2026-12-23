@@ -3548,6 +3548,8 @@ export type Database = {
         | "true_false"
         | "short_answer"
         | "open"
+        | "calculation"
+        | "matching"
       school_provider:
         | "eklase"
         | "mykoob"
@@ -3787,7 +3789,7 @@ export const Constants = {
       notification_status: ["scheduled", "sent", "failed", "cancelled"],
       priority_level: ["critical", "high", "medium", "low"],
       processing_status: ["pending", "processing", "ready", "failed"],
-      quiz_question_type: ["single_choice", "multiple_choice", "true_false", "short_answer", "open"],
+      quiz_question_type: ["single_choice", "multiple_choice", "true_false", "short_answer", "open", "calculation", "matching"],
       school_provider: ["eklase", "mykoob", "google_classroom", "microsoft_teams", "moodle"],
       study_plan_status: ["draft", "active", "completed", "archived"],
       study_session_status: ["planned", "in_progress", "completed", "missed", "skipped"],

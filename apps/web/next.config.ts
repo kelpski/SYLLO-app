@@ -2,6 +2,8 @@ import type { NextConfig } from "next";
 import { staticSecurityHeaders } from "./lib/security/headers";
 
 const nextConfig: NextConfig = {
+  // Lets parallel dev/build runs use separate output folders (e.g. NEXT_DIST_DIR=.next-study).
+  distDir: process.env.NEXT_DIST_DIR || ".next",
   reactStrictMode: true,
   poweredByHeader: false,
   transpilePackages: [

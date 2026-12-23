@@ -19,3 +19,4 @@ supabase/.temp
 supabase/tests/.pgdata
 test-results
 playwright-report
+.next-*

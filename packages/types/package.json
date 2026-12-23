@@ -3,8 +3,19 @@
   "version": "0.0.0",
   "private": true,
   "type": "module",
-  "exports": { ".": "./src/index.ts" },
-  "scripts": { "typecheck": "tsc --noEmit" },
-  "dependencies": { "zod": "catalog:" },
-  "devDependencies": { "@syllo/config": "workspace:*", "typescript": "catalog:", "@types/node": "catalog:" }
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "gen:db-enums": "node scripts/gen-db-enums.mjs"
+  },
+  "dependencies": {
+    "zod": "catalog:"
+  },
+  "devDependencies": {
+    "@syllo/config": "workspace:*",
+    "typescript": "catalog:",
+    "@types/node": "catalog:"
+  }
 }
