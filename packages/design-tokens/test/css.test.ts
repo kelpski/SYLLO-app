@@ -1,7 +1,16 @@
 import { readFileSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
-import { generateTokensCss, nativeCssVariables, nativewindPreset, nativeThemes, tailwindColorMap, themes } from "../src";
+import {
+  generateTokensCss,
+  nativeCssVariables,
+  nativewindPreset,
+  nativeThemes,
+  PRIORITY_LEVEL_KEYS,
+  SUBJECT_COLOR_KEYS,
+  tailwindColorMap,
+  themes,
+} from "../src";
 
 const TOKENS_PATH = fileURLToPath(new URL("../tokens.css", import.meta.url));
 
@@ -46,7 +55,44 @@ describe("tokens.css", () => {
   });
 });
 
+describe("runtime aliases", () => {
+  const css = generateTokensCss();
+  const blocks = {
+    light: css.slice(css.indexOf(":root,"), css.indexOf(".dark,")),
+    dark: css.slice(css.indexOf(".dark,"), css.indexOf("@media")),
+    system: css.slice(css.indexOf("@media"), css.indexOf("@custom-variant")),
+  };
+
+  it.each(Object.keys(blocks) as (keyof typeof blocks)[])("%s block declares every --color-* and --shadow-* alias", (name) => {
+    const block = blocks[name];
+    for (const colorName of Object.keys(tailwindColorMap())) expect(block, colorName).toContain(`--color-${colorName}: var(`);
+    expect(block).toContain("--shadow-card: var(--syllo-shadow-card);");
+    for (const key of SUBJECT_COLOR_KEYS) {
+      for (const suffix of ["", "-fg", "-soft", "-text", "-border"]) expect(block).toContain(`--color-subject-${key}${suffix}: var(`);
+    }
+    for (const level of PRIORITY_LEVEL_KEYS) {
+      for (const suffix of ["", "-fg", "-soft", "-text"]) expect(block).toContain(`--color-priority-${level}${suffix}: var(`);
+    }
+  });
+});
+
 describe("native adapters", () => {
+  it("covers the same --color-* names as web (excluding rgba roles)", () => {
+    for (const theme of ["light", "dark"] as const) {
+      const vars = nativeCssVariables[theme];
+      for (const key of SUBJECT_COLOR_KEYS) {
+        for (const suffix of ["", "-fg", "-soft", "-text", "-border"]) expect(vars[`--color-subject-${key}${suffix}`], key + suffix).toMatch(/^\d+ \d+ \d+$/);
+      }
+      for (const level of PRIORITY_LEVEL_KEYS) {
+        for (const suffix of ["", "-fg", "-soft", "-text"]) expect(vars[`--color-priority-${level}${suffix}`]).toMatch(/^\d+ \d+ \d+$/);
+      }
+      const rgbaRoles = new Set(["overlay", "selection"]);
+      for (const name of Object.keys(tailwindColorMap())) if (!rgbaRoles.has(name)) expect(vars[`--color-${name}`], name).toBeTruthy();
+    }
+    expect(nativeCssVariables.light["--color-primary"]).toBe("99 91 255");
+    expect(nativeCssVariables.dark["--color-subject-teal"]).not.toBe(nativeCssVariables.light["--color-subject-teal"]);
+  });
+
   it("exposes matching channel variables for both themes", () => {
     expect(Object.keys(nativeCssVariables.light)).toEqual(Object.keys(nativeCssVariables.dark));
     expect(nativeCssVariables.light["--syllo-primary"]).toBe("99 91 255");

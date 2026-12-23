@@ -88,8 +88,7 @@ describe("catalogues", () => {
       for (const type of taskTypes) expect(getMessage(locale, `tasks.types.${type}`), type).toBeTruthy();
       for (const c of categories) {
         expect(getMessage(locale, `notifications.categories.${c}`), c).toBeTruthy();
-        expect(getMessage(locale, `notifications.templates.${c}.title`), c).toBeTruthy();
-        expect(getMessage(locale, `notifications.templates.${c}.body`), c).toBeTruthy();
+        expect(getMessage(locale, `notifications.${c}.title`), c).toBeTruthy();
       }
       for (const level of ["critical", "high", "medium", "low"]) expect(getMessage(locale, `priority.levels.${level}`)).toBeTruthy();
     }

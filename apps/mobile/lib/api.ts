@@ -113,11 +113,18 @@ export async function apiFetch<T = unknown>(path: string, opts: ApiRequestOption
   return body as T;
 }
 
+/** Unwraps the `{ data }` success envelope used by every `/api/v1` route. */
+export async function apiData<T>(path: string, opts: ApiRequestOptions = {}): Promise<T> {
+  const body = await apiFetch<{ data?: T } | T>(path, opts);
+  return body && typeof body === "object" && "data" in (body as object) ? ((body as { data: T }).data) : (body as T);
+}
+
 export const api = {
-  get: <T>(path: string, opts?: Omit<ApiRequestOptions, "method" | "body">) => apiFetch<T>(path, { ...opts, method: "GET" }),
+  get: <T>(path: string, opts?: Omit<ApiRequestOptions, "method" | "body">) => apiData<T>(path, { ...opts, method: "GET" }),
   post: <T>(path: string, body?: unknown, opts?: Omit<ApiRequestOptions, "method" | "body">) =>
-    apiFetch<T>(path, { ...opts, method: "POST", body }),
+    apiData<T>(path, { ...opts, method: "POST", body }),
   patch: <T>(path: string, body?: unknown, opts?: Omit<ApiRequestOptions, "method" | "body">) =>
-    apiFetch<T>(path, { ...opts, method: "PATCH", body }),
-  delete: <T>(path: string, opts?: Omit<ApiRequestOptions, "method" | "body">) => apiFetch<T>(path, { ...opts, method: "DELETE" }),
+    apiData<T>(path, { ...opts, method: "PATCH", body }),
+  delete: <T>(path: string, body?: unknown, opts?: Omit<ApiRequestOptions, "method" | "body">) =>
+    apiData<T>(path, { ...opts, method: "DELETE", body }),
 };

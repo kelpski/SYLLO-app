@@ -17,7 +17,7 @@
  */
 import { hexToRgbChannels } from "./contrast";
 import { palette, themes, type ThemeColors, type ThemeName } from "./colors";
-import { kebab } from "./css";
+import { kebab, tailwindColorMap, themeCssVariables } from "./css";
 import { PRIORITY_LEVEL_KEYS, priorityColors } from "./priority";
 import { radii } from "./radii";
 import { nativeShadows } from "./shadows";
@@ -32,7 +32,12 @@ const CHANNEL_ROLES = (Object.keys(themes.light) as (keyof ThemeColors)[]).filte
   themes.light[role].startsWith("#"),
 );
 
-/** `{ "--syllo-card": "255 255 255", … }` per theme, for NativeWind's `vars()`. */
+/**
+ * `{ "--syllo-card": "255 255 255", "--color-card": "255 255 255", … }` per theme, for NativeWind's
+ * `vars()`. Includes the same `--color-*` names as web `tokens.css` (as concrete channels, since
+ * native variables cannot reference each other), so runtime names like
+ * `--color-subject-${key}` resolve on mobile too.
+ */
 export const nativeCssVariables: Record<ThemeName, Record<string, string>> = {
   light: buildChannelVars("light"),
   dark: buildChannelVars("dark"),
@@ -54,6 +59,12 @@ function buildChannelVars(theme: ThemeName): Record<string, string> {
     vars[`${NATIVE_VAR_PREFIX}priority-${level}-fg`] = hexToRgbChannels(v.onSolid);
     vars[`${NATIVE_VAR_PREFIX}priority-${level}-soft`] = hexToRgbChannels(v.soft);
     vars[`${NATIVE_VAR_PREFIX}priority-${level}-text`] = hexToRgbChannels(v.text);
+  }
+  const themeValues = themeCssVariables(theme);
+  for (const [name, ref] of Object.entries(tailwindColorMap())) {
+    const source = /var\((--[a-z0-9-]+)\)/.exec(ref)?.[1];
+    const value = source ? themeValues[source] : undefined;
+    if (value?.startsWith("#")) vars[`--color-${name}`] = hexToRgbChannels(value);
   }
   return vars;
 }

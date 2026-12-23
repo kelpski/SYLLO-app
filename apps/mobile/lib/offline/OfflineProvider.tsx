@@ -3,7 +3,10 @@ import { createContext, useContext, useEffect, useMemo, useSyncExternalStore, ty
 import { SqliteCacheStore, SqliteQueueStore } from "./sqliteStore";
 import { SyncEngine } from "./syncEngine";
 import type { SyncStatus } from "./syncStatus";
-import { httpTransport } from "./transport";
+import { isOnline } from "../api";
+import { getSupabase } from "../supabase";
+import { createRepoTransport } from "./repoTransport";
+import { createSupabaseRepos } from "./supabaseRepos";
 
 const OfflineContext = createContext<SyncEngine | null>(null);
 
@@ -12,12 +15,12 @@ export function OfflineProvider({ userId, children }: { userId: string | null; c
   // Constructing an engine has no side effects; subscriptions start in the effect below.
   const engine = useMemo(
     () =>
-      userId
+      userId && getSupabase()
         ? new SyncEngine({
             userId,
             store: new SqliteQueueStore(),
             cache: new SqliteCacheStore(),
-            transport: httpTransport,
+            transport: createRepoTransport({ repos: createSupabaseRepos(getSupabase()!), isOnline }),
           })
         : null,
     [userId],

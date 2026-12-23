@@ -171,7 +171,8 @@
       "passed": "Ieskaitīts",
       "notPassed": "Neieskaitīts",
       "outOf": "{grade} no {max}"
-    }
+    },
+    "unknownItem": "Bez nosaukuma"
   },
   "nav": {
     "home": "Sākums",
@@ -487,7 +488,7 @@
     },
     "nextLesson": {
       "title": "Nākamā stunda",
-      "room": "{room}. kabinets",
+      "room": "Kabinets {room}",
       "inMinutes": "Sākas pēc {minutes, plural, zero {# minūtēm} one {# minūtes} other {# minūtēm}}",
       "now": "Notiek pašlaik",
       "noMore": "Šodien vairs nav stundu."
@@ -682,25 +683,40 @@
     "automatic": "Iestatīja Syllo",
     "explanationTitle": "Kāpēc šāda prioritāte?",
     "reason": {
+      "overdue": "Nokavēts par {days, plural, zero {# dienām} one {# dienu} other {# dienām}}",
+      "doesNotFit": "Vajag {neededMinutes} min, bet līdz termiņam brīvas tikai {availableMinutes} min",
       "dueToday": "Termiņš šodien",
       "dueTomorrow": "Termiņš rīt",
       "dueInDays": "Termiņš pēc {days, plural, zero {# dienām} one {# dienas} other {# dienām}}",
-      "overdue": "Nokavēts par {days, plural, zero {# dienām} one {# dienu} other {# dienām}}",
-      "needsMinutes": "Vajadzīgas aptuveni {minutes, plural, zero {# minūšu} one {# minūte} other {# minūtes}}",
-      "notStarted": "Vēl nav iesākts",
-      "partiallyDone": "Izdarīti {percent}%",
-      "doesNotFit": "Līdz termiņam nepietiek brīva laika (trūkst {shortfallMinutes} min)",
-      "highImportanceAssessment": "Svarīgs pārbaudes darbs",
-      "assessmentSoon": "Pārbaudes darbs pēc {days, plural, zero {# dienām} one {# dienas} other {# dienām}}",
-      "difficult": "Tu to atzīmēji kā grūtu",
-      "hardSubject": "Viens no tev grūtākajiem priekšmetiem",
-      "manualOverride": "Šo prioritāti iestatīji tu pats",
+      "assessmentToday": "Pārbaudes darbs šodien",
+      "assessmentTomorrow": "Pārbaudes darbs rīt",
+      "assessmentInDays": "Pārbaudes darbs pēc {days, plural, zero {# dienām} one {# dienas} other {# dienām}}",
       "noDeadline": "Bez termiņa",
-      "blockedBy": "Gaida uzdevumu “{title}”",
-      "busyDaysAhead": "Nākamās dienas ir noslogotas",
-      "lowGrade": "Pēdējās atzīmes šajā priekšmetā ir zemākas",
-      "longTask": "Apjomīgs uzdevums — labāk sākt laicīgi",
-      "quickWin": "Ātri izdarāms: mazāk nekā {minutes} min"
+      "needsMinutes": "Atlicis aptuveni {minutes} min darba",
+      "tightOnTime": "Prasa {percent}% no tava brīvā laika līdz termiņam",
+      "highImportance": "Svarīgs tavam vērtējumam",
+      "difficult": "Atzīmēts kā grūts",
+      "notStarted": "Vēl nav iesākts",
+      "partlyDone": "Izdarīti {percent}%",
+      "personalGoal": "Saistīts ar kādu no taviem mērķiem",
+      "cappedNoDeadline": "Bez termiņa prioritāte nepārsniedz līmeni “{level, select, critical {kritiska} high {augsta} medium {vidēja} other {zema}}”",
+      "blockedBy": "Gaida {count, plural, zero {# nepabeigtu uzdevumu} one {# nepabeigtu uzdevumu} other {# nepabeigtus uzdevumus}}",
+      "manualOverride": "Tu iestatīji prioritāti “{level, select, critical {kritiska} high {augsta} medium {vidēja} other {zema}}”. Syllo ieteiktu “{computedLevel, select, critical {kritiska} high {augsta} medium {vidēja} other {zema}}”."
+    },
+    "headline": {
+      "critical": "Jāpievērš uzmanība tūlīt",
+      "high": "Izdari to drīz",
+      "medium": "Ieplāno tam laiku",
+      "low": "Nav steidzami",
+      "manual": "Prioritāti iestatīji tu: {level, select, critical {kritiska} high {augsta} medium {vidēja} other {zema}}"
+    },
+    "factor": {
+      "deadlineUrgency": "Termiņš",
+      "timePressure": "Pieejamais laiks",
+      "academicImportance": "Svarīgums",
+      "difficulty": "Grūtība",
+      "preparationProgress": "Paveiktais",
+      "personalGoals": "Personīgie mērķi"
     }
   },
   "calendar": {
@@ -900,6 +916,47 @@
     "explanation": {
       "title": "Kāpēc Syllo to iesaka",
       "factors": "Ko Syllo ņēma vērā"
+    },
+    "errors": {
+      "notConfigured": "Šajā serverī MI funkcijas nav iestatītas.",
+      "timeout": "Syllo MI atbildēja pārāk ilgi. Lūdzu, mēģini vēlreiz.",
+      "rateLimited": "Syllo MI pašlaik ir noslogots. Pamēģini pēc brīža.",
+      "providerUnavailable": "Syllo MI īslaicīgi nav pieejams. Viss pārējais darbojas kā parasti.",
+      "invalidRequest": "Syllo MI nevarēja apstrādāt šo pieprasījumu.",
+      "contentFiltered": "Ar šo pieprasījumu Syllo nevar palīdzēt.",
+      "invalidOutput": "Syllo MI sniedza neizmantojamu atbildi. Lūdzu, mēģini vēlreiz.",
+      "aborted": "Apturēts.",
+      "usageLimitReached": "Pagaidām tu esi sasniedzis MI lietošanas limitu.",
+      "maxIterations": "Šim pieprasījumam vajadzēja pārāk daudz soļu. Pamēģini pajautāt kaut ko mazāku.",
+      "toolLoop": "Syllo MI iestrēga, atkārtojot vienu un to pašu soli. Lūdzu, pārformulē pieprasījumu.",
+      "unknown": "Ar Syllo MI kaut kas nogāja greizi. Lūdzu, mēģini vēlreiz."
+    },
+    "tools": {
+      "unknownTool": "Syllo MI mēģināja veikt neeksistējošu darbību. Nekas netika mainīts.",
+      "invalidInput": "Darbībai bija nederīgi dati, tāpēc nekas netika mainīts.",
+      "untrustedOrigin": "Šī darbība radās no importēta satura, tāpēc tā tika bloķēta. Ja to vēlies, pajautā Syllo tieši.",
+      "invalidToken": "Šis apstiprinājums nav derīgs. Pajautā vēlreiz, lai saņemtu jaunu priekšskatījumu.",
+      "tokenExpired": "Šī apstiprinājuma derīgums ir beidzies. Pajautā vēlreiz, lai saņemtu jaunu priekšskatījumu.",
+      "tokenUsed": "Šīs izmaiņas jau ir veiktas.",
+      "tokenMismatch": "Šis apstiprinājums neatbilst piedāvātajām izmaiņām, tāpēc nekas netika mainīts.",
+      "failed": "Darbību neizdevās pabeigt. Nekas netika mainīts.",
+      "notUndoable": "Šo darbību nevar atsaukt.",
+      "undoWindowPassed": "Šo darbību vairs nevar atsaukt — laiks ir beidzies.",
+      "undoFailed": "Atsaukt neizdevās. Lūdzu, pārbaudi savus datus."
+    },
+    "usage": {
+      "limitReached": {
+        "free": {
+          "message": "Pagaidām esi izmantojis visas bezmaksas MI ziņas. Ar Pro plānu to ir vairāk.",
+          "import": "Pagaidām esi sasniedzis bezmaksas plāna viedā importa limitu. Pārej uz Pro vai pievieno vienumus manuāli.",
+          "generation": "Esi sasniedzis bezmaksas plāna limitu MI kartītēm un treniņjautājumiem. Ar Pro plānu to ir vairāk."
+        },
+        "pro": {
+          "message": "Pagaidām esi sasniedzis MI ziņu limitu. Lūdzu, mēģini vēlāk.",
+          "import": "Pagaidām esi sasniedzis viedā importa limitu. Vienumus joprojām vari pievienot manuāli.",
+          "generation": "Pagaidām esi sasniedzis MI ģenerēšanas limitu. Lūdzu, mēģini vēlāk."
+        }
+      }
     }
   },
   "import": {
@@ -961,6 +1018,23 @@
       "confirm": "{count, plural, zero {Importēt # vienumu} one {Importēt # vienumu} other {Importēt # vienumus}}",
       "cancel": "Atcelt importu",
       "success": "{count, plural, zero {Importēti # vienumu} one {Importēts # vienums} other {Importēti # vienumi}}"
+    },
+    "notices": {
+      "nothingToImport": "Nebija ko importēt.",
+      "nothingFound": "Netika atrasti uzdevumi vai stundas.",
+      "instructionsIgnored": "Daļa teksta izskatījās pēc norādījumiem Syllo, tāpēc drošības nolūkos tā tika ignorēta.",
+      "reviewNeeded": "Jāpārskata {count, plural, zero {# vienumu} one {# vienums} other {# vienumi}}",
+      "basicMode": "MI nav pieejams, tāpēc izmantota vienkāršā nolasīšana. Lūdzu, rūpīgi pārbaudi katru vienumu."
+    },
+    "errors": {
+      "noFiles": "Izvēlies vismaz vienu failu.",
+      "noFilesExpected": "Šim importam faili nav vajadzīgi — ielīmē tekstu.",
+      "tooManyFiles": "Vienlaikus var importēt ne vairāk kā {max, plural, zero {# failu} one {# failu} other {# failus}}.",
+      "emptyFile": "Fails “{name}” ir tukšs.",
+      "fileTooLarge": "Fails “{name}” ir lielāks par {maxMb} MB.",
+      "unsupportedType": "Faila “{name}” veids netiek atbalstīts.",
+      "emptyText": "Ielīmē tekstu, ko importēt.",
+      "textTooLong": "Teksts ir pārāk garš — ne vairāk kā {max} rakstzīmes."
     }
   },
   "study": {
@@ -1063,7 +1137,13 @@
       "consistency": "Šonedēļ tu mācījies {days, plural, zero {# dienas} one {# dienu} other {# dienas}}.",
       "recovery": "Tev ir {count, plural, zero {# nokavētu uzdevumu} one {# nokavēts uzdevums} other {# nokavēti uzdevumi}}. Syllo var palīdzēt tos pakāpeniski panākt."
     },
-    "empty": "Statistika parādīsies pēc dažām Syllo lietošanas dienām."
+    "empty": "Statistika parādīsies pēc dažām Syllo lietošanas dienām.",
+    "underestimatedSubject": "Priekšmetā “{subjectId}” uzdevumi aizņem aptuveni par {percent}% vairāk laika, nekā plānots ({weeks, plural, zero {pēdējo # nedēļu laikā} one {pēdējās # nedēļas laikā} other {pēdējo # nedēļu laikā}})",
+    "overestimatedSubject": "Priekšmetā “{subjectId}” uzdevumi aizņem aptuveni par {percent}% mazāk laika, nekā plānots ({weeks, plural, zero {pēdējo # nedēļu laikā} one {pēdējās # nedēļas laikā} other {pēdējo # nedēļu laikā}})",
+    "productivePeriod": "{period, select, morning {No rīta} afternoon {Pēcpusdienā} evening {Vakarā} other {Vēlu vakarā}} tu izpildi {percent}% ieplānoto sesiju",
+    "frequentlyPostponed": "Priekšmets “{subjectId}” pēdējā laikā atlikts {count, plural, zero {# reižu} one {# reizi} other {# reizes}}",
+    "averageTime": "{type, select, homework {Mājasdarbi} test {Pārbaudes darbi} formative_assessment {Formatīvie darbi} summative_assessment {Ieskaites} exam {Eksāmeni} presentation {Prezentācijas} research_project {Pētnieciskie darbi} reading {Mājas lasīšana} revision {Atkārtošana} assignment {Uzdevumi} group_project {Projekta darbi} practical_work {Laboratorijas darbi} personal {Personīgie uzdevumi} other {Citi uzdevumi}}: vidēji aptuveni {minutes} min",
+    "subjectNeedsMorePrep": "Priekšmetam “{subjectId}” noderētu vairāk gatavošanās laika"
   },
   "grades": {
     "title": "Atzīmes",
@@ -1100,26 +1180,35 @@
     "title": "Skolas soma",
     "subtitle": "Kas jāpaņem līdzi rīt",
     "empty": "Nekas īpašs nav jāpaņem.",
-    "items": {
-      "textbook": "Mācību grāmata: {subject}",
-      "workbook": "Darba burtnīca: {subject}",
-      "sportsKit": "Sporta forma",
-      "calculator": "Kalkulators",
-      "laptop": "Klēpjdators",
-      "art": "Mākslas piederumi",
-      "instrument": "Mūzikas instruments",
-      "labCoat": "Laboratorijas halāts",
-      "homework": "Mājasdarbs: {subject}",
-      "signedForm": "Parakstīta veidlapa",
-      "custom": "{item}"
-    },
     "reason": {
-      "lesson": "Rīt ir stunda: {subject}",
-      "assessment": "Rīt pārbaudes darbs: {subject}",
-      "due": "Termiņš rīt"
+      "lesson": "Stunda: {subjectId}",
+      "task": "Uzdevumam “{taskId}”",
+      "recurring": "Regulāri ņem līdzi"
     },
     "packed": "Iepakots",
-    "allPacked": "Viss sapakots."
+    "allPacked": "Viss sapakots.",
+    "item": {
+      "calculator": "Kalkulators",
+      "sportsClothes": "Sporta apģērbs",
+      "sportsShoes": "Sporta apavi",
+      "workbook": "Darba burtnīca",
+      "textbook": "Mācību grāmata",
+      "printedWorksheet": "Izdrukāta darba lapa",
+      "laptop": "Klēpjdators",
+      "artSupplies": "Mākslas piederumi",
+      "ruler": "Lineāls",
+      "compass": "Cirkulis",
+      "headphones": "Austiņas",
+      "atlas": "Atlants",
+      "dictionary": "Vārdnīca",
+      "swimwear": "Peldkostīms",
+      "usbDrive": "USB zibatmiņa",
+      "signedForm": "Parakstīta veidlapa",
+      "money": "Nauda",
+      "indoorShoes": "Maiņas apavi",
+      "subjectMaterials": "Materiāli: {subjectId}",
+      "custom": "{label}"
+    }
   },
   "widgets": {
     "today": {
@@ -1180,62 +1269,74 @@
       "evening_summary": "Ko šodien paveici un kas gaida tālāk.",
       "weekly_report": "Tavas nedēļas apskats katru svētdienu."
     },
-    "templates": {
-      "morning_briefing": {
-        "title": "Labrīt!",
-        "body": "Labrīt! Šodien tev ir {lessonCount, plural, =0 {brīva diena bez stundām} zero {# stundu} one {# stunda} other {# stundas}}, un {taskCount, plural, =0 {nekas nav jāiesniedz} zero {jāiesniedz # uzdevumu} one {jāiesniedz # uzdevums} other {jāiesniedz # uzdevumi}}."
-      },
-      "upcoming_lesson": {
-        "title": "{subject} pēc {minutes} min",
-        "body": "{room, select, none {Nākamā stunda sākas {time}.} other {{room}. kabinets, sākums {time}.}}"
-      },
-      "homework_deadline": {
-        "title": "Termiņš {relative}: {title}",
-        "body": "{subject} · vēl jāpavada aptuveni {duration}."
-      },
-      "assessment_reminder": {
-        "title": "{subject}: pārbaudes darbs pēc {days, plural, zero {# dienām} one {# dienas} other {# dienām}}",
-        "body": "{sessions, plural, =0 {Gatavošanās vēl nav ieplānota — vai Syllo to ieplānot?} zero {Tev ieplānotas # gatavošanās sesiju.} one {Tev ieplānota # gatavošanās sesija.} other {Tev ieplānotas # gatavošanās sesijas.}}"
-      },
-      "study_session_reminder": {
-        "title": "Laiks mācīties: {title}",
-        "body": "Sesija {duration} · {subject}"
-      },
-      "schedule_conflict": {
-        "title": "Grafika pārklāšanās",
-        "body": "“{first}” pārklājas ar “{second}” ({date})."
-      },
-      "missed_study_session": {
-        "title": "Nokavēji sesiju?",
-        "body": "Sesija uzdevumam “{title}” nenotika. Syllo var atrast jaunu laiku."
-      },
-      "new_imported_assignment": {
-        "title": "{count, plural, zero {# jaunu uzdevumu} one {# jauns uzdevums} other {# jauni uzdevumi}}",
-        "body": "Pārskati importēto, pirms tas tiek pievienots."
-      },
-      "updated_assignment": {
-        "title": "Uzdevums atjaunināts",
-        "body": "“{title}” mainījies: {change}."
-      },
-      "preparation_recommendation": {
-        "title": "Sāc gatavoties: {subject}",
-        "body": "Sākot šodien, darbu var sadalīt pa {days, plural, zero {# dienām} one {# dienu} other {# dienām}}."
-      },
-      "evening_summary": {
-        "title": "Šodienas kopsavilkums",
-        "body": "Šodien izpildīji {completed, plural, =0 {nevienu uzdevumu} zero {# uzdevumu} one {# uzdevumu} other {# uzdevumus}}. Rīt: {tomorrowCount, plural, =0 {nekas nav jāiesniedz} zero {jāiesniedz # uzdevumu} one {jāiesniedz # uzdevums} other {jāiesniedz # uzdevumi}}."
-      },
-      "weekly_report": {
-        "title": "Tavas nedēļas apskats",
-        "body": "{completed, plural, zero {Izpildīti # uzdevumu} one {Izpildīts # uzdevums} other {Izpildīti # uzdevumi}}, mācību laiks: {duration}. Apskati savu statistiku."
-      }
-    },
     "grouped": "{count, plural, zero {Vēl # paziņojumu} one {Vēl # paziņojums} other {Vēl # paziņojumi}}",
     "actions": {
       "open": "Atvērt",
       "snooze": "Atgādināt vēlāk",
       "markDone": "Atzīmēt kā izpildītu",
       "start": "Sākt tagad"
+    },
+    "push": {
+      "requiresConfiguration": "Uznirstošie paziņojumi šajā serverī vēl nav iestatīti."
+    },
+    "morning_briefing": {
+      "title": "Labrīt!",
+      "body": "{lessonCount, plural, =0 {Šodien nav stundu} zero {Šodien # stundu} one {Šodien # stunda} other {Šodien # stundas}}{dueTodayCount, plural, =0 {, nekas nav jāiesniedz.} zero {, jāiesniedz # uzdevumu.} one {, jāiesniedz # uzdevums.} other {, jāiesniedz # uzdevumi.}}",
+      "bodyWithTest": "{testCount, plural, zero {Šodien # pārbaudes darbu, pirmais: {firstTestTitle}.} one {Šodien pārbaudes darbs: {firstTestTitle}.} other {Šodien # pārbaudes darbi, pirmais: {firstTestTitle}.}} {lessonCount, plural, =0 {Stundu nav} zero {# stundu} one {# stunda} other {# stundas}}{dueTodayCount, plural, =0 {, vairāk nekas nav jāiesniedz.} zero {, jāiesniedz # uzdevumu.} one {, jāiesniedz # uzdevums.} other {, jāiesniedz # uzdevumi.}}"
+    },
+    "upcoming_lesson": {
+      "title": "Drīz stunda: {subject}",
+      "body": "Sākas {time}, pēc {minutes} min.",
+      "bodyRoom": "Kabinets {room}, sākums {time} — pēc {minutes} min."
+    },
+    "homework_deadline": {
+      "title": "Drīz termiņš: {title}",
+      "body": {
+        "today": "“{title}” jāiesniedz šodien.",
+        "tomorrow": "“{title}” jāiesniedz rīt.",
+        "inDays": "“{title}” jāiesniedz pēc {days, plural, zero {# dienām} one {# dienas} other {# dienām}}."
+      }
+    },
+    "assessment_reminder": {
+      "title": "Gaidāms pārbaudes darbs: {title}",
+      "body": {
+        "today": "Pārbaudes darbs “{title}” ir šodien. Veiksmi!",
+        "tomorrow": "Pārbaudes darbs “{title}” ir rīt. Īsa atkārtošana šovakar palīdzēs.",
+        "inDays": "Pārbaudes darbs “{title}” ir pēc {days, plural, zero {# dienām} one {# dienas} other {# dienām}}. Ieplāno atkārtošanu."
+      }
+    },
+    "study_session_reminder": {
+      "title": "Mācību sesija: {title}",
+      "body": "Sākas {time} — pēc {minutes} min."
+    },
+    "schedule_conflict": {
+      "title": "Grafika pārklāšanās",
+      "body": "“{first}” pārklājas ar “{second}” ({time})."
+    },
+    "missed_study_session": {
+      "title": "Nokavēta sesija: {title}",
+      "body": "Sesija uzdevumam “{title}” nenotika. Syllo var atrast jaunu laiku."
+    },
+    "new_imported_assignment": {
+      "title": "Importēti jauni uzdevumi",
+      "bodySingle": "“{title}” gaida pārskatīšanu.",
+      "bodyMany": "{count, plural, zero {# uzdevumu gaida pārskatīšanu.} one {# uzdevums gaida pārskatīšanu.} other {# uzdevumi gaida pārskatīšanu.}}"
+    },
+    "updated_assignment": {
+      "title": "Uzdevums atjaunināts: {title}",
+      "body": "“{title}” ir mainījies. Pārbaudi jaunāko informāciju."
+    },
+    "preparation_recommendation": {
+      "title": "Laiks sākt gatavoties",
+      "body": "Sākot “{title}” jau šodien, darbu varēs sadalīt pa vairākām dienām."
+    },
+    "evening_summary": {
+      "title": "Šodienas kopsavilkums",
+      "body": "{completedTodayCount, plural, =0 {Šodien netika izpildīts neviens uzdevums.} zero {Šodien izpildīti # uzdevumu.} one {Šodien izpildīts # uzdevums.} other {Šodien izpildīti # uzdevumi.}} Rīt: {dueTomorrowCount, plural, =0 {nekas nav jāiesniedz} zero {jāiesniedz # uzdevumu} one {jāiesniedz # uzdevums} other {jāiesniedz # uzdevumi}}, {testsTomorrowCount, plural, =0 {nav pārbaudes darbu} zero {# pārbaudes darbu} one {# pārbaudes darbs} other {# pārbaudes darbi}}, {sessionsTomorrowCount, plural, zero {# mācību sesiju} one {# mācību sesija} other {# mācību sesijas}}."
+    },
+    "weekly_report": {
+      "title": "Tavas nedēļas apskats",
+      "body": "{completedTasks, plural, zero {Izpildīti # uzdevumu} one {Izpildīts # uzdevums} other {Izpildīti # uzdevumi}}, mācību laiks: {studyMinutes} min. {upcomingAssessments, plural, =0 {Nākamnedēļ nav pārbaudes darbu.} zero {Nākamnedēļ # pārbaudes darbu.} one {Nākamnedēļ # pārbaudes darbs.} other {Nākamnedēļ # pārbaudes darbi.}}"
     }
   },
   "settings": {
@@ -1526,5 +1627,217 @@
     "conflictKeepTheirs": "Izmantot otru versiju",
     "backOnline": "Atkal tiešsaistē",
     "lastSynced": "Pēdējo reizi sinhronizēts {relative}"
+  },
+  "availability": {
+    "reason": {
+      "freeDay": "Šī ir viena no tavām brīvajām dienām",
+      "weekendOff": "Nedēļas nogalēs tu nemācies",
+      "noFreeTime": "Šajā dienā brīva laika vairs nav"
+    }
+  },
+  "scheduler": {
+    "reason": {
+      "readyBeforeSchoolDay": "Pabeigts iepriekšējā vakarā, lai būtu gatavs skolas dienai",
+      "finishBeforeDeadline": "Pabeigts {bufferMinutes} min pirms termiņa",
+      "bufferSkipped": "Rezervei neatlika vietas, tāpēc plānots līdz pat termiņam",
+      "overdueAsap": "Nokavēts, tāpēc ieplānots pēc iespējas ātrāk",
+      "alreadyPlanned": "Jau ieplānotas {minutes} min",
+      "afterDependency": "Ieplānots pēc {count, plural, zero {# uzdevumiem, no kuriem tas atkarīgs} one {uzdevuma, no kura tas atkarīgs} other {# uzdevumiem, no kuriem tas atkarīgs}}",
+      "splitIntoSessions": "Sadalīts {count, plural, zero {# sesijās} one {# sesijā} other {# sesijās}} līdz {minutes} min katra",
+      "spreadBeforeAssessment": "Atkārtošana sadalīta pa {days, plural, zero {# dienām} one {# dienu} other {# dienām}} pirms pārbaudes darba",
+      "continuesLater": "Vēl {minutes} min turpināsies vēlākā sesijā"
+    },
+    "session": {
+      "preferredPeriod": "Tavā vēlamajā mācību laikā",
+      "revision": "{index}. atkārtošanas sesija no {total}",
+      "beforeDeadline": "Pirms termiņa",
+      "fixed": "Fiksēta — Syllo to nepārvietos",
+      "taskOrder": "{order, select, hard_first {Vispirms grūtākie uzdevumi, kā tev patīk} easy_first {Vispirms vieglākie uzdevumi, kā tev patīk} other {Uzdevumi jauktā secībā}}"
+    },
+    "unschedulable": {
+      "noTimeBeforeDeadline": "Līdz termiņam nepietiek brīva laika (trūkst {shortfallMinutes} min)",
+      "dailyLimit": "Dienas mācību limita dēļ neieplānotas paliek {shortfallMinutes} min",
+      "noTimeInHorizon": "Plānošanas periodā nav brīva laika (neieplānotas {shortfallMinutes} min)"
+    }
+  },
+  "reschedule": {
+    "explanation": {
+      "missedSession": "Nokavētas {minutes} min uzdevumam “{taskId}”, tāpēc laiks pārcelts",
+      "sessionOverran": "“{taskId}” aizņēma par {minutes} min vairāk, nekā plānots",
+      "taskCompleted": "“{taskId}” ir izpildīts, tāpēc atlikušās sesijas ir atbrīvotas",
+      "newTask": "Jauns uzdevums: “{taskId}”",
+      "newEvent": "Jauns notikums ({eventType, select, school_lesson {mācību stunda} homework_session {mājasdarbu laiks} test_preparation {gatavošanās pārbaudes darbam} personal_appointment {tikšanās} sports_training {treniņš} travel {ceļš} break {pārtraukums} sleep {miegs} work {darbs} deadline {termiņš} other {notikums}}): “{eventId}”",
+      "deadlinesAtRisk": "Apdraudēti termiņi: {count}"
+    },
+    "summary": "Pārceltas: {moves} · Pievienotas: {creates} · Noņemtas: {removals}"
+  },
+  "conflict": {
+    "eventsOverlap": "Divi notikumi pārklājas par {minutes} min",
+    "sessionsOverlap": "Divas mācību sesijas pārklājas par {minutes} min",
+    "sessionOverlapsEvent": "Mācību sesija pārklājas ar notikumu ({eventType, select, school_lesson {mācību stunda} homework_session {mājasdarbu laiks} test_preparation {gatavošanās pārbaudes darbam} personal_appointment {tikšanās} sports_training {treniņš} travel {ceļš} break {pārtraukums} sleep {miegs} work {darbs} deadline {termiņš} other {notikums}}) par {minutes} min",
+    "sessionInSleep": "Mācību sesija par {minutes} min ieiet tavā miega laikā",
+    "sessionAfterDeadline": "Sesija uzdevumam “{taskId}” ieplānota pēc termiņa",
+    "dailyLimitExceeded": "{date}: ieplānotas {minutes} min, vairāk nekā tavs dienas limits ({limit} min)"
+  },
+  "workload": {
+    "day": {
+      "overloaded": "Pārslodze: ieplānotas {minutes} min, limits {limit} min",
+      "highPressure": "Noslogota diena: ieplānotas {minutes} min{assessments, plural, =0 {} zero {, nākamajā dienā # pārbaudes darbu} one {, nākamajā dienā # pārbaudes darbs} other {, nākamajā dienā # pārbaudes darbi}}",
+      "free": "Brīva diena — nekas nav ieplānots"
+    },
+    "suggestion": {
+      "moveSession": "Pārcel {minutes} min uzdevumam “{taskId}” no {fromDate} uz {toDate}"
+    }
+  },
+  "freeTime": {
+    "finishBy": "Pabeigsi līdz {time} ({minutes} min darba), pēc tam brīvas {freeAfterMinutes} min",
+    "notToday": "Viss darbs ({minutes} min) šodien neietilps — paliek {overflowMinutes} min",
+    "nothingLeft": "Šodienai nekas nav atlicis — brīvas {freeMinutes} min"
+  },
+  "quick": {
+    "reason": {
+      "fitsCompletely": "Ietilpst pilnībā ({minutes} min)",
+      "subtasksFit": "{count, plural, zero {Ietilpst # soļu} one {Ietilpst # solis} other {Ietilpst # soļi}} ({minutes} min)",
+      "partialProgress": "Pastrādā {minutes} min — pēc tam paliks {remainingAfter} min"
+    }
+  },
+  "duplicate": {
+    "reason": {
+      "sameSource": "Importēts no tā paša avota",
+      "identicalContent": "Identisks saturs",
+      "sameSubjectAndDate": "Tas pats priekšmets un datums, {percent}% līdzība",
+      "similarText": "{percent}% līdzīgs teksts"
+    }
+  },
+  "recovery": {
+    "reason": {
+      "longOverdue": "Nokavēts jau {days, plural, zero {# dienu} one {# dienu} other {# dienas}} — vērts aprunāties ar skolotāju",
+      "askForExtension": "Palūdz pagarinājumu — {shortfallMinutes} min laikā neietilps",
+      "overdueQuickWin": "Nokavēts, bet ātri izdarāms: aptuveni {minutes} min",
+      "overdueSchedule": "Nokavēts par {days, plural, zero {# dienām} one {# dienu} other {# dienām}} — ieplāno tam laiku",
+      "upcoming": "Termiņš pēc {days, plural, zero {# dienām} one {# dienas} other {# dienām}}",
+      "deferNoDeadline": "Bez termiņa — var pagaidīt, kamēr panāc pārējo"
+    },
+    "summary": "Nokavēti: {overdueCount} · gaidāmie: {upcomingCount} — aptuveni {totalMinutes} min darba {days, plural, zero {# dienās} one {# dienā} other {# dienās}}"
+  },
+  "daily": {
+    "next": {
+      "continueSession": "Turpini “{taskId}”",
+      "startSession": "Sāc “{taskId}” plkst. {time}",
+      "doTask": "Strādā pie “{taskId}” (aptuveni {minutes} min)",
+      "allDone": "Šodien vairs nekas nav jādara"
+    },
+    "recommendation": {
+      "beforeEvent": "Līdz “{eventId}” tev ir {minutes} min — labs brīdis uzdevumam “{taskId}”",
+      "freeNow": "Tev ir brīvas {minutes} min — pamēģini “{taskId}”"
+    },
+    "headline": {
+      "nothingDue": "Šodien nekas nav jāiesniedz",
+      "allDone": "Viss padarīts — šodien {count, plural, zero {izpildīti # uzdevumu} one {izpildīts # uzdevums} other {izpildīti # uzdevumi}}",
+      "progress": "Izpildīti {completed} no {total} · atlicis aptuveni {remainingMinutes} min"
+    }
+  },
+  "integrations": {
+    "eklase": {
+      "unavailable": "Automātiskā E-klases sinhronizācija pašlaik nav pieejama. Tu vari importēt savu skolas informāciju, izmantojot ekrānuzņēmumus vai nokopētu tekstu.",
+      "requiresConfiguration": "Pirms lietošanas Syllo ir jākonfigurē E-klases integrācija.",
+      "apiSpecPending": "Gaidām oficiālu piekļuvi E-klasei. Līdz tam importē, izmantojot ekrānuzņēmumus vai nokopētu tekstu."
+    },
+    "google": {
+      "requiresConfiguration": "Google kalendārs šajā serverī vēl nav iestatīts."
+    },
+    "microsoft": {
+      "requiresConfiguration": "Outlook kalendārs šajā serverī vēl nav iestatīts."
+    },
+    "mykoob": {
+      "planned": "Mykoob atbalsts ir plānots."
+    },
+    "google_classroom": {
+      "planned": "Google Classroom atbalsts ir plānots."
+    },
+    "teams_education": {
+      "planned": "Microsoft Teams for Education atbalsts ir plānots."
+    },
+    "moodle": {
+      "planned": "Moodle atbalsts ir plānots."
+    },
+    "device_calendar": {
+      "mobileOnly": "Ierīces kalendāri ir pieejami Syllo mobilajā lietotnē."
+    },
+    "status": {
+      "reconnectRequired": "Savienojuma derīgums ir beidzies. Pievieno to no jauna, lai turpinātu sinhronizēt."
+    },
+    "ics": {
+      "warnings": {
+        "notCalendar": "Šis nav kalendāra fails.",
+        "missingStart": "Dažiem notikumiem nebija sākuma laika, tāpēc tie tika izlaisti.",
+        "unknownTimezone": "Nezināma laika josla “{tzid}” — tās vietā izmantota tava laika josla.",
+        "unsupportedRecurrence": "Notikuma “{title}” atkārtošanos Syllo nevar pilnībā importēt. Pārbaudi tā datumus.",
+        "tooManyInstances": "Notikums “{title}” atkārtojas ļoti bieži, tāpēc importēti tikai pirmie gadījumi."
+      }
+    },
+    "errors": {
+      "auth_expired": "Savienojuma derīgums ir beidzies. Lūdzu, pievieno to no jauna.",
+      "auth_revoked": "Piekļuve tika atsaukta. Pievieno no jauna, lai turpinātu sinhronizēt.",
+      "rate_limited": "Pakalpojums ir noslogots. Syllo drīz mēģinās vēlreiz.",
+      "not_found": "Kalendārs vai vienums netika atrasts.",
+      "provider_error": "Pakalpojumā radās problēma. Syllo mēģinās vēlreiz.",
+      "invalid_response": "Pakalpojums atsūtīja negaidītu atbildi.",
+      "sync_token_invalid": "Sinhronizācija jāsāk no jauna. Tas notiks automātiski."
+    },
+    "catalog": {
+      "manual": {
+        "name": "Manuāla ievade",
+        "description": "Pievieno uzdevumus, stundas un notikumus pats."
+      },
+      "screenshot_import": {
+        "name": "Ekrānuzņēmuma imports",
+        "description": "Pārvērt mājasdarbu vai stundu saraksta ekrānuzņēmumu pārskatāmos vienumos."
+      },
+      "text_import": {
+        "name": "Teksta imports",
+        "description": "Ielīmē nokopētus mājasdarbus vai skolotāja ziņu."
+      },
+      "pdf_import": {
+        "name": "PDF imports",
+        "description": "Importē uzdevumus un datumus no PDF faila."
+      },
+      "ics_import": {
+        "name": "Kalendāra fails (.ics)",
+        "description": "Importē notikumus no jebkuras kalendāra lietotnes."
+      },
+      "google_calendar": {
+        "name": "Google kalendārs",
+        "description": "Rādi Google kalendāra notikumus blakus savam plānam."
+      },
+      "outlook_calendar": {
+        "name": "Outlook kalendārs",
+        "description": "Rādi Outlook notikumus blakus savam plānam."
+      },
+      "device_calendar": {
+        "name": "Ierīces kalendārs",
+        "description": "Izmanto kalendārus, kas jau ir tavā telefonā."
+      },
+      "eklase": {
+        "name": "E-klase",
+        "description": "Mājasdarbi, stundu saraksts un atzīmes no E-klases."
+      },
+      "mykoob": {
+        "name": "Mykoob",
+        "description": "Mājasdarbi un stundu saraksts no Mykoob."
+      },
+      "google_classroom": {
+        "name": "Google Classroom",
+        "description": "Uzdevumi no Google Classroom."
+      },
+      "teams_education": {
+        "name": "Microsoft Teams for Education",
+        "description": "Uzdevumi no Microsoft Teams."
+      },
+      "moodle": {
+        "name": "Moodle",
+        "description": "Uzdevumi un termiņi no Moodle."
+      }
+    }
   }
 }

@@ -1,18 +1,18 @@
 /**
- * Locale selection: profile locale → persisted override → device language → English.
- * TODO(stage2): back this with i18next + `@syllo/i18n` catalogues and date/plural formatters.
+ * Locale: persisted choice → device language → Latvian default (`@syllo/i18n` defaultLocale).
+ * `t()` resolves mobile-only keys, then the shared ICU catalogue.
  */
+import { intlLocale, resolveLocale } from "@syllo/i18n";
 import { getLocales } from "expo-localization";
 import Storage from "expo-sqlite/kv-store";
 import { createContext, useCallback, useContext, useMemo, useState, type ReactNode } from "react";
 
-import { translate, type Locale, type MessageKey } from "./catalog";
+import { translate, translateMessage, type Locale, type MessageKey, type TParams } from "./translate";
 
 const KEY = "syllo.locale";
 
 function deviceLocale(): Locale {
-  const lang = getLocales()[0]?.languageCode ?? "en";
-  return lang === "lv" ? "lv" : "en";
+  return resolveLocale(getLocales().map((l) => l.languageTag));
 }
 
 function storedLocale(): Locale | null {
@@ -24,12 +24,13 @@ function storedLocale(): Locale | null {
   }
 }
 
-export type TFunction = (key: MessageKey, vars?: Record<string, string | number>) => string;
+export type TFunction = (key: MessageKey, vars?: TParams) => string;
 
 interface I18nContextValue {
   locale: Locale;
   setLocale: (l: Locale) => void;
   t: TFunction;
+  tm: (m: { key: string; params?: TParams }) => string;
   /** BCP-47 tag for Intl formatting. */
   intlLocale: string;
 }
@@ -47,7 +48,8 @@ export function I18nProvider({ children }: { children: ReactNode }) {
       locale,
       setLocale,
       t: (key, vars) => translate(locale, key, vars),
-      intlLocale: locale === "lv" ? "lv-LV" : "en-GB",
+      tm: (m) => translateMessage(locale, m),
+      intlLocale: intlLocale[locale],
     }),
     [locale, setLocale],
   );

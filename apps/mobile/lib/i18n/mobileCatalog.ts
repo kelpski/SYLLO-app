@@ -1,8 +1,8 @@
 /**
- * Mobile UI strings (English + Latvian) for the stage-1 shell.
- *
- * TODO(stage2): move these keys into `@syllo/i18n` catalogues (ICU plurals, shared with web)
- * and switch `t()` to i18next. Keys are already namespaced the same way.
+ * Mobile-only strings (English + Latvian) that are not in the shared `@syllo/i18n` catalogue:
+ * native permission copy, config states, widget install steps, etc. Looked up before the shared
+ * catalogue, so keep keys disjoint from shared ones unless a mobile wording is intended.
+ * Interpolation is `{name}` only (no ICU); plural-sensitive text lives in the shared catalogue.
  */
 export const en = {
   "common.continue": "Continue",
@@ -192,9 +192,9 @@ export const en = {
   "settings.demo": "Demo account — data is fictional",
 } as const;
 
-export type MessageKey = keyof typeof en;
+export type MobileMessageKey = keyof typeof en;
 
-export const lv: Record<MessageKey, string> = {
+export const lv: Record<MobileMessageKey, string> = {
   "common.continue": "Turpināt",
   "common.cancel": "Atcelt",
   "common.retry": "Mēģināt vēlreiz",
@@ -382,14 +382,3 @@ export const lv: Record<MessageKey, string> = {
   "settings.demo": "Demo konts — dati ir izdomāti",
 };
 
-export const catalogs = { en, lv } as const;
-export type Locale = keyof typeof catalogs;
-
-export function format(template: string, vars?: Record<string, string | number>): string {
-  if (!vars) return template;
-  return template.replace(/\{(\w+)\}/g, (m, k: string) => (k in vars ? String(vars[k]) : m));
-}
-
-export function translate(locale: Locale, key: MessageKey, vars?: Record<string, string | number>): string {
-  return format(catalogs[locale][key] ?? en[key], vars);
-}

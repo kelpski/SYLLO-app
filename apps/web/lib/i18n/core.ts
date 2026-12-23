@@ -29,9 +29,12 @@ function lookup(tree: unknown, key: string): string | undefined {
   return typeof node === "string" ? node : undefined;
 }
 
-/** Raw message for a key in one locale (extra catalogue first). */
-export function rawMessage(locale: Locale, key: string): string | undefined {
-  return lookup(EXTRA_MESSAGES[locale], key) ?? getMessage(locale, key);
+/** Optional additional catalogues (e.g. messages/study.{en,lv}.json), checked first. */
+export type MessageOverlay = Partial<Record<Locale, unknown>>;
+
+/** Raw message for a key in one locale (overlay, then web extra catalogue, then shared). */
+export function rawMessage(locale: Locale, key: string, overlay?: MessageOverlay): string | undefined {
+  return (overlay ? lookup(overlay[locale], key) : undefined) ?? lookup(EXTRA_MESSAGES[locale], key) ?? getMessage(locale, key);
 }
 
 const cache = new Map<string, IntlMessageFormat | null>();
@@ -62,11 +65,11 @@ export function interpolate(template: string, vars?: TranslateVars): string {
   return template.replace(/\{(\w+)\}/g, (m, name: string) => (name in vars ? String(vars[name]) : m));
 }
 
-export function createTranslator(locale: Locale): Translate {
+export function createTranslator(locale: Locale, overlay?: MessageOverlay): Translate {
   return (key, vars) => {
-    const own = rawMessage(locale, key);
+    const own = rawMessage(locale, key, overlay);
     if (own !== undefined) return format(locale, key, own, vars);
-    const fallback = rawMessage("en", key);
+    const fallback = rawMessage("en", key, overlay);
     if (fallback !== undefined) return format("en", key, fallback, vars);
     return key;
   };

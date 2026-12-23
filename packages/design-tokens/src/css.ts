@@ -47,6 +47,19 @@ export function themeCssVariables(theme: ThemeName): Record<string, string> {
   return vars;
 }
 
+/**
+ * Runtime aliases (`--color-*`, `--shadow-*` → `--syllo-*`). Tailwind v4 only emits theme
+ * variables it finds literally in scanned sources, so names built at runtime
+ * (`var(--color-subject-${key})`) would otherwise be undefined. Declared in every theme block so
+ * they also resolve correctly when `.dark` is applied to a subtree.
+ */
+export function runtimeAliasVariables(): Record<string, string> {
+  const vars: Record<string, string> = {};
+  for (const [name, value] of Object.entries(tailwindColorMap())) vars[`--color-${name}`] = value;
+  for (const key of SHADOW_KEYS) vars[`--shadow-${key}`] = `var(${CSS_VAR_PREFIX}shadow-${key})`;
+  return vars;
+}
+
 /** Theme-independent custom properties. */
 export function staticCssVariables(): Record<string, string> {
   const vars: Record<string, string> = {};
@@ -132,11 +145,12 @@ export function generateTokensCss(): string {
   const lightSelector = ':root,\n.light,\n[data-theme="light"]';
   const darkSelector = '.dark,\n[data-theme="dark"]';
 
-  const root = block(lightSelector, { ...staticCssVariables(), ...themeCssVariables("light") }, ["color-scheme: light;"]);
-  const dark = block(darkSelector, themeCssVariables("dark"), ["color-scheme: dark;"]);
+  const aliases = runtimeAliasVariables();
+  const root = block(lightSelector, { ...staticCssVariables(), ...themeCssVariables("light"), ...aliases }, ["color-scheme: light;"]);
+  const dark = block(darkSelector, { ...themeCssVariables("dark"), ...aliases }, ["color-scheme: dark;"]);
   const system = [
     "@media (prefers-color-scheme: dark) {",
-    block('[data-theme="system"]', themeCssVariables("dark"), ["color-scheme: dark;"], "  "),
+    block('[data-theme="system"]', { ...themeCssVariables("dark"), ...aliases }, ["color-scheme: dark;"], "  "),
     "}",
   ].join("\n");
 

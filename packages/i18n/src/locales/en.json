@@ -171,7 +171,8 @@
       "passed": "Passed",
       "notPassed": "Not passed",
       "outOf": "{grade} / {max}"
-    }
+    },
+    "unknownItem": "Untitled"
   },
   "nav": {
     "home": "Home",
@@ -682,25 +683,40 @@
     "automatic": "Set by Syllo",
     "explanationTitle": "Why this priority?",
     "reason": {
+      "overdue": "Overdue by {days, plural, one {# day} other {# days}}",
+      "doesNotFit": "Needs {neededMinutes} min, but only {availableMinutes} min are free before the deadline",
       "dueToday": "Due today",
       "dueTomorrow": "Due tomorrow",
       "dueInDays": "Due in {days, plural, one {# day} other {# days}}",
-      "overdue": "Overdue by {days, plural, one {# day} other {# days}}",
-      "needsMinutes": "Needs about {minutes, plural, one {# minute} other {# minutes}}",
-      "notStarted": "Not started yet",
-      "partiallyDone": "{percent}% done",
-      "doesNotFit": "Not enough free time before the deadline ({shortfallMinutes} min short)",
-      "highImportanceAssessment": "Important assessment",
-      "assessmentSoon": "Assessment in {days, plural, one {# day} other {# days}}",
-      "difficult": "You marked this as difficult",
-      "hardSubject": "One of your more challenging subjects",
-      "manualOverride": "You set this priority yourself",
+      "assessmentToday": "Assessment today",
+      "assessmentTomorrow": "Assessment tomorrow",
+      "assessmentInDays": "Assessment in {days, plural, one {# day} other {# days}}",
       "noDeadline": "No deadline",
-      "blockedBy": "Waiting on “{title}”",
-      "busyDaysAhead": "Your next few days are busy",
-      "lowGrade": "Recent grades in this subject are lower",
-      "longTask": "A longer task — best started early",
-      "quickWin": "Quick win: under {minutes} min"
+      "needsMinutes": "About {minutes} min of work left",
+      "tightOnTime": "Needs {percent}% of your free time before the deadline",
+      "highImportance": "Important for your grades",
+      "difficult": "Marked as difficult",
+      "notStarted": "Not started yet",
+      "partlyDone": "{percent}% done",
+      "personalGoal": "Linked to one of your goals",
+      "cappedNoDeadline": "Kept at {level, select, critical {critical} high {high} medium {medium} other {low}} priority because there’s no deadline",
+      "blockedBy": "Waiting on {count, plural, one {# unfinished task} other {# unfinished tasks}}",
+      "manualOverride": "You set this to {level, select, critical {critical} high {high} medium {medium} other {low}}. Syllo would suggest {computedLevel, select, critical {critical} high {high} medium {medium} other {low}}."
+    },
+    "headline": {
+      "critical": "Needs your attention now",
+      "high": "Do this soon",
+      "medium": "Plan time for this",
+      "low": "No rush",
+      "manual": "Priority set by you: {level, select, critical {critical} high {high} medium {medium} other {low}}"
+    },
+    "factor": {
+      "deadlineUrgency": "Deadline",
+      "timePressure": "Time available",
+      "academicImportance": "Importance",
+      "difficulty": "Difficulty",
+      "preparationProgress": "Progress so far",
+      "personalGoals": "Personal goals"
     }
   },
   "calendar": {
@@ -900,6 +916,47 @@
     "explanation": {
       "title": "Why Syllo suggests this",
       "factors": "What Syllo considered"
+    },
+    "errors": {
+      "notConfigured": "AI features aren’t set up on this server.",
+      "timeout": "Syllo AI took too long to answer. Please try again.",
+      "rateLimited": "Syllo AI is busy right now. Try again in a moment.",
+      "providerUnavailable": "Syllo AI is temporarily unavailable. Everything else keeps working.",
+      "invalidRequest": "Syllo AI couldn’t process that request.",
+      "contentFiltered": "Syllo can’t help with that request.",
+      "invalidOutput": "Syllo AI gave an answer it couldn’t use. Please try again.",
+      "aborted": "Stopped.",
+      "usageLimitReached": "You’ve reached your AI limit for now.",
+      "maxIterations": "This request needed too many steps. Try asking for something smaller.",
+      "toolLoop": "Syllo AI got stuck repeating the same step. Please rephrase your request.",
+      "unknown": "Something went wrong with Syllo AI. Please try again."
+    },
+    "tools": {
+      "unknownTool": "Syllo AI tried an action that doesn’t exist. Nothing was changed.",
+      "invalidInput": "The action had invalid details, so nothing was changed.",
+      "untrustedOrigin": "This action came from imported content, so it was blocked. Ask Syllo directly if you want it.",
+      "invalidToken": "This confirmation isn’t valid. Ask again to get a fresh preview.",
+      "tokenExpired": "This confirmation has expired. Ask again to get a fresh preview.",
+      "tokenUsed": "These changes were already applied.",
+      "tokenMismatch": "This confirmation doesn’t match the proposed changes, so nothing was changed.",
+      "failed": "The action couldn’t be completed. Nothing was changed.",
+      "notUndoable": "This action can’t be undone.",
+      "undoWindowPassed": "It’s too late to undo this action.",
+      "undoFailed": "Undo didn’t work. Please check your data."
+    },
+    "usage": {
+      "limitReached": {
+        "free": {
+          "message": "You’ve used all your free AI messages for now. Upgrade to Pro for more.",
+          "import": "You’ve reached the free plan’s Smart Import limit for now. Upgrade to Pro, or add items manually.",
+          "generation": "You’ve reached the free plan’s limit for AI flashcards and practice questions. Upgrade to Pro for more."
+        },
+        "pro": {
+          "message": "You’ve reached your AI message limit for now. Please try again later.",
+          "import": "You’ve reached your Smart Import limit for now. You can still add items manually.",
+          "generation": "You’ve reached your AI generation limit for now. Please try again later."
+        }
+      }
     }
   },
   "import": {
@@ -961,6 +1018,23 @@
       "confirm": "{count, plural, one {Import # item} other {Import # items}}",
       "cancel": "Cancel import",
       "success": "{count, plural, one {# item imported} other {# items imported}}"
+    },
+    "notices": {
+      "nothingToImport": "There was nothing to import.",
+      "nothingFound": "We didn’t find any assignments or lessons.",
+      "instructionsIgnored": "Some text looked like instructions to Syllo and was ignored for your safety.",
+      "reviewNeeded": "{count, plural, one {# item needs} other {# items need}} your review",
+      "basicMode": "AI isn’t available, so a basic reader was used. Please check each item carefully."
+    },
+    "errors": {
+      "noFiles": "Choose at least one file.",
+      "noFilesExpected": "This import doesn’t take files — paste text instead.",
+      "tooManyFiles": "You can import up to {max, plural, one {# file} other {# files}} at once.",
+      "emptyFile": "“{name}” is empty.",
+      "fileTooLarge": "“{name}” is larger than {maxMb} MB.",
+      "unsupportedType": "“{name}” isn’t a supported file type.",
+      "emptyText": "Paste some text to import.",
+      "textTooLong": "The text is too long — keep it under {max} characters."
     }
   },
   "study": {
@@ -1063,7 +1137,13 @@
       "consistency": "You studied on {days, plural, one {# day} other {# days}} this week.",
       "recovery": "You have {count, plural, one {# overdue task} other {# overdue tasks}}. Syllo can help you catch up step by step."
     },
-    "empty": "Insights appear after you’ve used Syllo for a few days."
+    "empty": "Insights appear after you’ve used Syllo for a few days.",
+    "underestimatedSubject": "{subjectId} tasks take about {percent}% longer than estimated (last {weeks, plural, one {# week} other {# weeks}})",
+    "overestimatedSubject": "{subjectId} tasks take about {percent}% less time than estimated (last {weeks, plural, one {# week} other {# weeks}})",
+    "productivePeriod": "You complete {percent}% of the sessions you plan in the {period, select, morning {morning} afternoon {afternoon} evening {evening} other {late evening}}",
+    "frequentlyPostponed": "{subjectId} was postponed {count, plural, one {# time} other {# times}} recently",
+    "averageTime": "{type, select, homework {Homework} test {Tests} formative_assessment {Formative assessments} summative_assessment {Summative assessments} exam {Exams} presentation {Presentations} research_project {Research projects} reading {Reading} revision {Revision} assignment {Assignments} group_project {Group projects} practical_work {Practical work} personal {Personal tasks} other {Other tasks}}: about {minutes} min on average",
+    "subjectNeedsMorePrep": "{subjectId} could use more preparation time"
   },
   "grades": {
     "title": "Grades",
@@ -1100,26 +1180,35 @@
     "title": "Backpack",
     "subtitle": "What to bring tomorrow",
     "empty": "Nothing special to pack.",
-    "items": {
-      "textbook": "{subject} textbook",
-      "workbook": "{subject} workbook",
-      "sportsKit": "Sports kit",
-      "calculator": "Calculator",
-      "laptop": "Laptop",
-      "art": "Art supplies",
-      "instrument": "Instrument",
-      "labCoat": "Lab coat",
-      "homework": "Homework for {subject}",
-      "signedForm": "Signed form",
-      "custom": "{item}"
-    },
     "reason": {
-      "lesson": "{subject} lesson tomorrow",
-      "assessment": "{subject} test tomorrow",
-      "due": "Due tomorrow"
+      "lesson": "{subjectId} lesson",
+      "task": "For “{taskId}”",
+      "recurring": "You bring this regularly"
     },
     "packed": "Packed",
-    "allPacked": "All packed."
+    "allPacked": "All packed.",
+    "item": {
+      "calculator": "Calculator",
+      "sportsClothes": "Sports clothes",
+      "sportsShoes": "Sports shoes",
+      "workbook": "Workbook",
+      "textbook": "Textbook",
+      "printedWorksheet": "Printed worksheet",
+      "laptop": "Laptop",
+      "artSupplies": "Art supplies",
+      "ruler": "Ruler",
+      "compass": "Compass",
+      "headphones": "Headphones",
+      "atlas": "Atlas",
+      "dictionary": "Dictionary",
+      "swimwear": "Swimwear",
+      "usbDrive": "USB drive",
+      "signedForm": "Signed form",
+      "money": "Money",
+      "indoorShoes": "Indoor shoes",
+      "subjectMaterials": "{subjectId} materials",
+      "custom": "{label}"
+    }
   },
   "widgets": {
     "today": {
@@ -1180,62 +1269,74 @@
       "evening_summary": "What you finished today and what’s next.",
       "weekly_report": "A review of your week every Sunday."
     },
-    "templates": {
-      "morning_briefing": {
-        "title": "Good morning",
-        "body": "Good morning. You have {lessonCount, plural, =0 {no lessons} one {# lesson} other {# lessons}} today and {taskCount, plural, =0 {nothing due} one {# task due} other {# tasks due}}."
-      },
-      "upcoming_lesson": {
-        "title": "{subject} in {minutes} min",
-        "body": "{room, select, none {Your next lesson starts at {time}.} other {Room {room}, starting at {time}.}}"
-      },
-      "homework_deadline": {
-        "title": "Due {relative}: {title}",
-        "body": "{subject} · about {duration} left to do."
-      },
-      "assessment_reminder": {
-        "title": "{subject} test in {days, plural, one {# day} other {# days}}",
-        "body": "{sessions, plural, =0 {No preparation planned yet — want Syllo to plan some?} one {You have # preparation session planned.} other {You have # preparation sessions planned.}}"
-      },
-      "study_session_reminder": {
-        "title": "Time to study: {title}",
-        "body": "{duration} session · {subject}"
-      },
-      "schedule_conflict": {
-        "title": "Schedule conflict",
-        "body": "“{first}” overlaps with “{second}” on {date}."
-      },
-      "missed_study_session": {
-        "title": "Missed a session?",
-        "body": "Your session for “{title}” didn’t happen. Syllo can find a new time."
-      },
-      "new_imported_assignment": {
-        "title": "{count, plural, one {# new assignment} other {# new assignments}}",
-        "body": "Review what was imported before it’s added."
-      },
-      "updated_assignment": {
-        "title": "Assignment updated",
-        "body": "“{title}” changed: {change}."
-      },
-      "preparation_recommendation": {
-        "title": "Start preparing for {subject}",
-        "body": "Starting today spreads the work over {days, plural, one {# day} other {# days}}."
-      },
-      "evening_summary": {
-        "title": "Today’s summary",
-        "body": "You completed {completed, plural, =0 {no tasks} one {# task} other {# tasks}} today. Tomorrow: {tomorrowCount, plural, =0 {nothing due} one {# task due} other {# tasks due}}."
-      },
-      "weekly_report": {
-        "title": "Your week in review",
-        "body": "{completed, plural, one {# task} other {# tasks}} completed and {duration} of study. See your insights."
-      }
-    },
     "grouped": "{count, plural, one {# more notification} other {# more notifications}}",
     "actions": {
       "open": "Open",
       "snooze": "Remind me later",
       "markDone": "Mark as done",
       "start": "Start now"
+    },
+    "push": {
+      "requiresConfiguration": "Push notifications aren’t set up on this server yet."
+    },
+    "morning_briefing": {
+      "title": "Good morning",
+      "body": "{lessonCount, plural, =0 {No lessons today} one {# lesson today} other {# lessons today}}{dueTodayCount, plural, =0 {, nothing due.} one {, # task due.} other {, # tasks due.}}",
+      "bodyWithTest": "{testCount, plural, one {Test today: {firstTestTitle}.} other {# tests today, first: {firstTestTitle}.}} {lessonCount, plural, =0 {No lessons} one {# lesson} other {# lessons}}{dueTodayCount, plural, =0 {, nothing else due.} one {, # task due.} other {, # tasks due.}}"
+    },
+    "upcoming_lesson": {
+      "title": "{subject} starts soon",
+      "body": "Starts at {time}, in {minutes} min.",
+      "bodyRoom": "Room {room}, starts at {time} — in {minutes} min."
+    },
+    "homework_deadline": {
+      "title": "Due soon: {title}",
+      "body": {
+        "today": "“{title}” is due today.",
+        "tomorrow": "“{title}” is due tomorrow.",
+        "inDays": "“{title}” is due in {days, plural, one {# day} other {# days}}."
+      }
+    },
+    "assessment_reminder": {
+      "title": "Upcoming test: {title}",
+      "body": {
+        "today": "Your test “{title}” is today. Good luck!",
+        "tomorrow": "Your test “{title}” is tomorrow. A short revision tonight will help.",
+        "inDays": "Your test “{title}” is in {days, plural, one {# day} other {# days}}. Plan some revision."
+      }
+    },
+    "study_session_reminder": {
+      "title": "Study session: {title}",
+      "body": "Starts at {time} — in {minutes} min."
+    },
+    "schedule_conflict": {
+      "title": "Schedule conflict",
+      "body": "“{first}” overlaps with “{second}” at {time}."
+    },
+    "missed_study_session": {
+      "title": "Missed session: {title}",
+      "body": "Your session for “{title}” didn’t happen. Syllo can find a new time."
+    },
+    "new_imported_assignment": {
+      "title": "New assignments imported",
+      "bodySingle": "“{title}” is ready to review.",
+      "bodyMany": "{count, plural, one {# assignment is} other {# assignments are}} ready to review."
+    },
+    "updated_assignment": {
+      "title": "Assignment updated: {title}",
+      "body": "“{title}” changed. Check the latest details."
+    },
+    "preparation_recommendation": {
+      "title": "Time to start preparing",
+      "body": "Starting “{title}” today spreads the work over more days."
+    },
+    "evening_summary": {
+      "title": "Today’s summary",
+      "body": "{completedTodayCount, plural, =0 {No tasks completed today.} one {# task completed today.} other {# tasks completed today.}} Tomorrow: {dueTomorrowCount, plural, =0 {nothing due} one {# task due} other {# tasks due}}, {testsTomorrowCount, plural, =0 {no tests} one {# test} other {# tests}}, {sessionsTomorrowCount, plural, one {# study session} other {# study sessions}}."
+    },
+    "weekly_report": {
+      "title": "Your week in review",
+      "body": "{completedTasks, plural, one {# task} other {# tasks}} completed and {studyMinutes} min of study. {upcomingAssessments, plural, =0 {No tests next week.} one {# test next week.} other {# tests next week.}}"
     }
   },
   "settings": {
@@ -1526,5 +1627,217 @@
     "conflictKeepTheirs": "Use the other version",
     "backOnline": "Back online",
     "lastSynced": "Last synced {relative}"
+  },
+  "availability": {
+    "reason": {
+      "freeDay": "This is one of your free days",
+      "weekendOff": "You don’t study on weekends",
+      "noFreeTime": "No free time left on this day"
+    }
+  },
+  "scheduler": {
+    "reason": {
+      "readyBeforeSchoolDay": "Finished the evening before, so you’re ready for the school day",
+      "finishBeforeDeadline": "Finishes {bufferMinutes} min before the deadline",
+      "bufferSkipped": "No room for a buffer, so it’s planned right up to the deadline",
+      "overdueAsap": "Overdue, so it’s planned as soon as possible",
+      "alreadyPlanned": "{minutes} min is already planned",
+      "afterDependency": "Planned after {count, plural, one {the task it depends on} other {the # tasks it depends on}}",
+      "splitIntoSessions": "Split into {count, plural, one {# session} other {# sessions}} of up to {minutes} min",
+      "spreadBeforeAssessment": "Revision spread over {days, plural, one {# day} other {# days}} before the test",
+      "continuesLater": "{minutes} min continues in a later session"
+    },
+    "session": {
+      "preferredPeriod": "At your preferred study time",
+      "revision": "Revision session {index} of {total}",
+      "beforeDeadline": "Before the deadline",
+      "fixed": "Fixed — Syllo won’t move it",
+      "taskOrder": "{order, select, hard_first {Harder tasks first, as you prefer} easy_first {Easier tasks first, as you prefer} other {Tasks in a mixed order}}"
+    },
+    "unschedulable": {
+      "noTimeBeforeDeadline": "Not enough free time before the deadline ({shortfallMinutes} min short)",
+      "dailyLimit": "Your daily study limit leaves {shortfallMinutes} min unplanned",
+      "noTimeInHorizon": "No free time in the planning period ({shortfallMinutes} min unplanned)"
+    }
+  },
+  "reschedule": {
+    "explanation": {
+      "missedSession": "You missed {minutes} min of “{taskId}”, so the time was moved",
+      "sessionOverran": "“{taskId}” took {minutes} min longer than planned",
+      "taskCompleted": "“{taskId}” is done, so its remaining sessions were freed up",
+      "newTask": "New assignment: “{taskId}”",
+      "newEvent": "New {eventType, select, school_lesson {lesson} homework_session {homework session} test_preparation {test preparation} personal_appointment {appointment} sports_training {training} travel {travel} break {break} sleep {sleep} work {work} deadline {deadline} other {event}}: “{eventId}”",
+      "deadlinesAtRisk": "{count, plural, one {# deadline is} other {# deadlines are}} at risk"
+    },
+    "summary": "Moved: {moves} · Added: {creates} · Removed: {removals}"
+  },
+  "conflict": {
+    "eventsOverlap": "Two events overlap by {minutes} min",
+    "sessionsOverlap": "Two study sessions overlap by {minutes} min",
+    "sessionOverlapsEvent": "A study session overlaps with a {eventType, select, school_lesson {lesson} homework_session {homework session} test_preparation {test preparation} personal_appointment {appointment} sports_training {training} travel {travel} break {break} sleep {sleep} work {work} deadline {deadline} other {event}} by {minutes} min",
+    "sessionInSleep": "A study session runs {minutes} min into your sleep time",
+    "sessionAfterDeadline": "A session for “{taskId}” is planned after its deadline",
+    "dailyLimitExceeded": "{date}: {minutes} min planned, above your {limit} min daily limit"
+  },
+  "workload": {
+    "day": {
+      "overloaded": "Overloaded: {minutes} min planned, limit {limit} min",
+      "highPressure": "Busy day: {minutes} min planned{assessments, plural, =0 {} one {, # test the next day} other {, # tests the next day}}",
+      "free": "A free day — nothing planned"
+    },
+    "suggestion": {
+      "moveSession": "Move {minutes} min of “{taskId}” from {fromDate} to {toDate}"
+    }
+  },
+  "freeTime": {
+    "finishBy": "Finish by {time} ({minutes} min of work), then {freeAfterMinutes} min free",
+    "notToday": "Not all {minutes} min of work fits today — {overflowMinutes} min is left over",
+    "nothingLeft": "Nothing left for today — {freeMinutes} min free"
+  },
+  "quick": {
+    "reason": {
+      "fitsCompletely": "Fits completely ({minutes} min)",
+      "subtasksFit": "{count, plural, one {# step fits} other {# steps fit}} ({minutes} min)",
+      "partialProgress": "Make {minutes} min of progress — {remainingAfter} min left afterwards"
+    }
+  },
+  "duplicate": {
+    "reason": {
+      "sameSource": "Imported from the same source",
+      "identicalContent": "Identical content",
+      "sameSubjectAndDate": "Same subject and date, {percent}% similar",
+      "similarText": "{percent}% similar text"
+    }
+  },
+  "recovery": {
+    "reason": {
+      "longOverdue": "Overdue for {days, plural, one {# day} other {# days}} — consider talking to your teacher",
+      "askForExtension": "Ask for an extension — {shortfallMinutes} min won’t fit in time",
+      "overdueQuickWin": "Overdue, but quick: about {minutes} min",
+      "overdueSchedule": "Overdue by {days, plural, one {# day} other {# days}} — plan time for it",
+      "upcoming": "Due in {days, plural, one {# day} other {# days}}",
+      "deferNoDeadline": "No deadline — it can wait until you’ve caught up"
+    },
+    "summary": "Overdue: {overdueCount} · upcoming: {upcomingCount} — about {totalMinutes} min of work over {days, plural, one {# day} other {# days}}"
+  },
+  "daily": {
+    "next": {
+      "continueSession": "Continue “{taskId}”",
+      "startSession": "Start “{taskId}” at {time}",
+      "doTask": "Work on “{taskId}” (about {minutes} min)",
+      "allDone": "Nothing left to do today"
+    },
+    "recommendation": {
+      "beforeEvent": "You have {minutes} min before “{eventId}” — a good time for “{taskId}”",
+      "freeNow": "You’re free for {minutes} min — try “{taskId}”"
+    },
+    "headline": {
+      "nothingDue": "Nothing due today",
+      "allDone": "All done — {count, plural, one {# task} other {# tasks}} completed today",
+      "progress": "{completed} of {total} done · about {remainingMinutes} min left"
+    }
+  },
+  "integrations": {
+    "eklase": {
+      "unavailable": "Automatic E-klase synchronisation is currently unavailable. You can import your school information using screenshots or copied text.",
+      "requiresConfiguration": "The E-klase integration has to be configured by Syllo before it can be used.",
+      "apiSpecPending": "We’re waiting for official access to E-klase. Until then, import with screenshots or copied text."
+    },
+    "google": {
+      "requiresConfiguration": "Google Calendar isn’t set up on this server yet."
+    },
+    "microsoft": {
+      "requiresConfiguration": "Outlook Calendar isn’t set up on this server yet."
+    },
+    "mykoob": {
+      "planned": "Mykoob support is planned."
+    },
+    "google_classroom": {
+      "planned": "Google Classroom support is planned."
+    },
+    "teams_education": {
+      "planned": "Microsoft Teams for Education support is planned."
+    },
+    "moodle": {
+      "planned": "Moodle support is planned."
+    },
+    "device_calendar": {
+      "mobileOnly": "Device calendars are available in the Syllo mobile app."
+    },
+    "status": {
+      "reconnectRequired": "Your connection has expired. Reconnect to keep syncing."
+    },
+    "ics": {
+      "warnings": {
+        "notCalendar": "This file isn’t a calendar file.",
+        "missingStart": "Some events had no start time and were skipped.",
+        "unknownTimezone": "Unknown time zone “{tzid}” — your time zone was used instead.",
+        "unsupportedRecurrence": "“{title}” repeats in a way Syllo can’t fully import. Check its dates.",
+        "tooManyInstances": "“{title}” repeats very often, so only the first occurrences were imported."
+      }
+    },
+    "errors": {
+      "auth_expired": "Your connection has expired. Please reconnect.",
+      "auth_revoked": "Access was revoked. Reconnect to keep syncing.",
+      "rate_limited": "The service is busy. Syllo will try again shortly.",
+      "not_found": "The calendar or item couldn’t be found.",
+      "provider_error": "The service had a problem. Syllo will try again.",
+      "invalid_response": "The service sent an unexpected response.",
+      "sync_token_invalid": "Syncing needs to start over. This happens automatically."
+    },
+    "catalog": {
+      "manual": {
+        "name": "Manual entry",
+        "description": "Add assignments, lessons and events yourself."
+      },
+      "screenshot_import": {
+        "name": "Screenshot import",
+        "description": "Turn a screenshot of your homework or timetable into items to review."
+      },
+      "text_import": {
+        "name": "Text import",
+        "description": "Paste copied homework or a teacher’s message."
+      },
+      "pdf_import": {
+        "name": "PDF import",
+        "description": "Import assignments and dates from a PDF."
+      },
+      "ics_import": {
+        "name": "Calendar file (.ics)",
+        "description": "Import events from any calendar app."
+      },
+      "google_calendar": {
+        "name": "Google Calendar",
+        "description": "Show your Google Calendar events alongside your plan."
+      },
+      "outlook_calendar": {
+        "name": "Outlook Calendar",
+        "description": "Show your Outlook events alongside your plan."
+      },
+      "device_calendar": {
+        "name": "Device calendar",
+        "description": "Use the calendars already on your phone."
+      },
+      "eklase": {
+        "name": "E-klase",
+        "description": "Homework, timetable and grades from E-klase."
+      },
+      "mykoob": {
+        "name": "Mykoob",
+        "description": "Homework and timetable from Mykoob."
+      },
+      "google_classroom": {
+        "name": "Google Classroom",
+        "description": "Assignments from Google Classroom."
+      },
+      "teams_education": {
+        "name": "Microsoft Teams for Education",
+        "description": "Assignments from Microsoft Teams."
+      },
+      "moodle": {
+        "name": "Moodle",
+        "description": "Assignments and deadlines from Moodle."
+      }
+    }
   }
 }

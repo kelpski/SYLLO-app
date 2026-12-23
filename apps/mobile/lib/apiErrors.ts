@@ -1,27 +1,14 @@
+import { API_ERROR_CODES as SERVER_ERROR_CODES } from "@syllo/api/errors";
+
 /**
  * Typed error model for the Syllo server API (`apps/web` → `/api/v1/*`). Pure (no RN imports)
  * so it can be unit-tested and reused by the offline sync engine.
  *
  * Server envelope (docs/deployment/web.md §6): `{ "error": { "code", "message", "details?", "requestId" } }`.
- * Server codes mirror `packages/api/src/errors.ts`; `offline`, `timeout` and `unknown` are
- * client-only. TODO(stage2): import `API_ERROR_CODES` from `@syllo/api` (client-safe export)
- * instead of this local copy.
+ * Server codes come from `@syllo/api/errors` (`API_ERROR_CODES`); `offline`, `timeout` and
+ * `unknown` are client-only additions.
  */
-export const API_ERROR_CODES = [
-  "unauthorized",
-  "forbidden",
-  "not_found",
-  "validation_failed",
-  "conflict",
-  "rate_limited",
-  "unavailable",
-  "requires_configuration",
-  "subscription_required",
-  "offline",
-  "timeout",
-  "internal",
-  "unknown",
-] as const;
+export const API_ERROR_CODES = [...SERVER_ERROR_CODES, "offline", "timeout", "unknown"] as const;
 export type ApiErrorCode = (typeof API_ERROR_CODES)[number];
 
 export class ApiError extends Error {

@@ -1,12 +1,12 @@
 "use client";
 
 import { createContext, useContext, useMemo, type ReactNode } from "react";
-import { createTranslator, type Locale, type Translate } from "./core";
+import { createTranslator, type Locale, type MessageOverlay, type Translate } from "./core";
 
 const I18nContext = createContext<{ locale: Locale; t: Translate } | null>(null);
 
-export function I18nProvider({ locale, children }: { locale: Locale; children: ReactNode }) {
-  const value = useMemo(() => ({ locale, t: createTranslator(locale) }), [locale]);
+export function I18nProvider({ locale, overlay, children }: { locale: Locale; overlay?: MessageOverlay; children: ReactNode }) {
+  const value = useMemo(() => ({ locale, t: createTranslator(locale, overlay) }), [locale, overlay]);
   return <I18nContext.Provider value={value}>{children}</I18nContext.Provider>;
 }
 

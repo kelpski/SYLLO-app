@@ -3,7 +3,6 @@ import { describe, expect, it } from "vitest";
 import { ApiError, codeFromStatus, errorFromResponse, parseRetryAfter } from "../../apiErrors";
 import { applyPendingMutations } from "../overlay";
 import { deriveSyncStatus } from "../syncStatus";
-import { requestForMutation, resultFromError, resultFromResponse } from "../transportMapping";
 import type { Mutation, QueueSummary } from "../types";
 
 const base: Mutation = {
@@ -24,50 +23,6 @@ const base: Mutation = {
   createdAt: 0,
   updatedAt: 0,
 };
-
-describe("transport mapping", () => {
-  it("builds REST requests with idempotency keys and base versions", () => {
-    expect(requestForMutation({ ...base, op: "create", baseVersion: null })).toEqual({
-      method: "POST",
-      path: "/tasks",
-      body: { title: "New", id: "t1" },
-      idempotencyKey: "idem-1",
-    });
-    expect(requestForMutation(base)).toMatchObject({ method: "PATCH", path: "/tasks/t1", body: { base_version: 2 } });
-    expect(requestForMutation({ ...base, op: "delete", entity: "study_session" })).toMatchObject({
-      method: "DELETE",
-      path: "/study-sessions/t1",
-      query: { base_version: 2 },
-    });
-  });
-
-  it("maps API errors to queue outcomes", () => {
-    expect(resultFromError(base, new ApiError("offline", "x"))).toEqual({ kind: "offline" });
-    expect(resultFromError(base, new ApiError("unauthorized", "x", 401))).toEqual({ kind: "auth" });
-    expect(resultFromError(base, new ApiError("validation_failed", "bad", 422))).toMatchObject({ kind: "fatal" });
-    expect(resultFromError(base, new ApiError("rate_limited", "slow", 429, undefined, 5000))).toMatchObject({
-      kind: "retry",
-      global: true,
-      retryAfterMs: 5000,
-    });
-    expect(resultFromError({ ...base, op: "delete" }, new ApiError("not_found", "gone", 404))).toMatchObject({ kind: "ok" });
-  });
-
-  it("turns a 409 with a newer server row into a conflict", () => {
-    const e = new ApiError("conflict", "changed", 409, { current: { id: "t1", version: 4 } });
-    expect(resultFromError(base, e)).toEqual({ kind: "conflict", serverVersion: 4, serverRow: { id: "t1", version: 4 } });
-  });
-
-  it("does not report a conflict the versions do not support", () => {
-    const e = new ApiError("conflict", "?", 409, { current: { id: "t1", version: 2 } });
-    expect(resultFromError(base, e)).toMatchObject({ kind: "fatal" });
-  });
-
-  it("reads the new version from a success envelope", () => {
-    expect(resultFromResponse({ data: { id: "t1", version: 3 } })).toMatchObject({ kind: "ok", version: 3 });
-    expect(resultFromResponse(undefined)).toMatchObject({ kind: "ok", version: null });
-  });
-});
 
 describe("api errors", () => {
   it("parses envelopes and falls back to status codes", () => {
@@ -128,7 +83,9 @@ describe("cache sync", async () => {
     await cache.set("u", "tasks", [{ id: "x", title: "Old", version: 1 }], 10);
     await applyResultToCache(cache, { ...base, op: "create", entityId: "t1", payload: { title: "New" } }, { kind: "ok", version: 1, row: null });
     await applyResultToCache(cache, { ...base, op: "update", entityId: "x", payload: { title: "Edited" } }, { kind: "ok", version: 2, row: null });
-    let entry = await cache.get<{ id: string; title: string; version: number }[]>("u", "tasks");
+    let entry = await cache.get<{ id: string; title: string; version: number }[]>("u", "subtasks");
+    expect(entry).toBeNull();
+    entry = await cache.get<{ id: string; title: string; version: number }[]>("u", "tasks");
     expect(entry!.value).toEqual([
       { id: "x", title: "Edited", version: 2 },
       { id: "t1", title: "New", version: 1 },
@@ -138,5 +95,23 @@ describe("cache sync", async () => {
     await applyResultToCache(cache, { ...base, op: "update", entityId: "t1", payload: { title: "ignored" } }, { kind: "conflict", serverVersion: 9, serverRow: null });
     entry = await cache.get("u", "tasks");
     expect(entry!.value).toEqual([{ id: "t1", title: "New", version: 1 }]);
+  });
+});
+
+describe("cache sync for the tasks snapshot", async () => {
+  const { MemoryCacheStore } = await import("../memoryStore");
+  const { applyResultToCache } = await import("../cacheSync");
+  it("moves a completed task from active to completed", async () => {
+    const cache = new MemoryCacheStore();
+    await cache.set("u", "tasks", { active: [{ id: "a", status: "todo", version: 1 }], completed: [] }, 5);
+    const key = await applyResultToCache(
+      cache,
+      { ...base, op: "update", entityId: "a", payload: { status: "completed" } },
+      { kind: "ok", version: 2, row: { id: "a", status: "completed", version: 2 } },
+    );
+    expect(key).toBe("tasks");
+    const entry = await cache.get<{ active: unknown[]; completed: unknown[] }>("u", "tasks");
+    expect(entry!.value.active).toEqual([]);
+    expect(entry!.value.completed).toEqual([{ id: "a", status: "completed", version: 2 }]);
   });
 });

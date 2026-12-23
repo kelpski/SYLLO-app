@@ -4,11 +4,10 @@
  * - Session persisted in the Keychain/Keystore (chunked SecureStore adapter).
  * - PKCE flow so OAuth / email links return a `code` we exchange in-app.
  * - Auto refresh runs only while the app is foregrounded (AppState), as recommended for RN.
- *
- * TODO(stage2): type the client with `Database` from `@syllo/database`
- *               (`createClient<Database>(…)`).
+ * - Typed with the shared `Database` schema (`SylloClient` from `@syllo/database`).
  */
-import { createClient, type SupabaseClient } from "@supabase/supabase-js";
+import { createClient } from "@supabase/supabase-js";
+import type { Database, SylloClient } from "@syllo/database";
 import * as SecureStore from "expo-secure-store";
 import { AppState, Platform } from "react-native";
 
@@ -25,13 +24,13 @@ const storage =
         deleteItemAsync: (k) => SecureStore.deleteItemAsync(k),
       });
 
-let client: SupabaseClient | null = null;
+let client: SylloClient | null = null;
 
 /** Returns the Supabase client, or `null` when the app is not configured (see ConfigRequired screen). */
-export function getSupabase(): SupabaseClient | null {
+export function getSupabase(): SylloClient | null {
   if (!isSupabaseConfigured) return null;
   if (!client) {
-    client = createClient(env.supabaseUrl!, env.supabaseAnonKey!, {
+    client = createClient<Database>(env.supabaseUrl!, env.supabaseAnonKey!, {
       auth: {
         storage,
         storageKey: "syllo.auth",
@@ -53,7 +52,7 @@ export function getSupabase(): SupabaseClient | null {
 }
 
 /** Throws a clear error when used before configuration; prefer `getSupabase()` in UI code. */
-export function requireSupabase(): SupabaseClient {
+export function requireSupabase(): SylloClient {
   const c = getSupabase();
   if (!c) throw new Error("Supabase is not configured (EXPO_PUBLIC_SUPABASE_URL / EXPO_PUBLIC_SUPABASE_ANON_KEY).");
   return c;

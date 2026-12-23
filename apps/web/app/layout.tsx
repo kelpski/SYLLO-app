@@ -5,7 +5,7 @@ import type { ReactNode } from "react";
 import { Providers } from "@/components/providers";
 import { I18nProvider } from "@/lib/i18n/client";
 import { REDUCED_MOTION_COOKIE } from "@/lib/motion-pref";
-import { getLocale } from "@/lib/i18n/server";
+import { getLocale, getMessageOverlay } from "@/lib/i18n/server";
 import { parseTheme, THEME_BOOTSTRAP_SCRIPT, THEME_COOKIE } from "@/lib/theme";
 import "./globals.css";
 
@@ -29,6 +29,7 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
   const [cookieStore, headerStore, locale] = await Promise.all([cookies(), headers(), getLocale()]);
   const theme = parseTheme(cookieStore.get(THEME_COOKIE)?.value);
   const nonce = headerStore.get("x-nonce") ?? undefined;
+  const overlay = await getMessageOverlay(locale);
   const reducedMotion = cookieStore.get(REDUCED_MOTION_COOKIE)?.value === "1";
   return (
     <html
@@ -42,7 +43,7 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
         <script nonce={nonce} dangerouslySetInnerHTML={{ __html: THEME_BOOTSTRAP_SCRIPT }} />
       </head>
       <body className="min-h-dvh">
-        <I18nProvider locale={locale}>
+        <I18nProvider locale={locale} overlay={overlay}>
           <Providers reducedMotion={reducedMotion}>{children}</Providers>
         </I18nProvider>
       </body>

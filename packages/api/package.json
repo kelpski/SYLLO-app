@@ -13,10 +13,16 @@
     "test": "vitest run"
   },
   "dependencies": {
-    "@syllo/auth": "workspace:*",
     "@supabase/supabase-js": "catalog:",
-    "zod": "catalog:",
-    "@syllo/database": "workspace:*"
+    "@syllo/ai": "workspace:*",
+    "@syllo/auth": "workspace:*",
+    "@syllo/database": "workspace:*",
+    "@syllo/integrations": "workspace:*",
+    "@syllo/notifications": "workspace:*",
+    "@syllo/planning-engine": "workspace:*",
+    "@syllo/types": "workspace:*",
+    "@syllo/utils": "workspace:*",
+    "zod": "catalog:"
   },
   "devDependencies": {
     "@syllo/config": "workspace:*",

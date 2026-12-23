@@ -31,15 +31,12 @@ describe("t()", () => {
     expect(t("lv", "dashboard.overview.lessons", { count: 6 })).toBe("Šodien 6 stundas");
   });
 
-  it("renders the morning briefing template", () => {
-    expect(t("en", "notifications.templates.morning_briefing.body", { lessonCount: 6, taskCount: 1 })).toBe(
-      "Good morning. You have 6 lessons today and 1 task due.",
-    );
-    expect(t("en", "notifications.templates.morning_briefing.body", { lessonCount: 1, taskCount: 0 })).toBe(
-      "Good morning. You have 1 lesson today and nothing due.",
-    );
-    expect(t("lv", "notifications.templates.morning_briefing.body", { lessonCount: 21, taskCount: 2 })).toBe(
-      "Labrīt! Šodien tev ir 21 stunda, un jāiesniedz 2 uzdevumi.",
+  it("renders the morning briefing notification", () => {
+    expect(t("en", "notifications.morning_briefing.body", { lessonCount: 6, dueTodayCount: 1 })).toBe("6 lessons today, 1 task due.");
+    expect(t("en", "notifications.morning_briefing.body", { lessonCount: 1, dueTodayCount: 0 })).toBe("1 lesson today, nothing due.");
+    expect(t("lv", "notifications.morning_briefing.body", { lessonCount: 21, dueTodayCount: 2 })).toBe("Šodien 21 stunda, jāiesniedz 2 uzdevumi.");
+    expect(t("lv", "notifications.morning_briefing.bodyWithTest", { testCount: 1, firstTestTitle: "Fizika PD", lessonCount: 6, dueTodayCount: 0 })).toBe(
+      "Šodien pārbaudes darbs: Fizika PD. 6 stundas, vairāk nekas nav jāiesniedz.",
     );
   });
 
@@ -54,7 +51,11 @@ describe("t()", () => {
     expect(formatMessage("lv", { key: "priority.reason.dueInDays", params: { days: 3 } })).toBe("Termiņš pēc 3 dienām");
     expect(formatMessage("lv", { key: "priority.reason.dueInDays", params: { days: 21 } })).toBe("Termiņš pēc 21 dienas");
     expect(formatMessage("en", { key: "priority.reason.overdue", params: { days: 1 } })).toBe("Overdue by 1 day");
-    expect(formatMessage("en", { key: "priority.reason.blockedBy", params: { title: "Essay" } })).toBe("Waiting on “Essay”");
+    expect(formatMessage("en", { key: "priority.reason.blockedBy", params: { count: 2 } })).toBe("Waiting on 2 unfinished tasks");
+    expect(formatMessage("lv", { key: "priority.reason.blockedBy", params: { count: 1 } })).toBe("Gaida 1 nepabeigtu uzdevumu");
+    expect(formatMessage("lv", { key: "priority.reason.manualOverride", params: { level: "high", computedLevel: "low" } })).toBe(
+      "Tu iestatīji prioritāti “augsta”. Syllo ieteiktu “zema”.",
+    );
   });
 
   it("passes prices as params", () => {

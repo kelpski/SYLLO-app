@@ -1,91 +1,86 @@
 /**
- * Syllo visual tokens for the mobile app.
+ * Mobile view of the shared Syllo design tokens (`@syllo/design-tokens`).
  *
- * TODO(stage2): replace this file's palette/semantic values with `@syllo/design-tokens`
- * (and `tailwind.config.js` with its `/nativewind` preset). The *shape* of `SemanticColors`
- * is what the rest of the app depends on, so the swap is a one-file change.
+ * All colour, radius, spacing and type values come from the shared package. This file only
+ * adds:
+ *  - `SemanticColors`: the role names RN components use (`text`, `textMuted`, `onPrimary`…),
+ *    mapped 1:1 onto the shared `nativeThemes` roles;
+ *  - Inter font families per weight (RN cannot pick a weight inside one font file);
+ *  - a few mobile type aliases (`bodyStrong`, `callout`, `footnote`, `title1-3`).
  */
+import {
+  durations,
+  nativeCssVariables,
+  nativeShadows,
+  nativeThemes,
+  nativeTypography,
+  palette as sharedPalette,
+  priorityColors,
+  radii as sharedRadii,
+  spacing as sharedSpacing,
+  springs,
+  SUBJECT_BASE_COLORS,
+  SUBJECT_COLOR_KEYS,
+  subjectColors,
+  subjectColorFor,
+  isSubjectColorKey,
+  type NativeTheme,
+  type SubjectColorKey,
+} from "@syllo/design-tokens";
+
+export { nativeCssVariables, priorityColors, subjectColors, SUBJECT_BASE_COLORS, SUBJECT_COLOR_KEYS, type SubjectColorKey };
 
 export const palette = {
-  primary: "#635BFF",
-  primaryHover: "#5148E5",
-  lavender: "#B8A5FF",
-  sky: "#58C4FF",
-  mint: "#36D399",
-  amber: "#F5B942",
-  coral: "#FF5964",
-  white: "#FFFFFF",
-  black: "#000000",
+  primary: sharedPalette.indigo,
+  primaryHover: sharedPalette.indigoDeep,
+  lavender: sharedPalette.lavender,
+  sky: sharedPalette.sky,
+  mint: sharedPalette.mint,
+  amber: sharedPalette.amber,
+  coral: sharedPalette.coral,
+  white: sharedPalette.white,
+  ink: sharedPalette.ink,
 } as const;
 
 export type ColorSchemeName = "light" | "dark";
 
-export interface SemanticColors {
-  background: string;
-  backgroundMuted: string;
-  card: string;
-  elevated: string;
-  border: string;
+export interface SemanticColors extends NativeTheme {
   text: string;
   textMuted: string;
   textSubtle: string;
-  primary: string;
+  backgroundMuted: string;
   primaryPressed: string;
   onPrimary: string;
   accent: string;
-  success: string;
-  warning: string;
   danger: string;
   info: string;
-  overlay: string;
   tabBar: string;
 }
 
+function adapt(t: NativeTheme, scheme: ColorSchemeName): SemanticColors {
+  return {
+    ...t,
+    text: t.foreground,
+    textMuted: t.foregroundSecondary,
+    textSubtle: t.foregroundMuted,
+    backgroundMuted: t.backgroundSecondary,
+    primaryPressed: t.primaryHover,
+    onPrimary: t.primaryForeground,
+    accent: t.secondaryText,
+    danger: t.urgentSolid,
+    info: t.aiText,
+    tabBar: scheme === "dark" ? "rgba(21, 28, 49, 0.72)" : "rgba(255, 255, 255, 0.78)",
+  };
+}
+
 export const semantic: Record<ColorSchemeName, SemanticColors> = {
-  dark: {
-    background: "#0B1020",
-    backgroundMuted: "#101629",
-    card: "#151C31",
-    elevated: "#1B243B",
-    border: "#27324B",
-    text: "#F5F7FF",
-    textMuted: "#A0ABC3",
-    textSubtle: "#78859F",
-    primary: palette.primary,
-    primaryPressed: palette.primaryHover,
-    onPrimary: palette.white,
-    accent: palette.lavender,
-    success: palette.mint,
-    warning: palette.amber,
-    danger: palette.coral,
-    info: palette.sky,
-    overlay: "rgba(3, 6, 15, 0.6)",
-    tabBar: "rgba(21, 28, 49, 0.72)",
-  },
-  light: {
-    background: "#F7F8FC",
-    backgroundMuted: "#F0F2F8",
-    card: "#FFFFFF",
-    elevated: "#FFFFFF",
-    border: "#E5E8F0",
-    text: "#111827",
-    textMuted: "#64748B",
-    textSubtle: "#8792A6",
-    primary: palette.primary,
-    primaryPressed: palette.primaryHover,
-    onPrimary: palette.white,
-    accent: "#7C6BF2",
-    success: "#1FA971",
-    warning: "#C98A0B",
-    danger: "#E5484D",
-    info: "#1E9BD7",
-    overlay: "rgba(17, 24, 39, 0.35)",
-    tabBar: "rgba(255, 255, 255, 0.78)",
-  },
+  light: adapt(nativeThemes.light, "light"),
+  dark: adapt(nativeThemes.dark, "dark"),
 };
 
-export const radii = { xs: 8, sm: 10, md: 14, lg: 18, xl: 24, pill: 999 } as const;
-export const spacing = { 0: 0, 1: 4, 2: 8, 3: 12, 4: 16, 5: 20, 6: 24, 8: 32, 10: 40, 12: 48 } as const;
+export const shadows = nativeShadows;
+export const radii = { xs: sharedRadii.xs, sm: sharedRadii.sm, md: sharedRadii.control + 2, lg: sharedRadii.card, xl: sharedRadii["2xl"], pill: sharedRadii.full } as const;
+export const spacing = sharedSpacing;
 
 export const fontFamily = {
   regular: "Inter_400Regular",
@@ -94,68 +89,84 @@ export const fontFamily = {
   bold: "Inter_700Bold",
 } as const;
 
-/** Typography scale (size / line height in dp). */
+const FAMILY_BY_WEIGHT: Record<string, string> = {
+  "400": fontFamily.regular,
+  "500": fontFamily.medium,
+  "600": fontFamily.semibold,
+  "700": fontFamily.bold,
+};
+
+type SharedKey = keyof typeof nativeTypography;
+function style(key: SharedKey, weight?: "400" | "500" | "600" | "700") {
+  const s = nativeTypography[key];
+  const w = weight ?? s.fontWeight;
+  return {
+    fontSize: s.fontSize,
+    lineHeight: s.lineHeight,
+    letterSpacing: s.letterSpacing,
+    fontFamily: FAMILY_BY_WEIGHT[w] ?? fontFamily.regular,
+    ...("textTransform" in s && s.textTransform ? { textTransform: s.textTransform as "uppercase" } : {}),
+  };
+}
+
+/** Typography: the shared scale plus mobile aliases. Weight is expressed through the font family. */
 export const typeScale = {
-  display: { fontSize: 34, lineHeight: 40, fontFamily: fontFamily.bold, letterSpacing: -0.6 },
-  title1: { fontSize: 28, lineHeight: 34, fontFamily: fontFamily.bold, letterSpacing: -0.4 },
-  title2: { fontSize: 22, lineHeight: 28, fontFamily: fontFamily.semibold, letterSpacing: -0.2 },
-  title3: { fontSize: 18, lineHeight: 24, fontFamily: fontFamily.semibold, letterSpacing: -0.1 },
-  body: { fontSize: 16, lineHeight: 22, fontFamily: fontFamily.regular, letterSpacing: 0 },
-  bodyStrong: { fontSize: 16, lineHeight: 22, fontFamily: fontFamily.semibold, letterSpacing: 0 },
-  callout: { fontSize: 15, lineHeight: 20, fontFamily: fontFamily.medium, letterSpacing: 0 },
-  footnote: { fontSize: 13, lineHeight: 18, fontFamily: fontFamily.regular, letterSpacing: 0 },
-  caption: { fontSize: 12, lineHeight: 16, fontFamily: fontFamily.medium, letterSpacing: 0.2 },
-  overline: { fontSize: 11, lineHeight: 14, fontFamily: fontFamily.semibold, letterSpacing: 0.8 },
+  display: style("display"),
+  h1: style("h1"),
+  h2: style("h2"),
+  h3: style("h3"),
+  h4: style("h4"),
+  "body-lg": style("body-lg"),
+  body: style("body"),
+  small: style("small"),
+  caption: style("caption"),
+  label: style("label"),
+  overline: style("overline"),
+  // Mobile aliases
+  title1: style("h1"),
+  title2: style("h2"),
+  title3: style("h3"),
+  bodyStrong: style("body", "600"),
+  callout: style("label", "500"),
+  footnote: style("small"),
 } as const;
 export type TypeVariant = keyof typeof typeScale;
 
 export const motion = {
-  fast: 140,
-  base: 220,
-  slow: 360,
-  spring: { damping: 18, stiffness: 220, mass: 0.9 },
+  fast: durations.fast,
+  base: durations.base,
+  slow: durations.slow,
+  celebrate: durations.celebrate,
+  spring: { damping: springs.snappy.damping, stiffness: springs.snappy.stiffness, mass: springs.snappy.mass },
+  gentle: { damping: springs.gentle.damping, stiffness: springs.gentle.stiffness, mass: springs.gentle.mass },
 } as const;
 
-/** Subject colour choices (users pick one per subject). */
-export const subjectColors = [
-  "#635BFF",
-  "#B8A5FF",
-  "#58C4FF",
-  "#36D399",
-  "#F5B942",
-  "#FF5964",
-  "#FF8A4C",
-  "#2DD4BF",
-  "#F472B6",
-  "#94A3B8",
-] as const;
-
-/** "99 91 255" channel string for `rgb(var(--x) / <alpha-value>)` Tailwind colours. */
-export function hexToChannels(hex: string): string {
-  const h = hex.replace("#", "");
-  const full = h.length === 3 ? h.split("").map((c) => c + c).join("") : h;
-  const n = Number.parseInt(full.slice(0, 6), 16);
-  return `${(n >> 16) & 255} ${(n >> 8) & 255} ${n & 255}`;
+/** Stored subject hex → nearest palette key (exact first). Mirrors the web helper. */
+export function subjectKeyFromHex(hex: string | null | undefined, fallbackName = ""): SubjectColorKey {
+  if (isSubjectColorKey(hex)) return hex;
+  if (!hex || !/^#[0-9a-f]{6}$/i.test(hex)) return subjectColorFor(fallbackName);
+  const n = Number.parseInt(hex.slice(1), 16);
+  const t = [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+  let best: SubjectColorKey = "indigo";
+  let bestDist = Infinity;
+  for (const key of SUBJECT_COLOR_KEYS) {
+    const c = Number.parseInt(SUBJECT_BASE_COLORS[key].slice(1), 16);
+    const d = (((c >> 16) & 255) - t[0]!) ** 2 + (((c >> 8) & 255) - t[1]!) ** 2 + ((c & 255) - t[2]!) ** 2;
+    if (d < bestDist) {
+      bestDist = d;
+      best = key;
+    }
+  }
+  return best;
 }
 
-/** CSS variables consumed by tailwind.config.js, applied with NativeWind `vars()`. */
-export function cssVariables(scheme: ColorSchemeName): Record<`--${string}`, string> {
-  const c = semantic[scheme];
-  return {
-    "--color-bg": hexToChannels(c.background),
-    "--color-bg-muted": hexToChannels(c.backgroundMuted),
-    "--color-card": hexToChannels(c.card),
-    "--color-elevated": hexToChannels(c.elevated),
-    "--color-border": hexToChannels(c.border),
-    "--color-text": hexToChannels(c.text),
-    "--color-text-muted": hexToChannels(c.textMuted),
-    "--color-text-subtle": hexToChannels(c.textSubtle),
-    "--color-primary": hexToChannels(c.primary),
-    "--color-primary-pressed": hexToChannels(c.primaryPressed),
-    "--color-accent": hexToChannels(c.accent),
-    "--color-success": hexToChannels(c.success),
-    "--color-warning": hexToChannels(c.warning),
-    "--color-danger": hexToChannels(c.danger),
-    "--color-info": hexToChannels(c.info),
-  };
+/** Theme-aware subject colour variant for a stored hex. */
+export function subjectVariant(hex: string | null | undefined, scheme: ColorSchemeName, name = "") {
+  return subjectColors[subjectKeyFromHex(hex, name)][scheme];
+}
+
+/** "#RRGGBB" + alpha 0..1 → "#RRGGBBAA". */
+export function withAlpha(hex: string, alpha: number): string {
+  const a = Math.round(Math.max(0, Math.min(1, alpha)) * 255).toString(16).padStart(2, "0");
+  return `${hex.slice(0, 7)}${a}`;
 }
