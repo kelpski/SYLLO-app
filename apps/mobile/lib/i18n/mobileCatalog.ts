@@ -104,10 +104,6 @@ export const en = {
   "onboarding.cta": "Get started",
   "onboarding.saveFailed": "We couldn't save your profile. Check your connection and try again.",
 
-  "priority.critical": "Critical",
-  "priority.high": "High",
-  "priority.medium": "Medium",
-  "priority.low": "Low",
 
   "theme.system": "System",
   "theme.light": "Light",
@@ -294,10 +290,6 @@ export const lv: Record<MobileMessageKey, string> = {
   "onboarding.cta": "Sākt",
   "onboarding.saveFailed": "Neizdevās saglabāt profilu. Pārbaudi savienojumu un mēģini vēlreiz.",
 
-  "priority.critical": "Kritiska",
-  "priority.high": "Augsta",
-  "priority.medium": "Vidēja",
-  "priority.low": "Zema",
 
   "theme.system": "Sistēmas",
   "theme.light": "Gaišs",

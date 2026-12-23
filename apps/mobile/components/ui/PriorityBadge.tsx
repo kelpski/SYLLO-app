@@ -21,7 +21,7 @@ export function PriorityBadge({ level, compact }: { level: PriorityLevel; compac
   const c = COLOR[level];
   return (
     <View
-      accessibilityLabel={t(`priority.${level}`)}
+      accessibilityLabel={t(`priority.levels.${level}`)}
       style={{
         flexDirection: "row",
         alignItems: "center",
@@ -35,7 +35,7 @@ export function PriorityBadge({ level, compact }: { level: PriorityLevel; compac
     >
       <View style={{ width: 6, height: 6, borderRadius: 3, backgroundColor: c }} />
       <Text variant="caption" style={{ color: isDark ? c : undefined }}>
-        {t(`priority.${level}`)}
+        {t(`priority.levels.${level}`)}
       </Text>
     </View>
   );

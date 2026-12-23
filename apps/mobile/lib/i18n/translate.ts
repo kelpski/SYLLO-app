@@ -2,7 +2,7 @@
  * Translation for the mobile app: mobile-only catalogue first, then the shared ICU catalogue
  * (`@syllo/i18n`, with English → key fallback). Pure — unit-testable.
  */
-import { t as sharedT, type Locale, type MessageKey as SharedKey, type MessageParams } from "@syllo/i18n";
+import { formatEngineMessage, t as sharedT, type Locale, type MessageKey as SharedKey, type MessageParams, type NameResolver } from "@syllo/i18n";
 
 import { en as mobileEn, lv as mobileLv, type MobileMessageKey } from "./mobileCatalog";
 
@@ -23,7 +23,18 @@ export function translate(locale: Locale, key: MessageKey, vars?: TParams): stri
   return sharedT(locale, key, vars);
 }
 
-/** Planning-engine / notification message descriptors (`{ key, params }`). */
-export function translateMessage(locale: Locale, m: { key: string; params?: TParams }): string {
-  return translate(locale, m.key, m.params);
+/**
+ * Planning-engine / AI / notification message descriptors (`{ key, params }`): id params
+ * (`taskId`, `subjectId`, `eventId`) are resolved to names and ISO dates formatted.
+ */
+export function translateMessage(
+  locale: Locale,
+  m: { key: string; params?: Readonly<Record<string, string | number | boolean | null | undefined>> },
+  resolveName?: NameResolver,
+): string {
+  const local = (mobile[locale] as Record<string, string>)[m.key];
+  if (local !== undefined) return format(local, m.params as TParams);
+  return formatEngineMessage(locale, m, resolveName);
 }
+
+export type { NameResolver };

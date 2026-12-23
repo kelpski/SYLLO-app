@@ -15,7 +15,7 @@ import {
   validatePassword,
   validatePreferredName,
 } from "@/lib/auth/validation";
-import { deviceTimeZone } from "@/lib/dates";
+import { deviceTimeZone } from "@/lib/time";
 import { env } from "@/lib/env";
 import { useI18n } from "@/lib/i18n";
 import { useTheme } from "@/lib/theme/ThemeProvider";

@@ -7,7 +7,7 @@ import { getLocales } from "expo-localization";
 import Storage from "expo-sqlite/kv-store";
 import { createContext, useCallback, useContext, useMemo, useState, type ReactNode } from "react";
 
-import { translate, translateMessage, type Locale, type MessageKey, type TParams } from "./translate";
+import { translate, translateMessage, type Locale, type MessageKey, type NameResolver, type TParams } from "./translate";
 
 const KEY = "syllo.locale";
 
@@ -30,7 +30,7 @@ interface I18nContextValue {
   locale: Locale;
   setLocale: (l: Locale) => void;
   t: TFunction;
-  tm: (m: { key: string; params?: TParams }) => string;
+  tm: (m: { key: string; params?: Readonly<Record<string, string | number | boolean | null | undefined>> }, resolveName?: NameResolver) => string;
   /** BCP-47 tag for Intl formatting. */
   intlLocale: string;
 }
@@ -48,7 +48,7 @@ export function I18nProvider({ children }: { children: ReactNode }) {
       locale,
       setLocale,
       t: (key, vars) => translate(locale, key, vars),
-      tm: (m) => translateMessage(locale, m),
+      tm: (m, resolveName) => translateMessage(locale, m, resolveName),
       intlLocale: intlLocale[locale],
     }),
     [locale, setLocale],

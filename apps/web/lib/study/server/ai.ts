@@ -1,0 +1,135 @@
+import "server-only";
+
+import {
+  AiProviderError,
+  AiUnavailableError,
+  checkUsage,
+  createAiProvider,
+  loadAiConfig,
+  usagePeriodKeys,
+  type AiConfig,
+  type AiProvider,
+  type TokenUsage,
+  type UsageKind,
+} from "@syllo/ai";
+import { ApiError, type AuthenticatedUser } from "@syllo/api";
+import type { Enums, SylloClient } from "@syllo/database";
+import { getSupabaseAdminClient } from "@/lib/supabase/admin";
+
+export type AiUsageKindDb = Enums<"ai_usage_kind">;
+
+/** Which daily counter each stored usage kind belongs to (see @syllo/ai usage.ts). */
+const COUNTER_KINDS: Record<UsageKind, AiUsageKindDb[]> = {
+  message: ["chat_message", "nl_parse"],
+  import: ["import_extraction"],
+  generation: ["summary", "flashcard_generation", "quiz_generation", "study_plan"],
+};
+
+export interface AiContext {
+  provider: AiProvider;
+  config: AiConfig;
+  locale: "en" | "lv";
+  timezone: string;
+  now: Date;
+  gradeLabel: string | null;
+  /** Counts the request (and its tokens) against the student's quota. */
+  record: (usage: TokenUsage) => Promise<void>;
+  remaining: number;
+}
+
+/**
+ * Prepares an AI call for the signed-in student:
+ * 1. AI must be configured (else `requires_configuration`, the UI shows an honest state);
+ * 2. usage limits need the service-role client (the counter is server-written only);
+ * 3. the plan's daily limit is checked with `checkUsage` before calling the model.
+ */
+export async function prepareAi(
+  ctx: { user: AuthenticatedUser; supabase: SylloClient },
+  options: { counter: UsageKind; kind: AiUsageKindDb; locale?: "en" | "lv" },
+): Promise<AiContext> {
+  const config = loadAiConfig(process.env);
+  const provider = createAiProvider(config);
+  if (!provider) {
+    throw new ApiError("requires_configuration", "AI is not configured on this server.", { details: { reason: "ai_not_configured", messageKey: "ai.states.notConfigured" } });
+  }
+  const admin = getSupabaseAdminClient();
+  if (!admin) {
+    throw new ApiError("requires_configuration", "AI usage limits need SUPABASE_SERVICE_ROLE_KEY.", { details: { reason: "usage_not_configured", messageKey: "ai.states.notConfigured" } });
+  }
+
+  const [profile, entitlement] = await Promise.all([
+    ctx.supabase.from("profiles").select("timezone, locale, grade_level").eq("user_id", ctx.user.id).maybeSingle(),
+    ctx.supabase.rpc("has_entitlement", { p_entitlement: "pro" }),
+  ]);
+  const timezone = profile.data?.timezone || "Europe/Riga";
+  const locale = options.locale ?? (profile.data?.locale === "en" ? "en" : "lv");
+  const plan = !entitlement.error && entitlement.data === true ? "pro" : "free";
+  const now = new Date();
+  const { day, month } = usagePeriodKeys(now, timezone);
+
+  const kinds = COUNTER_KINDS[options.counter];
+  let query = ctx.supabase.from("ai_usage").select("kind, request_count, usage_date").eq("user_id", ctx.user.id).in("kind", kinds);
+  query = options.counter === "import" ? query.gte("usage_date", `${month}-01`) : query.eq("usage_date", day);
+  const { data: rows } = await query;
+  const used = (rows ?? []).reduce((s, r) => s + r.request_count, 0);
+  const counters = { dailyMessages: 0, monthlyImports: 0, dailyGenerations: 0 };
+  if (options.counter === "message") counters.dailyMessages = used;
+  else if (options.counter === "import") counters.monthlyImports = used;
+  else counters.dailyGenerations = used;
+
+  const check = checkUsage(plan, counters, options.counter, config.limits);
+  if (!check.allowed) {
+    throw new ApiError("rate_limited", "AI usage limit reached.", {
+      details: { reason: "usage_limit", messageKey: plan === "free" ? "ai.states.limitReachedPro" : "ai.states.limitReached", limit: check.limit, period: check.period },
+    });
+  }
+
+  return {
+    provider,
+    config,
+    locale,
+    timezone,
+    now,
+    gradeLabel: profile.data?.grade_level ? String(profile.data.grade_level) : null,
+    remaining: check.remaining,
+    record: async (usage) => {
+      await admin.rpc("increment_ai_usage", {
+        p_user_id: ctx.user.id,
+        p_kind: options.kind,
+        p_usage_date: day,
+        p_requests: 1,
+        p_input_tokens: usage.inputTokens,
+        p_output_tokens: usage.outputTokens,
+      });
+    },
+  };
+}
+
+/** Maps provider failures to stable API errors with an i18n key for the UI. */
+export function toApiError(error: unknown): unknown {
+  if (error instanceof ApiError) return error;
+  if (error instanceof AiUnavailableError) {
+    return new ApiError("requires_configuration", error.message, { details: { reason: "ai_not_configured", messageKey: "ai.states.notConfigured" } });
+  }
+  if (error instanceof AiProviderError) {
+    const code = error.code === "rate_limited" ? "rate_limited" : error.code === "invalid_request" ? "validation_failed" : "unavailable";
+    return new ApiError(code, "The AI provider could not complete the request.", { details: { reason: error.code, messageKey: code === "unavailable" ? "ai.states.unavailable" : "ai.states.error" } });
+  }
+  return error;
+}
+
+/** Runs an AI step: prepare → call → record usage, mapping failures. */
+export async function withAi<T>(
+  ctx: { user: AuthenticatedUser; supabase: SylloClient },
+  options: { counter: UsageKind; kind: AiUsageKindDb; locale?: "en" | "lv" },
+  run: (ai: AiContext) => Promise<{ result: T; usage: TokenUsage }>,
+): Promise<T> {
+  const ai = await prepareAi(ctx, options);
+  try {
+    const { result, usage } = await run(ai);
+    await ai.record(usage).catch(() => undefined);
+    return result;
+  } catch (error) {
+    throw toApiError(error);
+  }
+}

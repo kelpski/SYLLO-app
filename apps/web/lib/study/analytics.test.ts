@@ -104,8 +104,8 @@ describe("summarize", () => {
     );
     expect(subj.map((s) => [s.subjectId, s.minutes])).toEqual([
       ["math", 30],
-      [null, 10],
       ["bio", 10],
+      [null, 10],
     ]);
     const acc = durationAccuracy(tasks, range, TZ);
     expect(acc.points).toHaveLength(1);

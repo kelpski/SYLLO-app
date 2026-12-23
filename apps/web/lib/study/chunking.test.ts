@@ -25,8 +25,8 @@ describe("chunkPages", () => {
     const text = Array.from({ length: 40 }, (_, i) => sentence(i)).join(" ");
     const [a, b] = chunkPages([{ pageNumber: 3, text }], { maxChars: 300, overlap: 60 });
     expect(a && b).toBeTruthy();
-    const tailWords = a!.content.slice(-40).split(" ").slice(1).join(" ");
-    expect(b!.content.startsWith(tailWords.split(" ")[0]!)).toBe(true);
+    const lastWords = a!.content.split(" ").slice(-3).join(" ");
+    expect(b!.content.slice(0, 80)).toContain(lastWords);
   });
 
   it("skips empty pages and hard-splits very long words-runs", () => {
