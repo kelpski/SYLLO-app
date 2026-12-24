@@ -86,7 +86,7 @@ export function createToolHandlers(deps: ToolHandlerDeps): ToolHandlers {
   /** Plan-dependent planner horizon (Free: a week; Pro: four weeks). */
   const horizonFor = async (ctx: ToolContext) => ((await getEntitlements(entDb, ctx.userId, ctx.now)).keys.includes("scheduling.advanced") ? PLAN_HORIZONS.schedulingDays.pro : PLAN_HORIZONS.schedulingDays.free);
   /** Pro-only tools fail with a message the assistant relays (never silently). */
-  const requirePro = async (ctx: ToolContext, key: "practice_tests") => {
+  const requirePro = async (ctx: ToolContext, key: "practice_tests" | "flashcards.advanced") => {
     if (!(await getEntitlements(entDb, ctx.userId, ctx.now)).keys.includes(key)) throw new ToolHandlerError("billing.proRequired");
   };
   const { db } = deps;
@@ -448,6 +448,7 @@ export function createToolHandlers(deps: ToolHandlerDeps): ToolHandlers {
 
     generateFlashcards: {
       async preview(input, ctx) {
+        await requirePro(ctx, "flashcards.advanced");
         if (input.taskId) await ownedTasks(db, ctx.userId, [input.taskId]);
         await ownedSubject(db, ctx.userId, input.subjectId);
         return {
@@ -457,6 +458,7 @@ export function createToolHandlers(deps: ToolHandlerDeps): ToolHandlers {
         };
       },
       async execute(input, ctx) {
+        await requirePro(ctx, "flashcards.advanced");
         if (!deps.provider) throw new ToolHandlerError("ai.errors.notConfigured");
         const material = await gatherMaterial(db, ctx, input);
         const res = await aiFlashcards(deps.provider, {

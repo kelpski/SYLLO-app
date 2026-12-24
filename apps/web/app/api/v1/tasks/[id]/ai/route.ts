@@ -40,18 +40,19 @@ export const POST = createHandler({
     const admin = requireAdmin("AI help");
     const student = await loadStudentContext(supabase, user);
     const now = new Date();
-    await enforceUsage(admin, user.id, student.plan, "generation", config, now, student.timezone);
+    // Explaining and breaking down an assignment is assistant help (message quota), not a study generation.
+    await enforceUsage(admin, user.id, student.plan, "message", config, now, student.timezone);
     const subject = task.subject_id ? (await supabase.from("subjects").select("name").eq("id", task.subject_id).eq("user_id", user.id).maybeSingle()).data?.name ?? null : null;
     const base = { now, timezone: student.timezone, locale: student.locale, subjectName: subject, signal: request.signal };
     const material = [task.original_instructions, task.description].filter(Boolean).join("\n\n") || null;
 
     if (input.action === "explain") {
       const res = await explainConcept(provider, { ...base, question: input.question || task.title, socratic: input.socratic ?? false, material });
-      await recordUsage(admin, user.id, "summary", now, student.timezone, res.usage ?? {});
+      await recordUsage(admin, user.id, "chat_message", now, student.timezone, res.usage ?? {});
       return { action: "explain", explanation: res.data, usedAi: true };
     }
     const res = await generateSubtasks(provider, { ...base, taskTitle: task.title, instructions: material, maxSubtasks: 8 });
-    await recordUsage(admin, user.id, "summary", now, student.timezone, res.usage ?? {});
+    await recordUsage(admin, user.id, "chat_message", now, student.timezone, res.usage ?? {});
     return { action: "breakDown", subtasks: res.data.subtasks, rationale: res.data.rationale, usedAi: true };
   },
 });

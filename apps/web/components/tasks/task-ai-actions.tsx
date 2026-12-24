@@ -6,6 +6,7 @@ import Link from "next/link";
 import { useState } from "react";
 import { Badge, Button, Card, Skeleton, Switch, useToast } from "@syllo/ui";
 import { MathMarkdown } from "@/components/assistant/math-markdown-lazy";
+import { isAiLimitReached, ProUpgradeCard } from "@/components/billing/pro-upgrade-card";
 import { api, apiErrorInfo } from "@/lib/api/client";
 import { useInvalidate } from "@/lib/data/queries";
 import { useSupabase } from "@/lib/data/supabase-browser";
@@ -35,6 +36,7 @@ export function TaskAiActions({ task, stepCount }: { task: TaskRow; stepCount: n
   const [busy, setBusy] = useState<string | null>(null);
   const [result, setResult] = useState<Result | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [limitReached, setLimitReached] = useState(false);
   const [socratic, setSocratic] = useState(false);
   const [added, setAdded] = useState<Set<number>>(new Set());
 
@@ -42,11 +44,13 @@ export function TaskAiActions({ task, stepCount }: { task: TaskRow; stepCount: n
     setBusy(action);
     setError(null);
     setResult(null);
+    setLimitReached(false);
     setAdded(new Set());
     try {
       setResult(await api.post<Result>(`/api/v1/tasks/${task.id}/ai`, { action, ...(action === "explain" ? { socratic } : {}) }));
     } catch (e) {
-      setError(t(apiErrorInfo(e).messageKey));
+      if (isAiLimitReached(e)) setLimitReached(true);
+      else setError(t(apiErrorInfo(e).messageKey));
     } finally {
       setBusy(null);
     }
@@ -100,6 +104,7 @@ export function TaskAiActions({ task, stepCount }: { task: TaskRow; stepCount: n
       </label>
 
       {busy && busy !== "estimate" ? <Skeleton className="h-24" /> : null}
+      {limitReached ? <ProUpgradeCard feature="assistant" limit compact /> : null}
       {error ? <p className="text-small text-urgent-text" role="alert">{error}</p> : null}
 
       {result?.action === "explain" ? (

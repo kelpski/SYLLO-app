@@ -201,7 +201,7 @@ sessions still where the proposal put them.
 
 | Method | Path | Body | Result |
 |---|---|---|---|
-| GET | `/billing/status` | — | `{plan, status, periodEnd, cancelAtPeriodEnd, inGracePeriod, graceEndsAt, provider, billingInterval, overlapping, entitlements[], usage: {chat, imports, generations: {used, limit, remaining, period}}}` |
+| GET | `/billing/status` | — | `{plan, status, periodEnd, cancelAtPeriodEnd, inGracePeriod, graceEndsAt, provider, billingInterval, overlapping, entitlements[], widgets, studyGenerations, usage: {chat, imports, generations: {used, limit, remaining, period}}}` |
 | POST | `/billing/checkout` | `{period: monthly\|yearly}` | `{url}` (Stripe Checkout); `conflict` when already Pro; `requires_configuration` without Stripe env |
 | POST | `/billing/portal` | — | `{url}` (Stripe Billing Portal); `not_found` without a web customer |
 | POST | `/webhooks/stripe` | raw Stripe event + `Stripe-Signature` | `{received, status\|duplicate}`; 401 on a bad signature, 503 on processing errors (Stripe retries) |

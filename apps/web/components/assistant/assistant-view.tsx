@@ -47,6 +47,7 @@ import { useSupabase } from "@/lib/data/supabase-browser";
 import { useFormat } from "@/lib/format";
 import { useLocale, useT } from "@/lib/i18n/client";
 import { useNow } from "@/lib/use-now";
+import { isAiLimitReached, isProRequired, ProUpgradeCard } from "@/components/billing/pro-upgrade-card";
 import { MathMarkdown } from "./math-markdown-lazy";
 
 // ── types (mirror of @syllo/api ChatStreamEvent) ─────────────────────────────
@@ -105,6 +106,8 @@ interface ChatMessage {
   tools?: ToolActivity[];
   confirmations?: Confirmation[];
   error?: string;
+  /** Free plan quota reached → upgrade card instead of an error. */
+  limitReached?: boolean;
   streaming?: boolean;
 }
 interface Attachment {
@@ -281,7 +284,8 @@ export function AssistantView({ aiConfigured, serverConfigured }: { aiConfigured
     } catch (e) {
       const info = apiErrorInfo(e);
       const key = (info.details?.messageKey as string | undefined) ?? info.messageKey;
-      patchAssistant(assistantId, (m) => ({ ...m, error: t(key) === key ? t(info.messageKey) : t(key) }));
+      if (isAiLimitReached(e) || isProRequired(e)) patchAssistant(assistantId, (m) => ({ ...m, limitReached: true }));
+      else patchAssistant(assistantId, (m) => ({ ...m, error: t(key) === key ? t(info.messageKey) : t(key) }));
     } finally {
       patchAssistant(assistantId, (m) => ({ ...m, streaming: false }));
       setStreaming(false);
@@ -556,6 +560,7 @@ export function AssistantView({ aiConfigured, serverConfigured }: { aiConfigured
                         {m.confirmations?.map((c) => (
                           <ConfirmationCard key={c.actionId} c={c} onDecide={(ok) => void decide(m.id, c, ok)} />
                         ))}
+                        {m.limitReached ? <ProUpgradeCard feature="assistant" limit /> : null}
                         {m.error ? (
                           <p role="alert" className="rounded-[12px] bg-urgent-soft px-3 py-2 text-small text-urgent-text">
                             {m.error}

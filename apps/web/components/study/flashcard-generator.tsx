@@ -1,5 +1,7 @@
 "use client";
 
+import { isProRequired, ProUpgradeCard } from "@/components/billing/pro-upgrade-card";
+import { useHasEntitlement } from "@/lib/billing/status";
 import { createFlashcardDeck, createFlashcards, type FlashcardDeckRow } from "@syllo/database";
 import { Badge, Button, Card, Checkbox, Field, Input, Select, SelectContent, SelectItem, SelectTrigger, SelectValue, Textarea, useToast } from "@syllo/ui";
 import { Sparkles } from "lucide-react";
@@ -57,6 +59,8 @@ export function FlashcardGenerator({
   const [deckTitle, setDeckTitle] = useState(defaultDeckTitle ?? "");
   const [saving, setSaving] = useState(false);
   const [configMissing, setConfigMissing] = useState(false);
+  const [needsPremium, setNeedsPremium] = useState(false);
+  const canGenerate = useHasEntitlement("flashcards.advanced");
 
   const hasSource = Boolean(source.documentId || source.taskId);
 
@@ -76,6 +80,7 @@ export function FlashcardGenerator({
       setSubjectId(res.subjectId ?? defaultSubjectId);
     } catch (e) {
       if (isRequiresConfiguration(e)) setConfigMissing(true);
+      else if (isProRequired(e)) setNeedsPremium(true);
       else toast({ title: st(apiErrorKey(e)), variant: "error" });
     } finally {
       setLoading(false);
@@ -112,6 +117,9 @@ export function FlashcardGenerator({
       setSaving(false);
     }
   };
+
+  // AI generation is Premium; manual decks stay free.
+  if (!cards && (needsPremium || canGenerate === false)) return <ProUpgradeCard feature="studyTools" />;
 
   if (!cards) {
     return (

@@ -61,6 +61,19 @@ describe("Pro gates on API routes", () => {
     expect(pro.code).not.toBe("subscription_required");
   });
 
+  it("AI flashcard generation is Premium (manual decks stay free)", async () => {
+    const { POST } = await import("./study/flashcards/generate/route");
+    expect(await code(await POST(post({ topic: "Šūnas", count: 10 })))).toMatchObject({ status: 402, code: "subscription_required", entitlement: "flashcards.advanced" });
+    grantPro(state.fake);
+    state.fake.table("subscription_entitlements").push({ id: "e-fa", user_id: U, entitlement: "flashcards.advanced", source: "stripe", is_active: true, starts_at: "2026-01-01T00:00:00Z", expires_at: "2099-01-01T00:00:00Z" });
+    expect((await code(await POST(post({ topic: "Šūnas", count: 10 })))).code).not.toBe("subscription_required");
+  });
+
+  it("revision plans are Premium", async () => {
+    const { POST } = await import("./study/plans/generate/route");
+    expect(await code(await POST(post({ assessmentId: "aaaaaaaa-0000-4000-8000-0000000000a1" })))).toMatchObject({ code: "subscription_required", entitlement: "exam_prep.personalised" });
+  });
+
   it("document Q&A needs documents.analysis", async () => {
     const { POST } = await import("./documents/ask/route");
     const body = { question: "Kas ir mitohondrijs?", documentIds: ["aaaaaaaa-0000-4000-8000-0000000000d1"] };

@@ -1,5 +1,5 @@
 /**
- * Syllo plans and entitlements (spec §22). Client-safe: no server imports. Web, mobile and the
+ * Syllo plans and entitlements. User-facing name of the paid plan: "Premium" (internal key `pro`). Client-safe: no server imports. Web, mobile and the
  * marketing site mirror `PLAN_FEATURES`; the server enforces entitlements with
  * `requireEntitlement` (billing/entitlements.ts) and never trusts client state.
  *
@@ -16,7 +16,6 @@ export const FREE_ENTITLEMENTS = [
   "tasks.unlimited",
   "calendar.basic",
   "priority.basic",
-  "widgets.essential",
   "reminders.basic",
   "ai.limited",
   "imports.limited",
@@ -35,8 +34,12 @@ export const PRO_ENTITLEMENTS = [
   "grades.simulation",
   "analytics.advanced",
   "durations.personalised",
+  /** ALL home-screen widgets (Free has none). Mobile gates every widget on this key. */
   "widgets.premium",
 ] as const;
+
+/** The single entitlement that unlocks home-screen widgets. */
+export const WIDGETS_ENTITLEMENT = "widgets.premium" as const;
 
 export type FreeEntitlement = (typeof FREE_ENTITLEMENTS)[number];
 export type ProEntitlement = (typeof PRO_ENTITLEMENTS)[number];
@@ -71,10 +74,10 @@ export const PLAN_FEATURES: readonly PlanFeature[] = [
   { id: "imports", free: "limited", pro: "extended", entitlement: null, limit: "import" },
   { id: "priority", free: "basic", pro: "advanced", entitlement: null },
   { id: "reminders", free: true, pro: true, entitlement: null },
-  { id: "widgets", free: "basic", pro: "advanced", entitlement: "widgets.premium" },
+  { id: "widgets", free: false, pro: true, entitlement: "widgets.premium" },
   { id: "stats", free: "basic", pro: "advanced", entitlement: "analytics.advanced" },
   { id: "assistant", free: "limited", pro: "extended", entitlement: "ai.extended", limit: "message" },
-  { id: "studyTools", free: "limited", pro: "extended", entitlement: "flashcards.advanced", limit: "generation" },
+  { id: "studyTools", free: false, pro: true, entitlement: "flashcards.advanced", limit: "generation" },
   { id: "autoScheduling", free: "basic", pro: "advanced", entitlement: "scheduling.advanced" },
   { id: "workloadForecast", free: "basic", pro: "advanced", entitlement: "workload.advanced" },
   { id: "examPrep", free: false, pro: true, entitlement: "exam_prep.personalised" },
@@ -109,14 +112,15 @@ export interface PlanLimits {
 export function planLimits(env: Env): Record<Plan, PlanLimits> {
   return {
     free: {
-      dailyMessages: num(env, "AI_FREE_DAILY_MESSAGES", 20),
-      monthlyImports: num(env, "AI_FREE_MONTHLY_IMPORTS", 10),
-      dailyGenerations: num(env, "AI_FREE_DAILY_GENERATIONS", 5),
+      dailyMessages: num(env, "AI_FREE_DAILY_MESSAGES", 5),
+      monthlyImports: num(env, "AI_FREE_MONTHLY_IMPORTS", 3),
+      // AI study generations (flashcards, practice tests, revision plans) are Premium-only.
+      dailyGenerations: num(env, "AI_FREE_DAILY_GENERATIONS", 0),
     },
     pro: {
-      dailyMessages: num(env, "AI_PRO_DAILY_MESSAGES", 200),
-      monthlyImports: num(env, "AI_PRO_MONTHLY_IMPORTS", 200),
-      dailyGenerations: num(env, "AI_PRO_DAILY_GENERATIONS", 60),
+      dailyMessages: num(env, "AI_PRO_DAILY_MESSAGES", 150),
+      monthlyImports: num(env, "AI_PRO_MONTHLY_IMPORTS", 100),
+      dailyGenerations: num(env, "AI_PRO_DAILY_GENERATIONS", 40),
     },
   };
 }

@@ -1,5 +1,7 @@
 "use client";
 
+import { isProRequired, ProUpgradeCard } from "@/components/billing/pro-upgrade-card";
+import { useHasEntitlement } from "@/lib/billing/status";
 import type { RevisionPlanOutput } from "@syllo/ai";
 import type { StudyPlanVersionRow, SubjectRow } from "@syllo/database";
 import {
@@ -261,6 +263,8 @@ function RevisionPlanDialog({ target, subject, version, onClose }: { target: Pre
   const [dailyMinutes, setDailyMinutes] = useState("");
   const [scheduling, setScheduling] = useState(false);
   const [configMissing, setConfigMissing] = useState(false);
+  const [needsPremium, setNeedsPremium] = useState(false);
+  const canPlan = useHasEntitlement("exam_prep.personalised");
   const assessmentId = target.assessmentId;
   const proposal = proposalOf(current ?? undefined);
 
@@ -277,6 +281,7 @@ function RevisionPlanDialog({ target, subject, version, onClose }: { target: Pre
       await invalidate(STUDY_ROOT);
     } catch (e) {
       if (isRequiresConfiguration(e)) setConfigMissing(true);
+      else if (isProRequired(e)) setNeedsPremium(true);
       else toast({ title: st(apiErrorKey(e)), variant: "error" });
     } finally {
       setLoading(false);
@@ -296,8 +301,9 @@ function RevisionPlanDialog({ target, subject, version, onClose }: { target: Pre
         </DialogHeader>
         <div className="max-h-[65vh] space-y-5 overflow-auto pr-1">
           {status.data?.ai === "requires_configuration" || configMissing ? <AiRequiresConfiguration /> : null}
+          {!proposal && (needsPremium || canPlan === false) ? <ProUpgradeCard feature="examPrep" /> : null}
           {!proposal ? (
-            status.data?.ai === "requires_configuration" || configMissing ? null : (
+            status.data?.ai === "requires_configuration" || configMissing || needsPremium || canPlan === false ? null : (
               <div className="space-y-3">
                 <p className="text-small text-foreground-secondary">{st("plan.intro")}</p>
                 <Field label={st("plan.dailyMinutes")} hint={st("plan.dailyMinutesHint")}>

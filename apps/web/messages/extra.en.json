@@ -272,7 +272,11 @@
     "notFoundTitle": "Page not found",
     "notFoundBody": "The page you're looking for doesn't exist or has moved.",
     "goHome": "Go to overview",
-    "reference": "Reference: {id}"
+    "reference": "Reference: {id}",
+    "subscriptionRestricted": {
+      "title": "Available with Premium",
+      "description": "Upgrade to unlock this feature."
+    }
   },
   "tasksPage": {
     "form": {
@@ -678,7 +682,7 @@
   },
   "apiErrors": {
     "requiresConfiguration": "This feature isn't configured on the server yet.",
-    "subscriptionRequired": "You've reached today's free limit. Syllo Pro raises it.",
+    "subscriptionRequired": "You've reached today's free limit. Premium raises it.",
     "rateLimited": "Too many requests — try again in a moment.",
     "network": "No connection. Check your internet and try again.",
     "unauthorized": "Your session has ended. Sign in again.",
@@ -722,6 +726,18 @@
     },
     "errors": {
       "streamFailed": "The answer was interrupted. Try again."
+    },
+    "states": {
+      "limitReachedPro": "You’ve reached today’s AI limit on the free plan. Upgrade to Premium for more."
+    },
+    "usage": {
+      "limitReached": {
+        "free": {
+          "message": "You’ve used all your free AI messages for now. Upgrade to Premium for more.",
+          "import": "You’ve reached the free plan’s Smart Import limit for now. Upgrade to Premium, or add items manually.",
+          "generation": "You’ve reached the free plan’s limit for AI flashcards and practice questions. Upgrade to Premium for more."
+        }
+      }
     }
   },
   "import": {
@@ -930,22 +946,22 @@
     }
   },
   "billing": {
-    "proRequired": "This is part of Syllo Pro.",
+    "proRequired": "This is part of Premium.",
     "gate": {
-      "title": "{feature} is part of Syllo Pro",
-      "body": "Your tasks, calendar, imports and reminders stay free. Pro adds deeper study tools and higher AI limits.",
-      "cta": "See Pro"
+      "title": "{feature} is part of Premium",
+      "body": "Your tasks, calendar, timetable, imports and reminders stay free. Premium adds widgets, AI study tools and much higher AI limits.",
+      "cta": "See Premium"
     },
     "features": {
       "tasks": "Unlimited assignments, tests and deadlines",
       "calendar": "Timetable and personal calendar",
-      "imports": "Smart Import (screenshots, text, PDF, .ics)",
+      "imports": "AI imports",
       "priority": "Automatic priorities",
       "reminders": "Reminders",
-      "widgets": "Widgets",
+      "widgets": "Home-screen widgets",
       "stats": "Statistics and insights",
       "assistant": "AI assistant",
-      "studyTools": "AI flashcards and study tools",
+      "studyTools": "AI flashcards, practice tests and revision plans",
       "autoScheduling": "Automatic study scheduling",
       "workloadForecast": "Workload forecast",
       "examPrep": "Personalised exam preparation",
@@ -962,10 +978,10 @@
     "states": {
       "notConfigured": "Web payments aren't set up on this server yet, so upgrading here isn't possible right now. Nothing is charged."
     },
-    "alreadyPro": "You already have Syllo Pro.",
+    "alreadyPro": "You already have Premium.",
     "noWebSubscription": "There is no web subscription to manage. App Store and Google Play subscriptions are managed in the store.",
     "checkout": {
-      "success": "Thanks! Your Pro plan activates as soon as the payment is confirmed.",
+      "success": "Thanks! Your Premium plan activates as soon as the payment is confirmed.",
       "cancelled": "Checkout cancelled — nothing was charged."
     },
     "billedByStore": "Billed via the App Store / Google Play",
@@ -973,7 +989,7 @@
       "month": "monthly",
       "year": "yearly"
     },
-    "overlap": "You have Pro through more than one store. To avoid paying twice, cancel one of them.",
+    "overlap": "You have Premium through more than one store. To avoid paying twice, cancel one of them.",
     "manageInStore": "Manage or cancel this subscription in the App Store or Google Play on your phone.",
     "usageTitle": "Your AI usage",
     "usage": {
@@ -986,17 +1002,32 @@
     "yearly": "Yearly",
     "yearlyPerMonth": "That's {price} a month, billed yearly.",
     "continueToPayment": "Continue to secure payment",
-    "freeStaysFree": "Core organisation stays free forever. Cancel any time; Pro stays active until the end of the paid period.",
-    "restoreNote": "Bought Pro in the iPhone or Android app? Sign in with the same account — it applies here automatically. Use “Restore purchases” in the app if it doesn't show up.",
-    "graceNotice": "Your last payment didn't go through. Pro stays active until {date} while the store retries — update your payment method to keep it.",
-    "canceledUntil": "Pro is cancelled and stays active until {date}. After that you're on the free plan; your data stays.",
+    "freeStaysFree": "Core organisation stays free forever. Cancel any time; Premium stays active until the end of the paid period.",
+    "restoreNote": "Bought Premium in the iPhone or Android app? Sign in with the same account — it applies here automatically. Use “Restore purchases” in the app if it doesn't show up.",
+    "graceNotice": "Your last payment didn't go through. Premium stays active until {date} while the store retries — update your payment method to keep it.",
+    "canceledUntil": "Premium is cancelled and stays active until {date}. After that you're on the free plan; your data stays.",
     "ended": {
-      "past_due": "Your Pro payment failed and the grace period has ended. You're on the free plan — nothing was deleted.",
-      "expired": "Your Pro plan has ended. You're on the free plan — nothing was deleted.",
-      "canceled": "Your Pro plan was cancelled. You're on the free plan — nothing was deleted."
+      "past_due": "Your Premium payment failed and the grace period has ended. You're on the free plan — nothing was deleted.",
+      "expired": "Your Premium plan has ended. You're on the free plan — nothing was deleted.",
+      "canceled": "Your Premium plan was cancelled. You're on the free plan — nothing was deleted."
     },
     "resetsDaily": "Resets daily",
     "resetsMonthly": "Resets monthly",
-    "cancelBeforeDelete": "Your web subscription couldn't be cancelled, so the account wasn't deleted. Try again in a moment."
+    "cancelBeforeDelete": "Your web subscription couldn't be cancelled, so the account wasn't deleted. Try again in a moment.",
+    "limit": {
+      "title": "You've used today's free {feature}",
+      "body": "Free includes 5 assistant messages a day and 3 AI imports a month. Premium gives you 150 messages a day, 100 AI imports a month, AI study tools and home-screen widgets — or wait for the limit to reset."
+    }
+  },
+  "subscription": {
+    "plans": {
+      "pro": {
+        "name": "Premium",
+        "description": "More AI, deeper planning and advanced study tools."
+      }
+    },
+    "upgrade": "Upgrade to Premium",
+    "restricted": "This is a Premium feature.",
+    "restrictedDescription": "Upgrade to Premium to use {feature}."
   }
 }

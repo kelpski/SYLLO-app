@@ -1,5 +1,8 @@
 # Billing, plans and entitlements
 
+User-facing name of the paid plan: **Premium** (en/lv; "Premium plāns" in Latvian). The
+internal plan key stays `pro` and entitlement ids are unchanged (no migration).
+
 Source of truth: `packages/api/src/billing/plans.ts` (import from `@syllo/api/plans`, which is
 safe to use on the client). Web, mobile and the marketing site mirror `PLAN_FEATURES`; the
 server enforces entitlements and never trusts client state.
@@ -12,9 +15,10 @@ basic automatic planning, priorities, reminders and basic stats.
 | | Free | Pro |
 |---|---|---|
 | Price | €0 | €4.99 / month or €39.99 / year (33% saving). Defaults; set them with `BILLING_PRO_MONTHLY_EUR` / `BILLING_PRO_YEARLY_EUR`. Checkout charges the Stripe / App Store price. |
-| Assistant messages / day | 20 (`AI_FREE_DAILY_MESSAGES`) | 200 (`AI_PRO_DAILY_MESSAGES`) |
-| AI imports / month | 10 (`AI_FREE_MONTHLY_IMPORTS`) | 200 (`AI_PRO_MONTHLY_IMPORTS`) |
-| AI study-tool generations / day | 5 (`AI_FREE_DAILY_GENERATIONS`) | 60 (`AI_PRO_DAILY_GENERATIONS`) |
+| Assistant messages / day | 5 (`AI_FREE_DAILY_MESSAGES`) | 150 (`AI_PRO_DAILY_MESSAGES`) |
+| AI imports / month | 3 (`AI_FREE_MONTHLY_IMPORTS`) | 100 (`AI_PRO_MONTHLY_IMPORTS`) |
+| AI study generations / day (flashcards, practice tests, revision plans) | 0, Premium only (`AI_FREE_DAILY_GENERATIONS`) | 40 (`AI_PRO_DAILY_GENERATIONS`) |
+| Home-screen widgets | none | all (`widgets.premium`) |
 | Planner horizon | 7 days | 28 days |
 | Workload forecast | 14 days | 56 days |
 
@@ -24,13 +28,13 @@ basic automatic planning, priorities, reminders and basic stats.
 |---|---|---|---|
 | tasks (unlimited manual tasks, tests, deadlines) | ✓ | ✓ | — |
 | calendar (timetable, personal calendar, ICS/Google) | ✓ | ✓ | — |
-| imports (screenshot, text, PDF, .ics) | limited (AI import quota) | higher limits | — (usage limit) |
+| imports (manual, pasted text, PDF text, .ics) | ✓, plus 3 AI imports / month | 100 AI imports / month | — (usage limit) |
 | priority (automatic priorities) | basic | advanced | — |
 | reminders | ✓ | ✓ | — |
-| widgets | essential | premium | `widgets.premium` |
+| widgets (ALL home-screen widgets) | — | ✓ | `widgets.premium` (also `/billing/status` → `widgets: true`) |
 | stats | basic | advanced analytics | `analytics.advanced` (`GET /insights`) |
 | assistant | daily limit | higher limit | `ai.extended` (usage limit) |
-| studyTools (AI flashcards) | limited | higher limits, decks > 20 cards | `flashcards.advanced` |
+| studyTools (AI flashcards) | — (manual decks stay free) | ✓ | `flashcards.advanced` (`POST /study/flashcards/generate`, assistant `generateFlashcards`) |
 | autoScheduling | 7-day horizon | 28-day horizon | `scheduling.advanced` (`POST /planning/proposals` with `horizonDays > 7`, AI planning tools) |
 | workloadForecast | 14 days | 56 days | `workload.advanced` (`GET /planning/workload` for ranges > 14 days) |
 | examPrep (personalised revision plans) | — | ✓ | `exam_prep.personalised` (`POST /study/plans/generate`) |
@@ -58,6 +62,9 @@ including the umbrella key `pro`.
   `requireEntitlement()` stop granting on time even if no further webhook arrives.
 - `requireEntitlement(ctx, key)` throws `subscription_required` (HTTP 402, `details.entitlement`).
   The web shows a calm upgrade card (`ProUpgradeCard`).
+- Free users who hit an AI limit get `subscription_required` without `details.entitlement`; the
+  web shows `ProUpgradeCard limit` in the assistant, Smart Import and task AI help. Task
+  "explain" and "break into steps" count as assistant messages, not study generations.
 - Usage limits use `planLimits(env)` from the plan config. They are the same numbers that
   `/billing/status` reports.
 

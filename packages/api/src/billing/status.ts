@@ -2,7 +2,7 @@
 import type { SylloClient } from "@syllo/database";
 import { readUsageCounters } from "../ai/usage";
 import { accessUntil, getEntitlements, type SubscriptionRow } from "./entitlements";
-import type { Entitlement, Plan, PlanLimits } from "./plans";
+import { WIDGETS_ENTITLEMENT, type Entitlement, type Plan, type PlanLimits } from "./plans";
 
 export interface UsageMeter {
   used: number;
@@ -24,6 +24,10 @@ export interface BillingStatus {
   /** Other active subscriptions (e.g. both App Store and web) — the student may be paying twice. */
   overlapping: boolean;
   entitlements: Entitlement[];
+  /** Home-screen widgets allowed (entitlement `widgets.premium`); Free has no widgets. */
+  widgets: boolean;
+  /** Premium-only AI study generation (flashcards, practice tests, revision plans). */
+  studyGenerations: boolean;
   usage: { chat: UsageMeter; imports: UsageMeter; generations: UsageMeter };
 }
 
@@ -59,6 +63,8 @@ export async function billingStatus(input: { db: SylloClient; admin: SylloClient
     billingInterval: (current?.billing_interval as "month" | "year" | null) ?? null,
     overlapping: new Set(withAccess.map((x) => x.s.provider)).size > 1,
     entitlements: ents.keys,
+    widgets: ents.keys.includes(WIDGETS_ENTITLEMENT),
+    studyGenerations: ents.keys.includes("flashcards.advanced"),
     usage: {
       chat: meter(counters.dailyMessages, l.dailyMessages, "day"),
       imports: meter(counters.monthlyImports, l.monthlyImports, "month"),

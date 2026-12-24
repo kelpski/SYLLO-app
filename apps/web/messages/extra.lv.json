@@ -272,7 +272,11 @@
     "notFoundTitle": "Lapa nav atrasta",
     "notFoundBody": "Meklētā lapa neeksistē vai ir pārvietota.",
     "goHome": "Uz pārskatu",
-    "reference": "Atsauce: {id}"
+    "reference": "Atsauce: {id}",
+    "subscriptionRestricted": {
+      "title": "Pieejams ar Premium",
+      "description": "Pārej uz Premium, lai atbloķētu šo funkciju."
+    }
   },
   "tasksPage": {
     "form": {
@@ -678,7 +682,7 @@
   },
   "apiErrors": {
     "requiresConfiguration": "Šī funkcija serverī vēl nav konfigurēta.",
-    "subscriptionRequired": "Šodienas bezmaksas limits ir sasniegts. Syllo Pro to palielina.",
+    "subscriptionRequired": "Šodienas bezmaksas limits ir sasniegts. Premium to palielina.",
     "rateLimited": "Pārāk daudz pieprasījumu — mēģini pēc brīža.",
     "network": "Nav savienojuma. Pārbaudi internetu un mēģini vēlreiz.",
     "unauthorized": "Sesija ir beigusies. Pieslēdzies vēlreiz.",
@@ -722,6 +726,18 @@
     },
     "errors": {
       "streamFailed": "Atbilde tika pārtraukta. Mēģini vēlreiz."
+    },
+    "states": {
+      "limitReachedPro": "Tu esi sasniedzis bezmaksas plāna šodienas MI limitu. Ar Premium plānu tā ir vairāk."
+    },
+    "usage": {
+      "limitReached": {
+        "free": {
+          "message": "Pagaidām esi izmantojis visas bezmaksas MI ziņas. Ar Premium plānu to ir vairāk.",
+          "import": "Pagaidām esi sasniedzis bezmaksas plāna viedā importa limitu. Pārej uz Premium vai pievieno vienumus manuāli.",
+          "generation": "Esi sasniedzis bezmaksas plāna limitu MI kartītēm un treniņjautājumiem. Ar Premium plānu to ir vairāk."
+        }
+      }
     }
   },
   "import": {
@@ -930,22 +946,22 @@
     }
   },
   "billing": {
-    "proRequired": "Tā ir Syllo Pro iespēja.",
+    "proRequired": "Tā ir Premium iespēja.",
     "gate": {
-      "title": "{feature} ir Syllo Pro iespēja",
-      "body": "Tavi uzdevumi, kalendārs, imports un atgādinājumi paliek bez maksas. Pro pievieno padziļinātus mācību rīkus un lielākus MI limitus.",
-      "cta": "Skatīt Pro"
+      "title": "{feature} ir Premium iespēja",
+      "body": "Tavi uzdevumi, kalendārs, stundu saraksts, imports un atgādinājumi paliek bez maksas. Premium pievieno logrīkus, MI mācību rīkus un daudz lielākus MI limitus.",
+      "cta": "Skatīt Premium"
     },
     "features": {
       "tasks": "Neierobežoti uzdevumi, pārbaudes darbi un termiņi",
       "calendar": "Stundu saraksts un personīgais kalendārs",
-      "imports": "Viedais imports (ekrānuzņēmumi, teksts, PDF, .ics)",
+      "imports": "MI importi",
       "priority": "Automātiskas prioritātes",
       "reminders": "Atgādinājumi",
-      "widgets": "Logrīki",
+      "widgets": "Logrīki sākuma ekrānā",
       "stats": "Statistika un ieskati",
       "assistant": "MI asistents",
-      "studyTools": "MI kartītes un mācību rīki",
+      "studyTools": "MI kartītes, prakses testi un atkārtošanas plāni",
       "autoScheduling": "Automātiska mācību plānošana",
       "workloadForecast": "Slodzes prognoze",
       "examPrep": "Personalizēta gatavošanās pārbaudes darbiem",
@@ -960,12 +976,12 @@
       "advanced": "paplašināts"
     },
     "states": {
-      "notConfigured": "Maksājumi tīmeklī šajā serverī vēl nav iestatīti, tāpēc šeit pašlaik nevar pāriet uz Pro. Nekas netiek iekasēts."
+      "notConfigured": "Maksājumi tīmeklī šajā serverī vēl nav iestatīti, tāpēc šeit pašlaik nevar pāriet uz Premium. Nekas netiek iekasēts."
     },
-    "alreadyPro": "Tev jau ir Syllo Pro.",
+    "alreadyPro": "Tev jau ir Premium.",
     "noWebSubscription": "Nav tīmekļa abonementa, ko pārvaldīt. App Store un Google Play abonementus pārvalda veikalā.",
     "checkout": {
-      "success": "Paldies! Pro plāns aktivizēsies, tiklīdz maksājums būs apstiprināts.",
+      "success": "Paldies! Premium plāns aktivizēsies, tiklīdz maksājums būs apstiprināts.",
       "cancelled": "Apmaksa atcelta — nekas netika iekasēts."
     },
     "billedByStore": "Apmaksāts caur App Store / Google Play",
@@ -973,7 +989,7 @@
       "month": "katru mēnesi",
       "year": "katru gadu"
     },
-    "overlap": "Tev ir Pro vairāk nekā vienā veikalā. Lai nemaksātu divreiz, atcel vienu no tiem.",
+    "overlap": "Tev ir Premium vairāk nekā vienā veikalā. Lai nemaksātu divreiz, atcel vienu no tiem.",
     "manageInStore": "Šo abonementu pārvaldi vai atcel App Store vai Google Play savā telefonā.",
     "usageTitle": "Tavs MI lietojums",
     "usage": {
@@ -986,17 +1002,32 @@
     "yearly": "Gadā",
     "yearlyPerMonth": "Tas ir {price} mēnesī, apmaksājot reizi gadā.",
     "continueToPayment": "Turpināt uz drošu apmaksu",
-    "freeStaysFree": "Pamata organizēšana vienmēr paliek bez maksas. Atcel jebkurā laikā; Pro darbojas līdz apmaksātā perioda beigām.",
-    "restoreNote": "Iegādājies Pro iPhone vai Android lietotnē? Pieslēdzies ar to pašu kontu — tas šeit darbosies automātiski. Ja tas neparādās, lietotnē izmanto “Atjaunot pirkumus”.",
-    "graceNotice": "Pēdējais maksājums neizdevās. Pro darbojas līdz {date}, kamēr maksājums tiek atkārtots — atjauno maksājuma veidu, lai to saglabātu.",
-    "canceledUntil": "Pro ir atcelts un darbojas līdz {date}. Pēc tam būs bezmaksas plāns; tavi dati paliek.",
+    "freeStaysFree": "Pamata organizēšana vienmēr paliek bez maksas. Atcel jebkurā laikā; Premium darbojas līdz apmaksātā perioda beigām.",
+    "restoreNote": "Iegādājies Premium iPhone vai Android lietotnē? Pieslēdzies ar to pašu kontu — tas šeit darbosies automātiski. Ja tas neparādās, lietotnē izmanto “Atjaunot pirkumus”.",
+    "graceNotice": "Pēdējais maksājums neizdevās. Premium darbojas līdz {date}, kamēr maksājums tiek atkārtots — atjauno maksājuma veidu, lai to saglabātu.",
+    "canceledUntil": "Premium ir atcelts un darbojas līdz {date}. Pēc tam būs bezmaksas plāns; tavi dati paliek.",
     "ended": {
-      "past_due": "Pro maksājums neizdevās, un papildu laiks ir beidzies. Tev ir bezmaksas plāns — nekas netika dzēsts.",
-      "expired": "Tavs Pro plāns ir beidzies. Tev ir bezmaksas plāns — nekas netika dzēsts.",
-      "canceled": "Tavs Pro plāns tika atcelts. Tev ir bezmaksas plāns — nekas netika dzēsts."
+      "past_due": "Premium maksājums neizdevās, un papildu laiks ir beidzies. Tev ir bezmaksas plāns — nekas netika dzēsts.",
+      "expired": "Tavs Premium plāns ir beidzies. Tev ir bezmaksas plāns — nekas netika dzēsts.",
+      "canceled": "Tavs Premium plāns tika atcelts. Tev ir bezmaksas plāns — nekas netika dzēsts."
     },
     "resetsDaily": "Atjaunojas katru dienu",
     "resetsMonthly": "Atjaunojas katru mēnesi",
-    "cancelBeforeDelete": "Tīmekļa abonementu neizdevās atcelt, tāpēc konts netika dzēsts. Mēģini vēlreiz pēc brīža."
+    "cancelBeforeDelete": "Tīmekļa abonementu neizdevās atcelt, tāpēc konts netika dzēsts. Mēģini vēlreiz pēc brīža.",
+    "limit": {
+      "title": "Šodienas bezmaksas limits ir izlietots: {feature}",
+      "body": "Bezmaksas plānā ir 5 asistenta ziņas dienā un 3 MI importi mēnesī. Premium dod 150 ziņas dienā, 100 MI importus mēnesī, MI mācību rīkus un logrīkus sākuma ekrānā — vai pagaidi, līdz limits atjaunojas."
+    }
+  },
+  "subscription": {
+    "plans": {
+      "pro": {
+        "name": "Premium plāns",
+        "description": "Vairāk MI, dziļāka plānošana un papildu mācību rīki."
+      }
+    },
+    "upgrade": "Pāriet uz Premium",
+    "restricted": "Šī ir Premium funkcija.",
+    "restrictedDescription": "Pārej uz Premium, lai izmantotu: {feature}."
   }
 }

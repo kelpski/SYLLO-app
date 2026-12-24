@@ -28,6 +28,7 @@ import {
   cn,
   useToast,
 } from "@syllo/ui";
+import { isAiLimitReached, ProUpgradeCard } from "@/components/billing/pro-upgrade-card";
 import { api, apiErrorInfo } from "@/lib/api/client";
 import { DIRECT_UPLOAD_THRESHOLD_BYTES, uploadDirect } from "@/lib/api/direct-upload";
 import { useSupabase } from "@/lib/data/supabase-browser";
@@ -132,6 +133,7 @@ export function SmartImport({ aiConfigured }: { aiConfigured: boolean }) {
   const [retain, setRetain] = useState(false);
   const [phase, setPhase] = useState<"input" | "processing" | "review" | "done">("input");
   const [error, setError] = useState<string | null>(null);
+  const [limitReached, setLimitReached] = useState(false);
   const [batch, setBatch] = useState<Batch | null>(null);
   const [candidates, setCandidates] = useState<Candidate[]>([]);
   const [drafts, setDrafts] = useState<Record<string, Draft>>({});
@@ -177,7 +179,8 @@ export function SmartImport({ aiConfigured }: { aiConfigured: boolean }) {
       load(res);
       void invalidate("imports");
     } catch (e) {
-      setError(errorText(e));
+      if (isAiLimitReached(e)) setLimitReached(true);
+      else setError(errorText(e));
       setPhase("input");
     }
   };
@@ -311,6 +314,7 @@ export function SmartImport({ aiConfigured }: { aiConfigured: boolean }) {
                 {!aiConfigured ? <p className="text-caption text-foreground-muted">{t("import.notices.basicMode")}</p> : null}
               </>
             )}
+            {limitReached ? <ProUpgradeCard feature="imports" limit /> : null}
             {error ? (
               <p role="alert" className="rounded-[12px] bg-urgent-soft px-3 py-2 text-small text-urgent-text">
                 {error}

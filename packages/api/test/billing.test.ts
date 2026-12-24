@@ -167,3 +167,44 @@ describe("plan prices", () => {
     expect(planPrices({})).toMatchObject({ monthly: 4.99, yearly: 39.99, yearlySavingPercent: 33, yearlyPerMonth: 3.33 });
   });
 });
+
+describe("Free vs Premium split", () => {
+  it("default limits: Free 5 messages / 3 imports / 0 generations; Premium 150 / 100 / 40; env overrides", async () => {
+    const { planLimits } = await import("../src/billing/plans");
+    expect(planLimits({})).toEqual({ free: { dailyMessages: 5, monthlyImports: 3, dailyGenerations: 0 }, pro: { dailyMessages: 150, monthlyImports: 100, dailyGenerations: 40 } });
+    expect(planLimits({ AI_FREE_DAILY_MESSAGES: "8", AI_PRO_DAILY_GENERATIONS: "50" })).toMatchObject({ free: { dailyMessages: 8 }, pro: { dailyGenerations: 50 } });
+  });
+
+  it("Free has no widgets and no AI study generation; Premium has both", async () => {
+    const { PLAN_ENTITLEMENTS, WIDGETS_ENTITLEMENT, PLAN_FEATURES } = await import("../src/billing/plans");
+    expect(WIDGETS_ENTITLEMENT).toBe("widgets.premium");
+    expect(PLAN_ENTITLEMENTS.free.some((k) => k.startsWith("widgets"))).toBe(false);
+    expect(PLAN_ENTITLEMENTS.pro).toContain("widgets.premium");
+    expect(PLAN_FEATURES.find((f) => f.id === "widgets")).toMatchObject({ free: false, pro: true });
+    expect(PLAN_FEATURES.find((f) => f.id === "studyTools")).toMatchObject({ free: false, pro: true });
+    for (const core of ["tasks", "calendar", "reminders"]) expect(PLAN_FEATURES.find((f) => f.id === core)?.free).toBe(true);
+  });
+
+  it("free AI usage stops after the 5th message with subscription_required (upgrade card)", async () => {
+    const { enforceUsage } = await import("../src/ai/usage");
+    const { planLimits } = await import("../src/billing/plans");
+    const fake = new FakeDb({ ai_usage: [{ id: "u1", user_id: U, usage_date: "2026-12-24", kind: "chat_message", request_count: 4 }] });
+    const limits = { limits: planLimits({}) };
+    await expect(enforceUsage(fake.client(null), U, "free", "message", limits, t0, "Europe/Riga")).resolves.toMatchObject({ allowed: true });
+    fake.table("ai_usage")[0]!.request_count = 5;
+    await expect(enforceUsage(fake.client(null), U, "free", "message", limits, t0, "Europe/Riga")).rejects.toMatchObject({ code: "subscription_required" });
+    await expect(enforceUsage(fake.client(null), U, "free", "generation", limits, t0, "Europe/Riga")).rejects.toMatchObject({ code: "subscription_required" });
+    await expect(enforceUsage(fake.client(null), U, "pro", "message", limits, t0, "Europe/Riga")).resolves.toMatchObject({ allowed: true });
+  });
+
+  it("billing status exposes the widgets flag", async () => {
+    const { billingStatus, planLimits } = await import("../src/server");
+    const fake = db();
+    const free = await billingStatus({ db: fake.client(U), admin: fake.client(null), userId: U, timezone: "Europe/Riga", limits: planLimits({}), now: t0 });
+    expect(free).toMatchObject({ plan: "free", widgets: false, studyGenerations: false, usage: { chat: { limit: 5 }, imports: { limit: 3 }, generations: { limit: 0 } } });
+    await handleStripeEvent({ admin: fake.client(null), api: null, graceDays: 7, now: t0 }, evt("evt_w", "customer.subscription.created", t0, stripeSub()));
+    const pro = await billingStatus({ db: fake.client(U), admin: fake.client(null), userId: U, timezone: "Europe/Riga", limits: planLimits({}), now: t0 });
+    expect(pro).toMatchObject({ plan: "pro", widgets: true, studyGenerations: true, usage: { chat: { limit: 150 } } });
+    expect(pro.entitlements).toContain("widgets.premium");
+  });
+});
