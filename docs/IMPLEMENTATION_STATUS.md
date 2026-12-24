@@ -91,14 +91,14 @@ phone.** See "Needed to go live" at the bottom.
 | Google Classroom | ⏳ | possible today: needs Google OAuth verification + school admin approval |
 | E-klase, Mykoob | 🔒 | no public API; need partnership agreements — see `docs/integrations/partner-outreach.md` |
 
-## Live resources (24 Dec 2026)
+## Live resources (Zerrlo, 24 Dec 2026)
 | Resource | Where | State |
 | --- | --- | --- |
-| Marketing site | https://kelpski.github.io/SYLLO-website/ | live |
-| Supabase project | `SYLLO-app` (ref `zardwqwzrqhhglosoxyp`, eu-west-1) | 18 migrations applied, marked production, auth redirects set; built-in email only (2/hour, team members only) |
-| Expo project | `@kelpsk1/syllo` (id `f1311c4e-752b-4666-b332-9198d89482b9`) | Android preview builds; public Supabase settings stored as EAS `preview` variables |
-| Web app + server API | https://zerrlo.vercel.app (Vercel project `syllo-app`, Hobby) | live; AI, payments, Google Calendar and Sentry not configured yet |
-| Notifications job | Supabase pg_cron `syllo-notifications`, every 15 min | calls `/api/v1/cron/notifications`; secret in Vault `syllo_cron_secret` |
+| Marketing site | https://kelpski.github.io/SYLLO-website/ (moves to `/zerrlo-website/` after the GitHub repo rename; rebuild with the new base path) | live, Zerrlo-branded |
+| Supabase project | `Zerrlo` (ref `zardwqwzrqhhglosoxyp`, eu-west-1) | 18 migrations applied, marked production; auth redirects for zerrlo.vercel.app and `zerrlo://` (old syllo ones kept during transition); built-in email only (2/hour, team members only) |
+| Expo project | `@kelpsk1/zerrlo` (id `837d3f90-4b83-4495-a97f-2415db2b90b6`) | Android preview builds; EAS `preview` variables set. Old `@kelpsk1/syllo` can be deleted. |
+| Web app + server API | https://zerrlo.vercel.app (Vercel project `zerrlo`, Hobby; old alias syllo-app.vercel.app still works) | live; AI configured (gpt-6-luna, needs OpenAI credit), payments, Google Calendar and Sentry not configured |
+| Notifications job | Supabase pg_cron `zerrlo-notifications`, every 15 min | calls zerrlo.vercel.app `/api/v1/cron/notifications`; secret in Vault `syllo_cron_secret` |
 
 ## Project tooling
 | Item | Status | Notes |
