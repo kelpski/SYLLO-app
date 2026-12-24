@@ -1,16 +1,62 @@
 {
   "$schema": "https://turbo.build/schema.json",
   "ui": "stream",
-  "globalEnv": ["NODE_ENV", "SYLLO_DEMO_MODE"],
+  "globalEnv": [
+    "NODE_ENV",
+    "SYLLO_DEMO_MODE"
+  ],
   "tasks": {
     "build": {
-      "dependsOn": ["^build"],
-      "outputs": [".next/**", "!.next/cache/**", "dist/**"],
-      "env": ["NEXT_PUBLIC_*", "SUPABASE_*", "OPENAI_*", "STRIPE_*", "SENTRY_*", "APP_*"]
+      "dependsOn": [
+        "^build"
+      ],
+      "outputs": [
+        ".next/**",
+        "!.next/cache/**",
+        "dist/**"
+      ],
+      "env": [
+        "NEXT_PUBLIC_*",
+        "SUPABASE_*",
+        "OPENAI_*",
+        "STRIPE_*",
+        "SENTRY_*",
+        "APP_*",
+        "CRON_SECRET",
+        "INTEGRATION_*",
+        "RATE_LIMIT_*",
+        "EKLASE_*",
+        "REVENUECAT_*",
+        "EXPO_*",
+        "SYLLO_*",
+        "BILLING_*",
+        "AI_*",
+        "GOOGLE_*",
+        "MICROSOFT_*",
+        "VERCEL_*"
+      ]
     },
-    "dev": { "cache": false, "persistent": true },
-    "lint": { "dependsOn": ["^typecheck"] },
-    "typecheck": { "dependsOn": ["^typecheck"] },
-    "test": { "dependsOn": ["^typecheck"], "outputs": ["coverage/**"] }
+    "dev": {
+      "cache": false,
+      "persistent": true
+    },
+    "lint": {
+      "dependsOn": [
+        "^typecheck"
+      ]
+    },
+    "typecheck": {
+      "dependsOn": [
+        "^typecheck"
+      ]
+    },
+    "test": {
+      "dependsOn": [
+        "^typecheck"
+      ],
+      "outputs": [
+        "coverage/**"
+      ]
+    }
   }
 }
