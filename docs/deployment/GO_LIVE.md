@@ -30,8 +30,10 @@ and roughly two working days (Apple and Google reviews take longer; start step 1
    `db push` never loads the demo data.
 3. Mark the database as production (this blocks the demo seed forever). Dashboard → **SQL Editor** → run:
    ```sql
-   alter database postgres set app.environment = 'production';
+   insert into app_private.instance_settings (key, value) values ('environment', 'production');
    ```
+   (Hosted Supabase refuses `alter database … set app.environment`; this table is the marker that works there.
+   Check with `select app_private.is_production();` → `true`.)
 4. **Check:** SQL Editor → `select count(*) from information_schema.tables where table_schema = 'public';`
    returns **52**. Storage → you see 4 private buckets: `imports`, `documents`, `attachments`, `avatars`.
    If they are missing, run `supabase db push` again and read its error.

@@ -140,7 +140,8 @@ change feeds.
 ```bash
 supabase link --project-ref <ref>
 supabase db push                 # applies supabase/migrations in order (never seeds)
-alter database postgres set app.environment = 'production';   # once, on production
+-- once, on production (hosted Supabase does not allow ALTER DATABASE … SET):
+insert into app_private.instance_settings (key, value) values ('environment', 'production');
 ```
 
 Local stack (needs Docker): `supabase start` then `supabase db reset` (migrations + seed).
@@ -200,7 +201,8 @@ family dinner (protected), availability and sleep windows, a study plan with ses
 1–10 grades, flashcards, a searchable formula sheet and a backpack list.
 
 Safeguards:
-* aborts when `app.environment = 'production'` (set it on every production database),
+* aborts when the database is marked production: `app_private.instance_settings` has
+  `environment = production` (works on hosted Supabase) or `app.environment = 'production'` is set,
 * only touches the fixed demo user id `de300000-0000-4000-8000-00000000de30`
   (re-running deletes and recreates that account; idempotent),
 * the profile is flagged `is_demo = true`; demo data is never mixed with real accounts,

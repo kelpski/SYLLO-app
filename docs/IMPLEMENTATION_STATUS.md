@@ -91,6 +91,14 @@ phone.** See "Needed to go live" at the bottom.
 | Google Classroom | ⏳ | possible today: needs Google OAuth verification + school admin approval |
 | E-klase, Mykoob | 🔒 | no public API; need partnership agreements — see `docs/integrations/partner-outreach.md` |
 
+## Live resources (24 Dec 2026)
+| Resource | Where | State |
+| --- | --- | --- |
+| Marketing site | https://kelpski.github.io/SYLLO-website/ | live |
+| Supabase project | `SYLLO-app` (ref `zardwqwzrqhhglosoxyp`, eu-west-1) | 18 migrations applied, marked production, auth redirects set; built-in email only (2/hour, team members only) |
+| Expo project | `@kelpsk1/syllo` (id `f1311c4e-752b-4666-b332-9198d89482b9`) | Android preview builds; public Supabase settings stored as EAS `preview` variables |
+| Web app + server API | not deployed | needs Vercel token |
+
 ## Project tooling
 | Item | Status | Notes |
 | --- | --- | --- |
