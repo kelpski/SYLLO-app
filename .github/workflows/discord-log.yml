@@ -1,0 +1,67 @@
+# Posts a short summary of every push to Discord.
+#
+# Setup (once per repository): GitHub → Settings → Secrets and variables → Actions →
+# New repository secret, name DISCORD_WEBHOOK_URL, value = the Discord webhook link.
+# The link is a password for the channel: never put it in code. Without the secret,
+# this workflow skips quietly.
+name: Discord change log
+
+on:
+  push:
+    branches-ignore:
+      - gh-pages   # deploy-only commits of the static site
+
+permissions:
+  contents: read
+
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Post push summary to Discord
+        env:
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+          EVENT_PATH: ${{ github.event_path }}
+        run: |
+          set -euo pipefail
+          if [ -z "${DISCORD_WEBHOOK_URL:-}" ]; then
+            echo "::notice::DISCORD_WEBHOOK_URL secret not set; skipping Discord log."
+            exit 0
+          fi
+
+          # One line per commit: short hash (linked), subject, and up to two lines of
+          # the commit body, skipping trailers such as Co-Authored-By.
+          summary=$(jq -r '
+            [.commits[] |
+              (.message | split("\n")) as $l |
+              ([$l[1:][] | select(length > 0)
+                | select(test("^(Co-Authored-By|Claude-Session|Signed-off-by):") | not)][0:2]
+                | map("    " + (if length > 160 then .[0:157] + "…" else . end)) | join("\n")) as $body |
+              "• [`\(.id[0:7])`](\(.url)) \($l[0] | if length > 180 then .[0:177] + "…" else . end)"
+                + (if $body == "" then "" else "\n" + $body end)
+            ] | .[0:10] | join("\n")' "$EVENT_PATH")
+          count=$(jq '.commits | length' "$EVENT_PATH")
+          [ "$count" -gt 10 ] && summary="$summary"$'\n'"…and $((count - 10)) more"
+          [ "$count" -eq 0 ] && summary="Branch updated (no new commits)."
+
+          payload=$(jq -n \
+            --arg repo "${{ github.repository }}" \
+            --arg branch "${{ github.ref_name }}" \
+            --arg who "${{ github.actor }}" \
+            --arg url "${{ github.event.compare }}" \
+            --arg desc "${summary:0:3900}" \
+            --argjson n "$count" \
+            '{username: "Syllo git log",
+              embeds: [{
+                title: "\($repo) · \($branch) · \($n) commit\(if $n == 1 then "" else "s" end)",
+                url: $url,
+                description: $desc,
+                color: 6511615,
+                footer: {text: "pushed by \($who)"},
+                timestamp: (now | todate)
+              }]}')
+
+          curl -fsS --retry 3 --retry-delay 2 -H "Content-Type: application/json" \
+            -d "$payload" "$DISCORD_WEBHOOK_URL" > /dev/null
+          echo "Posted $count commit(s) to Discord."
