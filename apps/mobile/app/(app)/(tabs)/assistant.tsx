@@ -112,7 +112,7 @@ export default function Assistant() {
       await sendChat({
         conversationId,
         message: clean,
-        images: img ? [{ mimeType: img.mimeType, base64: img.base64 }] : undefined,
+        images: img ? [{ mimeType: img.mimeType, base64: img.base64, uri: img.uri }] : undefined,
         locale,
         signal: abort.current.signal,
         onEvent: (e) => {

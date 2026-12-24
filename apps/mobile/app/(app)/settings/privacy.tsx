@@ -7,6 +7,7 @@ import { ApiStateNotice } from "@/components/common/ApiStateNotice";
 import { Screen } from "@/components/layout/Screen";
 import { Button, Card, Checkbox, Input, Text, useToast } from "@/components/ui";
 import { deleteAccount, exportAndShare } from "@/lib/account";
+import { storeLabel } from "@/lib/accountFlags";
 import { signOut } from "@/lib/auth/actions";
 import { activeStoreSubscriptions, manageInStore } from "@/lib/billing/revenuecat";
 import { usePreferences } from "@/lib/data/hooks";
@@ -110,7 +111,7 @@ export default function Privacy() {
                   setError(null);
                   void deleteAccount(password || undefined)
                     .then(async (r) => {
-                      if (r.storeSubscriptionActive && !storeSubs.length) Alert.alert(t("privacy.data.delete"), t("mobile.privacy.storeWarning", { store: Platform.OS === "ios" ? "App Store" : "Google Play" }));
+                      if (r.storeSubscription.active && !storeSubs.length) Alert.alert(t("privacy.data.delete"), t("mobile.privacy.storeWarning", { store: storeLabel(r.storeSubscription.stores, Platform.OS) }));
                       await signOut("local");
                     })
                     .catch(setError)

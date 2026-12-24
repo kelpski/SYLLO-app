@@ -9,6 +9,8 @@ import { errorFromResponse } from "../apiErrors";
 import { invalidate } from "../data/queryBus";
 import { env } from "../env";
 import { getAccessToken } from "../supabase";
+import { localFileSize, uploadDirect } from "../uploads/direct";
+import { importKindForStaged, isUseDirectUpload, shouldUseDirectUpload } from "../uploads/plan";
 
 export type ImportKind = "screenshot" | "photo" | "pdf" | "text" | "timetable" | "share";
 
@@ -23,7 +25,33 @@ export interface ImportResult {
   candidates: ImportCandidateRow[];
 }
 
+/**
+ * Small batches go multipart; anything over 3.5 MB (or a `use_direct_upload` 422) is uploaded
+ * straight to Storage via `/uploads` and imported by `storagePaths`.
+ */
 export async function uploadImport(kind: ImportKind, files: ImportFile[], retainUpload: boolean): Promise<ImportResult> {
+  const total = files.reduce((n, f) => n + localFileSize(f.uri), 0);
+  if (shouldUseDirectUpload(total)) return importViaStorage(kind, files, retainUpload);
+  try {
+    return await uploadMultipart(kind, files, retainUpload);
+  } catch (e) {
+    if (isUseDirectUpload(e)) return importViaStorage(kind, files, retainUpload);
+    throw e;
+  }
+}
+
+async function importViaStorage(kind: ImportKind, files: ImportFile[], retainUpload: boolean): Promise<ImportResult> {
+  const staged = [];
+  for (const f of files) staged.push(await uploadDirect("import", f));
+  return api.post<ImportResult>("/imports", {
+    kind: importKindForStaged(kind, files.map((f) => f.mimeType)),
+    storagePaths: staged.map((s) => s.storagePath),
+    fileNames: files.map((f) => f.name),
+    retainUpload,
+  });
+}
+
+async function uploadMultipart(kind: ImportKind, files: ImportFile[], retainUpload: boolean): Promise<ImportResult> {
   if (!env.apiUrl) throw new ApiError("requires_configuration", "EXPO_PUBLIC_API_URL is not set.");
   const token = await getAccessToken();
   if (!token) throw new ApiError("unauthorized", "Signed out.", 401);

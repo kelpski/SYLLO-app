@@ -8,11 +8,42 @@ import { api, ApiError, isOnline } from "../api";
 import { errorFromResponse } from "../apiErrors";
 import { env } from "../env";
 import { getAccessToken } from "../supabase";
+import { uploadDirect } from "../uploads/direct";
+import { base64ByteLength, isUseDirectUpload, shouldUseDirectUpload } from "../uploads/plan";
 import { createSseParser, type ChatEvent } from "./sse";
 
 export interface ChatImage {
   mimeType: string;
   base64: string;
+  /** Local file, used when the image must go through a direct upload. */
+  uri?: string;
+}
+
+interface ChatAttachment {
+  storagePath: string;
+  mimeType: string;
+}
+
+async function stage(images: ChatImage[]): Promise<ChatAttachment[]> {
+  const out: ChatAttachment[] = [];
+  for (const [i, img] of images.entries()) {
+    if (!img.uri) throw new ApiError("validation_failed", "Image is too large to send.", 422, { reason: "file_too_large" });
+    out.push(await uploadDirect("chat_image", { uri: img.uri, name: `chat-image-${i + 1}`, mimeType: img.mimeType }));
+  }
+  return out;
+}
+
+/** Sends the turn inline when small; over 3.5 MB (or on `use_direct_upload`) images go via `/uploads`. */
+export async function sendChat(opts: SendChatOptions): Promise<void> {
+  const images = opts.images ?? [];
+  const inlineBytes = images.reduce((n, i) => n + base64ByteLength(i.base64) * (4 / 3), 0);
+  if (images.length && shouldUseDirectUpload(inlineBytes)) return streamChat(opts, { attachments: await stage(images) });
+  try {
+    return await streamChat(opts, { images });
+  } catch (e) {
+    if (images.length && isUseDirectUpload(e)) return streamChat(opts, { attachments: await stage(images) });
+    throw e;
+  }
 }
 
 export interface SendChatOptions {
@@ -24,7 +55,7 @@ export interface SendChatOptions {
   onEvent: (e: ChatEvent) => void;
 }
 
-export async function sendChat(opts: SendChatOptions): Promise<void> {
+async function streamChat(opts: SendChatOptions, media: { images?: ChatImage[]; attachments?: ChatAttachment[] }): Promise<void> {
   if (!env.apiUrl) throw new ApiError("requires_configuration", "EXPO_PUBLIC_API_URL is not set.");
   const token = await getAccessToken();
   if (!token) throw new ApiError("unauthorized", "Signed out.", 401);
@@ -37,8 +68,8 @@ export async function sendChat(opts: SendChatOptions): Promise<void> {
         conversationId: opts.conversationId ?? undefined,
         message: opts.message,
         locale: opts.locale,
-        // Assumed contract: inline images for vision questions (Smart Import uses /imports).
-        images: opts.images?.map((i) => ({ mimeType: i.mimeType, data: i.base64 })),
+        images: media.images?.length ? media.images.map((i) => ({ mimeType: i.mimeType, data: i.base64 })) : undefined,
+        attachments: media.attachments?.length ? media.attachments : undefined,
       }),
       signal: opts.signal,
     });
