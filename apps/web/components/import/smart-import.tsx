@@ -11,7 +11,6 @@ import {
   Card,
   CardContent,
   CardHeader,
-  CardTitle,
   Checkbox,
   DateInput,
   EmptyState,
@@ -331,9 +330,9 @@ export function SmartImport({ aiConfigured }: { aiConfigured: boolean }) {
 
         <Card>
           <CardHeader>
-            <CardTitle className="flex items-center gap-2">
+            <h2 className="flex items-center gap-2 text-h4 text-foreground">
               <History aria-hidden className="size-4 text-foreground-muted" /> {t("importWeb.history")}
-            </CardTitle>
+            </h2>
           </CardHeader>
           <CardContent>
             {history.isPending ? (

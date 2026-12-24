@@ -5,7 +5,7 @@ import { BookOpenCheck, Brain, FileQuestion, FolderOpen, Plus, Sparkles, Timer, 
 import Link from "next/link";
 import { useState } from "react";
 import { Badge, Button, Card, Skeleton, Switch, useToast } from "@syllo/ui";
-import { MathMarkdown } from "@/components/assistant/math-markdown";
+import { MathMarkdown } from "@/components/assistant/math-markdown-lazy";
 import { api, apiErrorInfo } from "@/lib/api/client";
 import { useInvalidate } from "@/lib/data/queries";
 import { useSupabase } from "@/lib/data/supabase-browser";

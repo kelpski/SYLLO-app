@@ -12,7 +12,6 @@ import {
   CommandPalette as PaletteDialog,
   CommandShortcut,
   SubjectDot,
-  useCommandPaletteShortcut,
 } from "@syllo/ui";
 import { useSubjects, useTasks } from "@/lib/data/queries";
 import { NAV_ITEMS } from "@/lib/nav";
@@ -27,7 +26,6 @@ export function CommandPalette({ open, onOpenChange }: { open: boolean; onOpenCh
   const router = useRouter();
   const quickAdd = useQuickAdd();
   const signOutForm = useRef<HTMLFormElement>(null);
-  useCommandPaletteShortcut(() => onOpenChange(!open));
   const tasks = useTasks("all", { enabled: open });
   const subjects = useSubjects();
 

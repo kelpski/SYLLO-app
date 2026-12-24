@@ -75,7 +75,9 @@ function suggestedSteps(value: Json | null): string[] {
 
 /** AI actions are wired in stage 2B (packages/ai); until then they are visibly unavailable. */
 
-export function TaskDetail({ taskId, onClose, onDeleted }: { taskId: string; onClose?: () => void; onDeleted?: () => void }) {
+export function TaskDetail({ taskId, onClose, onDeleted, standalone = false }: { taskId: string; onClose?: () => void; onDeleted?: () => void; /** Own page (/assignments/[id]): the title is the page's h1. */ standalone?: boolean }) {
+  const TitleTag = standalone ? "h1" : "h2";
+  const SectionTag = standalone ? "h2" : "h3";
   const t = useT();
   const f = useFormat();
   const db = useSupabase();
@@ -146,7 +148,7 @@ export function TaskDetail({ taskId, onClose, onDeleted }: { taskId: string; onC
           onCheckedChange={(c) => void (c ? actions.complete(task) : actions.reopen(task))}
         />
         <div className="min-w-0 flex-1 space-y-2">
-          <h2 className={cn("text-h3 leading-tight", done && "text-foreground-muted line-through")}>{task.title}</h2>
+          <TitleTag className={cn("text-h3 leading-tight", done && "text-foreground-muted line-through")}>{task.title}</TitleTag>
           <div className="flex flex-wrap items-center gap-2">
             {task.subject && subjectColor ? <SubjectChip name={task.subject.name} color={subjectColor} /> : null}
             <Badge variant="outline">{task.custom_type_label ?? t(`tasks.types.${task.task_type}`)}</Badge>
@@ -166,7 +168,7 @@ export function TaskDetail({ taskId, onClose, onDeleted }: { taskId: string; onC
           <CalendarClock aria-hidden className="size-5" />
           <div>
             <p className="text-body font-semibold">{countdown}</p>
-            <p className="text-caption opacity-80">
+            <p className="text-caption">
               {f.dateOnly(task.due_date!, "weekdayDayMonth")}
               {task.due_time ? ` · ${task.due_time.slice(0, 5)}` : ""}
             </p>
@@ -236,7 +238,7 @@ export function TaskDetail({ taskId, onClose, onDeleted }: { taskId: string; onC
 
       {priority && reasons.length ? (
         <section className="space-y-2">
-          <h3 className="text-label">{t("priority.explanationTitle")}</h3>
+          <SectionTag className="text-label">{t("priority.explanationTitle")}</SectionTag>
           <ul className="space-y-1 text-small text-foreground-secondary">
             {reasons.map((r, i) => (
               <li key={i}>• {t(r.key, r.params)}</li>
@@ -248,18 +250,18 @@ export function TaskDetail({ taskId, onClose, onDeleted }: { taskId: string; onC
 
       {task.description ? (
         <section className="space-y-1.5">
-          <h3 className="text-label">{t("tasksPage.form.details")}</h3>
+          <SectionTag className="text-label">{t("tasksPage.form.details")}</SectionTag>
           <p className="whitespace-pre-wrap text-body text-foreground-secondary">{task.description}</p>
         </section>
       ) : null}
 
       {task.original_instructions ? (
         <section className="space-y-2">
-          <h3 className="flex items-center gap-1.5 text-label">
+          <SectionTag className="flex items-center gap-1.5 text-label">
             <Lock aria-hidden className="size-3.5" />
             {t("tasks.details.originalInstructions")}
-          </h3>
-          <blockquote className="whitespace-pre-wrap rounded-[12px] border border-border bg-background-secondary px-4 py-3 text-body" aria-readonly>
+          </SectionTag>
+          <blockquote className="whitespace-pre-wrap rounded-[12px] border border-border bg-background-secondary px-4 py-3 text-body">
             {task.original_instructions}
           </blockquote>
           <p className="text-caption text-foreground-muted">{t("tasks.details.originalInstructionsNote")}</p>
@@ -284,7 +286,7 @@ export function TaskDetail({ taskId, onClose, onDeleted }: { taskId: string; onC
 
       <section className="space-y-3">
         <div className="flex items-center justify-between">
-          <h3 className="text-label">{t("tasks.fields.subtasks")}</h3>
+          <SectionTag className="text-label">{t("tasks.fields.subtasks")}</SectionTag>
           {steps.length ? <span className="text-caption text-foreground-muted">{t("tasks.details.subtaskProgress", { done: stepsDone, total: steps.length })}</span> : null}
         </div>
         {steps.length ? <ProgressBar value={stepsDone} max={steps.length} label={t("tasks.fields.subtasks")} tone="success" /> : null}
@@ -322,7 +324,7 @@ export function TaskDetail({ taskId, onClose, onDeleted }: { taskId: string; onC
       </section>
 
       <section className="space-y-2">
-        <h3 className="text-label">{t("tasks.fields.notes")}</h3>
+        <SectionTag className="text-label">{t("tasks.fields.notes")}</SectionTag>
         <Textarea
           rows={3}
           value={notes ?? task.notes ?? ""}
@@ -337,10 +339,10 @@ export function TaskDetail({ taskId, onClose, onDeleted }: { taskId: string; onC
       <TaskAiActions task={task} stepCount={steps.length} />
 
       <section className="space-y-2">
-        <h3 className="flex items-center gap-1.5 text-label">
+        <SectionTag className="flex items-center gap-1.5 text-label">
           <History aria-hidden className="size-4" />
           {t("tasksPage.history")}
-        </h3>
+        </SectionTag>
         {history.isPending ? (
           <Skeleton className="h-16" />
         ) : (history.data ?? []).length === 0 ? (

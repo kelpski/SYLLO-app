@@ -421,7 +421,7 @@ export function AssignmentsView() {
                 {groups.map((group) => (
                   <div key={group.id} className="pb-2">
                     {groupBy !== "none" ? (
-                      <h3 className="flex items-center gap-2 px-3 pb-1 pt-3 text-overline uppercase text-foreground-muted">
+                      <h2 className="flex items-center gap-2 px-3 pb-1 pt-3 text-overline uppercase text-foreground-muted">
                         {group.color ? <SubjectDot color={hexToColorKey(group.color)} /> : null}
                         {"text" in group.label
                           ? group.label.text
@@ -429,7 +429,7 @@ export function AssignmentsView() {
                             ? f.dateOnly(String(group.label.params?.date), "weekdayDayMonth")
                             : t(group.label.key, group.label.params)}
                         <span className="font-normal normal-case">· {group.tasks.length}</span>
-                      </h3>
+                      </h2>
                     ) : null}
                     <ul className="space-y-0.5">
                       {group.tasks.map((task) => {

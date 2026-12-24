@@ -307,7 +307,7 @@ export function OverviewDashboard() {
         </div>
 
         {panelOpen ? (
-          <aside className="space-y-6">
+          <div className="space-y-6">
             <FreeTimeCard />
             <BackpackCard />
             <Card>
@@ -366,7 +366,7 @@ export function OverviewDashboard() {
                 </CardContent>
               </Card>
             ) : null}
-          </aside>
+          </div>
         ) : null}
       </div>
     </div>

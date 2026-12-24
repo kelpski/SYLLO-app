@@ -28,7 +28,7 @@ export function SidebarNav({ collapsed, onNavigate }: { collapsed: boolean; onNa
       {SECTIONS.map((section) => (
         <div key={section.id} className="space-y-0.5">
           {section.key && !collapsed ? (
-            <p className="px-2.5 pb-1 text-overline uppercase text-foreground-muted">{t(section.key)}</p>
+            <p className="px-2.5 pb-1 text-overline uppercase text-foreground-secondary">{t(section.key)}</p>
           ) : null}
           {NAV_ITEMS.filter((i) => i.section === section.id).map((item) => {
             const isActive = active?.href === item.href;
@@ -76,7 +76,7 @@ export function SidebarProfile({ collapsed, plan }: { collapsed: boolean; plan: 
         ) : (
           <span className="min-w-0 flex-1">
             <span className="block truncate text-small font-medium text-foreground">{name}</span>
-            <span className="flex items-center gap-1 text-caption text-foreground-muted">
+            <span className="flex items-center gap-1 text-caption text-foreground-secondary">
               <Crown aria-hidden className="size-3" />
               {plan === "pro" ? t("subscription.plans.pro.name") : t("shell.planFree")}
               {session.profile.is_demo ? <span className="ml-1 rounded bg-warning-soft px-1 text-warning-text">Demo</span> : null}

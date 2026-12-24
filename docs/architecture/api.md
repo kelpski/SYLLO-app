@@ -19,6 +19,14 @@ work must happen on the server (AI, secrets, service-role tables, multi-step wri
 - Every query is filtered by the caller's `user_id` in addition to RLS; service-role access is
   only used for server-written tables and always scoped to the verified user.
 - Request ids (`x-request-id`), per-route rate limits and redacted structured logs are built in.
+  Limits are shared across instances (Postgres `consume_rate_limit`, keys HMAC-hashed); unsafe
+  user routes without their own rule get 120/min per user. Error logs are forwarded to Sentry
+  (when configured) through the same redaction plus `apps/web/lib/monitoring/scrub.ts`.
+- **CSRF:** cookie-authenticated POST/PUT/PATCH/DELETE must send an `Origin` equal to the app's
+  origin (or `Sec-Fetch-Site: same-origin`); otherwise `403 forbidden` with `details.reason =
+  "cross_site"`. Bearer-token (mobile) requests are not affected.
+- Multipart uploads are read with a byte cap before parsing (`lib/api/body.ts`); binary files must
+  match their declared type by magic bytes.
 
 ## AI assistant
 

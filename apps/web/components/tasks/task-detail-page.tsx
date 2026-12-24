@@ -17,7 +17,7 @@ export function TaskDetailPage({ id }: { id: string }) {
         {t("nav.assignments")}
       </Link>
       <Card>
-        <TaskDetail taskId={id} onDeleted={() => router.push("/assignments")} />
+        <TaskDetail taskId={id} standalone onDeleted={() => router.push("/assignments")} />
       </Card>
     </div>
   );

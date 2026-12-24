@@ -89,7 +89,8 @@ export function BarChart({ data, height = 160, ariaLabel, legend }: { data: read
           <span className="flex items-center gap-1.5"><span className="size-2.5 rounded-sm bg-primary/35" />{legend[1]}</span>
         </div>
       ) : null}
-      <div role="img" aria-label={ariaLabel} className="relative">
+      {/* group (not img): each bar is its own focusable image with its value, so keyboard and screen-reader users can read them. */}
+      <div role="group" aria-label={ariaLabel} className="relative">
         <div className="pointer-events-none absolute inset-x-0 top-0 border-t border-dashed border-border" style={{ height }} aria-hidden />
         <div className="flex items-end gap-[2px]" style={{ height }}>
           {data.map((d) => {
@@ -104,6 +105,7 @@ export function BarChart({ data, height = 160, ariaLabel, legend }: { data: read
                 onFocus={() => setHover(d.key)}
                 onBlur={() => setHover(null)}
                 tabIndex={0}
+                role="img"
                 aria-label={d.tip}
               >
                 {h2 > 0 ? <div className="mx-auto w-full max-w-7 rounded-t-[4px] bg-primary/35" style={{ height: Math.max(2, h2 - 2), marginBottom: 2 }} /> : null}

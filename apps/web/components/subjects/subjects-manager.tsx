@@ -103,7 +103,8 @@ export function SubjectsManager() {
             {!isArchived ? <GripVertical aria-hidden className="mt-2.5 size-4 shrink-0 cursor-grab text-foreground-disabled opacity-0 transition-opacity group-hover:opacity-100" /> : null}
             <SubjectBadgeIcon color={color} icon={normalizeIconName(s.icon)} />
             <div className="min-w-0 flex-1">
-              <h3 className="truncate text-body font-semibold">{s.name}</h3>
+              {/* Active cards sit directly under the page h1; archived ones under the "Archived" h2. */}
+              {isArchived ? <h3 className="truncate text-body font-semibold">{s.name}</h3> : <h2 className="truncate text-body font-semibold">{s.name}</h2>}
               <p className="truncate text-small text-foreground-muted">
                 {[s.teacher_name, s.room ? t("dashboard.nextLesson.room", { room: s.room }) : null].filter(Boolean).join(" · ") || t("subjectsPage.noDetails")}
               </p>

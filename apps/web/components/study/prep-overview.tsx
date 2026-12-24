@@ -175,7 +175,7 @@ function TargetCard({
     <Card className="flex h-full flex-col gap-4 p-5">
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0">
-          <h3 className="truncate text-body-lg font-semibold">{target.title}</h3>
+          <h2 className="truncate text-body-lg font-semibold">{target.title}</h2>
           <p className="mt-0.5 flex flex-wrap items-center gap-2 text-small text-foreground-secondary">
             <SubjectLabel subject={subject} />
             <span>·</span>
@@ -227,7 +227,7 @@ function TargetCard({
             {!r.knowledgeVerified ? <p className="mt-1 text-caption text-foreground-muted">{st("prep.unverified")}</p> : null}
           </>
         )}
-        <p className="mt-2 text-caption text-foreground-muted">{st("prep.notGuarantee")}</p>
+        <p className="mt-2 text-caption text-foreground-secondary">{st("prep.notGuarantee")}</p>
       </div>
 
       <div className="mt-auto flex flex-wrap gap-2">

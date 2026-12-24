@@ -2,9 +2,9 @@
 
 Legend: ✅ built & tested locally · 🟡 partial · ⏳ not started · 🔒 blocked on external access/credentials
 
-_Last updated: 23 Dec 2026, after web stage 2B, the web study environment and mobile stage 2._
+_Last updated: 24 Dec 2026, after Phase 8B (monitoring, shared rate limiter, security / accessibility / performance review)._
 
-**How things were tested.** 941 unit tests across 13 packages and 8 SQL test files run against a
+**How things were tested.** 1,014 unit tests across 13 packages and 10 SQL test files run against a
 local PostgreSQL 16. Web and mobile were checked against a mock Supabase (and a mock OpenAI server
 for web). **Nothing has yet run against a real Supabase project, a real OpenAI key, or on a real
 phone.** See "Needed to go live" at the bottom.
@@ -14,7 +14,7 @@ phone.** See "Needed to go live" at the bottom.
 | --- | --- | --- |
 | Monorepo (Turborepo, pnpm, TS strict) | ✅ | |
 | Shared enums + DB enum parity check | ✅ | `@syllo/types` |
-| Database schema, RLS, migrations (13) | ✅ | 50 tables; isolation tests across 40+ tables |
+| Database schema, RLS, migrations (16) | ✅ | 52 tables; isolation tests across 40+ tables |
 | Dev seed (demo student) | ✅ | refuses to run when `app.environment=production` |
 | Design tokens, web UI kit, logo | ✅ | WCAG AA contrast enforced by tests |
 | i18n (en, lv) | ✅ | ~1,400 keys; Latvian needs native-speaker review |
@@ -75,8 +75,12 @@ phone.** See "Needed to go live" at the bottom.
 | Item | Status | Notes |
 | --- | --- | --- |
 | Stripe / RevenueCat / entitlements | ⏳ | DB tables + `has_entitlement()` exist |
-| Sentry, shared rate limiter | ⏳ | |
-| Security, accessibility, performance review | ⏳ | |
+| Sentry (web + server, privacy scrubber) | ✅ | off until `NEXT_PUBLIC_SENTRY_DSN` is set; 🔒 needs a Sentry project. Mobile Sentry not done |
+| Shared rate limiter (Postgres, hashed keys) | ✅ | migration 0016; automatic with the service-role key |
+| Security review + fixes | ✅ | `docs/security/review-2026-12.md` — 12 fixed, 9 open (notably Vercel's 4.5 MB body limit vs. large uploads) |
+| Accessibility audit (axe, keyboard, reduced motion) | ✅ | `docs/accessibility/audit-2026-12.md` — 0 axe violations on 68 runs after fixes; manual screen-reader pass still needed |
+| Performance (first-load JS) | 🟡 | markdown/KaTeX and ⌘K palette lazy (−127 KB gz on assignments/assistant); i18n catalogue split open |
+| Go-live guide + env check | ✅ | `docs/deployment/GO_LIVE.md`, `apps/web/scripts/check-env.mjs` |
 
 ## Phase 9 — External integrations
 | Item | Status | Notes |

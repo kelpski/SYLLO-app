@@ -39,7 +39,7 @@ export function WorkloadChart({ from, to, compact = false }: { from: string; to:
           const cap = Math.round((d.capMinutes / max) * 100);
           return (
             <Tooltip key={d.date} content={`${f.dateOnly(d.date, "weekdayDayMonth")}: ${f.duration(d.plannedMinutes)} / ${f.duration(d.capMinutes)}${d.message ? ` — ${text(d.message)}` : ""}`}>
-              <div className="relative flex h-full flex-1 flex-col justify-end" tabIndex={0} aria-label={`${f.dateOnly(d.date, "short")}: ${f.duration(d.plannedMinutes)}, ${t(PRESSURE_KEY[d.pressure])}`}>
+              <div className="relative flex h-full flex-1 flex-col justify-end" tabIndex={0} role="img" aria-label={`${f.dateOnly(d.date, "short")}: ${f.duration(d.plannedMinutes)}, ${t(PRESSURE_KEY[d.pressure])}`}>
                 <div className="absolute inset-x-0 border-t border-dashed border-border-strong" style={{ bottom: `${cap}%` }} aria-hidden />
                 <div className={cn("w-full rounded-t-[4px] transition-[height]", PRESSURE_BAR[d.pressure], d.plannedMinutes === 0 && "bg-border")} style={{ height: `${Math.max(3, pct)}%` }} />
               </div>

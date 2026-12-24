@@ -1,11 +1,14 @@
 "use client";
 
+import dynamic from "next/dynamic";
 import { useCallback, useEffect, useState, type ReactNode } from "react";
 import type { ThemePreference } from "@syllo/types";
 import { useAppSession } from "@/components/app-session";
 import { useT } from "@/lib/i18n/client";
 import { applyReducedMotion } from "@/lib/motion-pref";
-import { CommandPalette } from "./command-palette";
+
+// The ⌘K palette (cmdk + task search) loads on first open, not with every page.
+const CommandPalette = dynamic(() => import("./command-palette").then((m) => m.CommandPalette), { ssr: false });
 import { MobileTabBar, NavDrawer } from "./mobile-nav";
 import { ConnectionBanner } from "./offline";
 import { QuickAddProvider } from "./quick-add";
@@ -31,7 +34,27 @@ export function AppShell({
   const session = useAppSession();
   const [collapsed, setCollapsed] = useState(initialCollapsed);
   const [drawerOpen, setDrawerOpen] = useState(false);
-  const [paletteOpen, setPaletteOpen] = useState(false);
+  const [paletteOpen, setPaletteOpenState] = useState(false);
+  const [paletteLoaded, setPaletteLoaded] = useState(false);
+  const setPaletteOpen = useCallback((open: boolean) => {
+    if (open) setPaletteLoaded(true);
+    setPaletteOpenState(open);
+  }, []);
+  const togglePalette = useCallback(() => {
+    setPaletteLoaded(true);
+    setPaletteOpenState((o) => !o);
+  }, []);
+  // ⌘K / Ctrl+K (same as useCommandPaletteShortcut in @syllo/ui, inlined so cmdk stays lazy).
+  useEffect(() => {
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key.toLowerCase() === "k" && (event.metaKey || event.ctrlKey)) {
+        event.preventDefault();
+        togglePalette();
+      }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [togglePalette]);
 
   // Keep <html data-reduced-motion> in sync with the saved preference.
   const reduced = session.preferences?.reduced_motion ?? false;
@@ -61,7 +84,7 @@ export function AppShell({
           </main>
         </div>
         <MobileTabBar onMore={() => setDrawerOpen(true)} />
-        <CommandPalette open={paletteOpen} onOpenChange={setPaletteOpen} />
+        {paletteLoaded ? <CommandPalette open={paletteOpen} onOpenChange={setPaletteOpen} /> : null}
         <RealtimeSync userId={session.userId} />
         <PriorityRefresher />
       </div>

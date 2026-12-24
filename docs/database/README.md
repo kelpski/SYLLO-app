@@ -17,7 +17,7 @@ behaviour tests in `supabase/tests`, and the typed TypeScript access layer in
 | Soft deletion | `deleted_at` on `tasks`, `calendar_events`, `study_sessions`, `documents`, `subjects`, `flashcard_decks`, `ai_conversations`; hard-deleted after 30 days by `purge_expired_data()` |
 | Enums | PostgreSQL enums mirror `packages/types/src/enums.ts` 1:1 (test `01_schema.sql` guards the most important ones) |
 
-## Domains (50 tables)
+## Domains (52 tables)
 
 ```
 Accounts        profiles ─ user_preferences ─ notification_preferences ─ consent_records
@@ -41,7 +41,8 @@ AI              ai_conversations ─< ai_messages; ai_action_logs (preview → c
 Imports         import_batches (content_hash for re-import detection) ─< import_candidates
 Integrations    school_connections (no passwords, opaque token references) ─< sync_logs
 Notifications   notifications (dedupe_key per user)
-Billing         subscriptions ─< subscription_entitlements; billing_events (webhook ledger)
+Billing         subscriptions ─< subscription_entitlements; billing_events (webhook ledger); billing_customers
+Server-only     rate_limit_buckets (shared rate-limit windows; HMAC key digests only)
 ```
 
 Key task columns: `original_instructions` (teacher text, immutable once set for
@@ -67,7 +68,7 @@ user), `idempotency_key` (unique per user; retried offline creates are no-ops).
 | Select / delete | ai_messages, calendar_connections, school_connections (server writes) |
 | Select / insert | consent_records, feedback (append-only) |
 | Select only | task_history, ai_action_logs, ai_usage, sync_logs, audit_logs, subscriptions, subscription_entitlements |
-| None (service role only) | billing_events |
+| None (service role only) | billing_events, rate_limit_buckets |
 
 * `service_role` (server code in `apps/web` only) bypasses RLS.
 * **Ownership guard:** `enforce_same_owner()` triggers reject child rows whose parent
@@ -112,6 +113,8 @@ change feeds.
 | `increment_ai_usage(user, kind, date, …)` | service role | atomic quota counter upsert |
 | `register_device_token(token, platform, …)` | authenticated | moves a push token to the caller (device switched accounts) |
 | `has_entitlement(key)` | authenticated | does the caller hold an active entitlement |
+| `consume_rate_limit(key, limit, window_seconds)` | service role | atomic fixed-window counter for the shared API rate limiter; `key` must be a 64-char hex digest |
+| `purge_rate_limit_buckets(grace)` | service role | drops ended windows (also called by `purge_expired_data()`) |
 
 ## Retention & deletion
 
@@ -128,7 +131,7 @@ change feeds.
     confirmed/cancelled/failed or older than 7 days, unless `retain_upload`,
   * deletes sent/failed/cancelled notifications and sync logs older than 90 days,
     scrubs billing webhook payloads older than 90 days (ids kept for idempotency),
-    clears expired AI confirmation tokens,
+    clears expired AI confirmation tokens, drops ended rate-limit windows,
   * returns `{ counts, storage_objects: [{ bucket, path }] }` — the caller must delete
     those objects with the Storage API (SQL cannot delete files).
 
@@ -166,6 +169,8 @@ to run with `app.environment=production`, then runs `tests/sql/*.sql`:
 | `06_dates.sql` | `due_date` unchanged under six session timezones (incl. DST day), instants stable, timezone validation |
 | `07_privacy.sql` | `export_my_data` returns only own data without secrets, `purge_expired_data`, `delete_my_account` cascade |
 | `08_seed.sql` | demo data shape (10 subjects, 08:30 40-minute timetable, boxing Tue/Thu 18:00, 1–10 grades, FTS) |
+| `09_billing.sql` | billing tables and entitlements |
+| `10_security.sql` | shared rate limiter (counting, windows, digest-only keys, no client access, purge); every table has RLS + a policy or is declared server-only; SECURITY DEFINER functions pin `search_path` and are not callable by `anon` / only allow-listed ones by `authenticated` |
 
 Override the PostgreSQL binaries with `PG_BIN=/usr/lib/postgresql/17/bin` and the port
 with `PG_PORT`.

@@ -24,6 +24,9 @@ The web app is a Next.js 16 (App Router) application that also hosts the server 
 | `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET`, `STRIPE_PRICE_PRO_MONTHLY`, `STRIPE_PRICE_PRO_YEARLY` | server | for web payments | Webhook endpoint: `${NEXT_PUBLIC_SITE_URL}/api/v1/webhooks/stripe`. Subscribe it to `checkout.session.completed`, `customer.subscription.*` and `invoice.payment_failed` / `invoice.paid`. Enable the Billing Portal (cancel, update payment method, switch price). |
 | `REVENUECAT_WEBHOOK_AUTH` | server | for app-store purchases | Paste the same value as the RevenueCat webhook "Authorization header". URL: `/api/v1/webhooks/revenuecat`. The app must log in to RevenueCat with the Supabase user id. |
 | `BILLING_GRACE_DAYS` (default 7), `BILLING_PRO_MONTHLY_EUR` (4.99), `BILLING_PRO_YEARLY_EUR` (39.99) | server | no | Grace after a failed renewal, and the display prices. Keep the prices equal to the Stripe / App Store prices. |
+| `NEXT_PUBLIC_SENTRY_DSN` (+ `NEXT_PUBLIC_SENTRY_ENVIRONMENT`, `NEXT_PUBLIC_SENTRY_ERROR_SAMPLE_RATE` default 1, `NEXT_PUBLIC_SENTRY_TRACES_SAMPLE_RATE` default 0) | public | no | Error monitoring (web + server). Without a DSN Sentry is not initialised and its browser SDK is not loaded. All events pass `lib/monitoring/scrub.ts`. |
+| `SENTRY_AUTH_TOKEN`, `SENTRY_ORG`, `SENTRY_PROJECT` | build | no | Source-map upload at build time (maps are deleted from the output afterwards). |
+| `RATE_LIMIT_HASH_SECRET` | server | no | HMAC key for the shared rate limiter's stored digests; defaults to the service-role key. `SYLLO_RATE_LIMIT_STORE=memory` forces the per-instance limiter. |
 
 Local development: copy the root `.env.example` to `apps/web/.env.local` and fill the Supabase
 values (a local stack from `supabase start` prints them).
@@ -131,8 +134,12 @@ message instead of a generic failure.
   with codes `unauthorized | forbidden | validation_failed | not_found | rate_limited | unavailable
   | requires_configuration | subscription_required | conflict | internal`.
 - Every response has `x-request-id`; rate-limited routes return `RateLimit-*` and `Retry-After`.
-- The in-memory rate limiter is per instance (best-effort on serverless). Replace it with a
-  shared store before launch (`RateLimiter` interface in `packages/api`).
+- Rate limits are shared across instances: `PostgresRateLimiter` calls `consume_rate_limit()`
+  (migration 0016) whenever `SUPABASE_SERVICE_ROLE_KEY` is set, with HMAC-hashed keys; in-memory
+  in local development and as the fallback if the database call fails. Unsafe user routes without
+  their own rule get 120 requests/min per user.
+- Cookie-authenticated POST/PUT/PATCH/DELETE must come from the app's own origin (or
+  `APP_WEB_URL`); cross-site requests get `403 forbidden` (`details.reason = "cross_site"`).
 - Logs are JSON and redacted (no tokens, emails, passwords or user content).
 
 | Method | Path | Auth | Notes |
@@ -147,7 +154,8 @@ message instead of a generic failure.
 
 - [ ] Legal review of the age policy (`packages/auth/src/age.ts`: minimum 13, Latvia's digital
       consent age 13, ambiguous birth years ask for confirmation; no parental-consent flow yet).
-- [ ] Shared rate-limit store configured.
+- [x] Shared rate-limit store (Postgres, automatic with the service-role key).
+- [ ] Everything in `docs/deployment/GO_LIVE.md` (the full ordered checklist).
 - [ ] Supabase redirect URLs contain only production/staging hosts.
 - [ ] `SYLLO_DEMO_MODE` unset in production (it is ignored there anyway).
 - [ ] Apple client secret renewal reminder.
@@ -185,3 +193,17 @@ published yet; they refresh on window focus / navigation. Add them to the public
 - Client data access goes through `@syllo/database` repositories with the browser Supabase
   client (RLS enforced). `lib/data/queries.ts` wraps `useQuery` so hydration never sees cached
   data the server HTML could not contain.
+
+## 12. Monitoring and first-load JavaScript
+
+- `instrumentation.ts` / `instrumentation-client.ts` start Sentry only when `NEXT_PUBLIC_SENTRY_DSN`
+  is set (the browser SDK is a lazily loaded chunk, ≈0.3 KB on first load). `next.config.ts`
+  applies `withSentryConfig` only in that case, so builds without a DSN do not depend on Sentry.
+- `scripts/check-env.mjs` runs before `build`/`start`; it fails production builds
+  (`VERCEL_ENV=production`) with missing required values or secrets in `NEXT_PUBLIC_*`, and only
+  warns elsewhere. It never prints values.
+- First-load JS (gzip, all chunks a route loads; Dec 2026, after lazy-loading markdown/KaTeX and
+  the ⌘K palette): sign-in 342 KB, overview 531 KB, assignments 540 KB (was 668), assistant
+  530 KB (was 658), study-materials/[id] 593 KB. The largest remaining shared cost is the i18n
+  catalogue: both locales (≈73 KB gz) ship on every page; sending only the active locale from the
+  server would remove about half of that (needs an English-fallback strategy in `lib/i18n/core.ts`).

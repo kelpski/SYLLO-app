@@ -5,12 +5,13 @@
   "type": "module",
   "scripts": {
     "dev": "next dev --port 3000",
-    "build": "next build",
-    "start": "next start --port 3000",
+    "build": "node scripts/check-env.mjs && next build",
+    "start": "node scripts/check-env.mjs --start && next start --port 3000",
     "lint": "eslint .",
     "typecheck": "next typegen && tsc --noEmit",
     "test": "vitest run",
-    "e2e": "playwright test"
+    "e2e": "playwright test",
+    "check-env": "node scripts/check-env.mjs --strict"
   },
   "dependencies": {
     "@sentry/nextjs": "^11.29.0",
@@ -53,6 +54,7 @@
     "@types/node": "catalog:",
     "@types/react": "catalog:",
     "@types/react-dom": "^19.2.0",
+    "axe-core": "^4.14.1",
     "eslint": "^9.39.0",
     "eslint-config-next": "^16.5.3",
     "tailwindcss": "catalog:",

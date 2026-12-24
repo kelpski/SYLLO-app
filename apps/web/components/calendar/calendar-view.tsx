@@ -213,7 +213,6 @@ export function CalendarView() {
         key={item.key}
         role="button"
         tabIndex={0}
-        aria-label={`${item.title}, ${f.time(item.start)}–${f.time(item.end)}${clash ? `, ${t("calendar.conflictCount", { count: clash.length })}` : ""}`}
         onKeyDown={(e) => (e.key === "Enter" || e.key === " ") && openItem(item)}
         onPointerDown={(e) => (item.movable ? onPointerDown(e, item, "move") : undefined)}
         onClick={() => !item.movable && openItem(item)}
@@ -238,9 +237,12 @@ export function CalendarView() {
           {item.kind === "recurring" ? <Repeat aria-hidden className="size-3 shrink-0" /> : null}
           {item.fixed && item.movable ? <Lock aria-hidden className="size-3 shrink-0 opacity-60" /> : null}
           <span className="truncate">{item.title}</span>
+          {/* The block's accessible name is its visible text (WCAG 2.5.3); short blocks hide the time line, so it is repeated for screen readers. */}
+          {height > 30 ? null : <span className="sr-only">{`, ${f.time(pos.start)}–${f.time(pos.end)}`}</span>}
+          {clash ? <span className="sr-only">{`, ${t("calendar.conflictCount", { count: clash.length })}`}</span> : null}
         </p>
         {height > 30 ? (
-          <p className="truncate opacity-80">
+          <p className="truncate">
             {f.time(pos.start)}–{f.time(pos.end)}
             {item.subtitle ? ` · ${item.subtitle}` : ""}
           </p>

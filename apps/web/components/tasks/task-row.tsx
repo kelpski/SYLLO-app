@@ -56,7 +56,7 @@ export const TaskRowItem = forwardRef<HTMLLIElement, TaskRowProps>(function Task
         color={color ? `var(--color-subject-${color})` : undefined}
         disabled={task.status === "archived"}
       />
-      <button type="button" onClick={onOpen} className="flex min-w-0 flex-1 flex-col items-start gap-1 text-left outline-none">
+      <button type="button" onClick={onOpen} className="flex min-w-0 flex-1 flex-col items-start gap-1 rounded-[8px] text-left outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background">
         <span className={cn("w-full truncate text-body font-medium", done && "text-foreground-muted line-through decoration-foreground-disabled")}>{task.title}</span>
         <span className="flex flex-wrap items-center gap-x-3 gap-y-1 text-caption text-foreground-muted">
           {subject && color ? <SubjectChip name={subject.name} color={color} /> : null}

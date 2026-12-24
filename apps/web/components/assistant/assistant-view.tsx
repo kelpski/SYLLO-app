@@ -47,7 +47,7 @@ import { useSupabase } from "@/lib/data/supabase-browser";
 import { useFormat } from "@/lib/format";
 import { useLocale, useT } from "@/lib/i18n/client";
 import { useNow } from "@/lib/use-now";
-import { MathMarkdown } from "./math-markdown";
+import { MathMarkdown } from "./math-markdown-lazy";
 
 // ── types (mirror of @syllo/api ChatStreamEvent) ─────────────────────────────
 
