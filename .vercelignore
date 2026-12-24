@@ -1,0 +1,15 @@
+# Upload only source to Vercel; it installs and builds itself.
+**/node_modules
+**/.next
+**/.next-*
+**/.turbo
+**/coverage
+**/test-results
+**/playwright-report
+**/*.tsbuildinfo
+supabase/tests/.pgdata
+.git
+# The mobile app is not part of the web deploy, but pnpm needs its package.json
+# to resolve the workspace and the lockfile.
+apps/mobile/*
+!apps/mobile/package.json

@@ -20,3 +20,4 @@ supabase/tests/.pgdata
 test-results
 playwright-report
 .next-*
+.vercel
