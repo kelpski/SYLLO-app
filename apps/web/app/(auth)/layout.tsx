@@ -12,7 +12,7 @@ export default async function AuthLayout({ children }: { children: ReactNode }) 
     <div className="min-h-dvh bg-background lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)]">
       <div className="flex min-h-dvh flex-col px-6 py-8 sm:px-10 lg:px-16 xl:px-24">
         <header className="flex items-center justify-between">
-          <Link href="/sign-in" aria-label="Syllo">
+          <Link href="/sign-in" aria-label="Zerrlo">
             <Logo />
           </Link>
           <LanguageSwitcher />
@@ -21,7 +21,7 @@ export default async function AuthLayout({ children }: { children: ReactNode }) 
           <div className="mx-auto w-full max-w-[400px]">{children}</div>
         </main>
         <footer className="flex flex-wrap items-center justify-between gap-3 text-[13px] text-foreground-muted">
-          <span>© {new Date().getFullYear()} Syllo</span>
+          <span>© {new Date().getFullYear()} Zerrlo</span>
           <nav className="flex gap-4">
             <a className="hover:text-foreground" href={getLegalUrl("terms", locale)}>
               {t("common.legal.terms")}

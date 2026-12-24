@@ -1,13 +1,13 @@
 # Going live: a step-by-step checklist
 
 Follow the steps in order. Each one says where to click, what to paste, and how to check that it
-worked. `app.<domain>` means your app's address (for example `app.syllo.lv`) and `<domain>` the
-marketing site's (for example `syllo.lv`). Keep a password manager open: every secret you create
+worked. `app.<domain>` means your app's address (for example `app.zerrlo.lv`) and `<domain>` the
+marketing site's (for example `zerrlo.lv`). Keep a password manager open: every secret you create
 goes there, and nowhere else (not in chat, email or git).
 
 > **Honest status.** Nothing in this repository has run against a real Supabase project, a real
 > OpenAI key, real payments or a real phone yet. Expect to fix small things during steps 12–14.
-> Nothing here makes Syllo "compliant" or "certified": the legal items in step 13 need a lawyer.
+> Nothing here makes Zerrlo "compliant" or "certified": the legal items in step 13 need a lawyer.
 
 **What you need before you start:** a domain, a credit card, an email address for the company,
 and roughly two working days (Apple and Google reviews take longer; start step 10 early).
@@ -44,7 +44,7 @@ and roughly two working days (Apple and Google reviews take longer; start step 1
 6. **Authentication → URL Configuration**
    - Site URL: `https://app.<domain>`
    - Redirect URLs: `https://app.<domain>/auth/callback`, `https://app.<domain>/auth/confirm`,
-     `syllo://auth/callback` (mobile). Add `http://localhost:3000/auth/callback` only on a separate
+     `zerrlo://auth/callback` (mobile). Add `http://localhost:3000/auth/callback` only on a separate
      development project, never on production.
 7. **Authentication → Providers → Email:** enable sign-up, **Confirm email** on, minimum password
    length **10**, **Secure password change** on, and leaked-password protection if your plan has it.
@@ -85,7 +85,7 @@ To rotate, move the old value to `INTEGRATION_TOKEN_ENCRYPTION_KEY_PREVIOUS` and
 ## 4. Sentry (error monitoring; optional but recommended)
 
 1. <https://sentry.io> → create an organisation, choose the **EU (Frankfurt)** data region.
-2. Create a project of type **Next.js** named `syllo-web` (and later `syllo-mobile` for the app).
+2. Create a project of type **Next.js** named `zerrlo-web` (and later `zerrlo-mobile` for the app).
 3. Project **Settings → Security & Privacy**: turn on **Data Scrubber**, **Use Default Scrubbers**,
    and **Prevent Storing of IP Addresses**. The app already scrubs events before sending
    (`apps/web/lib/monitoring/scrub.ts`: no request bodies, cookies, query strings, emails,
@@ -100,7 +100,7 @@ To rotate, move the old value to `INTEGRATION_TOKEN_ENCRYPTION_KEY_PREVIOUS` and
 
 1. <https://dashboard.stripe.com> → activate the account (company details, bank account).
    Do everything below first in **Test mode**, then repeat in **Live mode**.
-2. **Product catalogue → Add product** "Syllo Pro" with two recurring prices in EUR:
+2. **Product catalogue → Add product** "Zerrlo Pro" with two recurring prices in EUR:
    €4.99 / month and €39.99 / year (or your prices; then also set `BILLING_PRO_MONTHLY_EUR` /
    `BILLING_PRO_YEARLY_EUR` so the app shows the same numbers). Copy the two price ids
    (`price_…`) → `STRIPE_PRICE_PRO_MONTHLY`, `STRIPE_PRICE_PRO_YEARLY`.
@@ -157,7 +157,7 @@ To rotate, move the old value to `INTEGRATION_TOKEN_ENCRYPTION_KEY_PREVIOUS` and
    | `SYLLO_DEMO_MODE`, `SYLLO_DEMO_EMAIL`, `SYLLO_DEMO_PASSWORD` | **never in production** | — | ignored when `NODE_ENV=production` anyway |
 
    Vercel sets `VERCEL_URL`, `VERCEL_ENV` and `VERCEL_GIT_COMMIT_SHA` itself.
-3. **Deploy.** The build log starts with "Syllo env check (production)". Fix every ✗ line.
+3. **Deploy.** The build log starts with "Zerrlo env check (production)". Fix every ✗ line.
 4. **Crons.** The daily purge (`/api/v1/cron/purge`, 03:17 UTC) runs on Vercel via
    `apps/web/vercel.json`; Vercel sends `CRON_SECRET` itself. The 15-minute notifications job
    runs on **Supabase pg_cron**, because the Vercel Hobby plan only allows daily crons. Set-up
@@ -213,7 +213,7 @@ It is live today on GitHub Pages at <https://kelpski.github.io/SYLLO-website/>, 
 ## 9. App stores and RevenueCat (in-app purchases)
 
 1. **Apple:** App Store Connect → My Apps → **New App** (bundle id `app.syllo.mobile`). Under
-   **Subscriptions** create a group "Syllo Pro" with two auto-renewable products, e.g.
+   **Subscriptions** create a group "Zerrlo Pro" with two auto-renewable products, e.g.
    `syllo_pro_monthly` and `syllo_pro_yearly`, priced like the web. Fill in the paid-apps
    agreement, tax and banking (required before any purchase works).
 2. **Google:** Play Console → **Create app** (package `app.syllo.mobile`) → Monetise →
@@ -248,7 +248,7 @@ Details are in `docs/deployment/mobile.md`. In short:
 
 ## 11. Before inviting anyone: security switches
 
-- [ ] Supabase redirect URLs contain only your production hosts (+ `syllo://auth/callback`).
+- [ ] Supabase redirect URLs contain only your production hosts (+ `zerrlo://auth/callback`).
 - [ ] `SYLLO_DEMO_MODE` is not set in Vercel.
 - [ ] Supabase → Database → **Backups**: daily backups on; Point-in-time recovery if affordable.
 - [ ] Supabase → Auth → **Rate limits**: keep the defaults or lower; enable CAPTCHA (hCaptcha /

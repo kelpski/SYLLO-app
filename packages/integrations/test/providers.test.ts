@@ -28,7 +28,7 @@ describe("GoogleCalendarProvider", () => {
 
   it("builds an offline-access PKCE authorisation URL", () => {
     const g = new GoogleCalendarProvider(loadGoogleCalendarConfig(env));
-    const url = new URL(g.authorizeUrl({ redirectUri: "https://app.syllo.example/api/v1/integrations/google/callback", state: "st", codeChallenge: "cc" }));
+    const url = new URL(g.authorizeUrl({ redirectUri: "https://app.zerrlo.example/api/v1/integrations/google/callback", state: "st", codeChallenge: "cc" }));
     expect(url.origin + url.pathname).toBe("https://accounts.google.com/o/oauth2/v2/auth");
     expect(Object.fromEntries(url.searchParams)).toMatchObject({
       client_id: "gid",

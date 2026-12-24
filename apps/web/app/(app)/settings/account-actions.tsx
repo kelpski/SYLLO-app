@@ -69,7 +69,7 @@ export function ExportData() {
               throw new ApiClientError((body?.error?.code as never) ?? "invalid_response", body?.error?.message ?? "", res.status);
             }
             const blob = await res.blob();
-            const name = /filename="([^"]+)"/.exec(res.headers.get("content-disposition") ?? "")?.[1] ?? "syllo-export.json";
+            const name = /filename="([^"]+)"/.exec(res.headers.get("content-disposition") ?? "")?.[1] ?? "zerrlo-export.json";
             const url = URL.createObjectURL(blob);
             const a = document.createElement("a");
             a.href = url;

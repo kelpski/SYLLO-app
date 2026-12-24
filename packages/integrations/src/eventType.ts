@@ -1,4 +1,4 @@
-/** Keyword heuristic for guessing a Syllo event_type from an imported calendar event. */
+/** Keyword heuristic for guessing a Zerrlo event_type from an imported calendar event. */
 import type { EventType } from "@syllo/types";
 
 function fold(text: string): string {

@@ -284,6 +284,9 @@ importers:
       eslint-config-expo:
         specifier: ~58.0.4
         version: 58.0.4(eslint@9.39.5(jiti@1.21.7))(typescript@5.9.3)
+      sharp:
+        specifier: ^0.35.6
+        version: 0.35.6(@types/node@22.20.8)
       typescript:
         specifier: 'catalog:'
         version: 5.9.3
@@ -295,7 +298,7 @@ importers:
     dependencies:
       '@sentry/nextjs':
         specifier: ^11.29.0
-        version: 11.29.0(next@16.5.3(@babel/core@7.29.21)(@opentelemetry/api@1.10.0)(@playwright/test@1.66.1)(@types/node@22.20.8)(babel-plugin-react-compiler@1.0.0)(react-dom@19.3.0(react@19.3.0))(react@19.3.0))(react@19.3.0)(vite@8.4.5(@types/node@22.20.8)(jiti@2.7.0)(terser@5.51.4))
+        version: 11.29.0(next@16.5.3(@opentelemetry/api@1.10.0)(@playwright/test@1.66.1)(@types/node@22.20.8)(babel-plugin-react-compiler@1.0.0)(react-dom@19.3.0(react@19.3.0))(react@19.3.0))(react@19.3.0)(vite@8.4.5(@types/node@22.20.8)(jiti@2.7.0)(terser@5.51.4))
       '@supabase/ssr':
         specifier: 'catalog:'
         version: 0.12.7(@supabase/supabase-js@2.121.0(@opentelemetry/api@1.10.0))
@@ -358,7 +361,7 @@ importers:
         version: 15.0.3(react-dom@19.3.0(react@19.3.0))(react@19.3.0)
       next:
         specifier: ^16.5.3
-        version: 16.5.3(@babel/core@7.29.21)(@opentelemetry/api@1.10.0)(@playwright/test@1.66.1)(@types/node@22.20.8)(babel-plugin-react-compiler@1.0.0)(react-dom@19.3.0(react@19.3.0))(react@19.3.0)
+        version: 16.5.3(@opentelemetry/api@1.10.0)(@playwright/test@1.66.1)(@types/node@22.20.8)(babel-plugin-react-compiler@1.0.0)(react-dom@19.3.0(react@19.3.0))(react@19.3.0)
       radix-ui:
         specifier: ^1.9.1
         version: 1.9.1(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(react-dom@19.3.0(react@19.3.0))(react@19.3.0)
@@ -8725,8 +8728,7 @@ snapshots:
 
   '@humanwhocodes/retry@0.4.3': {}
 
-  '@img/colour@1.1.0':
-    optional: true
+  '@img/colour@1.1.0': {}
 
   '@img/sharp-darwin-arm64@0.35.6':
     optionalDependencies:
@@ -10292,7 +10294,7 @@ snapshots:
     dependencies:
       '@sentry/core': 11.29.0
 
-  '@sentry/nextjs@11.29.0(next@16.5.3(@babel/core@7.29.21)(@opentelemetry/api@1.10.0)(@playwright/test@1.66.1)(@types/node@22.20.8)(babel-plugin-react-compiler@1.0.0)(react-dom@19.3.0(react@19.3.0))(react@19.3.0))(react@19.3.0)(vite@8.4.5(@types/node@22.20.8)(jiti@2.7.0)(terser@5.51.4))':
+  '@sentry/nextjs@11.29.0(next@16.5.3(@opentelemetry/api@1.10.0)(@playwright/test@1.66.1)(@types/node@22.20.8)(babel-plugin-react-compiler@1.0.0)(react-dom@19.3.0(react@19.3.0))(react@19.3.0))(react@19.3.0)(vite@8.4.5(@types/node@22.20.8)(jiti@2.7.0)(terser@5.51.4))':
     dependencies:
       '@opentelemetry/api': 1.10.0
       '@rollup/plugin-commonjs': 28.0.1(rollup@4.71.1)
@@ -10307,7 +10309,7 @@ snapshots:
       '@sentry/server-runtime-injection': 11.29.0
       '@sentry/server-utils': 11.29.0
       '@sentry/vercel-edge': 11.29.0
-      next: 16.5.3(@babel/core@7.29.21)(@opentelemetry/api@1.10.0)(@playwright/test@1.66.1)(@types/node@22.20.8)(babel-plugin-react-compiler@1.0.0)(react-dom@19.3.0(react@19.3.0))(react@19.3.0)
+      next: 16.5.3(@opentelemetry/api@1.10.0)(@playwright/test@1.66.1)(@types/node@22.20.8)(babel-plugin-react-compiler@1.0.0)(react-dom@19.3.0(react@19.3.0))(react@19.3.0)
       rollup: 4.71.1
     transitivePeerDependencies:
       - '@cloudflare/config'
@@ -14120,7 +14122,7 @@ snapshots:
     dependencies:
       content-type: 2.1.0
 
-  next@16.5.3(@babel/core@7.29.21)(@opentelemetry/api@1.10.0)(@playwright/test@1.66.1)(@types/node@22.20.8)(babel-plugin-react-compiler@1.0.0)(react-dom@19.3.0(react@19.3.0))(react@19.3.0):
+  next@16.5.3(@opentelemetry/api@1.10.0)(@playwright/test@1.66.1)(@types/node@22.20.8)(babel-plugin-react-compiler@1.0.0)(react-dom@19.3.0(react@19.3.0))(react@19.3.0):
     dependencies:
       '@next/env': 16.5.3
       '@next/safe-image-optimization': 0.0.5
@@ -14130,7 +14132,7 @@ snapshots:
       postcss: 8.5.23
       react: 19.3.0
       react-dom: 19.3.0(react@19.3.0)
-      styled-jsx: 5.1.6(@babel/core@7.29.21)(react@19.3.0)
+      styled-jsx: 5.1.6(react@19.3.0)
     optionalDependencies:
       '@next/swc-darwin-arm64': 16.5.3
       '@next/swc-darwin-x64': 16.5.3
@@ -15101,7 +15103,6 @@ snapshots:
       '@img/sharp-win32-ia32': 0.35.6
       '@img/sharp-win32-x64': 0.35.6
       '@types/node': 22.20.8
-    optional: true
 
   shebang-command@2.0.0:
     dependencies:
@@ -15271,12 +15272,10 @@ snapshots:
     dependencies:
       inline-style-parser: 0.2.10
 
-  styled-jsx@5.1.6(@babel/core@7.29.21)(react@19.3.0):
+  styled-jsx@5.1.6(react@19.3.0):
     dependencies:
       client-only: 0.0.1
       react: 19.3.0
-    optionalDependencies:
-      '@babel/core': 7.29.21
 
   sucrase@3.35.1:
     dependencies:

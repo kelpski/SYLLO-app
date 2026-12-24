@@ -114,7 +114,7 @@ export interface SylloEventWrite {
   startDate?: string;
   endDate?: string;
   timezone: string;
-  /** Syllo event id, stored in the external event for round-tripping. */
+  /** Zerrlo event id, stored in the external event for round-tripping. */
   sylloEventId: string;
 }
 
@@ -187,7 +187,7 @@ export interface ScheduleChange {
 export interface SchoolProvider {
   readonly id: "eklase" | "mykoob" | "google_classroom" | "teams_education" | "moodle";
   availability(): ProviderAvailability;
-  /** Official OAuth-style authorisation URL. Syllo never collects school passwords. */
+  /** Official OAuth-style authorisation URL. Zerrlo never collects school passwords. */
   authorizeUrl(req: AuthorizeUrlRequest): string;
   handleCallback(req: CodeExchangeRequest): Promise<OAuthTokens>;
   getTimetable(tokens: OAuthTokens, range: { from: string; to: string }): Promise<SchoolLesson[]>;

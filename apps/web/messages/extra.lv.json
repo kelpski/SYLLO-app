@@ -1,6 +1,6 @@
 {
   "common": {
-    "appName": "Syllo",
+    "appName": "Zerrlo",
     "tagline": "Skola, sakārtota.",
     "supportingTagline": "Tavi mājasdarbi, termiņi, stundu saraksts un personīgais grafiks — gudri saplānoti.",
     "loading": "Ielādē…",
@@ -35,7 +35,7 @@
       "forgotPassword": "Aizmirsi paroli?",
       "submit": "Pieslēgties",
       "submitting": "Pieslēdzas…",
-      "noAccount": "Pirmo reizi Syllo?",
+      "noAccount": "Pirmo reizi Zerrlo?",
       "createAccount": "Izveidot kontu",
       "demo": "Atvērt demo kontu",
       "demoHint": "Tikai izstrādei · izdomāti Latvijas skolēna dati",
@@ -46,10 +46,10 @@
     },
     "signUp": {
       "metaTitle": "Izveidot kontu",
-      "title": "Izveido savu Syllo kontu",
+      "title": "Izveido savu Zerrlo kontu",
       "subtitle": "Mājasdarbi, pārbaudes darbi un stundu saraksts — saplānoti tavā vietā.",
       "firstName": "Vārds, kā tevi uzrunāt",
-      "firstNameHint": "Kā Syllo tevi sauks?",
+      "firstNameHint": "Kā Zerrlo tevi sauks?",
       "birthYear": "Dzimšanas gads",
       "birthYearHint": "Tiek izmantots tikai vecuma prasības pārbaudei. Mēs nekad neprasām pilnu dzimšanas datumu.",
       "passwordHint": "Vismaz 10 rakstzīmes. Labi der īss teikums.",
@@ -106,7 +106,7 @@
       "notConfiguredShort": "Nav iestatīts"
     },
     "config": {
-      "missingTitle": "Syllo vēl nav savienots ar serveri",
+      "missingTitle": "Zerrlo vēl nav savienots ar serveri",
       "missingBody": "Pieslēgšanās prasa NEXT_PUBLIC_SUPABASE_URL un NEXT_PUBLIC_SUPABASE_ANON_KEY. Skatīt docs/deployment/web.md."
     },
     "panel": {
@@ -117,7 +117,7 @@
       "q2Body": "Mācību laiks saplānots ap stundu sarakstu, treniņiem un brīvajiem vakariem.",
       "q3": "Kā to paveikt?",
       "q3Body": "Soli pa solim palīdzība, atkārtošanas plāni un fokusa sesijas, kad tās vajag.",
-      "previewLabel": "Syllo plānotāja ilustrācija",
+      "previewLabel": "Zerrlo plānotāja ilustrācija",
       "previewToday": "Šodien",
       "previewLesson": "Stunda",
       "previewStudy": "Mācību sesija",
@@ -140,9 +140,9 @@
       "countryInvalid": "Izvēlies derīgu valsti.",
       "termsRequired": "Tev jāpiekrīt lietošanas noteikumiem.",
       "privacyRequired": "Lūdzu, apstiprini, ka esi izlasījis privātuma politiku.",
-      "tooYoung": "Lai lietotu Syllo, tev jābūt vismaz {age} gadus vecam.",
+      "tooYoung": "Lai lietotu Zerrlo, tev jābūt vismaz {age} gadus vecam.",
       "confirmAgeRequired": "Lūdzu, apstiprini savu vecumu.",
-      "parentalConsentRequired": "Tavā valstī līdz {age} gadu vecumam nepieciešama vecāku piekrišana. Vecāku piekrišana Syllo vēl nav pieejama.",
+      "parentalConsentRequired": "Tavā valstī līdz {age} gadu vecumam nepieciešama vecāku piekrišana. Vecāku piekrišana Zerrlo vēl nav pieejama.",
       "invalidCredentials": "E-pasts un parole nesakrīt.",
       "emailNotConfirmed": "Vispirms apstiprini e-pastu — meklē mūsu saiti iesūtnē.",
       "emailTaken": "Konts ar šo e-pastu jau eksistē. Mēģini pieslēgties.",
@@ -199,7 +199,7 @@
     "settings": "Iestatījumi",
     "signOut": "Atslēgties",
     "breadcrumb": "Navigācijas ceļš",
-    "home": "Syllo"
+    "home": "Zerrlo"
   },
   "palette": {
     "title": "Komandu palete",
@@ -217,7 +217,7 @@
     "overview": "Tava diena vienā skatienā: kas jāiesniedz, kas sekos un kāda izskatās nedēļa.",
     "calendar": "Dienas, nedēļas un mēneša skati ar stundām, mācību sesijām un personīgajiem plāniem.",
     "assignments": "Visi mājasdarbi, pārbaudes darbi un projekti, automātiski sakārtoti pēc prioritātes.",
-    "assistant": "Lūdz Syllo saplānot nedēļu, sadalīt uzdevumus vai izskaidrot tēmu.",
+    "assistant": "Lūdz Zerrlo saplānot nedēļu, sadalīt uzdevumus vai izskaidrot tēmu.",
     "subjects": "Tavi priekšmeti, skolotāji, atzīmes un progress vienuviet.",
     "materials": "Piezīmes, faili un kartītes, sakārtotas pa priekšmetiem.",
     "examPrep": "Atkārtošanas plāni un vingrinājumi ar atpakaļskaitīšanu līdz katram pārbaudes darbam.",
@@ -228,7 +228,7 @@
   },
   "onboarding": {
     "metaTitle": "Sveiks",
-    "title": "Iestatīsim Syllo",
+    "title": "Iestatīsim Zerrlo",
     "body": "Ievadsoļi — tava skola, priekšmeti, stundu saraksts un mācību paradumi — tiek veidoti. Drīz varēsi turpināt šeit.",
     "signOut": "Atslēgties"
   },
@@ -239,7 +239,7 @@
     "signedInAs": "Pieslēdzies kā",
     "signInMethods": "Pieslēgšanās veidi",
     "appearanceSection": "Izskats",
-    "appearanceBody": "Izvēlies, kā Syllo izskatās šajā ierīcē.",
+    "appearanceBody": "Izvēlies, kā Zerrlo izskatās šajā ierīcē.",
     "languageSection": "Valoda",
     "languageBody": "Saskarnes valoda šajā ierīcē.",
     "sessionsSection": "Sesijas",
@@ -247,7 +247,7 @@
     "signOutEverywhere": "Atslēgties visur",
     "signingOut": "Atslēdz…",
     "privacySection": "Tavi dati",
-    "exportBody": "Lejupielādē visu, ko Syllo par tevi glabā, JSON failā.",
+    "exportBody": "Lejupielādē visu, ko Zerrlo par tevi glabā, JSON failā.",
     "export": "Eksportēt manus datus",
     "exporting": "Sagatavo…",
     "exportDone": "Lejupielāde ir sākusies.",
@@ -268,7 +268,7 @@
   },
   "errors": {
     "boundaryTitle": "Šo lapu neizdevās ielādēt",
-    "boundaryBody": "Ielādējot šo Syllo daļu, radās kļūda. Tavi dati ir drošībā.",
+    "boundaryBody": "Ielādējot šo Zerrlo daļu, radās kļūda. Tavi dati ir drošībā.",
     "notFoundTitle": "Lapa nav atrasta",
     "notFoundBody": "Meklētā lapa neeksistē vai ir pārvietota.",
     "goHome": "Uz pārskatu",
@@ -280,7 +280,7 @@
   },
   "tasksPage": {
     "form": {
-      "description": "Obligāts ir tikai nosaukums. Pārējo Syllo izmanto prioritātēm un plānošanai.",
+      "description": "Obligāts ir tikai nosaukums. Pārējo Zerrlo izmanto prioritātēm un plānošanai.",
       "timeNeedsDate": "Lai norādītu laiku, pievieno termiņu.",
       "minutesHint": "Minūtes",
       "customLabel": "Veida nosaukums",
@@ -304,10 +304,10 @@
     },
     "actors": {
       "user": "Tu",
-      "ai": "Syllo AI",
+      "ai": "Zerrlo AI",
       "import": "Imports",
       "sync": "Sinhronizācija",
-      "system": "Syllo"
+      "system": "Zerrlo"
     },
     "toasts": {
       "duplicated": "Uzdevums dublēts"
@@ -368,10 +368,10 @@
     "import": "Viedā importēšana"
   },
   "subjectsPage": {
-    "subtitle": "Krāsas un ikonas seko katram priekšmetam visur Syllo.",
+    "subtitle": "Krāsas un ikonas seko katram priekšmetam visur Zerrlo.",
     "add": "Pievienot priekšmetu",
     "edit": "Rediģēt priekšmetu",
-    "formDescription": "Syllo iesaka krāsu un ikonu pēc nosaukuma — maini tās jebkurā laikā.",
+    "formDescription": "Zerrlo iesaka krāsu un ikonu pēc nosaukuma — maini tās jebkurā laikā.",
     "fields": {
       "name": "Nosaukums",
       "shortName": "Saīsinājums"
@@ -423,7 +423,7 @@
       "session": "Mācību sesijas",
       "deadline": "Termiņi"
     },
-    "formDescription": "Personīgie plāni palīdz Syllo atrast reālu laiku mācībām.",
+    "formDescription": "Personīgie plāni palīdz Zerrlo atrast reālu laiku mācībām.",
     "seriesNote": "Izmaiņas attiecas uz katru šīs sērijas reizi.",
     "externalReadOnly": "Sinhronizēts no cita kalendāra — rediģē to tur.",
     "date": "Datums",
@@ -431,7 +431,7 @@
     "endDate": "Beidzas",
     "repeatOnlyNew": "Atkārtošanos var iestatīt, veidojot notikumu.",
     "flexible": "Elastīgs",
-    "flexibleHint": "Syllo var ieteikt to pārcelt.",
+    "flexibleHint": "Zerrlo var ieteikt to pārcelt.",
     "protected": "Aizsargāts laiks",
     "protectedHint": "Nekad neplānot mācības šajā laikā.",
     "deleteBody": "“{title}” tiks noņemts no kalendāra.",
@@ -447,7 +447,7 @@
     "moveAnyway": "Tomēr pārcelt",
     "dragHint": "Divreiz noklikšķini tukšā vietā, lai pievienotu notikumu. Velc savus notikumus, lai tos pārceltu, vai velc apakšējo malu, lai mainītu ilgumu.",
     "emptyAgenda": "Nākamajās divās nedēļās nekā nav.",
-    "setupHint": "Tavs kalendārs ir tukšs. Pievieno stundu sarakstu un regulārās nodarbes, lai Syllo varētu plānot ap tām.",
+    "setupHint": "Tavs kalendārs ir tukšs. Pievieno stundu sarakstu un regulārās nodarbes, lai Zerrlo varētu plānot ap tām.",
     "addTimetable": "Pievienot stundu sarakstu",
     "editTimetable": "Rediģēt stundu sarakstu"
   },
@@ -465,11 +465,11 @@
     "daysLeft": "{count, plural, zero {dienas atlikušas} one {diena atlikusi} other {dienas atlikušas}}",
     "start": {
       "title": "Sakārtosim tavu nedēļu",
-      "body": "Syllo strādā ar to, ko pievieno tu. Trīs ātri soļi — un tavs plāns sāk aizpildīties.",
+      "body": "Zerrlo strādā ar to, ko pievieno tu. Trīs ātri soļi — un tavs plāns sāk aizpildīties.",
       "subjects": "Pievieno savus priekšmetus",
       "subjectsBody": "Tie sasaista mājasdarbus, stundas un atzīmes.",
       "timetable": "Pievieno stundu sarakstu",
-      "timetableBody": "Lai Syllo zinātu, kad esi skolā.",
+      "timetableBody": "Lai Zerrlo zinātu, kad esi skolā.",
       "task": "Pievieno pirmo uzdevumu",
       "taskBody": "Mājasdarbs, pārbaudes darbs vai projekts — jebkas ar termiņu.",
       "honest": "Šeit nekas nav izdomāts: katrs ieraksts nāk no tā, ko pievieno vai importē tu."
@@ -478,10 +478,10 @@
   "onboardingWeb": {
     "country": "Valsts",
     "headline": "Padarīsim skolu vieglāku.",
-    "subtitle": "Daži jautājumi — un Syllo ir gatavs sakārtot tavus mājasdarbus, pārbaudes darbus un nedēļu. Tas aizņem apmēram trīs minūtes.",
+    "subtitle": "Daži jautājumi — un Zerrlo ir gatavs sakārtot tavus mājasdarbus, pārbaudes darbus un nedēļu. Tas aizņem apmēram trīs minūtes.",
     "subjectsEditLater": "Krāsas, ikonas, skolotājus un kabinetus vēlāk vari mainīt sadaļā Priekšmeti.",
     "demo": {
-      "label": "Syllo plānotāja piemērs",
+      "label": "Zerrlo plānotāja piemērs",
       "caption": "Piemēra saturs — tavi uzdevumi parādīsies, kad tos pievienosi.",
       "task1": "Vingrinājumi 4–12",
       "task2": "Gatavoties pārbaudes darbam",
@@ -509,15 +509,15 @@
       "manual": "Ievadīt pašam"
     },
     "calendarTitle": "Tava nedēļa ārpus skolas",
-    "calendarSubtitle": "Pievieno regulārās nodarbes un miega laiku, lai Syllo tos nekad neaizņemtu.",
+    "calendarSubtitle": "Pievieno regulārās nodarbes un miega laiku, lai Zerrlo tos nekad neaizņemtu.",
     "planTitle": "Tavs pirmais plāns",
-    "planSubtitle": "Lūk, ko Syllo zina līdz šim. Plānošana kļūst gudrāka, pievienojot uzdevumus.",
+    "planSubtitle": "Lūk, ko Zerrlo zina līdz šim. Plānošana kļūst gudrāka, pievienojot uzdevumus.",
     "summary": {
       "subjects": "{count, plural, =0 {Vēl nav priekšmetu} zero {# priekšmeti} one {# priekšmets} other {# priekšmeti}}",
       "lessons": "{count, plural, =0 {Vēl nav stundu saraksta} zero {# stundas nedēļā} one {# stunda nedēļā} other {# stundas nedēļā}}",
       "commitments": "{count, plural, =0 {Nav regulāru nodarbju} zero {# regulāras nodarbes} one {# regulāra nodarbe} other {# regulāras nodarbes}}"
     },
-    "planHonest": "Syllo neizdomā mājasdarbus. Pievieno pirmos uzdevumus (vai importē tos), tad ļauj Syllo saplānot mācību laiku ap stundām — katru izmaiņu tu pārskati pats.",
+    "planHonest": "Zerrlo neizdomā mājasdarbus. Pievieno pirmos uzdevumus (vai importē tos), tad ļauj Zerrlo saplānot mācību laiku ap stundām — katru izmaiņu tu pārskati pats.",
     "finish": "Uz manu pārskatu",
     "finishing": "Iestata…",
     "welcomeLanguage": "Valoda"
@@ -542,7 +542,7 @@
   },
   "notificationsWeb": {
     "allCategories": "Pielāgot katru paziņojumu veidu",
-    "delivery": "Atgādinājumus piegādā Syllo mobilā lietotne (push), bet nedēļas atskaiti — e-pastā. Klusās stundas vienmēr tiek ievērotas."
+    "delivery": "Atgādinājumus piegādā Zerrlo mobilā lietotne (push), bet nedēļas atskaiti — e-pastā. Klusās stundas vienmēr tiek ievērotas."
   },
   "academic": {
     "title": "Mācību gads",
@@ -567,7 +567,7 @@
     },
     "profile": "Profils",
     "manageSubjects": "Pārvaldīt priekšmetus",
-    "integrationsBody": "Ar ko Syllo var savienoties jau šodien un kas vēl tiek gatavots.",
+    "integrationsBody": "Ar ko Zerrlo var savienoties jau šodien un kas vēl tiek gatavots.",
     "timezoneBody": "Termiņi un atgādinājumi seko šai laika joslai.",
     "password": "Parole",
     "passwordBody": "Izmanto vismaz 10 rakstzīmes.",
@@ -575,7 +575,7 @@
     "passwordChanged": "Parole atjaunināta",
     "reauthNeeded": "Drošības labad atslēdzies un pieslēdzies vēlreiz, tad nomaini paroli.",
     "reducedMotion": "Samazināt kustības",
-    "reducedMotionBody": "Izslēdz animācijas visā Syllo šim kontam.",
+    "reducedMotionBody": "Izslēdz animācijas visā Zerrlo šim kontam.",
     "subjectColors": "Priekšmetu krāsas",
     "subjectColorsBody": "Krāsas tiek izmantotas stundām, uzdevumiem un kalendāra blokiem.",
     "periodEnds": "Pašreizējais periods beidzas {date}",
@@ -591,7 +591,7 @@
       "praise": "Uzslava",
       "other": "Cits"
     },
-    "feedbackPlaceholder": "Kas padarītu Syllo labāku tieši tev?",
+    "feedbackPlaceholder": "Kas padarītu Zerrlo labāku tieši tev?",
     "sendFeedback": "Sūtīt",
     "feedbackThanks": "Paldies — mēs izlasām katru ziņu."
   },
@@ -653,7 +653,7 @@
   "privacyWeb": {
     "connected": "Savienotie pakalpojumi",
     "noConnections": "Nav savienotu kalendāru vai skolas kontu.",
-    "stored": "Ko Syllo par tevi glabā",
+    "stored": "Ko Zerrlo par tevi glabā",
     "aiTitle": "AI un datu iestatījumi",
     "aiEnabled": "Izmantot AI funkcijas",
     "aiEnabledHint": "Asistents, kopsavilkumi un viedā importēšana nosūta attiecīgo tekstu mūsu AI pakalpojuma sniedzējam. Nekas netiek izmantots modeļu apmācībai.",
@@ -762,11 +762,11 @@
   "planWeb": {
     "generatePlan": "Izveidot plānu",
     "imBehind": "Esmu atpalicis",
-    "planHint": "Syllo plāno mācību laiku ap stundām un tavu brīvo laiku. Katru izmaiņu tu apstiprini pats.",
+    "planHint": "Zerrlo plāno mācību laiku ap stundām un tavu brīvo laiku. Katru izmaiņu tu apstiprini pats.",
     "recommended": "Ieteicams tālāk",
     "openTask": "Atvērt",
     "freeTimeTitle": "Man ir brīvs laiks",
-    "freeTimeHint": "Izvēlies, cik ilgi — Syllo ieteiks, kas der.",
+    "freeTimeHint": "Izvēlies, cik ilgi — Zerrlo ieteiks, kas der.",
     "freeTimeNothing": "Nekas atvērts neder — izbaudi pauzi.",
     "customMinutes": "Minūtes",
     "noChanges": "Tavs plāns jau der",
@@ -830,7 +830,7 @@
     "deleteBody": "“{title}” tiks izņemta no vēstures.",
     "hello": "Sveiks! Kā varu palīdzēt?",
     "helloHint": "Jautā par uzdevumiem, saplāno nedēļu vai lūdz kaut ko izskaidrot.",
-    "unavailableHint": "Asistentam vajag MI pakalpojumu (un servera atslēgu), kas nav konfigurēti. Viss pārējais Syllo strādā arī bez tā.",
+    "unavailableHint": "Asistentam vajag MI pakalpojumu (un servera atslēgu), kas nav konfigurēti. Viss pārējais Zerrlo strādā arī bez tā.",
     "altAssignments": "Pievienot uzdevumus",
     "altImport": "Importēt ielīmētu tekstu",
     "altPlan": "Skatīt slodzi",
@@ -883,7 +883,7 @@
     "upload": "Augšupielādēt",
     "whatKind": "Ko tu importē?",
     "retain": "Saglabāt oriģinālo failu pēc importēšanas",
-    "filesNeedAi": "Ekrānuzņēmumu un foto lasīšanai vajag MI pakalpojumu, kas šajā serverī nav konfigurēts. PDF ar teksta slāni un ielīmēts teksts joprojām strādā ar Syllo iebūvēto lasītāju.",
+    "filesNeedAi": "Ekrānuzņēmumu un foto lasīšanai vajag MI pakalpojumu, kas šajā serverī nav konfigurēts. PDF ar teksta slāni un ielīmēts teksts joprojām strādā ar Zerrlo iebūvēto lasītāju.",
     "privacy": "Faili tiek glabāti privāti un izdzēsti pēc apstiprināšanas, ja vien tu tos nesaglabā.",
     "extract": "Atrast uzdevumus",
     "history": "Importu vēsture",
@@ -907,7 +907,7 @@
     }
   },
   "integrationsPage": {
-    "subtitle": "Ienes skolas informāciju Syllo. Katrs savienojums godīgi parāda, vai tas ir pieejams.",
+    "subtitle": "Ienes skolas informāciju Zerrlo. Katrs savienojums godīgi parāda, vai tas ir pieejams.",
     "categories": {
       "school": "Skolu sistēmas",
       "calendar": "Kalendāri",

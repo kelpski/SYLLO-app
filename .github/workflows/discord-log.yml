@@ -53,7 +53,7 @@ jobs:
             --arg url "${{ github.event.compare }}" \
             --arg desc "${summary:0:3900}" \
             --argjson n "$count" \
-            '{username: "Syllo git log",
+            '{username: "Zerrlo git log",
               embeds: [{
                 title: "\($repo) · \($branch) · \($n) commit\(if $n == 1 then "" else "s" end)",
                 url: $url,

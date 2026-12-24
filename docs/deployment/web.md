@@ -2,7 +2,7 @@
 
 The web app is a Next.js 16 (App Router) application that also hosts the server API
 (`/api/v1/*`) used by the mobile app. It is designed to run on **Vercel** at
-`https://app.syllo.example`; the marketing site (`SYLLO-website`) runs at `https://syllo.example`.
+`https://app.zerrlo.example`; the marketing site (`SYLLO-website`) runs at `https://zerrlo.example`.
 
 ## 1. Environment variables
 
@@ -11,8 +11,8 @@ The web app is a Next.js 16 (App Router) application that also hosts the server 
 | `NEXT_PUBLIC_SUPABASE_URL` | public | yes | Supabase project URL. Without it every auth page shows a "not connected" notice and `/api/v1/*` returns `requires_configuration`. |
 | `NEXT_PUBLIC_SUPABASE_ANON_KEY` | public | yes | Supabase anon (publishable) key. RLS is the security boundary. |
 | `SUPABASE_SERVICE_ROLE_KEY` | server | for account deletion, webhooks, cron | Bypasses RLS. Only read in `server-only` modules (`lib/supabase/admin.ts`). Never prefix with `NEXT_PUBLIC_`. |
-| `APP_WEB_URL` | server | yes in production | Canonical URL, e.g. `https://app.syllo.example`. Used to build auth redirect URLs. Falls back to `https://$VERCEL_URL`, then `http://localhost:3000`. |
-| `APP_MARKETING_URL` | server | yes | e.g. `https://syllo.example`. Legal links point to `${APP_MARKETING_URL}/{locale}/terms` and `/privacy`. |
+| `APP_WEB_URL` | server | yes in production | Canonical URL, e.g. `https://app.zerrlo.example`. Used to build auth redirect URLs. Falls back to `https://$VERCEL_URL`, then `http://localhost:3000`. |
+| `APP_MARKETING_URL` | server | yes | e.g. `https://zerrlo.example`. Legal links point to `${APP_MARKETING_URL}/{locale}/terms` and `/privacy`. |
 | `CRON_SECRET` | server | for `/api/v1/cron/*` | Sent by the scheduler as `Authorization: Bearer <secret>`. |
 | `SYLLO_DEMO_MODE` | server | no | `true` shows the demo sign-in button. **Ignored when `NODE_ENV=production`.** |
 | `SYLLO_DEMO_EMAIL`, `SYLLO_DEMO_PASSWORD` | server | no | Override the seeded demo student (`demo@syllo.dev` / `syllo-demo-2026`, see `supabase/seed/seed.sql`). Never used when `NODE_ENV=production`. |
@@ -42,13 +42,13 @@ pnpm --filter @syllo/web build      # works without any env vars (pages are dyna
 
 Dashboard → **Authentication → URL Configuration**
 
-- **Site URL:** `https://app.syllo.example`
+- **Site URL:** `https://app.zerrlo.example`
 - **Redirect URLs** (allow list):
-  - `https://app.syllo.example/auth/callback`
-  - `https://app.syllo.example/auth/confirm`
+  - `https://app.zerrlo.example/auth/callback`
+  - `https://app.zerrlo.example/auth/confirm`
   - `http://localhost:3000/auth/callback` and `http://localhost:3000/auth/confirm` (development)
   - Preview deployments: `https://*-<team>.vercel.app/auth/callback` (only if you test auth on previews)
-  - Mobile deep link (owned by `apps/mobile`), e.g. `syllo://auth/callback`
+  - Mobile deep link (owned by `apps/mobile`), e.g. `zerrlo://auth/callback`
 
 Dashboard → **Authentication → Providers → Email**
 
@@ -72,14 +72,14 @@ Sign-up sends this user metadata, read by `handle_new_user()` (`supabase/migrati
 ### Google
 
 1. Google Cloud Console → APIs & Services → Credentials → **OAuth client ID** (type *Web application*).
-2. Authorised JavaScript origins: `https://app.syllo.example`.
+2. Authorised JavaScript origins: `https://app.zerrlo.example`.
 3. Authorised redirect URI: `https://<project-ref>.supabase.co/auth/v1/callback`.
 4. OAuth consent screen: scopes `openid`, `email`, `profile`; add the app's privacy policy URL.
 5. Supabase → Providers → Google: paste client ID and secret, enable.
 
 ### Apple
 
-1. Apple Developer → Identifiers → create a **Services ID** (e.g. `example.syllo.web`), enable
+1. Apple Developer → Identifiers → create a **Services ID** (e.g. `example.zerrlo.web`), enable
    *Sign in with Apple*, add domain `<project-ref>.supabase.co` and return URL
    `https://<project-ref>.supabase.co/auth/v1/callback`.
 2. Keys → create a key with *Sign in with Apple*; note the Key ID and Team ID.
@@ -111,12 +111,12 @@ message instead of a generic failure.
    `docs/architecture/api.md`. Sub-daily crons need a Vercel Pro plan; on Hobby use Supabase
    `pg_cron` + `pg_net` (or any scheduler) to call the same URLs with the bearer secret.
 
-## 4. Domains (`app.syllo.example`)
+## 4. Domains (`app.zerrlo.example`)
 
-1. Vercel → Project → Domains → add `app.syllo.example`.
+1. Vercel → Project → Domains → add `app.zerrlo.example`.
 2. DNS: `CNAME app → cname.vercel-dns.com`.
-3. Set `APP_WEB_URL=https://app.syllo.example` and update the Supabase Site URL / redirect URLs.
-4. The marketing site links to `https://app.syllo.example/sign-in` and `/sign-up`.
+3. Set `APP_WEB_URL=https://app.zerrlo.example` and update the Supabase Site URL / redirect URLs.
+4. The marketing site links to `https://app.zerrlo.example/sign-in` and `/sign-up`.
 
 ## 5. Security headers
 

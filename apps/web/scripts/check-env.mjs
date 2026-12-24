@@ -131,10 +131,10 @@ for (const [name, raw] of Object.entries(env)) {
 // ── Report ──────────────────────────────────────────────────────────────────
 const label = enforce ? "production" : "non-production (warnings only)";
 if (errors.length === 0 && warnings.length === 0) {
-  console.log(`✓ Syllo env check (${label}): all good.`);
+  console.log(`✓ Zerrlo env check (${label}): all good.`);
   process.exit(0);
 }
-console.log(`Syllo env check (${label}):`);
+console.log(`Zerrlo env check (${label}):`);
 for (const e of errors) console.log(`  ✗ ${e}`);
 for (const w of warnings) console.log(`  ! ${w}`);
 if (errors.length && enforce) {

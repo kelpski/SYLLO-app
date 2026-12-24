@@ -7,7 +7,7 @@ const nextConfig: NextConfig = {
   distDir: process.env.NEXT_DIST_DIR || ".next",
   reactStrictMode: true,
   // Feature message catalogues are read from disk at runtime (lib/i18n/overlay.server.ts).
-  outputFileTracingIncludes: { "/**/*": ["./messages/*.json"] },
+  outputFileTracingIncludes: { "/**/*": ["./messages/*.json", "./app/icon.svg"] },
   poweredByHeader: false,
   transpilePackages: [
     "@syllo/api",

@@ -1,5 +1,5 @@
 /**
- * Syllo plans and entitlements. User-facing name of the paid plan: "Premium" (internal key `pro`). Client-safe: no server imports. Web, mobile and the
+ * Zerrlo plans and entitlements. User-facing name of the paid plan: "Premium" (internal key `pro`). Client-safe: no server imports. Web, mobile and the
  * marketing site mirror `PLAN_FEATURES`; the server enforces entitlements with
  * `requireEntitlement` (billing/entitlements.ts) and never trusts client state.
  *

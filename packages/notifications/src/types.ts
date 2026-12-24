@@ -125,7 +125,7 @@ export interface PlannedNotification {
   fireAt: string;
   title: MessageRef;
   body: MessageRef;
-  /** e.g. syllo://tasks/<id> */
+  /** e.g. zerrlo://tasks/<id> */
   deepLink: string;
   /** Thread / group id for stacking on the device. */
   group: string;

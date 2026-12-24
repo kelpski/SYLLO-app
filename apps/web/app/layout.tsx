@@ -12,9 +12,9 @@ import "./globals.css";
 const inter = Inter({ subsets: ["latin", "latin-ext"], variable: "--font-inter", display: "swap" });
 
 export const metadata: Metadata = {
-  title: { default: "Syllo", template: "%s · Syllo" },
+  title: { default: "Zerrlo", template: "%s · Zerrlo" },
   description: "School, organised. Your homework, deadlines, timetable and personal schedule, intelligently planned.",
-  applicationName: "Syllo",
+  applicationName: "Zerrlo",
   robots: { index: false, follow: false }, // the app is private; the marketing site is indexed
 };
 

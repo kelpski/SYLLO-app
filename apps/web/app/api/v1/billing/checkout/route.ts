@@ -8,7 +8,7 @@ import { getSiteUrl } from "@/lib/env";
 
 export const dynamic = "force-dynamic";
 
-/** Starts Stripe Checkout for Syllo Pro. The subscription only becomes real via the webhook. */
+/** Starts Stripe Checkout for Zerrlo Premium. The subscription only becomes real via the webhook. */
 export const POST = createHandler({
   name: "billing.checkout",
   auth: "user",
@@ -22,7 +22,7 @@ export const POST = createHandler({
     const stripe = requireStripe(config);
     const admin = requireAdmin("Payments");
     const current = await getEntitlements(supabase, user.id);
-    if (current.plan === "pro") throw new ApiError("conflict", "You already have Syllo Pro.", { details: { messageKey: "billing.alreadyPro" } });
+    if (current.plan === "pro") throw new ApiError("conflict", "You already have Zerrlo Premium.", { details: { messageKey: "billing.alreadyPro" } });
 
     let customer = (await admin.from("billing_customers").select("provider_customer_id").eq("user_id", user.id).eq("provider", "stripe").maybeSingle()).data?.provider_customer_id ?? null;
     if (!customer) {

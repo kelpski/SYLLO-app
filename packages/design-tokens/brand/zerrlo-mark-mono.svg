@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32" fill="none">
+  <title>Zerrlo</title>
+  <!-- Single-colour mark (e.g. Android themed/monochrome icons). Uses currentColor; defaults to black. -->
+  <g stroke="currentColor" color="#000000" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M8.5 8H23.5L15.5 16"/>
+    <path d="M16.5 16L8.5 24H19.5L24 19.5"/>
+  </g>
+</svg>

@@ -430,7 +430,7 @@ export function createToolHandlers(deps: ToolHandlerDeps): ToolHandlers {
             .insert({
               user_id: ctx.userId,
               category: input.taskId ? "homework_deadline" : "study_session_reminder",
-              title: (title || "Syllo").slice(0, 200),
+              title: (title || "Zerrlo").slice(0, 200),
               body: input.note?.slice(0, 1000) ?? null,
               task_id: input.taskId ?? null,
               calendar_event_id: input.eventId ?? null,

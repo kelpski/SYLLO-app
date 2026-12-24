@@ -33,11 +33,11 @@ describe("oauth helpers", () => {
     expect(OAUTH_PROVIDER_CONFIG.apple.scopes).toContain("email");
   });
   it("builds a callback URL with a sanitised next", () => {
-    expect(buildAuthCallbackUrl("https://app.syllo.example", "/calendar")).toBe(
-      "https://app.syllo.example/auth/callback?next=%2Fcalendar",
+    expect(buildAuthCallbackUrl("https://app.zerrlo.example", "/calendar")).toBe(
+      "https://app.zerrlo.example/auth/callback?next=%2Fcalendar",
     );
-    expect(buildAuthCallbackUrl("https://app.syllo.example", "https://evil.example")).toBe(
-      "https://app.syllo.example/auth/callback?next=%2Foverview",
+    expect(buildAuthCallbackUrl("https://app.zerrlo.example", "https://evil.example")).toBe(
+      "https://app.zerrlo.example/auth/callback?next=%2Foverview",
     );
   });
   it("detects provider-disabled errors", () => {

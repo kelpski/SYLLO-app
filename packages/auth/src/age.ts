@@ -1,7 +1,7 @@
 /**
- * Age eligibility for creating a Syllo account.
+ * Age eligibility for creating a Zerrlo account.
  *
- * Syllo only collects a birth *year* (data minimisation), so a user's exact age is ambiguous:
+ * Zerrlo only collects a birth *year* (data minimisation), so a user's exact age is ambiguous:
  * in year Y someone born in year B is either Y-B-1 or Y-B years old. We therefore:
  *
  * - allow sign-up when the user *can* have reached `minimumAge` (oldest possible age >= minimum);

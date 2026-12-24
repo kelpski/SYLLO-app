@@ -3,11 +3,11 @@
  *
  * Policy (non-negotiable):
  *  - No scraping, no unofficial/private endpoints, no reverse-engineered mobile APIs.
- *  - Syllo NEVER asks for or stores E-klase usernames/passwords.
+ *  - Zerrlo NEVER asks for or stores E-klase usernames/passwords.
  *  - The integration is gated by EKLASE_INTEGRATION_ENABLED (default false) AND official OAuth
  *    client credentials AND officially provided endpoint URLs (nothing is hard-coded).
  *
- * Status: there is no public E-klase API specification available to Syllo. With the flag on and
+ * Status: there is no public E-klase API specification available to Zerrlo. With the flag on and
  * credentials configured, this class implements a standard OAuth 2.0 authorisation-code client
  * (authorizeUrl / handleCallback / refresh) against the configured URLs; the data methods stay
  * unavailable until the official API contract is received.

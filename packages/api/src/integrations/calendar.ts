@@ -18,7 +18,7 @@ import {
 import { addDaysLocal } from "@syllo/utils";
 import { ApiError } from "../errors";
 
-/** Maps an imported event to a calendar_events upsert row (external, read-only in Syllo). */
+/** Maps an imported event to a calendar_events upsert row (external, read-only in Zerrlo). */
 export function importedEventRow(e: ImportedCalendarEvent, ctx: { userId: string; connectionId: string; calendarId: string; timezone: string }) {
   const timing =
     e.allDay && e.startDate
@@ -107,7 +107,7 @@ export async function connectGoogle(admin: SylloClient, keys: readonly Encryptio
 
 /**
  * Account deletion: revokes the student's Google Calendar grants at Google, so deleting the
- * account also ends Syllo's access there (the encrypted tokens themselves disappear with the rows).
+ * account also ends Zerrlo's access there (the encrypted tokens themselves disappear with the rows).
  * Best effort and never throws: a failed revocation must not block deletion.
  */
 export async function revokeGoogleConnections(

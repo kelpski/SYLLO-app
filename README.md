@@ -1,4 +1,4 @@
-# Syllo — School, organised.
+# Zerrlo — School, organised.
 
 AI-powered personal school assistant for students (13–19), starting with Latvia.
 

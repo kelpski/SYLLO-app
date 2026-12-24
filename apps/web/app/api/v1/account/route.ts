@@ -30,7 +30,7 @@ export const DELETE = createHandler({
       logger,
       // Only after the re-authentication check inside deleteAccount (a wrong password must not
       // cancel anything): cancel Stripe + delete the customer, delete the RevenueCat subscriber,
-      // then end Syllo's Google Calendar access.
+      // then end Zerrlo's Google Calendar access.
       beforeDelete: async () => {
         if (admin) {
           const config = loadBillingConfig(process.env);

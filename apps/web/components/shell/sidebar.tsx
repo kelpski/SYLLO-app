@@ -16,7 +16,7 @@ const SECTIONS: { id: NavItem["section"]; key?: string }[] = [
 ];
 
 export function displayName(session: ReturnType<typeof useAppSession>): string {
-  return session.profile.preferred_name ?? session.email?.split("@")[0] ?? "Syllo";
+  return session.profile.preferred_name ?? session.email?.split("@")[0] ?? "Zerrlo";
 }
 
 export function SidebarNav({ collapsed, onNavigate }: { collapsed: boolean; onNavigate?: () => void }) {
@@ -98,7 +98,7 @@ export function DesktopSidebar({ collapsed, onToggle, plan }: { collapsed: boole
       )}
     >
       <div className={cn("flex h-16 items-center px-4", collapsed ? "justify-center" : "justify-between")}>
-        <Link href="/overview" aria-label="Syllo">
+        <Link href="/overview" aria-label="Zerrlo">
           <Logo size={26} showWordmark={!collapsed} />
         </Link>
         {collapsed ? null : (

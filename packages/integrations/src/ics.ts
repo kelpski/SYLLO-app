@@ -644,7 +644,7 @@ export function exportIcs(events: readonly SylloCalendarEventExport[], options: 
   const lines: string[] = [
     "BEGIN:VCALENDAR",
     "VERSION:2.0",
-    "PRODID:-//Syllo//Syllo Calendar//EN",
+    "PRODID:-//Zerrlo//Zerrlo Calendar//EN",
     "CALSCALE:GREGORIAN",
     "METHOD:PUBLISH",
     `X-WR-CALNAME:${escapeText(options.calendarName)}`,

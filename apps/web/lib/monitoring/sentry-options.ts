@@ -3,7 +3,7 @@
  * NEXT_PUBLIC_SENTRY_DSN is set; without it nothing is initialised or sent and the SDK is not
  * even loaded in the browser (see instrumentation-client.ts).
  *
- * Privacy defaults (Syllo's users are minors): no default PII, no session replay, no local
+ * Privacy defaults (Zerrlo's users are minors): no default PII, no session replay, no local
  * variables, conservative sampling, and every event/breadcrumb goes through `scrub.ts`.
  */
 import { scrubBreadcrumb, scrubEvent } from "./scrub";

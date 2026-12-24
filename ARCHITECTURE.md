@@ -1,6 +1,6 @@
-# Syllo — Architecture
+# Zerrlo — Architecture
 
-> "School, organised." This document is the source of truth for how the Syllo ecosystem is put
+> "School, organised." This document is the source of truth for how the Zerrlo ecosystem is put
 > together. Update it whenever a structural decision changes.
 
 ## 1. Repositories

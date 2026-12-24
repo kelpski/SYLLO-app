@@ -1,11 +1,11 @@
 /**
- * Syllo AI assistant tools. Each tool has a zod input schema (validated before ANY handler
+ * Zerrlo AI assistant tools. Each tool has a zod input schema (validated before ANY handler
  * runs), a `mutating` flag and a confirmation policy enforced by the ToolExecutor.
  */
 import { z } from "zod";
 import { TASK_TYPES } from "@syllo/types";
 
-const id = z.string().min(1).max(64).describe("Syllo id (uuid) from a previous tool result");
+const id = z.string().min(1).max(64).describe("Zerrlo id (uuid) from a previous tool result");
 const ids = z.array(id).min(1).max(50);
 const date = z.string().regex(/^\d{4}-\d{2}-\d{2}$/).describe("Local calendar date YYYY-MM-DD");
 const time = z.string().regex(/^([01]\d|2[0-3]):[0-5]\d$/).describe("Local time HH:MM (24h)");
@@ -138,7 +138,7 @@ export const assistantTools = {
   }),
   getAvailableTime: tool({
     name: "getAvailableTime",
-    description: "Free study time per day (respects lessons, commitments, sleep and study preferences), computed by Syllo's planner.",
+    description: "Free study time per day (respects lessons, commitments, sleep and study preferences), computed by Zerrlo's planner.",
     mutating: false,
     requiresConfirmation: "never",
     input: z.object({ from: date, to: date, minBlockMinutes: z.number().int().min(5).max(240).default(20) }),
@@ -152,7 +152,7 @@ export const assistantTools = {
   }),
   generateStudyPlan: tool({
     name: "generateStudyPlan",
-    description: "Ask Syllo's planner to PROPOSE study sessions for a task or assessment. Nothing is saved; returns a previewId to apply with applyScheduleChanges.",
+    description: "Ask Zerrlo's planner to PROPOSE study sessions for a task or assessment. Nothing is saved; returns a previewId to apply with applyScheduleChanges.",
     mutating: false,
     requiresConfirmation: "never",
     input: z.object({

@@ -5,17 +5,20 @@ export interface LogoMarkProps extends Omit<ComponentProps<"svg">, "children"> {
   size?: number;
   /** Accessible name; omit when the mark sits next to the wordmark (then it's decorative). */
   title?: string;
-  /** "tile" = app-icon tile; "glyph" = the S alone in currentColor-friendly brand colours. */
+  /** "tile" = app-icon tile; "glyph" = the Z alone in brand colours. */
   variant?: "tile" | "glyph";
 }
 
 /**
- * The Syllo mark: an "S" drawn as two stacked rounded strokes — the upper bowl like a planner
- * row, the lower bowl finishing in a check — with a sky-blue dot for "what's next".
+ * The Zerrlo mark: a rounded "Z" drawn as two strokes — the lavender upper stroke and the indigo
+ * lower stroke, which finishes in a check ("zero missed homework").
+ * Source SVGs: packages/design-tokens/brand/zerrlo-*.svg.
  */
 export function LogoMark({ size = 32, title, variant = "tile", className, ...props }: LogoMarkProps) {
   const id = useId().replace(/:/g, "");
-  const s = "M24 12.5H17.5a4.5 4.5 0 0 0 0 9h5a4.5 4.5 0 0 1 0 9H14.5l-3-3";
+  // 32-unit artwork, drawn inside the 40-unit viewBox with 4 units of padding.
+  const top = "M8.5 8H23.5L15.5 16";
+  const bottom = "M16.5 16L8.5 24H19.5L24 19.5";
   return (
     <svg
       viewBox="0 0 40 40"
@@ -33,9 +36,9 @@ export function LogoMark({ size = 32, title, variant = "tile", className, ...pro
           <stop offset="0.55" stopColor="#635BFF" />
           <stop offset="1" stopColor="#5148E5" />
         </linearGradient>
-        <linearGradient id={`${id}-s`} x1="11" y1="12" x2="27" y2="31" gradientUnits="userSpaceOnUse">
-          <stop offset="0" stopColor="#635BFF" />
-          <stop offset="1" stopColor="#B8A5FF" />
+        <linearGradient id={`${id}-s`} x1="8" y1="16" x2="24" y2="25" gradientUnits="userSpaceOnUse">
+          <stop offset="0" stopColor="#7A73FF" />
+          <stop offset="1" stopColor="#5148E5" />
         </linearGradient>
         <linearGradient id={`${id}-sheen`} x1="20" y1="0" x2="20" y2="22" gradientUnits="userSpaceOnUse">
           <stop offset="0" stopColor="#FFFFFF" stopOpacity="0.22" />
@@ -46,14 +49,16 @@ export function LogoMark({ size = 32, title, variant = "tile", className, ...pro
         <>
           <rect width="40" height="40" rx="11" fill={`url(#${id}-bg)`} />
           <rect width="40" height="40" rx="11" fill={`url(#${id}-sheen)`} />
-          <path d={s} fill="none" stroke="#FFFFFF" strokeWidth="3.6" strokeLinecap="round" strokeLinejoin="round" />
-          <circle cx="29.5" cy="12.5" r="2.3" fill="#58C4FF" />
+          <g transform="translate(5.6 5.6) scale(0.9)" fill="none" strokeWidth="4.5" strokeLinecap="round" strokeLinejoin="round">
+            <path d={top} stroke="#DCD3FF" />
+            <path d={bottom} stroke="#FFFFFF" />
+          </g>
         </>
       ) : (
-        <>
-          <path d={s} fill="none" stroke={`url(#${id}-s)`} strokeWidth="3.8" strokeLinecap="round" strokeLinejoin="round" />
-          <circle cx="29.5" cy="12.5" r="2.4" fill="#58C4FF" />
-        </>
+        <g transform="translate(4 4)" fill="none" strokeWidth="4.5" strokeLinecap="round" strokeLinejoin="round">
+          <path d={top} stroke="#B8A5FF" />
+          <path d={bottom} stroke={`url(#${id}-s)`} />
+        </g>
       )}
     </svg>
   );
@@ -66,8 +71,8 @@ export interface LogoProps extends ComponentProps<"span"> {
   showWordmark?: boolean;
 }
 
-/** Mark + "Syllo" wordmark. */
-export function Logo({ size = 28, title = "Syllo", showWordmark = true, className, ...props }: LogoProps) {
+/** Mark + "Zerrlo" wordmark. */
+export function Logo({ size = 28, title = "Zerrlo", showWordmark = true, className, ...props }: LogoProps) {
   return (
     <span role="img" aria-label={title} className={cn("inline-flex items-center gap-2 select-none", className)} {...props}>
       <LogoMark size={size} />
@@ -77,7 +82,7 @@ export function Logo({ size = 28, title = "Syllo", showWordmark = true, classNam
           className="font-sans font-semibold tracking-[-0.03em] text-foreground"
           style={{ fontSize: Math.round(size * 0.72), lineHeight: 1 }}
         >
-          Syllo
+          Zerrlo
         </span>
       )}
     </span>

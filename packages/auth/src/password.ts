@@ -1,7 +1,7 @@
 import { z } from "zod";
 
 /**
- * Password policy shared by every Syllo client.
+ * Password policy shared by every Zerrlo client.
  *
  * - At least 10 characters (NIST SP 800-63B recommends length over composition rules).
  * - At most 72 characters: Supabase Auth hashes with bcrypt, which only uses 72 bytes.
@@ -60,6 +60,8 @@ export const COMMON_PASSWORDS: ReadonlySet<string> = new Set([
   "eklase1234",
   "eklase12345",
   "syllo12345",
+  "zerrlo12345",
+  "zerrlo123456",
   "syllo123456",
   "abcdefghij",
   "abcd123456",

@@ -19,7 +19,7 @@ export interface AllowedFileType {
   mime: string;
   extensions: readonly string[];
   kind: DocumentKind;
-  /** Whether Syllo can extract text on the server without AI. */
+  /** Whether Zerrlo can extract text on the server without AI. */
   extractable: "pdf" | "text" | "office" | "vision";
 }
 

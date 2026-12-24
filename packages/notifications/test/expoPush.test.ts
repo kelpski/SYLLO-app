@@ -70,7 +70,7 @@ describe("Expo push", () => {
       fireAt: "2026-12-23T05:00:00.000Z",
       title: { key: "k.title" },
       body: { key: "k.body" },
-      deepLink: "syllo://tasks/t1",
+      deepLink: "zerrlo://tasks/t1",
       group: "task:t1",
       actions: ["complete", "snooze"],
       priority: "high",
@@ -81,7 +81,7 @@ describe("Expo push", () => {
     };
     const msgs = buildPushMessages(n, [{ token: "ExponentPushToken[a]", platform: "ios" }, { token: "ExponentPushToken[b]", platform: "android" }, { token: "bad", platform: "ios" }], (m) => m.key, "lv", new Date("2026-12-23T04:00:00Z"));
     expect(msgs).toHaveLength(2);
-    expect(msgs[0]).toMatchObject({ title: "k.title", priority: "high", channelId: "homework_deadline", categoryId: "complete_snooze", data: { dedupeKey: n.dedupeKey, deepLink: "syllo://tasks/t1", taskId: "t1" } });
+    expect(msgs[0]).toMatchObject({ title: "k.title", priority: "high", channelId: "homework_deadline", categoryId: "complete_snooze", data: { dedupeKey: n.dedupeKey, deepLink: "zerrlo://tasks/t1", taskId: "t1" } });
     expect(msgs[0]!.expiration).toBe(Date.parse("2026-12-23T06:00:00.000Z") / 1000);
   });
 });

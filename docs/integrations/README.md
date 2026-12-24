@@ -1,4 +1,4 @@
-# Syllo integrations, AI and notifications
+# Zerrlo integrations, AI and notifications
 
 This page covers three packages: `@syllo/integrations`, `@syllo/ai` (server-only) and `@syllo/notifications`.
 
@@ -43,7 +43,7 @@ Default catalogue with no env configured:
 ## 2. E-klase policy: official access only
 
 - No scraping, no unofficial or private endpoints, no reverse-engineered apps.
-- Syllo **never** asks for or stores E-klase usernames or passwords.
+- Zerrlo **never** asks for or stores E-klase usernames or passwords.
 - `EKLASE_INTEGRATION_ENABLED=false` (the default) makes the provider `unavailable` with the key
   `integrations.eklase.unavailable`. The UI text for that key: "Automatic E-klase synchronisation is
   currently unavailable. You can import your school information using screenshots or copied text."
@@ -68,7 +68,7 @@ Default catalogue with no env configured:
    - Mobile uses the same web callback (system browser → universal/app link back to the app).
 3. Set `GOOGLE_CALENDAR_CLIENT_ID` and `GOOGLE_CALENDAR_CLIENT_SECRET`. Optionally set
    `GOOGLE_CALENDAR_WRITE_ENABLED=true` to request the `calendar.events` scope, which is needed to
-   export Syllo sessions. Without it, only `calendar.readonly` is requested.
+   export Zerrlo sessions. Without it, only `calendar.readonly` is requested.
 4. Scopes are sensitive, so Google's OAuth verification is required before public launch.
 
 Flow: `createPkcePair()` + `createOAuthState()`. Store the verifier and state server-side (short

@@ -97,7 +97,7 @@ phone.** See "Needed to go live" at the bottom.
 | Marketing site | https://kelpski.github.io/SYLLO-website/ | live |
 | Supabase project | `SYLLO-app` (ref `zardwqwzrqhhglosoxyp`, eu-west-1) | 18 migrations applied, marked production, auth redirects set; built-in email only (2/hour, team members only) |
 | Expo project | `@kelpsk1/syllo` (id `f1311c4e-752b-4666-b332-9198d89482b9`) | Android preview builds; public Supabase settings stored as EAS `preview` variables |
-| Web app + server API | https://syllo-app.vercel.app (Vercel project `syllo-app`, Hobby) | live; AI, payments, Google Calendar and Sentry not configured yet |
+| Web app + server API | https://zerrlo.vercel.app (Vercel project `syllo-app`, Hobby) | live; AI, payments, Google Calendar and Sentry not configured yet |
 | Notifications job | Supabase pg_cron `syllo-notifications`, every 15 min | calls `/api/v1/cron/notifications`; secret in Vault `syllo_cron_secret` |
 
 ## Project tooling
