@@ -29,3 +29,10 @@ onlyBuiltDependencies:
   - esbuild
   - sharp
   - unrs-resolver
+
+# react-native-css-interop's babel plugin requires @babel/plugin-transform-react-jsx without
+# declaring it, which breaks the mobile bundle under pnpm's strict layout (EAS builds).
+packageExtensions:
+  react-native-css-interop:
+    dependencies:
+      "@babel/plugin-transform-react-jsx": "^7.25.0"
