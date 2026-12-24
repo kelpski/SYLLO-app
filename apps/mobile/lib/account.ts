@@ -4,6 +4,7 @@ import { File, Paths } from "expo-file-system";
 import * as Sharing from "expo-sharing";
 
 import { api, isApiError } from "./api";
+import { storeSubscriptionFlag } from "./accountFlags";
 import { requireSupabase } from "./supabase";
 
 export async function exportAndShare(): Promise<void> {
@@ -22,6 +23,8 @@ export async function exportAndShare(): Promise<void> {
 }
 
 /** Server-side deletion (needs a recent sign-in or the password). */
-export function deleteAccount(password?: string) {
-  return api.delete<unknown>("/account", { confirmation: "DELETE", ...(password ? { password } : {}) });
+export async function deleteAccount(password?: string): Promise<{ storeSubscriptionActive: boolean }> {
+  const r = await api.delete<unknown>("/account", { confirmation: "DELETE", ...(password ? { password } : {}) });
+  return { storeSubscriptionActive: storeSubscriptionFlag(r) };
 }
+

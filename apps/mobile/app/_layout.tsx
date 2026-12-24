@@ -19,11 +19,13 @@ import { ToastProvider } from "@/components/ui";
 import { AuthProvider, useAuth } from "@/lib/auth/AuthProvider";
 import { I18nProvider } from "@/lib/i18n";
 import { OfflineProvider } from "@/lib/offline/OfflineProvider";
+import { initMonitoring, setMonitoringUser } from "@/lib/monitoring/sentry";
 import { ThemeProvider, useTheme } from "@/lib/theme/ThemeProvider";
 
 export { ErrorBoundary } from "expo-router";
 
 void SplashScreen.preventAutoHideAsync();
+initMonitoring();
 
 export default function RootLayout() {
   const [fontsLoaded, fontError] = useFonts({ Inter_400Regular, Inter_500Medium, Inter_600SemiBold, Inter_700Bold });
@@ -54,6 +56,7 @@ function RootNavigator() {
   useEffect(() => {
     if (ready) void SplashScreen.hideAsync();
   }, [ready]);
+  useEffect(() => setMonitoringUser(user?.id ?? null), [user?.id]);
 
   if (status === "unconfigured") {
     return (

@@ -1,13 +1,14 @@
 /** Privacy centre: AI switches, import retention, widget privacy, consents, export, delete. */
 import { Download, Trash } from "lucide-react-native";
-import { useState } from "react";
-import { Alert, View } from "react-native";
+import { useEffect, useState } from "react";
+import { Alert, Platform, View } from "react-native";
 
 import { ApiStateNotice } from "@/components/common/ApiStateNotice";
 import { Screen } from "@/components/layout/Screen";
 import { Button, Card, Checkbox, Input, Text, useToast } from "@/components/ui";
 import { deleteAccount, exportAndShare } from "@/lib/account";
 import { signOut } from "@/lib/auth/actions";
+import { activeStoreSubscriptions, manageInStore } from "@/lib/billing/revenuecat";
 import { usePreferences } from "@/lib/data/hooks";
 import { useT } from "@/lib/i18n";
 import { savePreference } from "@/lib/preferences";
@@ -22,6 +23,11 @@ export default function Privacy() {
   const [confirm, setConfirm] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState<unknown>(null);
+  const [storeSubs, setStoreSubs] = useState<string[]>([]);
+  const [storeAck, setStoreAck] = useState(false);
+  useEffect(() => {
+    void activeStoreSubscriptions().then(setStoreSubs);
+  }, []);
   const failed = () => toast.show({ message: t("onboarding.saveFailed"), tone: "error" });
 
   const consent = async (type: "analytics" | "marketing_emails", granted: boolean) => {
@@ -78,13 +84,20 @@ export default function Privacy() {
             void exportAndShare().catch(setError).finally(() => setBusy(null));
           }}
         />
+        {storeSubs.length ? (
+          <View style={{ gap: 8, padding: 12, borderRadius: 12, backgroundColor: "#F5B9421F" }}>
+            <Text variant="footnote">{t("mobile.privacy.storeWarning", { store: Platform.OS === "ios" ? "App Store" : "Google Play" })}</Text>
+            <Button title={t("subscription.manage")} size="sm" variant="secondary" onPress={() => void manageInStore()} />
+            <Checkbox checked={storeAck} onChange={setStoreAck} label={t("mobile.privacy.storeAck")} celebrate={false} />
+          </View>
+        ) : null}
         <Input label={t("mobile.privacy.typeDelete")} value={confirm} onChangeText={setConfirm} autoCapitalize="characters" />
         <Input label={t("auth.password")} value={password} onChangeText={setPassword} secureToggle hint={t("mobile.privacy.passwordHint")} />
         <Button
           title={t("privacy.data.delete")}
           icon={Trash}
           variant="danger"
-          disabled={confirm !== "DELETE"}
+          disabled={confirm !== "DELETE" || (storeSubs.length > 0 && !storeAck)}
           loading={busy === "delete"}
           onPress={() =>
             Alert.alert(t("privacy.data.delete"), t("mobile.privacy.deleteWarning"), [
@@ -96,7 +109,10 @@ export default function Privacy() {
                   setBusy("delete");
                   setError(null);
                   void deleteAccount(password || undefined)
-                    .then(() => signOut("local"))
+                    .then(async (r) => {
+                      if (r.storeSubscriptionActive && !storeSubs.length) Alert.alert(t("privacy.data.delete"), t("mobile.privacy.storeWarning", { store: Platform.OS === "ios" ? "App Store" : "Google Play" }));
+                      await signOut("local");
+                    })
                     .catch(setError)
                     .finally(() => setBusy(null));
                 },

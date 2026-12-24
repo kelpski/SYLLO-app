@@ -141,6 +141,10 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
           ] as [string, unknown],
         ]
       : []),
+    // Source-map upload only when the Sentry project is configured for this build.
+    ...(process.env.SENTRY_ORG && process.env.SENTRY_PROJECT
+      ? [["@sentry/react-native/expo", { organization: process.env.SENTRY_ORG, project: process.env.SENTRY_PROJECT }] as [string, unknown]]
+      : []),
     ...(SHARE_INTENT_ENABLED
       ? [
           [

@@ -83,3 +83,14 @@ describe("priority recalculation timing", async () => {
     expect(recalcDelayMs("nope", now)).toBeNull();
   });
 });
+
+describe("deletion response store flag", async () => {
+  const { storeSubscriptionFlag } = await import("../../accountFlags");
+  it("reads the store subscription status when the server sends it", () => {
+    expect(storeSubscriptionFlag({ storeSubscriptionActive: true })).toBe(true);
+    expect(storeSubscriptionFlag({ storeSubscriptions: [] })).toBe(false);
+    expect(storeSubscriptionFlag({ subscriptions: [{ provider: "revenuecat", status: "active" }] })).toBe(true);
+    expect(storeSubscriptionFlag({ subscriptions: [{ provider: "stripe", status: "active" }] })).toBe(false);
+    expect(storeSubscriptionFlag(null)).toBe(false);
+  });
+});

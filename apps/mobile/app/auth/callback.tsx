@@ -9,6 +9,7 @@ import { ActivityIndicator, View } from "react-native";
 import { Screen } from "@/components/layout/Screen";
 import { Button, ErrorState, Text } from "@/components/ui";
 import { completeAuthFromUrl } from "@/lib/auth/actions";
+import { safeAppPath } from "@/lib/deepLinks";
 import { useAuth } from "@/lib/auth/AuthProvider";
 import type { AuthErrorKey } from "@/lib/auth/errors";
 import { useT } from "@/lib/i18n";
@@ -41,7 +42,9 @@ export default function AuthCallback() {
         return;
       }
       if (res.recovery) setRecovery(true);
-      router.replace(res.recovery ? "/reset-password" : "/");
+      // `next` is attacker-controllable (it travels in the email link): only safe in-app paths.
+      const next = typeof params.next === "string" && params.next !== "reset" ? safeAppPath(params.next, "/") : "/";
+      router.replace((res.recovery ? "/reset-password" : next) as never);
     });
   }, [url, params, setRecovery]);
 

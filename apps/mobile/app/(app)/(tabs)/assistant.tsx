@@ -16,7 +16,7 @@ import { TAB_BAR_CLEARANCE } from "@/components/layout/Screen";
 import { Button, Card, EmptyState, IconButton, Sheet, Text, useToast, type SheetRef } from "@/components/ui";
 import { isApiError } from "@/lib/api";
 import { aiActions, conversations, sendChat, type ChatImage, type ConversationSummary } from "@/lib/ai/chat";
-import type { ChatEvent } from "@/lib/ai/sse";
+import { impactNotes, normalizePreview, type ChatEvent, type MessageRef } from "@/lib/ai/sse";
 import { speechModule } from "@/lib/ai/voice";
 import { invalidate } from "@/lib/data/queryBus";
 import { env } from "@/lib/env";
@@ -27,12 +27,21 @@ import { useTheme } from "@/lib/theme/ThemeProvider";
 import { radii, typeScale } from "@/theme/tokens";
 
 type Confirmation = Extract<ChatEvent, { type: "confirmation_required" }> & { state: "pending" | "confirmed" | "declined" | "working" | "error"; error?: string };
+interface ToolLine {
+  callId: string;
+  toolName: string;
+  status: string;
+  summary: MessageRef | null;
+  actionId: string | null;
+  undoAvailable: boolean;
+  undone?: boolean;
+}
 interface Msg {
   id: string;
   role: "user" | "assistant";
   text: string;
   image?: string;
-  tools: string[];
+  tools: ToolLine[];
   confirmations: Confirmation[];
   error?: string;
 }
@@ -109,9 +118,16 @@ export default function Assistant() {
         onEvent: (e) => {
           if (e.type === "conversation") setConversationId(e.conversationId);
           else if (e.type === "text") patchLast((m) => ({ ...m, text: m.text + e.delta }));
-          else if (e.type === "tool_call") patchLast((m) => ({ ...m, tools: [...m.tools, e.summary ?? e.name] }));
-          else if (e.type === "confirmation_required") patchLast((m) => ({ ...m, confirmations: [...m.confirmations, { ...e, state: "pending" }] }));
-          else if (e.type === "error") patchLast((m) => ({ ...m, error: e.code ? `ai.errors.${e.code}` : "ai.states.error" }));
+          else if (e.type === "tool_call") patchLast((m) => ({ ...m, tools: [...m.tools, { callId: e.callId, toolName: e.toolName, status: "running", summary: null, actionId: null, undoAvailable: false }] }));
+          else if (e.type === "tool_result") {
+            patchLast((m) => ({ ...m, tools: m.tools.some((x) => x.callId === e.callId) ? m.tools.map((x) => (x.callId === e.callId ? { ...x, ...e } : x)) : [...m.tools, { ...e }] }));
+            // An action the server applied without asking (low impact): refresh data so it shows up.
+            if (e.actionId) invalidate("tasks", "events", "sessions", "subtasks");
+          } else if (e.type === "confirmation_required")
+            // Every mutation that needs consent (incl. all turns with images) gets a card; nothing
+            // changes until Confirm. Preview is normalised so a partial payload can't crash render.
+            patchLast((m) => ({ ...m, confirmations: [...m.confirmations.filter((x) => x.actionId !== e.actionId), { ...e, preview: normalizePreview(e.preview), reasons: Array.isArray(e.reasons) ? e.reasons : [], state: "pending" }] }));
+          else if (e.type === "error") patchLast((m) => ({ ...m, error: e.messageKey || (e.code ? `ai.errors.${e.code}` : "ai.states.error") }));
           scroll.current?.scrollToEnd({ animated: true });
         },
       });
@@ -124,7 +140,22 @@ export default function Assistant() {
     }
   };
 
+  const undoTool = (msgId: string, tool: ToolLine) => {
+    if (!tool.actionId) return;
+    void aiActions
+      .undo(tool.actionId)
+      .then(() => {
+        invalidate("tasks", "events", "sessions", "subtasks");
+        setMessages((list) => list.map((m) => (m.id === msgId ? { ...m, tools: m.tools.map((x) => (x.callId === tool.callId ? { ...x, undone: true } : x)) } : m)));
+      })
+      .catch(() => toast.show({ message: t("ai.tools.undoFailed"), tone: "error" }));
+  };
+
   const decide = async (msgId: string, c: Confirmation, confirm: boolean) => {
+    if (confirm && c.state === "pending" && Date.parse(c.expiresAt) < Date.now()) {
+      setMessages((list) => list.map((m) => (m.id === msgId ? { ...m, confirmations: m.confirmations.map((x) => (x.actionId === c.actionId ? { ...x, state: "error", error: "ai.confirmation.expired" } : x)) } : m)));
+      return;
+    }
     const setState = (state: Confirmation["state"], error?: string) =>
       setMessages((list) => list.map((m) => (m.id === msgId ? { ...m, confirmations: m.confirmations.map((x) => (x.actionId === c.actionId ? { ...x, state, error } : x)) } : m)));
     setState("working");
@@ -211,13 +242,31 @@ export default function Assistant() {
                 </View>
               ) : (
                 <View style={{ maxWidth: "95%", gap: 8 }}>
-                  {m.tools.map((tool, i) => <Text key={i} variant="caption" tone="muted">⚙ {tool}</Text>)}
+                  {m.tools.map((tool) => (
+                    <View key={tool.callId} style={{ flexDirection: "row", alignItems: "center", gap: 8 }}>
+                      <Text variant="caption" tone="muted" style={{ flexShrink: 1 }}>
+                        {tool.summary ? t(tool.summary.key, tool.summary.params) : t(tool.status === "running" ? "mobile.ai.toolRunning" : "mobile.ai.toolDone")}
+                      </Text>
+                      {tool.actionId && tool.undoAvailable && !tool.undone ? (
+                        <Button title={t("common.actions.undo")} size="sm" variant="ghost" onPress={() => undoTool(m.id, tool)} />
+                      ) : null}
+                    </View>
+                  ))}
                   {m.text ? <Markdown text={m.text} /> : !m.error && streaming ? <Text variant="body" tone="muted">{t("ai.thinking")}</Text> : null}
                   {m.confirmations.map((c) => (
                     <Card key={c.actionId} style={{ gap: 8, borderColor: colors.ai }}>
                       <Text variant="overline" style={{ color: colors.aiText }}>{t("ai.confirmation.title")}</Text>
-                      <Text variant="bodyStrong">{c.preview.summary}</Text>
-                      {c.preview.impact ? <Text variant="footnote" tone="muted">{c.preview.impact}</Text> : null}
+                      <Text variant="bodyStrong">{t(c.preview.summary.key, c.preview.summary.params)}</Text>
+                      {c.preview.changes.slice(0, 8).map((ch, i) => (
+                        <View key={`${ch.entityId ?? "new"}-${i}`} style={{ paddingVertical: 6, paddingHorizontal: 10, borderRadius: radii.sm, borderWidth: 1, borderColor: colors.border }}>
+                          <Text variant="footnote" numberOfLines={2}>{ch.label}</Text>
+                          <Text variant="caption" tone="muted">{t(`mobile.ai.change.${ch.kind}`)}</Text>
+                        </View>
+                      ))}
+                      {c.preview.changes.length > 8 ? <Text variant="caption" tone="muted">{t("mobile.ai.moreChanges", { count: c.preview.changes.length - 8 })}</Text> : null}
+                      {impactNotes(c.preview.impact, c.reasons).map((n) => (
+                        <Text key={n.key} variant="footnote" tone="warning">{t(n.key, n.params)}</Text>
+                      ))}
                       <Text variant="caption" tone="subtle">{t("ai.confirmation.description")}</Text>
                       {c.state === "pending" || c.state === "working" ? (
                         <View style={{ flexDirection: "row", gap: 8 }}>

@@ -9,6 +9,7 @@ import { Button, Card, EmptyState, SkeletonCard, Text } from "@/components/ui";
 import { useNotificationsInbox, useTimeZone } from "@/lib/data/hooks";
 import { invalidate } from "@/lib/data/queryBus";
 import { useI18n } from "@/lib/i18n";
+import { safeAppPath } from "@/lib/deepLinks";
 import { getSupabase } from "@/lib/supabase";
 import { useTheme } from "@/lib/theme/ThemeProvider";
 import { hhmm } from "@/lib/time";
@@ -48,7 +49,7 @@ export default function Notifications() {
                 onPress={() => {
                   void markRead([n.id]);
                   if (n.task_id) router.push({ pathname: "/tasks/[id]", params: { id: n.task_id } });
-                  else if (url?.startsWith("syllo://")) router.push(url.replace("syllo://", "/") as never);
+                  else if (url) router.push(safeAppPath(url) as never);
                 }}
               >
                 <Card style={{ gap: 4, borderColor: n.read_at ? colors.border : colors.primary }}>

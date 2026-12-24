@@ -80,6 +80,17 @@ export async function manageInStore(): Promise<void> {
   await Linking.openURL(Platform.OS === "ios" ? "https://apps.apple.com/account/subscriptions" : "https://play.google.com/store/account/subscriptions");
 }
 
+/** Active App Store / Google Play subscriptions for this store account (empty when unavailable). */
+export async function activeStoreSubscriptions(): Promise<string[]> {
+  if (storeAvailability() !== "available" || !configuredFor) return [];
+  try {
+    const info = await Purchases.getCustomerInfo();
+    return info.activeSubscriptions;
+  } catch {
+    return [];
+  }
+}
+
 export function onCustomerInfo(cb: (info: CustomerInfo) => void): () => void {
   if (storeAvailability() !== "available" || !configuredFor) return () => {};
   Purchases.addCustomerInfoUpdateListener(cb);

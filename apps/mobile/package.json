@@ -21,6 +21,7 @@
     "@expo/ui": "~58.2.0",
     "@gorhom/bottom-sheet": "^5.2.14",
     "@react-native-community/netinfo": "12.0.1",
+    "@sentry/react-native": "~8.28.1",
     "@supabase/supabase-js": "catalog:",
     "@syllo/api": "workspace:*",
     "@syllo/auth": "workspace:*",

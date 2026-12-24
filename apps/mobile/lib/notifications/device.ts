@@ -6,12 +6,13 @@
 import { registerDeviceToken } from "@syllo/database";
 import Constants from "expo-constants";
 import * as Device from "expo-device";
-import * as Linking from "expo-linking";
+import { router } from "expo-router";
 import * as Notifications from "expo-notifications";
 import { AndroidImportance } from "expo-notifications";
 import { Platform } from "react-native";
 
 import { api, isApiError } from "../api";
+import { safeAppPath } from "../deepLinks";
 import { deviceTimeZone } from "../time";
 import { getSupabase } from "../supabase";
 import type { LocalScheduleRequest } from "./plan";
@@ -132,7 +133,8 @@ export function listenForResponses(h: ResponseHandlers): () => void {
     const action = r.actionIdentifier;
     if (action === "complete" && data.taskId) void h.completeTask(data.taskId);
     else if (action === "snooze") void h.snooze(r.notification.request.content, 15);
-    else if (data.url) void Linking.openURL(data.url);
+    // Never open arbitrary URLs from a payload: sanitise to an in-app path first.
+    else if (data.url) router.push(safeAppPath(data.url) as never);
   });
   return () => sub.remove();
 }
