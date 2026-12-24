@@ -22,13 +22,14 @@ jobs:
       - name: Post push summary to Discord
         env:
           DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
-          EVENT_PATH: ${{ github.event_path }}
         run: |
           set -euo pipefail
+          EVENT_PATH="${GITHUB_EVENT_PATH:?GitHub did not provide the push event}"
           if [ -z "${DISCORD_WEBHOOK_URL:-}" ]; then
             echo "::notice::DISCORD_WEBHOOK_URL secret not set; skipping Discord log."
             exit 0
           fi
+          DISCORD_WEBHOOK_URL="$(printf '%s' "$DISCORD_WEBHOOK_URL" | tr -d '[:space:]')"
 
           # One line per commit: short hash (linked), subject, and up to two lines of
           # the commit body, skipping trailers such as Co-Authored-By.
