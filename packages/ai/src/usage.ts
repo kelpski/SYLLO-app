@@ -100,7 +100,7 @@ export function tokenCost(
   return { model, kind, ...usage, estimatedCostUsd };
 }
 
-/** Parses `AI_MODEL_PRICES` JSON env (e.g. {"gpt-5-mini":{"inputPerMTok":0.25,"outputPerMTok":2}}). */
+/** Parses `AI_MODEL_PRICES` JSON env (e.g. {"gpt-6-luna":{"inputPerMTok":0.1,"outputPerMTok":0.5}}). */
 export function parseModelPrices(raw: string | undefined | null): Record<string, ModelPrice> {
   if (!raw) return {};
   try {

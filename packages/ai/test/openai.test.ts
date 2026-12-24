@@ -21,7 +21,7 @@ async function* events(list: unknown[]) {
 
 const completed = (output: unknown[] = []) => ({
   type: "response.completed",
-  response: { model: "gpt-5-mini", output, usage: { input_tokens: 10, output_tokens: 4, total_tokens: 14, input_tokens_details: { cached_tokens: 2 } } },
+  response: { model: "gpt-6-luna", output, usage: { input_tokens: 10, output_tokens: 4, total_tokens: 14, input_tokens_details: { cached_tokens: 2 } } },
 });
 
 describe("OpenAiProvider", () => {
@@ -41,7 +41,7 @@ describe("OpenAiProvider", () => {
           { type: "response.output_item.done", item: { type: "function_call", call_id: "c1", name: "getTasks", arguments: "{}" } },
           completed([{ type: "function_call", call_id: "c1", name: "getTasks", arguments: "{}" }]),
         ]),
-        "gpt-5-mini",
+        "gpt-6-luna",
       ),
     );
     expect(out.map((e) => e.type)).toEqual(["text_delta", "text_delta", "tool_call", "done"]);
@@ -93,7 +93,7 @@ describe("OpenAiProvider", () => {
         parse: async () => {
           calls++;
           if (calls < 3) throw new InternalServerError(503, {}, "unavailable", new Headers());
-          return { status: "completed", output_parsed: { n: 3 }, usage: null, model: "gpt-5-mini" };
+          return { status: "completed", output_parsed: { n: 3 }, usage: null, model: "gpt-6-luna" };
         },
         create: async () => {
           throw new Error("unused");

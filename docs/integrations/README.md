@@ -199,7 +199,7 @@ then reports `requires_configuration` (`notifications.push.requiresConfiguration
 | Variable                                                     | Package       | Notes                                                    |
 | ------------------------------------------------------------ | ------------- | -------------------------------------------------------- |
 | `OPENAI_API_KEY`                                             | ai            | Required for AI; missing → honest unavailable state      |
-| `OPENAI_TEXT_MODEL`, `OPENAI_VISION_MODEL`, `OPENAI_EMBEDDING_MODEL` | ai    | Defaults gpt-5-mini / gpt-5-mini / text-embedding-3-small |
+| `OPENAI_TEXT_MODEL`, `OPENAI_VISION_MODEL`, `OPENAI_EMBEDDING_MODEL` | ai    | Defaults gpt-6-luna / gpt-6-luna / text-embedding-3-small |
 | `OPENAI_BASE_URL`                                            | ai            | Optional (proxy / data residency)                        |
 | `OPENAI_REASONING_EFFORT`                                    | ai            | `minimal`/`low` (default)/`medium`/`high`/`none`         |
 | `AI_FREE_DAILY_MESSAGES`, `AI_PRO_DAILY_MESSAGES`            | ai            | Usage limits                                             |

@@ -27,19 +27,19 @@ export interface AiConfig {
   maxToolIterations: number;
   maxOutputTokens: number;
   /**
-   * Reasoning effort for reasoning-capable models (default model gpt-5-mini is one). `null`
+   * Reasoning effort for reasoning-capable models (the default gpt-6-luna is one; it accepts none, low, medium, high, xhigh, max). `null`
    * (env value `none`) omits the parameter for models that do not support it.
    */
   reasoningEffort: ReasoningEffort | null;
   limits: Record<SubscriptionPlan, PlanAiLimits>;
 }
 
-export type ReasoningEffort = "minimal" | "low" | "medium" | "high";
-const REASONING_EFFORTS: readonly ReasoningEffort[] = ["minimal", "low", "medium", "high"];
+export type ReasoningEffort = "none" | "low" | "medium" | "high" | "xhigh" | "max";
+const REASONING_EFFORTS: readonly ReasoningEffort[] = ["none", "low", "medium", "high", "xhigh", "max"];
 
 export const AI_DEFAULTS = {
-  textModel: "gpt-5-mini",
-  visionModel: "gpt-5-mini",
+  textModel: "gpt-6-luna",
+  visionModel: "gpt-6-luna",
   embeddingModel: "text-embedding-3-small",
   requestTimeoutMs: 45_000,
   maxRetries: 2,
