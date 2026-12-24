@@ -91,6 +91,11 @@ phone.** See "Needed to go live" at the bottom.
 | Google Classroom | ⏳ | possible today: needs Google OAuth verification + school admin approval |
 | E-klase, Mykoob | 🔒 | no public API; need partnership agreements — see `docs/integrations/partner-outreach.md` |
 
+## Project tooling
+| Item | Status | Notes |
+| --- | --- | --- |
+| Discord change log | ✅ | `.github/workflows/discord-log.yml` posts every push; webhook in the `DISCORD_WEBHOOK_URL` repository secret |
+
 ## Needed to go live
 - A Supabase project (run `supabase db push`, set `app.environment=production`, enable Google/Apple auth).
 - `OPENAI_API_KEY`, `SUPABASE_SERVICE_ROLE_KEY`, `INTEGRATION_TOKEN_ENCRYPTION_KEY`, `CRON_SECRET`.
