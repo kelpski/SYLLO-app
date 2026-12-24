@@ -132,6 +132,18 @@ if ! grep -q "Refusing to load Syllo demo data" <<<"$guard_out"; then
   exit 1
 fi
 echo "  ✓ seed refused with app.environment=production"
+"$PSQL" -X -q -v ON_ERROR_STOP=1 -c "insert into app_private.instance_settings (key, value) values ('environment', 'production')" >/dev/null
+if guard_out="$("$PSQL" -X -q -v ON_ERROR_STOP=1 -f "$SUPABASE_DIR/seed/seed.sql" 2>&1)"; then
+  echo "✗ seed ran although app_private.instance_settings marks production" >&2
+  exit 1
+fi
+if ! grep -q "Refusing to load Syllo demo data" <<<"$guard_out"; then
+  echo "✗ seed failed for an unexpected reason with the production marker:" >&2
+  echo "$guard_out" >&2
+  exit 1
+fi
+"$PSQL" -X -q -v ON_ERROR_STOP=1 -c "delete from app_private.instance_settings where key = 'environment'" >/dev/null
+echo "  ✓ seed refused with the app_private production marker"
 
 echo "▸ tests"
 run_sql "$SCRIPT_DIR/helpers.sql"

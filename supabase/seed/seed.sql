@@ -8,8 +8,10 @@
 -- backpack checklist. Everything is tagged profiles.is_demo = true.
 --
 -- Safeguards:
---   * Refuses to run when `app.environment` = 'production'. Production databases
---     MUST set it:  alter database postgres set app.environment = 'production';
+--   * Refuses to run on a production database. Mark one with
+--       insert into app_private.instance_settings (key, value) values ('environment', 'production');
+--     (hosted Supabase does not allow `alter database … set app.environment`; on self-hosted
+--     Postgres that setting is also honoured).
 --   * Touches only the fixed demo user id below (re-running deletes and
 --     recreates that one account, so the seed is idempotent and dates stay fresh).
 --   * `supabase db push` never runs seeds; `supabase db reset` (local) does.
@@ -17,8 +19,11 @@
 
 do $$
 begin
-  if coalesce(current_setting('app.environment', true), '') = 'production' then
-    raise exception 'Refusing to load Syllo demo data: app.environment = production';
+  if coalesce(current_setting('app.environment', true), '') = 'production'
+     or (to_regclass('app_private.instance_settings') is not null
+         and exists (select 1 from app_private.instance_settings
+                     where key = 'environment' and value = 'production')) then
+    raise exception 'Refusing to load Syllo demo data: this database is marked as production';
   end if;
 end;
 $$;

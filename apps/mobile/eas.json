@@ -6,39 +6,64 @@
   "build": {
     "base": {
       "node": "22.23.5",
-      "pnpm": "10.28.0"
+      "pnpm": "10.28.0",
+      "env": {
+        "EAS_PROJECT_ID": "f1311c4e-752b-4666-b332-9198d89482b9",
+        "EAS_OWNER": "kelpsk1"
+      }
     },
     "development": {
       "extends": "base",
       "developmentClient": true,
       "distribution": "internal",
       "channel": "development",
-      "env": { "APP_VARIANT": "development" },
-      "ios": { "simulator": false },
-      "android": { "buildType": "apk" }
+      "env": {
+        "APP_VARIANT": "development"
+      },
+      "ios": {
+        "simulator": false
+      },
+      "android": {
+        "buildType": "apk"
+      }
     },
     "development-simulator": {
       "extends": "development",
-      "ios": { "simulator": true }
+      "ios": {
+        "simulator": true
+      }
     },
     "preview": {
       "extends": "base",
       "distribution": "internal",
       "channel": "preview",
-      "env": { "APP_VARIANT": "preview", "SYLLO_WIDGETS": "1" },
-      "android": { "buildType": "apk" }
+      "env": {
+        "APP_VARIANT": "preview",
+        "SYLLO_WIDGETS": "1"
+      },
+      "android": {
+        "buildType": "apk"
+      },
+      "environment": "preview"
     },
     "production": {
       "extends": "base",
       "channel": "production",
       "autoIncrement": true,
-      "env": { "APP_VARIANT": "production", "SYLLO_WIDGETS": "1" }
+      "env": {
+        "APP_VARIANT": "production",
+        "SYLLO_WIDGETS": "1"
+      }
     }
   },
   "submit": {
     "production": {
-      "ios": { "ascAppId": "REPLACE_WITH_APP_STORE_CONNECT_APP_ID" },
-      "android": { "track": "internal" }
+      "ios": {
+        "ascAppId": "REPLACE_WITH_APP_STORE_CONNECT_APP_ID"
+      },
+      "android": {
+        "track": "internal"
+      }
     }
   }
 }
