@@ -188,7 +188,8 @@ deduplicated by key); focus-phase ends are always local. Push tokens need `EAS_P
 
 - **Deep links**: `app/+native-intent.tsx` rewrites every system link through `lib/deepLinks.ts` (`safeAppPath`, built on `safeNextPath` from `@syllo/auth`); auth-callback `next`, notification `url`s and the in-app notification list use it too. Payload URLs are never opened with `Linking.openURL`.
 - **Sentry**: `@sentry/react-native` initialises only when `EXPO_PUBLIC_SENTRY_DSN` is set (`lib/monitoring/sentry.ts`): no default PII, no screenshots/view hierarchy, traces off, hashed user id. `lib/monitoring/scrub.ts` mirrors `apps/web/lib/monitoring/scrub.ts` (keep in sync until moved to a package). Source-map upload plugin is added only when `SENTRY_ORG` + `SENTRY_PROJECT` are set (needs `SENTRY_AUTH_TOKEN` as an EAS secret).
-- **Account deletion**: if RevenueCat shows an active App Store / Google Play subscription, the user must acknowledge that it has to be cancelled in the store; a `storeSubscriptionActive` / `storeSubscriptions` flag in the deletion response is also honoured.
+- **Account deletion**: if RevenueCat shows an active App Store / Google Play subscription, the user must acknowledge that it has to be cancelled in the store; the deletion response's `storeSubscription.active` / `stores` is also shown after deletion.
+- **Uploads**: files/images over 3.5 MB (or a `422 use_direct_upload`) go through `POST /uploads` + `uploadToSignedUrl`, then `storagePaths` (imports) / `attachments` (chat); smaller ones stay multipart/inline (`lib/uploads/*`).
 
 ## 8. Not verified here
 
