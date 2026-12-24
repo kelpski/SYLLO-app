@@ -8,7 +8,7 @@ import { ApiStateNotice } from "@/components/common/ApiStateNotice";
 import { Screen } from "@/components/layout/Screen";
 import { Button, Card, SkeletonCard, Text } from "@/components/ui";
 import { useBilling } from "@/lib/billing/BillingProvider";
-import { billingState, usageFraction, type UsageMeter } from "@/lib/billing/plans";
+import { billingState, isPremiumOnlyMeter, usageFraction, type UsageMeter } from "@/lib/billing/plans";
 import { manageInStore, restore, storeAvailability } from "@/lib/billing/revenuecat";
 import { env } from "@/lib/env";
 import { useTimeZone } from "@/lib/data/hooks";
@@ -25,7 +25,7 @@ function Meter({ label, m }: { label: string; m: UsageMeter }) {
       <View style={{ flexDirection: "row" }}>
         <Text variant="callout" style={{ flex: 1 }}>{label}</Text>
         <Text variant="callout" tabular tone="muted">
-          {m.limit == null ? t("mobile.billing.noLimitShown") : t("mobile.billing.remaining", { remaining: m.remaining ?? 0, limit: m.limit })}
+          {m.limit == null ? t("mobile.billing.noLimitShown") : isPremiumOnlyMeter(m) ? t("mobile.billing.premiumOnly") : t(m.period === "month" ? "mobile.billing.remainingMonth" : "mobile.billing.remainingDay", { remaining: m.remaining ?? 0, limit: m.limit })}
         </Text>
       </View>
       {f != null ? (

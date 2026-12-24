@@ -7,6 +7,7 @@ import type { WorkloadDay } from "@syllo/planning-engine";
 import { diffDaysLocal } from "@syllo/utils";
 
 import {
+  premiumPlaceholderSnapshot,
   WIDGET_SNAPSHOT_VERSION,
   type WidgetLabels,
   type WidgetSnapshot,
@@ -47,6 +48,8 @@ const LEVEL: Record<WorkloadDay["pressure"], WidgetSnapshot["weeklyWorkload"][nu
 
 export function buildWidgetSnapshot(input: BuildSnapshotInput): WidgetSnapshot {
   const { model, subjects, now } = input;
+  // All widgets are Premium: free students get a placeholder without any data.
+  if (!input.isPro) return premiumPlaceholderSnapshot(input.locale, now, model.date, input.labels);
   const s = model.summary;
   const lesson = model.currentLesson ?? model.nextLesson;
   const deadlineTasks = input.tasks

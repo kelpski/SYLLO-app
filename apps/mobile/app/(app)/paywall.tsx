@@ -21,7 +21,8 @@ import { useI18n } from "@/lib/i18n";
 import { useTheme } from "@/lib/theme/ThemeProvider";
 import { radii } from "@/theme/tokens";
 
-const FEATURES = ["aiUnlimited", "flashcards", "insights", "widgets", "planning"] as const;
+/** Premium, in order of value (never "unlimited"); limits mirror docs/architecture/billing.md. */
+const FEATURES = ["widgets", "assistant", "imports", "study", "planning"] as const;
 
 export default function Paywall() {
   const { t, locale } = useI18n();
@@ -97,7 +98,7 @@ export default function Paywall() {
         {FEATURES.map((f) => (
           <View key={f} style={{ flexDirection: "row", gap: 10, alignItems: "center" }}>
             <Check size={18} color={colors.success} />
-            <Text variant="body" style={{ flex: 1 }}>{t(`subscription.features.${f}`)}</Text>
+            <Text variant="body" style={{ flex: 1 }}>{t(`mobile.paywall.features.${f}`)}</Text>
           </View>
         ))}
         <Text variant="caption" tone="subtle">{t("mobile.billing.aiFairUse")}</Text>

@@ -191,6 +191,11 @@ deduplicated by key); focus-phase ends are always local. Push tokens need `EAS_P
 - **Account deletion**: if RevenueCat shows an active App Store / Google Play subscription, the user must acknowledge that it has to be cancelled in the store; the deletion response's `storeSubscription.active` / `stores` is also shown after deletion.
 - **Uploads**: files/images over 3.5 MB (or a `422 use_direct_upload`) go through `POST /uploads` + `uploadToSignedUrl`, then `storagePaths` (imports) / `attachments` (chat); smaller ones stay multipart/inline (`lib/uploads/*`).
 
+## 7d. Premium widgets and brand
+
+- ALL widgets (home and lock screen) need `widgets.premium` (`/billing/status` → `widgets`). Free students get a data-free placeholder snapshot (`premiumPlaceholderSnapshot`); iOS widgets link to `syllo://paywall`, Android ones open the app.
+- Visible name: `lib/brand.ts` (`BRAND.name`), applied to every catalogue string by `lib/i18n/translate.ts`. Not covered: `app.config.ts` name/bundle ids/scheme, widget kind ids, widgets' pre-snapshot fallback text.
+
 ## 8. Not verified here
 
 No iOS/Android SDK is available in the build environment: native builds, widget rendering, Live

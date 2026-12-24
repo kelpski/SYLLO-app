@@ -5,10 +5,10 @@ import { Lock } from "lucide-react-native";
 import { Platform, Pressable, View } from "react-native";
 
 import { Screen } from "@/components/layout/Screen";
-import { Card, Checkbox, Text, useToast } from "@/components/ui";
+import { Button, Card, Checkbox, Text, useToast } from "@/components/ui";
 import { usePreferences } from "@/lib/data/hooks";
 import { useBilling } from "@/lib/billing/BillingProvider";
-import { isWidgetFree } from "@/lib/billing/plans";
+import { widgetsAllowed } from "@/lib/billing/plans";
 import { env } from "@/lib/env";
 import { useT } from "@/lib/i18n";
 import { savePreference } from "@/lib/preferences";
@@ -30,7 +30,8 @@ export default function Widgets() {
   const { colors } = useTheme();
   const prefs = usePreferences();
   const billing = useBilling();
-  const pro = billing.gateFor("widgets") === "allowed";
+  // ALL widgets are Premium; free students see every widget locked with an upgrade action.
+  const pro = widgetsAllowed(billing.status) || billing.gateFor("widgets") === "allowed";
   const ios = Platform.OS === "ios";
   return (
     <Screen edgeTop={false}>
@@ -39,24 +40,31 @@ export default function Widgets() {
           <Text variant="footnote" style={{ color: colors.warningText }}>{t("mobile.widgets.notInBuild")}</Text>
         </Card>
       ) : null}
+      {!pro ? (
+        <Card style={{ gap: 8 }}>
+          <Text variant="bodyStrong">{t("mobile.widgets.premiumTitle")}</Text>
+          <Text variant="footnote" tone="muted">{t("mobile.widgets.premiumBody")}</Text>
+          <Button title={t("subscription.upgrade")} size="sm" onPress={() => router.push("/paywall")} />
+        </Card>
+      ) : null}
       <Card style={{ gap: 6 }}>
         <Text variant="h4">{t("mobile.widgets.howTo")}</Text>
         <Text variant="body" tone="muted">{t(ios ? "mobile.widgets.stepsIos" : "mobile.widgets.stepsAndroid")}</Text>
         <Text variant="caption" tone="subtle">{t("mobile.widgets.refreshNote")}</Text>
       </Card>
       {GALLERY.filter((g) => ios || g.android).map((g) => (
-        <Pressable key={g.id} accessibilityRole="button" disabled={pro || isWidgetFree(g.id)} onPress={() => router.push("/paywall")}>
-        <Card style={{ flexDirection: "row", gap: 12, alignItems: "center", opacity: pro || isWidgetFree(g.id) ? 1 : 0.75 }}>
+        <Pressable key={g.id} accessibilityRole="button" disabled={pro} onPress={() => router.push("/paywall")} accessibilityHint={pro ? undefined : t("subscription.upgrade")}>
+        <Card style={{ flexDirection: "row", gap: 12, alignItems: "center", opacity: pro ? 1 : 0.75 }}>
           <g.icon size={22} color={colors.primary} />
           <View style={{ flex: 1, gap: 2 }}>
             <Text variant="bodyStrong">{t(`mobile.widgets.items.${g.id}.name`)}</Text>
             <Text variant="footnote" tone="muted">{t(`mobile.widgets.items.${g.id}.description`)}</Text>
             <Text variant="caption" tone="subtle">{ios ? g.ios : g.android}</Text>
           </View>
-          {!pro && !isWidgetFree(g.id) ? (
+          {!pro ? (
             <View style={{ alignItems: "center", gap: 2 }}>
               <Lock size={16} color={colors.primary} />
-              <Text variant="caption" tone="primary">Pro</Text>
+              <Text variant="caption" tone="primary">{t("mobile.billing.premiumBadge")}</Text>
             </View>
           ) : null}
         </Card>

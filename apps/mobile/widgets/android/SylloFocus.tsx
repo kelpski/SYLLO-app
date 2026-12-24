@@ -7,16 +7,17 @@ import type { SnapshotProps } from "./SylloToday";
 function SylloFocus(props: SnapshotProps, env: WidgetEnvironment) {
   "widget";
   const s = props.snapshot;
-  const fg = env.colorScheme === "dark" ? "#F5F7FF" : "#111827";
-  const f = s && s.signedIn ? s.activeFocusSession : null;
+  // Premium: free students see a calm placeholder (tapping opens the app; the paywall is in Settings).
   if (s && s.signedIn && !s.isPro) {
     return (
       <Column modifiers={[fillMaxSize(), paddingAll(12)]}>
-        <Text color="#635BFF" style={{ fontWeight: "700", fontSize: 13 }}>Syllo Pro</Text>
-        <Text color={fg} style={{ fontSize: 12 }}>{s.labels.proOnly}</Text>
+        <Text color="#635BFF" style={{ fontWeight: "700", fontSize: 13 }}>{s.labels.premium}</Text>
+        <Text color={env.colorScheme === "dark" ? "#F5F7FF" : "#111827"} style={{ fontSize: 12 }}>{s.labels.proOnly}</Text>
       </Column>
     );
   }
+  const fg = env.colorScheme === "dark" ? "#F5F7FF" : "#111827";
+  const f = s && s.signedIn ? s.activeFocusSession : null;
   return (
     <Column modifiers={[fillMaxSize(), paddingAll(12)]}>
       <Text color="#635BFF" style={{ fontWeight: "700", fontSize: 13 }}>{s ? s.labels.focus : "Syllo"}</Text>

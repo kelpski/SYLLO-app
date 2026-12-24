@@ -3,7 +3,7 @@
  * (`@syllo/api/plans`, docs/architecture/billing.md). Pure — unit tested.
  * Core organisation is free and never gated; Pro parts are checked by entitlement.
  */
-import { PLAN_FEATURES, yearlySavingPercent as sharedSaving, type Entitlement, type PlanFeature } from "@syllo/api/plans";
+import { PLAN_FEATURES, WIDGETS_ENTITLEMENT, yearlySavingPercent as sharedSaving, type Entitlement, type PlanFeature } from "@syllo/api/plans";
 
 export { PLAN_FEATURES, type PlanFeature };
 
@@ -14,16 +14,11 @@ export function featureEntitlement(id: string): Entitlement | null {
   return PLAN_FEATURES.find((f) => f.id === id)?.entitlement ?? null;
 }
 
-/**
- * The shared table gates widgets as a whole (`widgets`: basic vs advanced, entitlement
- * `widgets.premium`) without naming widgets, so the mobile split is: these stay free, the rest
- * (Recommendation, Weekly workload, Focus) need `widgets.premium`.
- */
-export const FREE_WIDGETS = ["today", "nextLesson", "deadlines", "progress"] as const;
-
 export interface UsageMeter {
+  used: number | null;
   limit: number | null;
   remaining: number | null;
+  period: "day" | "month" | null;
 }
 
 export interface BillingStatus {
@@ -34,6 +29,10 @@ export interface BillingStatus {
   inGracePeriod: boolean;
   provider: "stripe" | "revenuecat" | null;
   entitlements: string[];
+  /** ALL home-screen / lock-screen widgets (`widgets.premium`). */
+  widgets: boolean;
+  /** AI flashcards, practice tests, revision plans (Premium only). */
+  studyGenerations: boolean;
   usage: { chat: UsageMeter; imports: UsageMeter; generations: UsageMeter };
 }
 
@@ -42,7 +41,10 @@ export type BillingState = "free" | "active" | "trialing" | "cancelling" | "past
 const meter = (v: unknown): UsageMeter => {
   const o = v && typeof v === "object" ? (v as Record<string, unknown>) : {};
   const num = (x: unknown) => (typeof x === "number" && Number.isFinite(x) ? x : null);
-  return { limit: num(o.limit), remaining: num(o.remaining) };
+  const limit = num(o.limit);
+  const used = num(o.used);
+  const remaining = num(o.remaining) ?? (limit != null && used != null ? Math.max(0, limit - used) : null);
+  return { used, limit, remaining, period: o.period === "day" || o.period === "month" ? o.period : null };
 };
 
 const STATUSES = ["active", "trialing", "past_due", "in_grace_period", "canceled", "expired"] as const;
@@ -52,6 +54,7 @@ export function mapBillingStatus(raw: unknown): BillingStatus {
   const o = raw && typeof raw === "object" ? (raw as Record<string, unknown>) : {};
   const usage = o.usage && typeof o.usage === "object" ? (o.usage as Record<string, unknown>) : {};
   const status = (STATUSES as readonly string[]).includes(o.status as string) ? (o.status as BillingStatus["status"]) : null;
+  const entitlements = Array.isArray(o.entitlements) ? o.entitlements.filter((e): e is string => typeof e === "string") : [];
   return {
     plan: o.plan === "pro" ? "pro" : "free",
     status,
@@ -59,7 +62,9 @@ export function mapBillingStatus(raw: unknown): BillingStatus {
     cancelAtPeriodEnd: o.cancelAtPeriodEnd === true,
     inGracePeriod: o.inGracePeriod === true || status === "in_grace_period",
     provider: o.provider === "stripe" || o.provider === "revenuecat" ? o.provider : null,
-    entitlements: Array.isArray(o.entitlements) ? o.entitlements.filter((e): e is string => typeof e === "string") : [],
+    entitlements,
+    widgets: o.widgets === true || entitlements.includes(WIDGETS_ENTITLEMENT),
+    studyGenerations: o.studyGenerations === true || entitlements.includes("flashcards.advanced"),
     usage: { chat: meter(usage.chat), imports: meter(usage.imports), generations: meter(usage.generations) },
   };
 }
@@ -96,8 +101,14 @@ export function gate(feature: string, status: BillingStatus | null | undefined, 
   return optimisticPro ? "pending" : "upgrade";
 }
 
-export function isWidgetFree(id: string): boolean {
-  return (FREE_WIDGETS as readonly string[]).includes(id);
+/** Every widget needs Premium; the server's `widgets` flag (or the entitlement) decides. */
+export function widgetsAllowed(status: BillingStatus | null | undefined): boolean {
+  return !!status && (status.widgets || hasEntitlement(status, WIDGETS_ENTITLEMENT));
+}
+
+/** A meter whose limit is 0 is a Premium-only feature on this plan (e.g. AI study generations). */
+export function isPremiumOnlyMeter(m: Pick<UsageMeter, "limit">): boolean {
+  return m.limit === 0;
 }
 
 /** Shared saving maths (whole %, floor); null when there is no saving to show. */
@@ -108,7 +119,7 @@ export function yearlySavingPercent(monthlyPrice: number, yearlyPrice: number): 
 }
 
 /** Usage fraction for meters (0..1), or null when unlimited/unknown. */
-export function usageFraction(m: UsageMeter): number | null {
+export function usageFraction(m: Pick<UsageMeter, "limit" | "remaining">): number | null {
   if (m.limit == null || m.remaining == null || m.limit <= 0) return null;
   return Math.min(1, Math.max(0, (m.limit - m.remaining) / m.limit));
 }

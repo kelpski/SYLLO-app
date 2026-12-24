@@ -15,7 +15,7 @@ import { useAvailability, usePreferences, useSubjects, useSubtasks, useTasks, us
 import { setTaskCompleted } from "../data/mutations";
 import { env } from "../env";
 import { useBilling } from "../billing/BillingProvider";
-import { gate } from "../billing/plans";
+import { widgetsAllowed } from "../billing/plans";
 import { useFocusTimer } from "../focus";
 import { useI18n } from "../i18n";
 import { useSyncEngine } from "../offline/OfflineProvider";
@@ -65,6 +65,7 @@ export function useWidgetSync() {
       tasksLeft: t("mobile.widgets.tasksLeft"),
       room: t("calendar.fields.room"),
       proOnly: t("mobile.billing.widgetProOnly"),
+      premium: t("subscription.plans.pro.name"),
     }),
     [t],
   );
@@ -87,7 +88,7 @@ export function useWidgetSync() {
       tasks: tasksQ.tasks,
       workload,
       hideSensitive: prefs.data?.hide_sensitive_widgets ?? false,
-      isPro: gate("widgets", billing.status) === "allowed",
+      isPro: widgetsAllowed(billing.status),
       focus: { state: focus.state, view: focus.view, taskTitle: focus.state.taskId ? tasksQ.byId.get(focus.state.taskId)?.title ?? null : null },
       labels,
       render: (m) => tm(m, (kind, id) => (kind === "task" ? tasksQ.byId.get(id)?.title : kind === "subject" ? subjects.byId.get(id)?.name : null)),
@@ -96,7 +97,7 @@ export function useWidgetSync() {
     });
     // focus.view changes every second while running; publish on phase/status changes only.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [model, items, tasksQ.tasks, subtasks.byTask, subjects.byId, prefs.data, availability.data, tz, locale, labels, focus.state.status, focus.state.segment?.kind, focus.view.endsAt, billing.status?.plan]);
+  }, [model, items, tasksQ.tasks, subtasks.byTask, subjects.byId, prefs.data, availability.data, tz, locale, labels, focus.state.status, focus.state.segment?.kind, focus.view.endsAt, billing.status?.plan, billing.status?.widgets]);
 
   const publish = useRef<() => void>(() => undefined);
   useEffect(() => {

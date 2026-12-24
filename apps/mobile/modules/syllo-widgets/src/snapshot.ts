@@ -127,7 +127,11 @@ export interface WidgetSnapshot {
   labels: WidgetLabels;
   /** Task ids completed from an interactive widget, awaiting the app (reconciled on open). */
   completedIds: string[];
-  /** Syllo Pro (from the server's billing status) — Pro-only widgets show an upgrade note otherwise. */
+  /**
+   * Premium (`widgets.premium` from the server's billing status). ALL widgets are Premium: when
+   * false the snapshot is a data-free placeholder (`premiumPlaceholderSnapshot`) and every widget
+   * shows the Premium note with a link to `syllo://paywall`.
+   */
   isPro: boolean;
 }
 
@@ -148,7 +152,10 @@ export interface WidgetLabels {
   updated: string;
   tasksLeft: string;
   room: string;
+  /** Calm Premium note shown instead of data. */
   proOnly: string;
+  /** Plan name ("Premium" / "Premium plāns"). */
+  premium: string;
 }
 
 export const LIMITS = { topPriorities: 5, deadlines: 6, weeklyWorkload: 7, title: 80 } as const;
@@ -206,10 +213,15 @@ export function emptySnapshot(locale: "en" | "lv", now: Date, localDate: string,
     recommendation: null,
     weeklyWorkload: [],
     activeFocusSession: null,
-    labels: labels ?? { today: "", nextLesson: "", deadlines: "", progress: "", recommendation: "", workload: "", focus: "", noLessons: "", nothingDue: "", allDone: "", signIn: "", hidden: "", startFocus: "", updated: "", tasksLeft: "", room: "", proOnly: "" },
+    labels: labels ?? { today: "", nextLesson: "", deadlines: "", progress: "", recommendation: "", workload: "", focus: "", noLessons: "", nothingDue: "", allDone: "", signIn: "", hidden: "", startFocus: "", updated: "", tasksLeft: "", room: "", proOnly: "", premium: "" },
     completedIds: [],
     isPro: false,
   };
+}
+
+/** Free plan: no student data reaches the widget, only the Premium note. */
+export function premiumPlaceholderSnapshot(locale: "en" | "lv", now: Date, localDate: string, labels: WidgetLabels): WidgetSnapshot {
+  return { ...emptySnapshot(locale, now, localDate, labels), signedIn: true, isPro: false };
 }
 
 export function serializeSnapshot(s: WidgetSnapshot): string {

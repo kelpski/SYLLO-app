@@ -14,3 +14,9 @@ describe("deep-link sanitising", () => {
     }
   });
 });
+
+describe("premium placeholder link", () => {
+  it("routes widget taps to the paywall", () => {
+    expect(safeAppPath("syllo://paywall")).toBe("/paywall");
+  });
+});

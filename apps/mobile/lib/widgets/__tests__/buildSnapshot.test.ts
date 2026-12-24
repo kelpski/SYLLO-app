@@ -7,7 +7,7 @@ import { buildCalendarItems, preferencesToEngine } from "../../planning/mappers"
 import { buildTodayModel } from "../../planning/today";
 import { buildWidgetSnapshot } from "../buildSnapshot";
 
-const labels = { today: "Šodien", nextLesson: "Nākamā stunda", deadlines: "Termiņi", progress: "Progress", recommendation: "Ieteikums", workload: "Slodze", focus: "Fokuss", noLessons: "Vairs nav stundu", nothingDue: "Nekas nav jāizdara", allDone: "Viss izdarīts", signIn: "Pieslēdzies", hidden: "Uzdevums", startFocus: "Sākt", updated: "Atjaunots", tasksLeft: "atlikuši", room: "Telpa", proOnly: "Syllo Pro" };
+const labels = { today: "Šodien", nextLesson: "Nākamā stunda", deadlines: "Termiņi", progress: "Progress", recommendation: "Ieteikums", workload: "Slodze", focus: "Fokuss", noLessons: "Vairs nav stundu", nothingDue: "Nekas nav jāizdara", allDone: "Viss izdarīts", signIn: "Pieslēdzies", hidden: "Uzdevums", startFocus: "Sākt", updated: "Atjaunots", tasksLeft: "atlikuši", room: "Telpa", proOnly: "Logrīki ir daļa no Premium plāna.", premium: "Premium plāns" };
 
 describe("widget snapshot builder", () => {
   const now = new Date("2026-12-21T07:00:00Z");
@@ -29,7 +29,7 @@ describe("widget snapshot builder", () => {
     tasks,
     workload: [{ date: "2026-12-21", plannedMinutes: 90, pressure: "normal" } as never],
     hideSensitive: false,
-    isPro: false,
+    isPro: true,
     focus: null,
     labels,
     render: (m: { key: string }) => m.key,
@@ -61,5 +61,17 @@ describe("widget snapshot builder", () => {
     const p = prepareSnapshot(s, { hiddenTask: labels.hidden });
     expect(p.activeFocusSession?.taskTitle).toBeNull();
     expect(JSON.stringify(p)).not.toContain("Raini");
+  });
+
+  it("writes a data-free Premium placeholder for free students (every widget, home and lock screen)", () => {
+    const s = buildWidgetSnapshot({ ...base, isPro: false });
+    expect(s.isPro).toBe(false);
+    expect(s.signedIn).toBe(true);
+    expect(s.topPriorities).toEqual([]);
+    expect(s.deadlines).toEqual([]);
+    expect(s.nextLesson).toBeNull();
+    expect(s.weeklyWorkload).toEqual([]);
+    expect(JSON.stringify(s)).not.toContain("Matemātika");
+    expect(s.labels.premium).toBe("Premium plāns");
   });
 });

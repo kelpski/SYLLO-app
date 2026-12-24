@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from "vitest";
 
 import { ApiError, errorFromResponse } from "../../apiErrors";
-import { PLAN_FEATURES, billingState, gate, isWidgetFree, mapBillingStatus, pickPackages, usageFraction, yearlySavingPercent } from "../plans";
+import { PLAN_FEATURES, billingState, gate, isPremiumOnlyMeter, mapBillingStatus, widgetsAllowed, pickPackages, usageFraction, yearlySavingPercent } from "../plans";
 import { onSubscriptionRequired } from "../upgradeBus";
 
 describe("billing status mapping", () => {
@@ -45,8 +45,11 @@ describe("gating", () => {
     expect(gate("studyTools", free, true)).toBe("pending");
   });
   it("keeps the basic widgets free", () => {
-    expect(isWidgetFree("today")).toBe(true);
-    expect(isWidgetFree("workload")).toBe(false);
+    // ALL widgets are Premium now.
+    expect(widgetsAllowed(mapBillingStatus({ plan: "free", entitlements: [] }))).toBe(false);
+    expect(widgetsAllowed(mapBillingStatus({ plan: "free", widgets: true }))).toBe(true);
+    expect(widgetsAllowed(mapBillingStatus({ plan: "pro", entitlements: ["pro", "widgets.premium"], widgets: true }))).toBe(true);
+    expect(widgetsAllowed(null)).toBe(false);
   });
   it("routes subscription_required API errors to the upgrade sheet", () => {
     const l = vi.fn();
@@ -84,3 +87,15 @@ describe("priority recalculation timing", async () => {
   });
 });
 
+
+describe("new free limits from /billing/status", () => {
+  it("reads used/limit/period and flags Premium-only generations", () => {
+    const st = mapBillingStatus({ plan: "free", widgets: false, studyGenerations: false, usage: { chat: { used: 2, limit: 5, remaining: 3, period: "day" }, imports: { used: 3, limit: 3, remaining: 0, period: "month" }, generations: { used: 0, limit: 0, remaining: 0, period: "day" } } });
+    expect(st.usage.chat).toEqual({ used: 2, limit: 5, remaining: 3, period: "day" });
+    expect(st.usage.imports.period).toBe("month");
+    expect(isPremiumOnlyMeter(st.usage.generations)).toBe(true);
+    expect(isPremiumOnlyMeter(st.usage.chat)).toBe(false);
+    expect(st.widgets).toBe(false);
+    expect(st.studyGenerations).toBe(false);
+  });
+});

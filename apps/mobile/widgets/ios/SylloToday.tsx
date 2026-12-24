@@ -16,6 +16,23 @@ export interface SnapshotProps {
 function SylloToday(props: SnapshotProps, env: WidgetEnvironment) {
   "widget";
   const s = props.snapshot;
+  // Premium: every widget (home and lock screen) shows a calm placeholder for free students.
+  if (s && s.signedIn && !s.isPro) {
+    if (env.widgetFamily === "accessoryInline") return <Text modifiers={[widgetURL("syllo://paywall")]}>{s.labels.premium}</Text>;
+    if (env.widgetFamily === "accessoryCircular") {
+      return (
+        <VStack spacing={0} modifiers={[widgetURL("syllo://paywall")]}>
+          <Image systemName="lock.fill" size={16} />
+        </VStack>
+      );
+    }
+    return (
+      <VStack alignment="leading" spacing={4} modifiers={[widgetURL("syllo://paywall")]}>
+        <Text modifiers={[font({ size: 13, weight: "semibold" }), foregroundStyle("#635BFF")]}>{s.labels.premium}</Text>
+        <Text modifiers={[font({ size: 12 })]}>{s.labels.proOnly}</Text>
+      </VStack>
+    );
+  }
   const dark = env.colorScheme === "dark";
   const fg = dark ? "#F5F7FF" : "#111827";
   const muted = dark ? "#A0ABC3" : "#64748B";

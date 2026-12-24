@@ -63,6 +63,7 @@
     "expo-system-ui": "~58.0.7",
     "expo-web-browser": "~58.1.0",
     "expo-widgets": "~58.0.34",
+    "intl-messageformat": "^13.0.0",
     "lucide-react-native": "^1.94.0",
     "nativewind": "^4.2.7",
     "react": "catalog:",
