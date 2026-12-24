@@ -34,6 +34,9 @@ export function safeNextPath(input: unknown, fallback: string = DEFAULT_AFTER_SI
   if (url.origin !== base) return fallback;
 
   const path = url.pathname;
+  // Dot segments are resolved by the URL parser, so "/a/..//evil.com" or "/.//evil.com" normalise
+  // to "//evil.com" — protocol-relative, i.e. another host once the browser resolves it.
+  if (path.startsWith("//") || path.startsWith("/\\")) return fallback;
   if (BLOCKED_PREFIXES.some((prefix) => path === prefix.replace(/\/$/, "") || path.startsWith(prefix))) {
     return fallback;
   }

@@ -8,7 +8,9 @@
     "./client": "./src/client.ts",
     "./errors": "./src/errors.ts",
     "./server": "./src/server.ts",
-    "./plans": "./src/billing/plans.ts"
+    "./plans": "./src/billing/plans.ts",
+    "./logging": "./src/logging.ts",
+    "./rate-limit": "./src/rate-limit.ts"
   },
   "scripts": {
     "typecheck": "tsc --noEmit",

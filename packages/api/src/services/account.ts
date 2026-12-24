@@ -67,6 +67,11 @@ export interface DeleteAccountDeps {
   input: DeleteAccountInput;
   /** Service-role client; null when SUPABASE_SERVICE_ROLE_KEY is not configured. */
   adminClient: AnyClient | null;
+  /**
+   * Runs after re-authentication succeeded and before anything is deleted (e.g. cancel billing,
+   * revoke third-party grants). Throwing aborts the deletion with nothing removed.
+   */
+  beforeDelete?: () => Promise<void>;
   /** Fresh anon client (no persisted session) used only to re-verify the password. */
   createAnonClient: () => AnyClient;
   now?: Date;
@@ -107,6 +112,8 @@ export async function deleteAccount(deps: DeleteAccountDeps): Promise<DeleteAcco
       throw new ApiError("forbidden", "The password is incorrect.", { details: { reason: "reauthentication_failed" } });
     }
   }
+
+  await deps.beforeDelete?.();
 
   let removed = 0;
   for (const bucket of deps.buckets ?? USER_STORAGE_BUCKETS) {

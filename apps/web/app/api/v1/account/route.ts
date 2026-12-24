@@ -1,5 +1,6 @@
 import { ApiError, deleteAccount } from "@syllo/api";
-import { createStripeApi, loadBillingConfig } from "@syllo/api/server";
+import { createStripeApi, loadBillingConfig, revokeGoogleConnections } from "@syllo/api/server";
+import { GoogleCalendarProvider, loadEncryptionKeys, loadGoogleCalendarConfig } from "@syllo/integrations";
 import { deleteAccountSchema } from "@syllo/auth";
 import { createHandler } from "@/lib/api/server";
 import { getSupabaseAdminClient } from "@/lib/supabase/admin";
@@ -19,26 +20,37 @@ export const DELETE = createHandler({
   input: "json",
   rateLimit: { limit: 5, windowMs: 15 * 60_000 },
   handler: async ({ user, input, supabase, via, logger }) => {
-    // Stop web billing first: a deleted account must never keep being charged.
-    const stripe = createStripeApi(loadBillingConfig(process.env).stripe);
     const admin = getSupabaseAdminClient();
-    if (stripe && admin) {
-      const { data: subs } = await admin.from("subscriptions").select("provider_subscription_id, status").eq("user_id", user.id).eq("provider", "stripe").in("status", ["active", "trialing", "past_due", "in_grace_period"]);
-      for (const s of subs ?? []) {
-        try {
-          await stripe.cancelSubscription(s.provider_subscription_id);
-        } catch (error) {
-          logger.error("account.delete.stripe_cancel_failed", { error: error instanceof Error ? error.message : String(error) });
-          throw new ApiError("unavailable", "Your subscription could not be cancelled, so the account was not deleted. Try again later.", { details: { messageKey: "billing.cancelBeforeDelete" } });
-        }
-      }
-    }
     const result = await deleteAccount({
       user,
       input,
-      adminClient: getSupabaseAdminClient(),
+      adminClient: admin,
       createAnonClient: createEphemeralAnonClient,
       logger,
+      // Only after the re-authentication check inside deleteAccount (a wrong password must not
+      // cancel anything): stop web billing, then end Syllo's Google Calendar access.
+      beforeDelete: async () => {
+        const stripe = createStripeApi(loadBillingConfig(process.env).stripe);
+        if (stripe && admin) {
+          const { data: subs } = await admin.from("subscriptions").select("provider_subscription_id, status").eq("user_id", user.id).eq("provider", "stripe").in("status", ["active", "trialing", "past_due", "in_grace_period"]);
+          for (const s of subs ?? []) {
+            try {
+              await stripe.cancelSubscription(s.provider_subscription_id);
+            } catch (error) {
+              logger.error("account.delete.stripe_cancel_failed", { error: error instanceof Error ? error.message : String(error) });
+              throw new ApiError("unavailable", "Your subscription could not be cancelled, so the account was not deleted. Try again later.", { details: { messageKey: "billing.cancelBeforeDelete" } });
+            }
+          }
+        }
+        const keys = admin ? await loadEncryptionKeys(process.env) : null;
+        if (admin && keys) {
+          const google = new GoogleCalendarProvider(loadGoogleCalendarConfig(process.env));
+          if (google.availability().availability === "available") {
+            const r = await revokeGoogleConnections(admin, keys, user.id, google);
+            if (r.failed) logger.warn("account.delete.google_revoke_failed", { failed: r.failed });
+          }
+        }
+      },
     });
     if (via === "cookie") await supabase.auth.signOut({ scope: "local" }).catch(() => undefined);
     return result;

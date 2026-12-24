@@ -13,7 +13,7 @@ import { applyCookies, ONBOARDED_COOKIE, readOnboardingComplete, refreshSession 
 export async function proxy(request: NextRequest) {
   const nonce = createNonce();
   const env = getPublicSupabaseEnv();
-  const csp = buildCsp({ nonce, supabaseUrl: env?.url, isDev: process.env.NODE_ENV === "development" });
+  const csp = buildCsp({ nonce, supabaseUrl: env?.url, isDev: process.env.NODE_ENV === "development", sentryDsn: process.env.NEXT_PUBLIC_SENTRY_DSN });
 
   const pendingCookies: { name: string; value: string; options: object }[] = [];
   const pendingHeaders: Record<string, string> = {};

@@ -77,6 +77,26 @@ describe("deleteAccount", () => {
     await expect(deleteAccount({ user: user(3600), input: { confirmation: "DELETE", password: "bad" }, adminClient: admin as never, createAnonClient: () => anon(false) as never, now })).rejects.toMatchObject({ details: { reason: "reauthentication_failed" } });
     await expect(deleteAccount({ user: user(3600), input: { confirmation: "DELETE", password: "good" }, adminClient: admin as never, createAnonClient: () => anon(true) as never, now })).resolves.toMatchObject({ deleted: true });
   });
+
+  it("runs beforeDelete (billing cancellation) only after re-authentication, and aborts if it fails", async () => {
+    const { admin, removed } = fakeAdmin(files);
+    const beforeDelete = vi.fn(async () => undefined);
+    // stale session without password: nothing cancelled
+    await deleteAccount({ user: user(3600), input: { confirmation: "DELETE" }, adminClient: admin as never, createAnonClient: () => ({}) as never, now, beforeDelete }).catch(() => undefined);
+    expect(beforeDelete).not.toHaveBeenCalled();
+    // recent session: runs before anything is removed
+    await deleteAccount({ user: user(60), input: { confirmation: "DELETE" }, adminClient: admin as never, createAnonClient: () => ({}) as never, now, beforeDelete });
+    expect(beforeDelete).toHaveBeenCalledTimes(1);
+    // a failing hook (Stripe down) leaves storage and the user untouched
+    const second = fakeAdmin(files);
+    const failing = async () => {
+      throw new ApiError("unavailable", "Stripe down");
+    };
+    await expect(deleteAccount({ user: user(60), input: { confirmation: "DELETE" }, adminClient: second.admin as never, createAnonClient: () => ({}) as never, now, beforeDelete: failing })).rejects.toMatchObject({ code: "unavailable" });
+    expect(second.removed).toEqual([]);
+    expect(second.admin.auth.admin.deleteUser).not.toHaveBeenCalled();
+    expect(removed.length).toBeGreaterThan(0);
+  });
 });
 
 describe("exportAccountData / signOutEverywhere", () => {

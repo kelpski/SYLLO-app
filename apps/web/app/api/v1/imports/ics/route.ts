@@ -1,5 +1,6 @@
 import { ApiError, importIcsFile } from "@syllo/api/server";
 import { createHandler } from "@/lib/api/server";
+import { readBoundedFormData } from "@/lib/api/body";
 import { loadStudentContext, requireAdmin } from "@/lib/api/context";
 
 export const dynamic = "force-dynamic";
@@ -12,7 +13,8 @@ export const POST = createHandler({
   auth: "user",
   rateLimit: { limit: 10, windowMs: 60_000 },
   handler: async ({ user, supabase, request }) => {
-    const form = await request.formData().catch(() => null);
+    // Multipart overhead is small: read at most one calendar file plus 64 KiB before parsing.
+    const form = await readBoundedFormData(request, MAX_ICS + 64 * 1024, "integrations.ics.errors.tooLarge");
     const file = form?.get("file");
     if (!file || typeof file !== "object" || !("text" in file)) throw new ApiError("validation_failed", "Attach an .ics file.", { details: { messageKey: "integrations.ics.errors.noFile" } });
     if (file.size > MAX_ICS) throw new ApiError("validation_failed", "The calendar file is too large.", { details: { messageKey: "integrations.ics.errors.tooLarge" } });

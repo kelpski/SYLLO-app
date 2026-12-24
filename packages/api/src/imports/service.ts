@@ -57,6 +57,8 @@ export async function sha256HexBytes(bytes: Uint8Array): Promise<string> {
   return Array.from(new Uint8Array(digest), (b) => b.toString(16).padStart(2, "0")).join("");
 }
 
+const BINARY_IMPORT_TYPES = new Set(["image/png", "image/jpeg", "image/webp", "image/heic", "image/heif", "application/pdf"]);
+
 function safeName(name: string): string {
   return name.normalize("NFKD").replace(/[^\w.-]+/g, "_").slice(-80) || "upload";
 }
@@ -143,6 +145,13 @@ export async function createImport(deps: ImportDeps, input: CreateImportInput): 
       files.map((f) => f.bytes.slice(0, 64)),
     );
     if (!v.ok) throw new ApiError("validation_failed", "The files cannot be imported.", { details: { messageKey: v.error.key, params: v.error.params ?? {} } });
+    // Binary types must be proven by their magic bytes: a file that merely *declares* image/png or
+    // application/pdf (e.g. HTML renamed to .png) is rejected instead of stored under that type.
+    for (const f of files) {
+      if (BINARY_IMPORT_TYPES.has(f.type) && !sniffMimeType(f.bytes.slice(0, 64))) {
+        throw new ApiError("validation_failed", "The files cannot be imported.", { details: { messageKey: "import.errors.unsupportedType", params: { name: safeName(f.name) } } });
+      }
+    }
     if (input.kind === "pdf" && !input.extractedText?.trim()) {
       throw new ApiError("unavailable", "This PDF has no readable text (it may be a scan). Import screenshots of the pages instead.", { details: { messageKey: "import.errors.pdfUnavailable" } });
     }

@@ -20,7 +20,7 @@ export const POST = createHandler({
     appVersion: z.string().max(40).optional(),
   }),
   rateLimit: { limit: 20, windowMs: 60_000 },
-  handler: async ({ input, supabase }) => {
+  handler: async ({ input, supabase, logger }) => {
     const { data, error } = await supabase.rpc("register_device_token", {
       p_token: input.token,
       p_platform: input.platform,
@@ -28,7 +28,11 @@ export const POST = createHandler({
       ...(input.appVersion ? { p_app_version: input.appVersion } : {}),
       ...(input.locale ? { p_locale: input.locale } : {}),
     });
-    if (error) throw new ApiError("validation_failed", "The device could not be registered.", { details: { reason: error.message } });
+    if (error) {
+      // Database messages are not for clients (they can name constraints and echo values).
+      logger.warn("devices.register_failed", { code: error.code });
+      throw new ApiError("validation_failed", "The device could not be registered.", { details: { reason: "register_failed" } });
+    }
     return { device: data ? { id: (data as { id?: string }).id ?? null, platform: input.platform } : null };
   },
 });

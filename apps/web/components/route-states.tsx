@@ -6,13 +6,16 @@ import { useEffect } from "react";
 import { useT } from "@/lib/i18n/client";
 import { Button, EmptyState } from "@syllo/ui";
 import { buttonClasses } from "@/lib/ui-helpers";
+import { reportClientError } from "@/lib/monitoring/report-client";
 
 /** Shared `error.tsx` boundary for app routes. */
 export default function RouteError({ error, reset }: { error: Error & { digest?: string }; reset: () => void }) {
   const t = useT();
   useEffect(() => {
-    // Only the digest is reported; messages may contain user content.
+    // Only the digest goes to the console; messages may contain user content. Sentry (when
+    // configured) gets the error through the scrubber in lib/monitoring/scrub.ts.
     console.error("route error", error.digest ?? "no-digest");
+    reportClientError(error);
   }, [error]);
   return (
     <EmptyState

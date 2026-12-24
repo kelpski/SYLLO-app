@@ -105,6 +105,33 @@ export async function connectGoogle(admin: SylloClient, keys: readonly Encryptio
   return { connectionId, ...sync };
 }
 
+/**
+ * Account deletion: revokes the student's Google Calendar grants at Google, so deleting the
+ * account also ends Syllo's access there (the encrypted tokens themselves disappear with the rows).
+ * Best effort and never throws: a failed revocation must not block deletion.
+ */
+export async function revokeGoogleConnections(
+  admin: SylloClient,
+  keys: readonly EncryptionKey[],
+  userId: string,
+  provider: { disconnect(tokens: OAuthTokens): Promise<void> },
+): Promise<{ revoked: number; failed: number }> {
+  let revoked = 0;
+  let failed = 0;
+  const { data } = await admin.from("calendar_connections").select("id").eq("user_id", userId).eq("provider", "google").not("credentials_ref", "is", null);
+  const vault = new EncryptedTokenVault(new ConnectionTokenStore(admin), keys);
+  for (const row of data ?? []) {
+    try {
+      const tokens = await vault.load({ userId, provider: "google", accountId: row.id });
+      if (tokens) await provider.disconnect(tokens);
+      revoked++;
+    } catch {
+      failed++;
+    }
+  }
+  return { revoked, failed };
+}
+
 /** Pulls events (incremental with the stored sync cursor) into calendar_events. */
 export async function syncCalendarConnection(admin: SylloClient, keys: readonly EncryptionKey[], userId: string, connectionId: string, provider: CalendarProvider, now: Date) {
   const vault = new EncryptedTokenVault(new ConnectionTokenStore(admin), keys);

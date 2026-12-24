@@ -28,6 +28,11 @@ describe("safeNextPath", () => {
     ["/sign-in"],
     ["/" + "a".repeat(3000)],
     ["/%E0%A4%A"],
+    // Dot segments that normalise to a protocol-relative URL (security review 2026-12).
+    ["/foo/..//evil.example"],
+    ["/.//evil.example"],
+    ["/%2e%2e//evil.example"],
+    ["/x/%2e%2e//evil.example/path?q=1"],
   ])("rejects %s", (input) => {
     expect(safeNextPath(input)).toBe(D);
   });

@@ -2083,6 +2083,30 @@ export type Database = {
           },
         ]
       }
+      rate_limit_buckets: {
+        Row: {
+          count: number
+          expires_at: string
+          key_hash: string
+          window_seconds: number
+          window_start: string
+        }
+        Insert: {
+          count?: number
+          expires_at: string
+          key_hash: string
+          window_seconds: number
+          window_start: string
+        }
+        Update: {
+          count?: number
+          expires_at?: string
+          key_hash?: string
+          window_seconds?: number
+          window_start?: string
+        }
+        Relationships: []
+      }
       recurring_events: {
         Row: {
           color: string | null
@@ -3336,6 +3360,14 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      consume_rate_limit: {
+        Args: {
+          p_key: string
+          p_limit: number
+          p_window_seconds: number
+        }
+        Returns: Record<string, unknown>[]
+      }
       delete_my_account: {
         Args: never
         Returns: undefined
@@ -3408,6 +3440,12 @@ export type Database = {
           p_log_retention?: string
         }
         Returns: Json
+      }
+      purge_rate_limit_buckets: {
+        Args: {
+          p_grace?: string
+        }
+        Returns: number
       }
       register_device_token: {
         Args: {

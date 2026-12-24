@@ -14,6 +14,13 @@ export interface Logger {
 
 export type LogSink = (level: LogLevel, record: Record<string, unknown>) => void;
 
+/**
+ * Receives every `error`-level log (e.g. to forward it to Sentry). `fields` are already redacted
+ * like the log line; `error` is a scrubbed copy of the original Error (name, redacted message and
+ * stack) or null when none was logged. A reporter must never throw; failures are swallowed.
+ */
+export type ErrorReporter = (report: { message: string; fields: Record<string, unknown>; error: Error | null }) => void;
+
 const REDACTED = "[redacted]";
 
 /** Keys (case-insensitive, substring match) whose values are always removed. */
@@ -90,8 +97,23 @@ const consoleSink: LogSink = (level, record) => {
   else console.log(line);
 };
 
-export function createLogger(options: { sink?: LogSink; base?: Record<string, unknown>; minLevel?: LogLevel } = {}): Logger {
+/** The first Error found in log fields (`error`, `err`, `cause`), as a scrubbed copy. */
+export function scrubbedError(fields: Record<string, unknown> | undefined): Error | null {
+  for (const key of ["error", "err", "cause"]) {
+    const v = fields?.[key];
+    if (v instanceof Error) {
+      const copy = new Error(redactString(v.message));
+      copy.name = v.name;
+      copy.stack = v.stack ? redactString(v.stack) : `${v.name}: ${copy.message}`;
+      return copy;
+    }
+  }
+  return null;
+}
+
+export function createLogger(options: { sink?: LogSink; base?: Record<string, unknown>; minLevel?: LogLevel; reporter?: ErrorReporter } = {}): Logger {
   const sink = options.sink ?? consoleSink;
+  const reporter = options.reporter;
   const base = options.base ?? {};
   const order: LogLevel[] = ["debug", "info", "warn", "error"];
   const min = order.indexOf(options.minLevel ?? "info");
@@ -105,6 +127,14 @@ export function createLogger(options: { sink?: LogSink; base?: Record<string, un
       ...(redact({ ...base, ...fields }) as Record<string, unknown>),
     };
     sink(level, record);
+    if (level === "error" && reporter) {
+      try {
+        const { level: _l, time: _t, msg, ...rest } = record;
+        reporter({ message: msg, fields: rest, error: scrubbedError({ ...base, ...fields }) });
+      } catch {
+        // Monitoring must never break request handling.
+      }
+    }
   };
 
   return {
@@ -112,6 +142,6 @@ export function createLogger(options: { sink?: LogSink; base?: Record<string, un
     info: (m, f) => write("info", m, f),
     warn: (m, f) => write("warn", m, f),
     error: (m, f) => write("error", m, f),
-    child: (fields) => createLogger({ sink, base: { ...base, ...fields }, minLevel: options.minLevel ?? "info" }),
+    child: (fields) => createLogger({ sink, base: { ...base, ...fields }, minLevel: options.minLevel ?? "info", ...(reporter ? { reporter } : {}) }),
   };
 }

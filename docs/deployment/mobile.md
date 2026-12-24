@@ -170,8 +170,11 @@ deduplicated by key); focus-phase ends are always local. Push tokens need `EAS_P
   widget; learning insights are a Pro teaser. Core organisation is never gated.
 - RevenueCat setup: entitlement `pro`, offering `default` with `$rc_monthly` + `$rc_annual`
   packages, webhook to `/api/v1/webhooks/revenuecat` with `REVENUECAT_WEBHOOK_AUTH`.
-  `PRO_FEATURES` in `lib/billing/plans.ts` mirrors spec §22 until `PLAN_FEATURES` is published in
-  `packages/api/src/billing/plans.ts`.
+  Gating uses the shared `PLAN_FEATURES` / entitlements from `@syllo/api/plans`. The table gates
+  widgets as a whole (`widgets.premium`), so mobile keeps Today, Next lesson, Deadlines and Progress
+  free and makes Recommendation, Weekly workload and Focus Pro.
+- Priority display (same as web): manual override wins; an active overdue task is always Critical.
+  Stored priorities are recalculated on reconnect, foreground and at `nextChangeAt`.
 
 ## 7b. Release checklist
 

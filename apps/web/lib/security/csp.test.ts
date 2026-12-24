@@ -21,6 +21,13 @@ describe("buildCsp", () => {
   it("tolerates a missing or invalid Supabase URL", () => {
     expect(buildCsp({ nonce: "n", supabaseUrl: "not a url" })).toContain("connect-src 'self' https://api.stripe.com");
   });
+  it("adds the Sentry ingest origin (never the DSN key) only when monitoring is configured", () => {
+    const csp = buildCsp({ nonce: "n", supabaseUrl: "https://xyz.supabase.co", sentryDsn: "https://publickey123@o4501.ingest.de.sentry.io/4502" });
+    expect(csp).toContain("https://api.stripe.com https://o4501.ingest.de.sentry.io;");
+    expect(csp).not.toContain("publickey123");
+    expect(buildCsp({ nonce: "n", sentryDsn: "http://k@insecure.example/1" })).not.toContain("insecure.example");
+    expect(buildCsp({ nonce: "n", sentryDsn: "" })).not.toContain("sentry");
+  });
   it("creates unique nonces", () => {
     expect(createNonce()).not.toBe(createNonce());
     expect(createNonce()).toMatch(/^[A-Za-z0-9+/]{22}==$/);

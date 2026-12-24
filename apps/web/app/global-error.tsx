@@ -1,7 +1,11 @@
 "use client";
 
+import { useEffect } from "react";
+import { reportClientError } from "@/lib/monitoring/report-client";
+
 /** Last-resort boundary (root layout failed): no providers available, so plain bilingual copy. */
 export default function GlobalError({ error, reset }: { error: Error & { digest?: string }; reset: () => void }) {
+  useEffect(() => reportClientError(error), [error]);
   return (
     <html lang="lv">
       <body style={{ fontFamily: "system-ui, sans-serif", background: "#0B1020", color: "#F5F7FF", display: "grid", placeItems: "center", minHeight: "100dvh", margin: 0 }}>

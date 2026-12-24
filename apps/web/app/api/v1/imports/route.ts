@@ -1,6 +1,7 @@
 import { ApiError, createImport, enforceUsage, IMPORT_KINDS_API, recordUsage, type ImportFile } from "@syllo/api/server";
 import { z } from "zod";
 import { createHandler } from "@/lib/api/server";
+import { readBoundedFormData } from "@/lib/api/body";
 import { getAi, loadStudentContext, requireAdmin } from "@/lib/api/context";
 
 export const dynamic = "force-dynamic";
@@ -19,14 +20,14 @@ export const POST = createHandler({
   auth: "user",
   rateLimit: { limit: 10, windowMs: 60_000 },
   handler: async ({ user, supabase, request }) => {
-    if (Number(request.headers.get("content-length") ?? 0) > MAX_BODY) throw new ApiError("validation_failed", "The upload is too large.", { details: { messageKey: "import.errors.tooLarge" } });
     const type = request.headers.get("content-type")?.toLowerCase() ?? "";
+    if (Number(request.headers.get("content-length") ?? 0) > MAX_BODY) throw new ApiError("validation_failed", "The upload is too large.", { details: { messageKey: "import.errors.tooLarge" } });
     let kind: (typeof IMPORT_KINDS_API)[number];
     let text: string | undefined;
     let files: ImportFile[] = [];
     let retainUpload = false;
     if (type.includes("multipart/form-data")) {
-      const form = await request.formData().catch(() => null);
+      const form = await readBoundedFormData(request, MAX_BODY, "import.errors.tooLarge");
       if (!form) throw new ApiError("validation_failed", "Malformed upload.");
       const k = z.enum(IMPORT_KINDS_API).safeParse(form.get("kind"));
       if (!k.success) throw new ApiError("validation_failed", "Unknown import kind.");
@@ -36,7 +37,10 @@ export const POST = createHandler({
       files = await Promise.all(entries.map(async (f) => ({ name: f.name, type: f.type, bytes: new Uint8Array(await f.arrayBuffer()) })));
       if (kind === "text") text = String(form.get("text") ?? "");
     } else {
-      const parsed = jsonBody.safeParse(await request.json().catch(() => null));
+      // JSON text import: bounded read (≤ 50 000 chars of text fits well within 1 MiB).
+      const raw = await request.text();
+      if (raw.length > 1024 * 1024) throw new ApiError("validation_failed", "The upload is too large.", { details: { messageKey: "import.errors.tooLarge" } });
+      const parsed = jsonBody.safeParse((() => { try { return JSON.parse(raw); } catch { return null; } })());
       if (!parsed.success) throw new ApiError("validation_failed", "Expected {kind:'text', text}.");
       kind = "text";
       text = parsed.data.text;

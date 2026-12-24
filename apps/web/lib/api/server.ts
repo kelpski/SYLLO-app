@@ -2,18 +2,72 @@ import "server-only";
 
 import { createServerClient } from "@supabase/ssr";
 import type { Database, SylloClient } from "@syllo/database";
-import { ApiError, createApi, createLogger, MemoryRateLimiter, userFromClaims, type ResolvedSession } from "@syllo/api";
+import {
+  ApiError,
+  createApi,
+  createLogger,
+  MemoryRateLimiter,
+  PostgresRateLimiter,
+  userFromClaims,
+  type ConsumeRateLimitRow,
+  type ErrorReporter,
+  type RateLimiter,
+  type ResolvedSession,
+} from "@syllo/api";
 import { bearerTokenFromHeaders } from "@syllo/auth";
 import { cookies } from "next/headers";
-import { getPublicSupabaseEnv } from "../env";
-import { getCronSecret } from "../env.server";
+import { getPublicSupabaseEnv, getSiteUrl } from "../env";
+import { getCronSecret, getServiceRoleKey } from "../env.server";
+import { getSupabaseAdminClient } from "../supabase/admin";
 import { createClientForAccessToken } from "../supabase/token";
 
 export type ApiSupabaseClient = SylloClient;
 
-/** Process-wide limiter. TODO(stage2): swap for a shared store (see packages/api rate-limit.ts). */
-export const rateLimiter = new MemoryRateLimiter();
-export const logger = createLogger({ base: { service: "web-api" } });
+/**
+ * Forwards error logs to Sentry when NEXT_PUBLIC_SENTRY_DSN is set. Fields are already redacted by
+ * the logger; Sentry's beforeSend (lib/monitoring/scrub.ts) scrubs the event again.
+ */
+const sentryReporter: ErrorReporter = ({ message, fields, error }) => {
+  if (!process.env.NEXT_PUBLIC_SENTRY_DSN) return;
+  void import("@sentry/nextjs")
+    .then((Sentry) => {
+      const route = typeof fields.route === "string" ? fields.route : undefined;
+      Sentry.captureException(error ?? new Error(message), { extra: { ...fields, logMessage: message }, ...(route ? { tags: { route } } : {}) });
+    })
+    .catch(() => undefined);
+};
+
+export const logger = createLogger({ base: { service: "web-api" }, reporter: sentryReporter });
+
+/**
+ * Shared Postgres limiter (`consume_rate_limit`, migration 0016) whenever the service role is
+ * configured, so limits hold across serverless instances; in-memory otherwise (local dev) and as
+ * the fallback if the database call fails. `SYLLO_RATE_LIMIT_STORE=memory` forces in-memory.
+ */
+let limiterInstance: RateLimiter | null = null;
+const memoryLimiter = new MemoryRateLimiter();
+
+function selectRateLimiter(): RateLimiter {
+  if (process.env.SYLLO_RATE_LIMIT_STORE === "memory") return memoryLimiter;
+  const admin = getSupabaseAdminClient();
+  if (!admin) return memoryLimiter;
+  return new PostgresRateLimiter({
+    rpc: async (args) => {
+      // RETURNS TABLE functions are typed loosely by the generator; the row shape is fixed in 0016.
+      const { data, error } = await admin.rpc("consume_rate_limit", args);
+      return { data: (data ?? null) as ConsumeRateLimitRow[] | null, error };
+    },
+    // HMAC key for stored digests: a dedicated secret if set, otherwise the service-role key.
+    secret: process.env.RATE_LIMIT_HASH_SECRET?.trim() || getServiceRoleKey(),
+    fallback: memoryLimiter,
+    onError: (e) => logger.warn("rate_limit.store_unavailable", { code: e.code ?? "unknown" }),
+  });
+}
+
+/** Process-wide limiter (lazy: env is read at request time, not at build time). */
+export const rateLimiter: RateLimiter = {
+  consume: (key, rule) => (limiterInstance ??= selectRateLimiter()).consume(key, rule),
+};
 
 /**
  * Resolves the caller of an `/api/v1` request:
@@ -57,4 +111,8 @@ export const { createHandler } = createApi<ApiSupabaseClient>({
   rateLimiter,
   logger,
   cronSecret: getCronSecret,
+  // Cookie-authenticated POST/PATCH/DELETE must come from the app itself (CSRF).
+  allowedOrigins: () => [getSiteUrl()],
+  // Mutating routes without their own limit still get one (per user).
+  defaultRateLimit: { limit: 120, windowMs: 60_000 },
 });

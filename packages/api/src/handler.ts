@@ -54,6 +54,42 @@ export interface ApiDependencies<TClient> {
   logger?: Logger;
   /** Shared secret for `auth: "cron"` routes (sent as `Authorization: Bearer <secret>`). */
   cronSecret?: () => string | undefined;
+  /**
+   * Extra origins (besides the request's own) allowed to send cookie-authenticated unsafe requests,
+   * e.g. the canonical app URL behind a proxy. Bearer-token requests are not affected.
+   */
+  allowedOrigins?: () => readonly string[];
+  /** Rate limit for `auth: "user"` routes with an unsafe method (POST/PUT/PATCH/DELETE) that set none. */
+  defaultRateLimit?: RateLimitOption;
+}
+
+const SAFE_METHODS = new Set(["GET", "HEAD", "OPTIONS"]);
+
+function originOf(value: string): string | null {
+  try {
+    return new URL(value).origin;
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * CSRF guard for cookie sessions: a browser always sends `Origin` on cross-origin POST/PUT/PATCH/
+ * DELETE (and modern ones send `Sec-Fetch-Site`). Requests without either come from non-browser
+ * clients, which cannot ride on a victim's cookies, so they pass.
+ */
+export function isSameOriginRequest(request: Request, allowed: readonly string[] = []): boolean {
+  const origin = request.headers.get("origin");
+  if (origin) {
+    if (origin === "null") return false;
+    const o = originOf(origin);
+    if (!o) return false;
+    const own = originOf(request.url);
+    return o === own || allowed.some((a) => originOf(a) === o);
+  }
+  const site = request.headers.get("sec-fetch-site");
+  if (site) return site === "same-origin" || site === "none";
+  return true;
 }
 
 export type RouteParams = Record<string, string | string[] | undefined>;
@@ -175,8 +211,10 @@ export function createApi<TClient>(deps: ApiDependencies<TClient>) {
       try {
         const params = (await routeContext?.params) ?? {};
 
-        // Pre-auth (IP) rate limit.
-        const rl = options.rateLimit;
+        const method = request.method.toUpperCase();
+        const unsafe = !SAFE_METHODS.has(method);
+        // Pre-auth (IP) rate limit. Unsafe user routes without their own rule get the default.
+        const rl = options.rateLimit ?? (options.auth === "user" && unsafe ? deps.defaultRateLimit : undefined);
         const limitByUser = rl && (rl.by ?? (options.auth === "user" ? "user" : "ip")) === "user";
         if (rl && !limitByUser) {
           const res = await limiter.consume(`${options.name}:ip:${clientIp(request.headers)}`, rl);
@@ -191,6 +229,9 @@ export function createApi<TClient>(deps: ApiDependencies<TClient>) {
           session = await deps.resolveSession(request);
           if (!session) throw new ApiError("unauthorized", MESSAGES.unauthorized!);
           userId = session.user.id;
+          if (session.via === "cookie" && unsafe && !isSameOriginRequest(request, deps.allowedOrigins?.() ?? [])) {
+            throw new ApiError("forbidden", "Cross-site request refused.", { details: { reason: "cross_site" } });
+          }
         } else if (options.auth === "cron") {
           const secret = deps.cronSecret?.();
           if (!secret) throw new ApiError("requires_configuration", "CRON_SECRET is not configured.");
@@ -212,7 +253,6 @@ export function createApi<TClient>(deps: ApiDependencies<TClient>) {
         // Input.
         let input: unknown = undefined;
         if (options.schema) {
-          const method = request.method.toUpperCase();
           const source: InputSource =
             options.input ?? (method === "GET" || method === "HEAD" ? "query" : "json");
           let raw: unknown = {};

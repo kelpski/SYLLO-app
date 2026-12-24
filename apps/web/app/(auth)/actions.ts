@@ -63,7 +63,7 @@ export async function signInAction(_prev: FormState, formData: FormData): Promis
   if (error) {
     const key = authErrorKey(error);
     if (key === "auth.errors.emailNotConfirmed") {
-      (await cookies()).set(PENDING_EMAIL_COOKIE, parsed.data.email, { httpOnly: true, sameSite: "lax", maxAge: 3600, path: "/" });
+      (await cookies()).set(PENDING_EMAIL_COOKIE, parsed.data.email, { httpOnly: true, sameSite: "lax", secure: process.env.NODE_ENV === "production", maxAge: 3600, path: "/" });
     }
     return { status: "error", message: key, values };
   }
@@ -132,7 +132,7 @@ export async function signUpAction(_prev: FormState, formData: FormData): Promis
   }
 
   if (data.session) redirect("/onboarding"); // email confirmation disabled (local dev)
-  (await cookies()).set(PENDING_EMAIL_COOKIE, input.email, { httpOnly: true, sameSite: "lax", maxAge: 3600, path: "/" });
+  (await cookies()).set(PENDING_EMAIL_COOKIE, input.email, { httpOnly: true, sameSite: "lax", secure: process.env.NODE_ENV === "production", maxAge: 3600, path: "/" });
   redirect("/verify-email");
 }
 

@@ -1,3 +1,4 @@
+import { withSentryConfig } from "@sentry/nextjs/config";
 import type { NextConfig } from "next";
 import { staticSecurityHeaders } from "./lib/security/headers";
 
@@ -28,4 +29,24 @@ const nextConfig: NextConfig = {
   },
 };
 
-export default nextConfig;
+/**
+ * Sentry's build-time integration only when monitoring is configured (NEXT_PUBLIC_SENTRY_DSN at
+ * build time). Without a DSN the plain config is exported, so builds never depend on Sentry.
+ * Source maps are uploaded (and then deleted from the output, so they are never served) only when
+ * SENTRY_AUTH_TOKEN, SENTRY_ORG and SENTRY_PROJECT are set.
+ */
+const sentryUpload = Boolean(process.env.SENTRY_AUTH_TOKEN && process.env.SENTRY_ORG && process.env.SENTRY_PROJECT);
+
+export default process.env.NEXT_PUBLIC_SENTRY_DSN
+  ? withSentryConfig(nextConfig, {
+      ...(process.env.SENTRY_ORG ? { org: process.env.SENTRY_ORG } : {}),
+      ...(process.env.SENTRY_PROJECT ? { project: process.env.SENTRY_PROJECT } : {}),
+      ...(process.env.SENTRY_AUTH_TOKEN ? { authToken: process.env.SENTRY_AUTH_TOKEN } : {}),
+      silent: !process.env.CI,
+      telemetry: false,
+      sourcemaps: sentryUpload ? { deleteSourcemapsAfterUpload: true } : { disable: true },
+      widenClientFileUpload: sentryUpload,
+      // The client SDK is loaded lazily in instrumentation-client.ts (no router-transition hook).
+      suppressOnRouterTransitionStartWarning: true,
+    })
+  : nextConfig;
