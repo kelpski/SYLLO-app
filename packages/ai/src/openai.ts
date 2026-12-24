@@ -374,7 +374,14 @@ export function mapOpenAiError(error: unknown): AiProviderError {
     if (status === 408 || status === 409 || (status !== undefined && status >= 500)) {
       return new AiProviderError("AI provider error", { code: "provider_unavailable", retryable: true, status, cause: error });
     }
-    return new AiProviderError(`AI request rejected (${status ?? "?"})`, {
+    // OpenAI's own error code, parameter and message describe the request problem (unknown
+    // model, unsupported parameter, …) and never contain the student's content, so they are
+    // safe to include for diagnosis. Kept short.
+    const param = (error as { param?: string | null }).param ?? undefined;
+    const detail = [code, param ? `param=${param}` : undefined, (error.message ?? "").slice(0, 200)]
+      .filter(Boolean)
+      .join(" ");
+    return new AiProviderError(`AI request rejected (${status ?? "?"}${detail ? `: ${detail}` : ""})`, {
       code: "invalid_request",
       retryable: false,
       status,
