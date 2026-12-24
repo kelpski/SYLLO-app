@@ -158,24 +158,26 @@ To rotate, move the old value to `INTEGRATION_TOKEN_ENCRYPTION_KEY_PREVIOUS` and
 
    Vercel sets `VERCEL_URL`, `VERCEL_ENV` and `VERCEL_GIT_COMMIT_SHA` itself.
 3. **Deploy.** The build log starts with "Syllo env check (production)". Fix every ✗ line.
-4. **Crons:** `apps/web/vercel.json` already schedules `/api/v1/cron/notifications` every
-   15 minutes and `/api/v1/cron/purge` daily at 03:17 UTC; Vercel sends `CRON_SECRET` itself.
-   Sub-daily crons need **Vercel Pro**. On the Hobby plan, use Supabase instead: Dashboard →
-   Database → Extensions → enable `pg_cron` and `pg_net`, store the secret in Vault
-   (Dashboard → Project Settings → Vault, name `cron_secret`), then in the SQL Editor:
+4. **Crons.** The daily purge (`/api/v1/cron/purge`, 03:17 UTC) runs on Vercel via
+   `apps/web/vercel.json`; Vercel sends `CRON_SECRET` itself. The 15-minute notifications job
+   runs on **Supabase pg_cron**, because the Vercel Hobby plan only allows daily crons. Set-up
+   (done for the current project): Database → Extensions → enable `pg_cron` and `pg_net`, store
+   the same value as `CRON_SECRET` in Vault under the name `syllo_cron_secret`
+   (`select vault.create_secret('<value>', 'syllo_cron_secret');`), then:
    ```sql
-   select cron.schedule('syllo-notifications', '*/15 * * * *', $$
-     select net.http_post(url := 'https://app.<domain>/api/v1/cron/notifications',
-       headers := jsonb_build_object('Authorization', 'Bearer ' ||
-         (select decrypted_secret from vault.decrypted_secrets where name = 'cron_secret')));
-   $$);
-   select cron.schedule('syllo-purge', '17 3 * * *', $$
-     select net.http_post(url := 'https://app.<domain>/api/v1/cron/purge',
-       headers := jsonb_build_object('Authorization', 'Bearer ' ||
-         (select decrypted_secret from vault.decrypted_secrets where name = 'cron_secret')));
-   $$);
+   select cron.schedule('syllo-notifications', '*/15 * * * *', $job$
+     select net.http_post(
+       url := 'https://<web-app-domain>/api/v1/cron/notifications',
+       headers := jsonb_build_object('Content-Type', 'application/json', 'Authorization', 'Bearer ' ||
+         (select decrypted_secret from vault.decrypted_secrets where name = 'syllo_cron_secret')),
+       body := '{}'::jsonb, timeout_milliseconds := 55000);
+   $job$);
    ```
-   and remove the `crons` block from `vercel.json` so they do not run twice.
+   Check runs with `select * from cron.job_run_details order by start_time desc limit 5;` and
+   responses with `select status_code, created from net._http_response order by created desc limit 5;`.
+   If you rotate `CRON_SECRET`, update the Vault secret too (`vault.update_secret`).
+   On Vercel Pro you can move the job back into `vercel.json` and unschedule it here
+   (`select cron.unschedule('syllo-notifications');`).
 5. **Upload size limit.** Vercel functions accept request bodies up to about 4.5 MB. The app
    sends files over ~3.5 MB straight to Supabase Storage (`POST /api/v1/uploads`, see
    `docs/architecture/api.md` → "Uploads"), so nothing to configure; just make sure the storage
