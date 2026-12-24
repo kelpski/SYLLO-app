@@ -55,9 +55,15 @@ export class FakeDb {
       },
       storage: {
         from: (bucket: string) => ({
-          upload: async (path: string) => {
-            db.table(`storage:${bucket}`).push({ path });
+          upload: async (path: string, body?: unknown) => {
+            db.table(`storage:${bucket}`).push({ path, body });
             return { data: { path }, error: null };
+          },
+          download: async (path: string) => {
+            const o = db.table(`storage:${bucket}`).find((x) => x.path === path);
+            if (!o) return { data: null, error: { message: "Object not found" } };
+            const body = o.body instanceof Uint8Array ? o.body : new Uint8Array(0);
+            return { data: new Blob([body as unknown as ArrayBuffer]), error: null };
           },
           remove: async (paths: string[]) => {
             db.tables[`storage:${bucket}`] = db.table(`storage:${bucket}`).filter((o) => !paths.includes(o.path as string));

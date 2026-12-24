@@ -24,7 +24,18 @@ export const POST = createHandler({
         if (!res.error) removed += res.data?.length ?? 0;
       }
     }
-    return { counts: result.counts ?? {}, storageObjectsRemoved: removed };
+    // Unclaimed direct uploads (POST /api/v1/uploads) older than 24 h (migration 0017).
+    const stale = await admin.rpc("list_stale_staged_uploads", {});
+    const staleByBucket = new Map<string, string[]>();
+    for (const o of (stale.data ?? []) as Array<{ bucket: string; path: string }>) if (o?.bucket && o.path) staleByBucket.set(o.bucket, [...(staleByBucket.get(o.bucket) ?? []), o.path]);
+    let stagedRemoved = 0;
+    for (const [bucket, paths] of staleByBucket) {
+      for (let i = 0; i < paths.length; i += 100) {
+        const res = await admin.storage.from(bucket).remove(paths.slice(i, i + 100));
+        if (!res.error) stagedRemoved += res.data?.length ?? 0;
+      }
+    }
+    return { counts: result.counts ?? {}, storageObjectsRemoved: removed, stagedUploadsRemoved: stagedRemoved };
   },
 });
 

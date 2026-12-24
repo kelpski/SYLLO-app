@@ -728,7 +728,8 @@
     "errors": {
       "aiRequired": "Reading images and PDFs needs the AI provider, which isn't configured. Paste the text instead.",
       "pdfUnavailable": "This PDF has no readable text (it may be a scan). Import screenshots of the pages or paste the text.",
-      "tooLarge": "The upload is too large."
+      "tooLarge": "The upload is too large.",
+      "useDirectUpload": "This file is too large to send directly. Upload it again; large files are uploaded to secure storage first."
     }
   },
   "integrations": {

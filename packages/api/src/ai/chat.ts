@@ -17,6 +17,7 @@ import {
 } from "@syllo/ai";
 import type { SylloClient } from "@syllo/database";
 import type { SubscriptionPlan } from "@syllo/types";
+import { contentMatchesType, parseStagedPath } from "../uploads";
 import { ApiError } from "../errors";
 import { SupabaseActionLogStore } from "./action-log-store";
 import { createToolHandlers } from "./tool-handlers";
@@ -105,11 +106,22 @@ async function resolveAttachments(admin: SylloClient, userId: string, attachment
     if (!ATTACHMENT_BUCKETS.includes(bucket as (typeof ATTACHMENT_BUCKETS)[number]) || !path.startsWith(`${userId}/`) || path.includes("..")) {
       throw new ApiError("forbidden", "Attachment is not accessible.");
     }
-    if (a.mimeType.startsWith("image/")) {
+    // Files uploaded with POST /api/v1/uploads carry their (server-chosen) type in the path; the
+    // client's declared mimeType is not trusted for them.
+    const staged = /^[a-z]+\/[0-9a-f-]{36}\/(import|chat_image|document|attachment)\//.test(a.storagePath) ? parseStagedPath(userId, a.storagePath, ["chat_image", "attachment", "document", "import"]) : null;
+    const mimeType = staged?.mimeType ?? a.mimeType;
+    if (mimeType.startsWith("image/")) {
+      // Re-check the stored object before handing it to the model: size and magic bytes.
+      const file = await admin.storage.from(bucket!).download(path);
+      if (file.error || !file.data) throw new ApiError("not_found", "Attachment not found.");
+      if (file.data.size > INLINE_IMAGE_LIMITS.maxBytes) throw new ApiError("validation_failed", "The image is too large.", { details: { messageKey: "import.errors.fileTooLarge", params: { maxMb: 10 } } });
+      if (!contentMatchesType(mimeType, new Uint8Array(await file.data.slice(0, 1024).arrayBuffer()))) {
+        throw new ApiError("validation_failed", "The image content does not match its type.", { details: { messageKey: "import.errors.unsupportedType" } });
+      }
       const signed = await admin.storage.from(bucket!).createSignedUrl(path, 300);
       if (signed.error || !signed.data) throw new ApiError("not_found", "Attachment not found.");
-      images.push({ type: "image", url: signed.data.signedUrl, mimeType: a.mimeType, detail: "high" });
-    } else if (a.mimeType === "text/plain" || a.mimeType === "text/markdown") {
+      images.push({ type: "image", url: signed.data.signedUrl, mimeType, detail: "high" });
+    } else if (mimeType === "text/plain" || mimeType === "text/markdown") {
       const file = await admin.storage.from(bucket!).download(path);
       if (file.error || !file.data) throw new ApiError("not_found", "Attachment not found.");
       texts.push({ label: path.split("/").pop() ?? "attachment", text: (await file.data.text()).slice(0, 40_000) });

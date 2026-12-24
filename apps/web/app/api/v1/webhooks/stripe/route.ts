@@ -31,6 +31,7 @@ export const POST = createHandler({
     if (!event?.id || !event.type || typeof event.created !== "number") throw new ApiError("validation_failed", "Malformed event.");
     const ledger = await beginEvent(admin, { provider: "stripe", eventId: event.id, type: event.type, payload: { type: event.type, created: event.created, object: event.data?.object?.id ?? null } });
     if (ledger.duplicate) return { received: true, duplicate: true };
+    if (ledger.inProgress) throw new ApiError("unavailable", "This event is already being processed; it will be retried.", { details: { reason: "in_progress" } });
     try {
       const result = await handleStripeEvent({ admin, api: createStripeApi(config.stripe), graceDays: config.graceDays }, event);
       await finishEvent(admin, ledger.id, result.status, { userId: result.userId, ...(result.reason ? { error: result.reason } : {}) });

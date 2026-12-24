@@ -127,6 +127,11 @@ export interface HandlerOptions<A extends AuthMode, S extends z.ZodType | undefi
   input?: InputSource;
   /** Max accepted request body in bytes (default 1 MiB). */
   maxBodyBytes?: number;
+  /**
+   * Error details for a body over `maxBodyBytes`, e.g. `{ reason: "use_direct_upload", messageKey }`
+   * so clients know to switch to POST /api/v1/uploads instead of retrying.
+   */
+  bodyTooLarge?: { reason: string; messageKey?: string; message?: string };
   rateLimit?: RateLimitOption;
   /** Required for `auth: "webhook"`: verify the signature of the raw body. */
   verifyWebhook?: (request: Request, rawBody: string) => boolean | Promise<boolean>;
@@ -144,15 +149,15 @@ const MESSAGES: Partial<Record<ApiErrorCode, string>> = {
   internal: "Something went wrong on our side.",
 };
 
-async function readBody(request: Request, maxBytes: number): Promise<string> {
+async function readBody(request: Request, maxBytes: number, hint?: { reason: string; messageKey?: string; message?: string }): Promise<string> {
+  const tooLarge = () =>
+    new ApiError("validation_failed", hint?.message ?? "Request body is too large.", {
+      details: { reason: hint?.reason ?? "body_too_large", maxBytes, ...(hint?.messageKey ? { messageKey: hint.messageKey } : {}) },
+    });
   const declared = Number(request.headers.get("content-length") ?? "0");
-  if (Number.isFinite(declared) && declared > maxBytes) {
-    throw new ApiError("validation_failed", "Request body is too large.", { details: { reason: "body_too_large" } });
-  }
+  if (Number.isFinite(declared) && declared > maxBytes) throw tooLarge();
   const text = await request.text();
-  if (new TextEncoder().encode(text).byteLength > maxBytes) {
-    throw new ApiError("validation_failed", "Request body is too large.", { details: { reason: "body_too_large" } });
-  }
+  if (new TextEncoder().encode(text).byteLength > maxBytes) throw tooLarge();
   return text;
 }
 
@@ -239,7 +244,7 @@ export function createApi<TClient>(deps: ApiDependencies<TClient>) {
           const provided = header.startsWith("Bearer ") ? header.slice(7) : "";
           if (!(await timingSafeEqualString(provided, secret))) throw new ApiError("unauthorized", MESSAGES.unauthorized!);
         } else if (options.auth === "webhook") {
-          rawBody = await readBody(request, options.maxBodyBytes ?? DEFAULT_MAX_BODY);
+          rawBody = await readBody(request, options.maxBodyBytes ?? DEFAULT_MAX_BODY, options.bodyTooLarge);
           const ok = await options.verifyWebhook!(request, rawBody);
           if (!ok) throw new ApiError("unauthorized", "Invalid webhook signature.");
         }
@@ -259,7 +264,7 @@ export function createApi<TClient>(deps: ApiDependencies<TClient>) {
           if (source === "query") {
             raw = queryToObject(new URL(request.url));
           } else if (source === "json") {
-            const text = rawBody ?? (await readBody(request, options.maxBodyBytes ?? DEFAULT_MAX_BODY));
+            const text = rawBody ?? (await readBody(request, options.maxBodyBytes ?? DEFAULT_MAX_BODY, options.bodyTooLarge));
             if (text.trim().length > 0) {
               const type = request.headers.get("content-type") ?? "";
               if (!rawBody && !type.toLowerCase().includes("application/json")) {

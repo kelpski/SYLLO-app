@@ -77,7 +77,7 @@ phone.** See "Needed to go live" at the bottom.
 | Stripe / RevenueCat / entitlements | ⏳ | DB tables + `has_entitlement()` exist |
 | Sentry (web + server, privacy scrubber) | ✅ | off until `NEXT_PUBLIC_SENTRY_DSN` is set; 🔒 needs a Sentry project. Mobile Sentry not done |
 | Shared rate limiter (Postgres, hashed keys) | ✅ | migration 0016; automatic with the service-role key |
-| Security review + fixes | ✅ | `docs/security/review-2026-12.md` — 12 fixed, 9 open (notably Vercel's 4.5 MB body limit vs. large uploads) |
+| Security review + fixes | ✅ | `docs/security/review-2026-12.md` — 15 fixed, 1 mitigated, 5 low-severity open; direct-to-storage uploads, full billing clean-up on deletion |
 | Accessibility audit (axe, keyboard, reduced motion) | ✅ | `docs/accessibility/audit-2026-12.md` — 0 axe violations on 68 runs after fixes; manual screen-reader pass still needed |
 | Performance (first-load JS) | 🟡 | markdown/KaTeX and ⌘K palette lazy (−127 KB gz on assignments/assistant); i18n catalogue split open |
 | Go-live guide + env check | ✅ | `docs/deployment/GO_LIVE.md`, `apps/web/scripts/check-env.mjs` |

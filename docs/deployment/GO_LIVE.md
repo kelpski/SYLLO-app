@@ -142,6 +142,8 @@ To rotate, move the old value to `INTEGRATION_TOKEN_ENCRYPTION_KEY_PREVIOUS` and
    | `STRIPE_PRICE_PRO_MONTHLY`, `STRIPE_PRICE_PRO_YEARLY` | for web payments | config | step 5 |
    | `BILLING_GRACE_DAYS`, `BILLING_PRO_MONTHLY_EUR`, `BILLING_PRO_YEARLY_EUR` | no | config | defaults 7 / 4.99 / 39.99 |
    | `REVENUECAT_WEBHOOK_AUTH` | for app-store purchases | **secret** | step 2 → also pasted in RevenueCat (step 9) |
+   | `REVENUECAT_SECRET_API_KEY` | recommended with app-store purchases | **secret** | RevenueCat → Project settings → API keys → **secret** key (`sk_…`). Lets account deletion delete the RevenueCat subscriber; without it the record stays at RevenueCat and a `requires_configuration` line is logged. |
+   | `REVENUECAT_EVENT_MAX_AGE_HOURS` | no | config | replay window for RevenueCat webhooks (default 72) |
    | `EXPO_ACCESS_TOKEN` | for push | **secret** | Expo → Account settings → Access tokens (step 10) |
    | `EXPO_PUSH_SECURITY_ENABLED` | no | config | `true` if you enable enhanced push security in Expo |
    | `NEXT_PUBLIC_SENTRY_DSN` | recommended | public | step 4 (Sentry is off without it) |
@@ -172,11 +174,10 @@ To rotate, move the old value to `INTEGRATION_TOKEN_ENCRYPTION_KEY_PREVIOUS` and
    $$);
    ```
    and remove the `crons` block from `vercel.json` so they do not run twice.
-5. **Upload size limit — read this.** Vercel functions accept request bodies up to about
-   **4.5 MB**. The app allows larger Smart Import uploads (up to 40 MB) and chat images (10 MB
-   each); those will fail on Vercel with "request too large" until uploads go straight to
-   Supabase Storage (an open item in `docs/security/review-2026-12.md`). For launch, tell
-   students to keep screenshots/PDFs under ~4 MB, or host on a platform without this limit.
+5. **Upload size limit.** Vercel functions accept request bodies up to about 4.5 MB. The app
+   sends files over ~3.5 MB straight to Supabase Storage (`POST /api/v1/uploads`, see
+   `docs/architecture/api.md` → "Uploads"), so nothing to configure; just make sure the storage
+   buckets from step 1.4 exist. Unclaimed staged uploads are deleted by the daily purge cron.
 
 ## 7. Custom domain `app.<domain>`
 
@@ -220,6 +221,8 @@ It is live today on GitHub Pages at <https://kelpski.github.io/SYLLO-website/>, 
      offering "default" with monthly and yearly packages.
    - **Integrations → Webhooks:** URL `https://app.<domain>/api/v1/webhooks/revenuecat`,
      Authorization header = the `REVENUECAT_WEBHOOK_AUTH` value from step 2.
+   - **Project settings → API keys:** create a **secret** API key → `REVENUECAT_SECRET_API_KEY`
+     in Vercel (used only to delete a student's RevenueCat record when they delete their account).
    - Copy the public SDK keys → `EXPO_PUBLIC_REVENUECAT_IOS_KEY`, `EXPO_PUBLIC_REVENUECAT_ANDROID_KEY` (step 10).
 4. **Check:** RevenueCat → webhook → "Send test event" returns 200 (the app ignores TEST events).
 
@@ -298,8 +301,9 @@ Not optional. Bring these to a lawyer who knows GDPR and Latvian law (list from
 - [ ] Data processing agreements with every processor: Supabase, Vercel, OpenAI, Stripe,
       RevenueCat, Apple, Google, Expo, Sentry. Note each one's data region and retention
       (OpenAI keeps API data for abuse monitoring; Sentry keeps events for its plan's period).
-- [ ] What happens to Stripe customer records and RevenueCat subscriber records after account
-      deletion (the app cancels the Stripe subscription but does not delete those records).
+- [ ] Retention after account deletion: the app deletes the Stripe customer and (with
+      `REVENUECAT_SECRET_API_KEY`) the RevenueCat subscriber; Stripe keeps invoices/payments it must
+      keep by law, and App Store / Play purchases stay with Apple/Google.
 - [ ] Whether the raw payment webhook log (`billing_events`) belongs in data exports.
 - [ ] A DPIA (data protection impact assessment) is likely required for AI processing of
       children's data. Also check the EU AI Act obligations for an AI tool used in education.

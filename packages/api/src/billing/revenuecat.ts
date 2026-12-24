@@ -19,6 +19,17 @@ export async function verifyRevenueCatAuth(header: string | null, expected: stri
   return timingSafeEqualString(value, want);
 }
 
+/**
+ * Replay window for RevenueCat webhooks: RevenueCat signs nothing (static Authorization header),
+ * so a captured request could be re-sent. Events older than `maxAgeHours` (default 72 h, enough
+ * for RevenueCat's retries) or more than 5 minutes in the future are refused; within the window
+ * the ledger's event-id dedupe stops repeats.
+ */
+export function revenueCatEventInWindow(eventTimestampMs: number, now: number, maxAgeHours: number): boolean {
+  if (!Number.isFinite(eventTimestampMs)) return false;
+  return eventTimestampMs >= now - maxAgeHours * 3_600_000 && eventTimestampMs <= now + 5 * 60_000;
+}
+
 export interface RevenueCatEvent {
   id: string;
   type: string;

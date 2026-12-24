@@ -1,5 +1,5 @@
-import { ApiError, deleteAccount } from "@syllo/api";
-import { createStripeApi, loadBillingConfig, revokeGoogleConnections } from "@syllo/api/server";
+import { deleteAccount } from "@syllo/api";
+import { cleanUpBillingForDeletion, createStripeApi, loadBillingConfig, revokeGoogleConnections, type BillingDeletionResult } from "@syllo/api/server";
 import { GoogleCalendarProvider, loadEncryptionKeys, loadGoogleCalendarConfig } from "@syllo/integrations";
 import { deleteAccountSchema } from "@syllo/auth";
 import { createHandler } from "@/lib/api/server";
@@ -21,6 +21,7 @@ export const DELETE = createHandler({
   rateLimit: { limit: 5, windowMs: 15 * 60_000 },
   handler: async ({ user, input, supabase, via, logger }) => {
     const admin = getSupabaseAdminClient();
+    const cleanup: { billing: BillingDeletionResult | null } = { billing: null };
     const result = await deleteAccount({
       user,
       input,
@@ -28,19 +29,12 @@ export const DELETE = createHandler({
       createAnonClient: createEphemeralAnonClient,
       logger,
       // Only after the re-authentication check inside deleteAccount (a wrong password must not
-      // cancel anything): stop web billing, then end Syllo's Google Calendar access.
+      // cancel anything): cancel Stripe + delete the customer, delete the RevenueCat subscriber,
+      // then end Syllo's Google Calendar access.
       beforeDelete: async () => {
-        const stripe = createStripeApi(loadBillingConfig(process.env).stripe);
-        if (stripe && admin) {
-          const { data: subs } = await admin.from("subscriptions").select("provider_subscription_id, status").eq("user_id", user.id).eq("provider", "stripe").in("status", ["active", "trialing", "past_due", "in_grace_period"]);
-          for (const s of subs ?? []) {
-            try {
-              await stripe.cancelSubscription(s.provider_subscription_id);
-            } catch (error) {
-              logger.error("account.delete.stripe_cancel_failed", { error: error instanceof Error ? error.message : String(error) });
-              throw new ApiError("unavailable", "Your subscription could not be cancelled, so the account was not deleted. Try again later.", { details: { messageKey: "billing.cancelBeforeDelete" } });
-            }
-          }
+        if (admin) {
+          const config = loadBillingConfig(process.env);
+          cleanup.billing = await cleanUpBillingForDeletion({ admin, stripe: createStripeApi(config.stripe), revenueCatSecretApiKey: config.revenueCatSecretApiKey, logger }, user.id);
         }
         const keys = admin ? await loadEncryptionKeys(process.env) : null;
         if (admin && keys) {
@@ -53,6 +47,7 @@ export const DELETE = createHandler({
       },
     });
     if (via === "cookie") await supabase.auth.signOut({ scope: "local" }).catch(() => undefined);
-    return result;
+    // The store subscription cannot be cancelled by us: the client shows "cancel it in the App Store / Google Play".
+    return { ...result, storeSubscription: cleanup.billing?.storeSubscription ?? { active: false, stores: [], renewsAt: null }, revenueCat: cleanup.billing?.revenueCat ?? "requires_configuration" };
   },
 });

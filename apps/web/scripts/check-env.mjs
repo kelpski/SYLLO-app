@@ -102,6 +102,8 @@ if (stripe && env.VERCEL_ENV === "production" && val("STRIPE_SECRET_KEY").starts
 if (has("STRIPE_WEBHOOK_SECRET") && !val("STRIPE_WEBHOOK_SECRET").startsWith("whsec_")) errors.push("STRIPE_WEBHOOK_SECRET should start with whsec_ (the endpoint's signing secret).");
 if (!has("REVENUECAT_WEBHOOK_AUTH")) warnings.push("REVENUECAT_WEBHOOK_AUTH is not set: app-store purchases cannot unlock Pro.");
 else if (val("REVENUECAT_WEBHOOK_AUTH").replace(/^Bearer\s+/i, "").length < 24) errors.push("REVENUECAT_WEBHOOK_AUTH is shorter than 24 characters.");
+if (has("REVENUECAT_WEBHOOK_AUTH") && !has("REVENUECAT_SECRET_API_KEY")) warnings.push("REVENUECAT_SECRET_API_KEY is not set: deleted accounts keep their RevenueCat subscriber record.");
+if (has("REVENUECAT_EVENT_MAX_AGE_HOURS") && !(Number(val("REVENUECAT_EVENT_MAX_AGE_HOURS")) > 0)) errors.push("REVENUECAT_EVENT_MAX_AGE_HOURS must be a positive number of hours.");
 if (!has("EXPO_ACCESS_TOKEN")) warnings.push("EXPO_ACCESS_TOKEN is not set: required if Expo enhanced push security is on.");
 if (!has("NEXT_PUBLIC_SENTRY_DSN")) warnings.push("NEXT_PUBLIC_SENTRY_DSN is not set: no error monitoring.");
 else httpsUrl("NEXT_PUBLIC_SENTRY_DSN", { required: false });
@@ -115,7 +117,7 @@ if (env.SYLLO_RATE_LIMIT_STORE === "memory") warnings.push("SYLLO_RATE_LIMIT_STO
 
 // Secrets must never be exposed through NEXT_PUBLIC_* (they are compiled into browser JavaScript).
 const SECRET_SHAPES = [/^sk_(live|test)_/, /^rk_(live|test)_/, /^whsec_/, /^sb_secret_/, /^sk-[A-Za-z0-9_-]{20,}/];
-const secretValues = ["SUPABASE_SERVICE_ROLE_KEY", "OPENAI_API_KEY", "STRIPE_SECRET_KEY", "STRIPE_WEBHOOK_SECRET", "CRON_SECRET", "INTEGRATION_TOKEN_ENCRYPTION_KEY", "REVENUECAT_WEBHOOK_AUTH", "GOOGLE_CALENDAR_CLIENT_SECRET", "SENTRY_AUTH_TOKEN"]
+const secretValues = ["SUPABASE_SERVICE_ROLE_KEY", "OPENAI_API_KEY", "STRIPE_SECRET_KEY", "STRIPE_WEBHOOK_SECRET", "CRON_SECRET", "INTEGRATION_TOKEN_ENCRYPTION_KEY", "REVENUECAT_WEBHOOK_AUTH", "REVENUECAT_SECRET_API_KEY", "GOOGLE_CALENDAR_CLIENT_SECRET", "SENTRY_AUTH_TOKEN"]
   .filter(has)
   .map(val);
 for (const [name, raw] of Object.entries(env)) {

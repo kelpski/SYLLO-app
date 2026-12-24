@@ -25,6 +25,10 @@ describe("readBoundedFormData", () => {
     await expect(readBoundedFormData(multipart(50_000, false), 10_000, "import.errors.tooLarge")).rejects.toMatchObject({ code: "validation_failed", details: { reason: "body_too_large", messageKey: "import.errors.tooLarge" } });
   });
 
+  it("tells clients to switch to direct uploads when asked to", async () => {
+    await expect(readBoundedFormData(multipart(50_000), 10_000, "import.errors.useDirectUpload", "use_direct_upload")).rejects.toMatchObject({ details: { reason: "use_direct_upload", messageKey: "import.errors.useDirectUpload", maxBytes: 10_000 } });
+  });
+
   it("returns null for a body that is not multipart", async () => {
     expect(await readBoundedFormData(new Request("https://x/", { method: "POST", headers: { "content-type": "text/plain" }, body: "hello" }), 1000, "k")).toBeNull();
   });

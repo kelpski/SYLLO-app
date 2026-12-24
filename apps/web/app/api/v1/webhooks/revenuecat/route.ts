@@ -1,5 +1,5 @@
 import { ApiError } from "@syllo/api";
-import { beginEvent, finishEvent, handleRevenueCatEvent, verifyRevenueCatAuth, type RevenueCatEvent } from "@syllo/api/server";
+import { beginEvent, finishEvent, handleRevenueCatEvent, revenueCatEventInWindow, verifyRevenueCatAuth, type RevenueCatEvent } from "@syllo/api/server";
 import { createHandler } from "@/lib/api/server";
 import { billingConfig } from "@/lib/api/billing";
 import { requireAdmin } from "@/lib/api/context";
@@ -26,8 +26,16 @@ export const POST = createHandler({
       throw new ApiError("validation_failed", "Malformed event.");
     }
     if (!event?.id || !event.type || typeof event.event_timestamp_ms !== "number") throw new ApiError("validation_failed", "Malformed event.");
+    // Replay protection: only recent events (REVENUECAT_EVENT_MAX_AGE_HOURS, default 72) are
+    // processed; repeats inside the window are deduplicated by event id below. Old events are
+    // acknowledged (2xx, so RevenueCat stops retrying) but never applied.
+    if (!revenueCatEventInWindow(event.event_timestamp_ms, Date.now(), config.revenueCatEventMaxAgeHours)) {
+      logger.warn("webhooks.revenuecat.outside_window", { eventType: event.type });
+      return { received: true, status: "ignored", reason: "outside_window" };
+    }
     const ledger = await beginEvent(admin, { provider: "revenuecat", eventId: event.id, type: event.type, payload: { type: event.type, product_id: event.product_id ?? null, store: event.store ?? null, environment: event.environment ?? null, at: event.event_timestamp_ms } });
     if (ledger.duplicate) return { received: true, duplicate: true };
+    if (ledger.inProgress) throw new ApiError("unavailable", "This event is already being processed; it will be retried.", { details: { reason: "in_progress" } });
     try {
       const result = await handleRevenueCatEvent({ admin, graceDays: config.graceDays }, event);
       await finishEvent(admin, ledger.id, result.status, { userId: result.userId, ...(result.reason ? { error: result.reason } : {}) });

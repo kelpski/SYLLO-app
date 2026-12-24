@@ -1,7 +1,8 @@
 import { ApiError } from "@syllo/api";
 
-function tooLarge(messageKey: string): ApiError {
-  return new ApiError("validation_failed", "The upload is too large.", { details: { reason: "body_too_large", messageKey } });
+function tooLarge(messageKey: string, reason: string, maxBytes: number): ApiError {
+  const message = reason === "use_direct_upload" ? "Files over 4 MB must be uploaded with POST /api/v1/uploads first." : "The upload is too large.";
+  return new ApiError("validation_failed", message, { details: { reason, messageKey, maxBytes } });
 }
 
 /**
@@ -10,9 +11,9 @@ function tooLarge(messageKey: string): ApiError {
  * uploads without a length, which React Native can send) and only then parses the multipart body.
  * Returns null for a body that is not valid multipart.
  */
-export async function readBoundedFormData(request: Request, maxBytes: number, messageKey: string): Promise<FormData | null> {
+export async function readBoundedFormData(request: Request, maxBytes: number, messageKey: string, reason = "body_too_large"): Promise<FormData | null> {
   const declared = Number(request.headers.get("content-length") ?? Number.NaN);
-  if (Number.isFinite(declared) && declared > maxBytes) throw tooLarge(messageKey);
+  if (Number.isFinite(declared) && declared > maxBytes) throw tooLarge(messageKey, reason, maxBytes);
   if (!request.body) return null;
   const reader = request.body.getReader();
   const chunks: Uint8Array[] = [];
@@ -23,7 +24,7 @@ export async function readBoundedFormData(request: Request, maxBytes: number, me
     total += value.byteLength;
     if (total > maxBytes) {
       await reader.cancel().catch(() => undefined);
-      throw tooLarge(messageKey);
+      throw tooLarge(messageKey, reason, maxBytes);
     }
     chunks.push(value);
   }

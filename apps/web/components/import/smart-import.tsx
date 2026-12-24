@@ -29,6 +29,8 @@ import {
   useToast,
 } from "@syllo/ui";
 import { api, apiErrorInfo } from "@/lib/api/client";
+import { DIRECT_UPLOAD_THRESHOLD_BYTES, uploadDirect } from "@/lib/api/direct-upload";
+import { useSupabase } from "@/lib/data/supabase-browser";
 import { useInvalidate, useQuery, useSubjects, useTask } from "@/lib/data/queries";
 import { useFormat } from "@/lib/format";
 import { useT } from "@/lib/i18n/client";
@@ -125,6 +127,7 @@ export function SmartImport({ aiConfigured }: { aiConfigured: boolean }) {
   const [mode, setMode] = useState<"file" | "text">(aiConfigured ? "file" : "text");
   const [kind, setKind] = useState<Exclude<Kind, "text">>(aiConfigured ? "screenshot" : "pdf");
   const [files, setFiles] = useState<File[]>([]);
+  const db = useSupabase();
   const [text, setText] = useState("");
   const [retain, setRetain] = useState(false);
   const [phase, setPhase] = useState<"input" | "processing" | "review" | "done">("input");
@@ -160,6 +163,10 @@ export function SmartImport({ aiConfigured }: { aiConfigured: boolean }) {
       let res: { batch: Batch; candidates: Candidate[] };
       if (mode === "text") {
         res = await api.post("/api/v1/imports", { kind: "text", text });
+      } else if (files.reduce((n, f) => n + f.size, 0) > DIRECT_UPLOAD_THRESHOLD_BYTES) {
+        // Large selections go straight to private storage; the server re-checks every file.
+        const storagePaths = await Promise.all(files.map((f) => uploadDirect(db, f, "import")));
+        res = await api.post("/api/v1/imports", { kind, storagePaths, fileNames: files.map((f) => f.name), retainUpload: retain });
       } else {
         const form = new FormData();
         form.set("kind", kind);

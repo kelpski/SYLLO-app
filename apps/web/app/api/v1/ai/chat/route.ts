@@ -1,4 +1,4 @@
-import { ApiError, runChatTurn, type ChatStreamEvent } from "@syllo/api/server";
+import { ApiError, INLINE_UPLOAD_MAX_BYTES, runChatTurn, type ChatStreamEvent } from "@syllo/api/server";
 import { z } from "zod";
 import { createHandler } from "@/lib/api/server";
 import { loadStudentContext, requireAdmin, requireAi } from "@/lib/api/context";
@@ -10,7 +10,7 @@ const body = z.object({
   conversationId: z.uuid().optional(),
   message: z.string().trim().min(1).max(8_000),
   attachments: z.array(z.object({ storagePath: z.string().min(3).max(500), mimeType: z.string().min(3).max(120) })).max(4).optional(),
-  /** Mobile: images inline as base64 (≤ 10 MB each, PNG/JPEG/WebP/HEIC). Not stored unless keepImages. */
+  /** Mobile: small images inline as base64 (whole body ≤ 4 MB; PNG/JPEG/WebP/HEIC). Not stored unless keepImages. */
   images: z.array(z.object({ mimeType: z.string().min(3).max(60), data: z.string().min(16).max(14_000_000) })).max(4).optional(),
   keepImages: z.boolean().optional(),
 });
@@ -24,7 +24,10 @@ export const POST = createHandler({
   name: "ai.chat",
   auth: "user",
   schema: body,
-  maxBodyBytes: 60 * 1024 * 1024,
+  // Inline (base64) images only for small files: larger images go through POST /api/v1/uploads
+  // (purpose "chat_image") and are sent as `attachments: [{storagePath, mimeType}]`.
+  maxBodyBytes: INLINE_UPLOAD_MAX_BYTES + 64 * 1024,
+  bodyTooLarge: { reason: "use_direct_upload", messageKey: "import.errors.useDirectUpload", message: "Images over 4 MB in total must be uploaded with POST /api/v1/uploads first." },
   rateLimit: { limit: 20, windowMs: 60_000 },
   handler: async ({ input, user, supabase, request, logger }) => {
     const { config, provider } = requireAi();

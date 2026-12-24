@@ -3426,6 +3426,13 @@ export type Database = {
         }
         Returns: boolean
       }
+      list_stale_staged_uploads: {
+        Args: {
+          p_older_than?: string
+          p_limit?: number
+        }
+        Returns: Record<string, unknown>[]
+      }
       paths_owned_by: {
         Args: {
           paths: string[]

@@ -40,6 +40,8 @@ export interface StripeApi {
   retrieveSubscription(id: string): Promise<StripeSubscription>;
   /** Immediate cancellation (used when a student deletes their account). */
   cancelSubscription(id: string): Promise<StripeSubscription>;
+  /** Permanently deletes the customer (email, name, payment methods) at Stripe. */
+  deleteCustomer(id: string): Promise<{ id: string; deleted: boolean }>;
 }
 
 function form(data: Record<string, string | number | boolean | undefined>): string {
@@ -84,6 +86,7 @@ export function createStripeApi(config: StripeConfig, fetchFn: typeof fetch = fe
     createPortalSession: ({ customer, returnUrl }) => call("POST", "/v1/billing_portal/sessions", form({ customer, return_url: returnUrl })),
     retrieveSubscription: (id) => call("GET", `/v1/subscriptions/${encodeURIComponent(id)}`),
     cancelSubscription: (id) => call("DELETE", `/v1/subscriptions/${encodeURIComponent(id)}`),
+    deleteCustomer: (id) => call("DELETE", `/v1/customers/${encodeURIComponent(id)}`),
   };
 }
 

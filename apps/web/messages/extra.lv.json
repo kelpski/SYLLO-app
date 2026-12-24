@@ -728,7 +728,8 @@
     "errors": {
       "aiRequired": "Attēlu un PDF lasīšanai vajag MI pakalpojumu, kas nav konfigurēts. Ielīmē tekstu.",
       "pdfUnavailable": "Šim PDF nav nolasāma teksta (tas var būt skenējums). Importē lapu ekrānuzņēmumus vai ielīmē tekstu.",
-      "tooLarge": "Augšupielāde ir pārāk liela."
+      "tooLarge": "Augšupielāde ir pārāk liela.",
+      "useDirectUpload": "Šis fails ir par lielu, lai to nosūtītu tieši. Augšupielādē to vēlreiz — lieli faili vispirms tiek augšupielādēti drošā krātuvē."
     }
   },
   "integrations": {

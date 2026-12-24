@@ -167,4 +167,39 @@ begin
 end;
 $$;
 
+-- ── staged uploads (0017): stale unclaimed files are listed; others and clients are not ──
+do $$
+begin
+  assert not has_function_privilege('authenticated', 'public.list_stale_staged_uploads(interval, integer)', 'EXECUTE'), 'clients cannot list staged uploads';
+  assert not has_function_privilege('anon', 'public.list_stale_staged_uploads(interval, integer)', 'EXECUTE'), 'anon cannot list staged uploads';
+  -- no storage schema on the test cluster: returns nothing, never fails
+  assert (select count(*) from public.list_stale_staged_uploads()) = 0, 'empty without storage schema';
+end;
+$$;
+
+-- with a stand-in storage.objects table (inside this transaction only)
+create schema storage;
+create table storage.objects (bucket_id text, name text, created_at timestamptz default now());
+insert into storage.objects (bucket_id, name, created_at) values
+  ('imports', 'a11ce000-0000-4000-8000-000000000001/import/0f8e4d2a-1b3c-4d5e-8f60-718293a4b5c6.png', now() - interval '2 days'),
+  ('imports', 'a11ce000-0000-4000-8000-000000000001/import/1f8e4d2a-1b3c-4d5e-8f60-718293a4b5c6.pdf', now() - interval '1 hour'),
+  ('attachments', 'a11ce000-0000-4000-8000-000000000001/chat_image/2f8e4d2a-1b3c-4d5e-8f60-718293a4b5c6.jpg', now() - interval '3 days'),
+  ('attachments', 'a11ce000-0000-4000-8000-000000000001/assistant/old-photo.jpg', now() - interval '30 days'),
+  ('documents', 'a11ce000-0000-4000-8000-000000000001/document/3f8e4d2a-1b3c-4d5e-8f60-718293a4b5c6.pdf', now() - interval '30 days'),
+  ('imports', 'a11ce000-0000-4000-8000-000000000001/batch-1/1-scan.png', now() - interval '30 days');
+
+select tests.authenticate_as_service();
+create temporary table staged as select * from public.list_stale_staged_uploads();
+select tests.reset_auth();
+
+do $$
+begin
+  assert (select count(*) from staged) = 2, format('two stale staged uploads: %s', (select string_agg(path, ', ') from staged));
+  assert exists (select 1 from staged where bucket = 'imports' and path like '%/import/0f8e%'), 'old import staged file listed';
+  assert exists (select 1 from staged where bucket = 'attachments' and path like '%/chat_image/%'), 'old chat image listed';
+  assert not exists (select 1 from staged where path like '%/import/1f8e%'), 'fresh upload kept';
+  assert not exists (select 1 from staged where path like '%/document/%' or path like '%/assistant/%' or path like '%/batch-1/%'), 'claimed / non-staged files never listed';
+end;
+$$;
+
 rollback;
