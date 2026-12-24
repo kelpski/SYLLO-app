@@ -1,7 +1,7 @@
 /**
  * Device calendar (expo-calendar, legacy async API): with permission, events from the
  * calendars the student picks are copied as busy time (`calendar_events`, owner `external`,
- * deduplicated by `external_event_id`) so Syllo never plans study over them.
+ * deduplicated by `external_event_id`) so Zerrlo never plans study over them.
  */
 import { createCalendarEvent, type SylloClient } from "@syllo/database";
 import * as Calendar from "expo-calendar/legacy";

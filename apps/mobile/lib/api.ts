@@ -1,5 +1,5 @@
 /**
- * Fetch wrapper for the Syllo server API (`EXPO_PUBLIC_API_URL` + `/api/v1`).
+ * Fetch wrapper for the Zerrlo server API (`EXPO_PUBLIC_API_URL` + `/api/v1`).
  *
  * - Sends `Authorization: Bearer <supabase access token>`; on 401 refreshes once and retries.
  * - Optional `Idempotency-Key` header (used by the offline mutation queue).
@@ -38,7 +38,7 @@ function buildUrl(path: string, query?: ApiRequestOptions["query"]): string {
   if (!env.apiUrl) {
     throw new ApiError(
       "requires_configuration",
-      "The Syllo server URL is not configured (EXPO_PUBLIC_API_URL).",
+      "The Zerrlo server URL is not configured (EXPO_PUBLIC_API_URL).",
     );
   }
   const clean = path.startsWith("/") ? path : `/${path}`;
@@ -86,7 +86,7 @@ async function send(path: string, opts: ApiRequestOptions, forceRefresh: boolean
     if (opts.signal?.aborted) throw e;
     if (controller.signal.aborted) throw new ApiError("timeout", "The request timed out.");
     if (!(await isOnline())) throw new ApiError("offline", "You're offline.");
-    throw new ApiError("unavailable", "The Syllo server could not be reached.");
+    throw new ApiError("unavailable", "The Zerrlo server could not be reached.");
   } finally {
     clearTimeout(timeout);
     opts.signal?.removeEventListener("abort", onAbort);

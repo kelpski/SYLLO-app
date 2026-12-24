@@ -9,16 +9,16 @@ function SylloWorkload(props: SnapshotProps, env: WidgetEnvironment) {
   const s = props.snapshot;
   // Premium: every widget (home and lock screen) shows a calm placeholder for free students.
   if (s && s.signedIn && !s.isPro) {
-    if (env.widgetFamily === "accessoryInline") return <Text modifiers={[widgetURL("syllo://paywall")]}>{s.labels.premium}</Text>;
+    if (env.widgetFamily === "accessoryInline") return <Text modifiers={[widgetURL("zerrlo://paywall")]}>{s.labels.premium}</Text>;
     if (env.widgetFamily === "accessoryCircular") {
       return (
-        <VStack spacing={0} modifiers={[widgetURL("syllo://paywall")]}>
+        <VStack spacing={0} modifiers={[widgetURL("zerrlo://paywall")]}>
           <Image systemName="lock.fill" size={16} />
         </VStack>
       );
     }
     return (
-      <VStack alignment="leading" spacing={4} modifiers={[widgetURL("syllo://paywall")]}>
+      <VStack alignment="leading" spacing={4} modifiers={[widgetURL("zerrlo://paywall")]}>
         <Text modifiers={[font({ size: 13, weight: "semibold" }), foregroundStyle("#635BFF")]}>{s.labels.premium}</Text>
         <Text modifiers={[font({ size: 12 })]}>{s.labels.proOnly}</Text>
       </VStack>
@@ -29,8 +29,8 @@ function SylloWorkload(props: SnapshotProps, env: WidgetEnvironment) {
   const max = Math.max(60, ...days.map((d) => d.minutes));
   const color = (l: string) => (l === "overloaded" ? "#FF5964" : l === "heavy" ? "#F5B942" : l === "moderate" ? "#635BFF" : "#B8A5FF");
   return (
-    <VStack alignment="leading" spacing={6} modifiers={[widgetURL("syllo://insights")]}>
-      <Text modifiers={[font({ size: 12, weight: "semibold" }), foregroundStyle("#635BFF")]}>{s ? s.labels.workload : "Syllo"}</Text>
+    <VStack alignment="leading" spacing={6} modifiers={[widgetURL("zerrlo://insights")]}>
+      <Text modifiers={[font({ size: 12, weight: "semibold" }), foregroundStyle("#635BFF")]}>{s ? s.labels.workload : "Zerrlo"}</Text>
       <Spacer />
       <HStack spacing={6} alignment="bottom">
         {days.map((d) => (

@@ -57,7 +57,7 @@ export function AppServices() {
       snooze: async (content, minutes) => {
         await scheduleLocal({
           identifier: `snooze:${Date.now()}`,
-          title: content.title ?? "Syllo",
+          title: content.title ?? "Zerrlo",
           body: content.body ?? "",
           fireAt: new Date(Date.now() + minutes * 60_000),
           data: (content.data ?? {}) as Record<string, string>,

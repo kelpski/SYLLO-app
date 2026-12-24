@@ -1,31 +1,33 @@
 import type { ConfigContext, ExpoConfig } from "expo/config";
 
 /**
- * Syllo mobile app config (Continuous Native Generation — `ios/` and `android/` are generated
+ * Zerrlo mobile app config (Continuous Native Generation — `ios/` and `android/` are generated
  * by `expo prebuild` and are not committed).
  *
  * Build-time env (not shipped to the JS bundle unless prefixed EXPO_PUBLIC_):
  *   APP_VARIANT            development | preview | production (set per EAS profile)
- *   SYLLO_IOS_BUNDLE_ID    override iOS bundle identifier   (default app.syllo.mobile[.dev|.preview])
- *   SYLLO_ANDROID_PACKAGE  override Android package         (default app.syllo.mobile[.dev|.preview])
- *   SYLLO_APP_GROUP        override iOS App Group           (default group.app.syllo.shared)
- *   SYLLO_APPLE_TEAM_ID    Apple team id (needed for the widget extension signing)
- *   SYLLO_WIDGETS          "1" to add the iOS widget extension + Android Glance receivers
- *   SYLLO_SHARE_INTENT     "1" to add the iOS share extension / Android share intent filters
- *   EAS_PROJECT_ID         EAS project id (for updates / push tokens)
+ *   ZERRLO_IOS_BUNDLE_ID    override iOS bundle identifier   (default app.zerrlo.mobile[.dev|.preview])
+ *   ZERRLO_ANDROID_PACKAGE  override Android package         (default app.zerrlo.mobile[.dev|.preview])
+ *   ZERRLO_APP_GROUP        override iOS App Group           (default group.app.zerrlo.shared)
+ *   ZERRLO_APPLE_TEAM_ID    Apple team id (needed for the widget extension signing)
+ *   ZERRLO_WIDGETS          "1" to add the iOS widget extension + Android Glance receivers
+ *   ZERRLO_SHARE_INTENT     "1" to add the iOS share extension / Android share intent filters
+ *   EAS_PROJECT_ID / EAS_OWNER   EAS project (new "zerrlo" project)
+ * Legacy SYLLO_* names are still read as fallbacks so existing EAS profiles keep working.
  */
 
 type Variant = "development" | "preview" | "production";
 const variant = (process.env.APP_VARIANT as Variant | undefined) ?? "development";
 const suffix = variant === "production" ? "" : variant === "preview" ? ".preview" : ".dev";
 
-const IOS_BUNDLE_ID = process.env.SYLLO_IOS_BUNDLE_ID ?? `app.syllo.mobile${suffix}`;
-const ANDROID_PACKAGE = process.env.SYLLO_ANDROID_PACKAGE ?? `app.syllo.mobile${suffix}`;
-const APP_GROUP = process.env.SYLLO_APP_GROUP ?? "group.app.syllo.shared";
-const WIDGETS_ENABLED = process.env.SYLLO_WIDGETS === "1";
+const envOf = (key: string): string | undefined => process.env[`ZERRLO_${key}`] ?? process.env[`SYLLO_${key}`];
+const IOS_BUNDLE_ID = envOf("IOS_BUNDLE_ID") ?? `app.zerrlo.mobile${suffix}`;
+const ANDROID_PACKAGE = envOf("ANDROID_PACKAGE") ?? `app.zerrlo.mobile${suffix}`;
+const APP_GROUP = envOf("APP_GROUP") ?? "group.app.zerrlo.shared";
+const WIDGETS_ENABLED = envOf("WIDGETS") === "1";
 const EAS_PROJECT_ID = process.env.EAS_PROJECT_ID;
 
-const name = variant === "production" ? "Syllo" : variant === "preview" ? "Syllo (Preview)" : "Syllo (Dev)";
+const name = variant === "production" ? "Zerrlo" : variant === "preview" ? "Zerrlo (Preview)" : "Zerrlo (Dev)";
 
 /**
  * Widgets rendered by `expo-widgets` (WidgetKit on iOS, Jetpack Glance on Android). Layouts:
@@ -47,20 +49,20 @@ const widgets = [
   w("SylloNextLesson", "Next lesson", "The lesson coming up next.", ["accessoryRectangular", "accessoryInline", "accessoryCircular", "systemSmall"], null),
   w("SylloDeadlines", "Upcoming deadlines", "Homework and tests coming up.", ["systemMedium", "systemLarge", "accessoryRectangular"], { cells: [4, 2] }),
   w("SylloProgress", "Daily progress", "How much of today is done.", ["systemSmall", "accessoryCircular"], { cells: [2, 2] }),
-  w("SylloRecommendation", "Recommendation", "What Syllo suggests doing next.", ["systemSmall", "systemMedium"], null),
+  w("SylloRecommendation", "Recommendation", "What Zerrlo suggests doing next.", ["systemSmall", "systemMedium"], null),
   w("SylloWorkload", "Weekly workload", "Planned study time for the next 7 days.", ["systemMedium"], null),
   w("SylloFocus", "Focus", "Your running focus session, or start one.", ["systemSmall"], { cells: [2, 2] }),
 ];
 
 /** Share-sheet target (adds an iOS share extension). See docs/deployment/mobile.md (EAS note). */
-const SHARE_INTENT_ENABLED = process.env.SYLLO_SHARE_INTENT === "1";
+const SHARE_INTENT_ENABLED = envOf("SHARE_INTENT") === "1";
 
 export default ({ config }: ConfigContext): ExpoConfig => ({
   ...config,
   name,
-  slug: "syllo",
+  slug: "zerrlo",
   owner: process.env.EAS_OWNER,
-  scheme: "syllo",
+  scheme: "zerrlo",
   version: "0.1.0",
   runtimeVersion: { policy: "appVersion" },
   orientation: "portrait",
@@ -70,7 +72,7 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
     bundleIdentifier: IOS_BUNDLE_ID,
     supportsTablet: true,
     usesAppleSignIn: true,
-    appleTeamId: process.env.SYLLO_APPLE_TEAM_ID,
+    appleTeamId: envOf("APPLE_TEAM_ID"),
     entitlements: {
       "com.apple.security.application-groups": [APP_GROUP],
     },
@@ -102,19 +104,19 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
     "expo-sqlite",
     "expo-font",
     ["expo-notifications", { icon: "./assets/images/adaptive-icon-monochrome.png", color: "#635BFF", defaultChannel: "reminders" }],
-    ["expo-calendar", { calendarPermission: "Syllo reads your calendar events so it never plans study time over them." }],
+    ["expo-calendar", { calendarPermission: "Zerrlo reads your calendar events so it never plans study time over them." }],
     [
       "expo-image-picker",
       {
-        photosPermission: "Syllo reads the screenshots or photos you choose to import homework and timetables.",
-        cameraPermission: "Syllo uses the camera to photograph homework or timetables you want to import.",
+        photosPermission: "Zerrlo reads the screenshots or photos you choose to import homework and timetables.",
+        cameraPermission: "Zerrlo uses the camera to photograph homework or timetables you want to import.",
       },
     ],
     [
       "expo-speech-recognition",
       {
-        microphonePermission: "Syllo uses the microphone only while you dictate a message to Syllo AI.",
-        speechRecognitionPermission: "Syllo turns your dictated message into text.",
+        microphonePermission: "Zerrlo uses the microphone only while you dictate a message to Zerrlo AI.",
+        speechRecognitionPermission: "Zerrlo turns your dictated message into text.",
       },
     ],
     [

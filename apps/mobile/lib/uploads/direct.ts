@@ -1,6 +1,6 @@
 /**
  * Direct upload: ask `/uploads` for a ticket, then put the bytes straight into private Storage
- * with the signed token (no Syllo server in the data path). Returns the `storagePath` to send.
+ * with the signed token (no Zerrlo server in the data path). Returns the `storagePath` to send.
  */
 import { File } from "expo-file-system";
 

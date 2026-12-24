@@ -1,5 +1,5 @@
 /**
- * Parses auth deep links (`syllo://auth/callback?...`) from OAuth redirects, email
+ * Parses auth deep links (`zerrlo://auth/callback?...`) from OAuth redirects, email
  * confirmation and password-reset emails. Supports PKCE (`?code=`) and implicit-flow
  * fragments (`#access_token=`), plus error redirects.
  */

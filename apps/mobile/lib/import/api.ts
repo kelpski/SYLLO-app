@@ -64,7 +64,7 @@ async function uploadMultipart(kind: ImportKind, files: ImportFile[], retainUplo
   try {
     res = await fetch(`${env.apiUrl}/api/v1/imports`, { method: "POST", headers: { Authorization: `Bearer ${token}`, Accept: "application/json" }, body: form });
   } catch {
-    throw new ApiError((await isOnline()) ? "unavailable" : "offline", "The Syllo server could not be reached.");
+    throw new ApiError((await isOnline()) ? "unavailable" : "offline", "The Zerrlo server could not be reached.");
   }
   const text = await res.text();
   let body: unknown = null;

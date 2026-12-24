@@ -5,10 +5,13 @@ import { en, lv } from "../i18n/mobileCatalog";
 import { translate } from "../i18n/translate";
 
 describe("brand + Premium copy", () => {
-  it("rewrites the brand name in one place", () => {
-    expect(withBrand("Open Syllo to update", "Skeedo")).toBe("Open Skeedo to update");
-    expect(withBrand("syllo://paywall", "Skeedo")).toBe("syllo://paywall");
-    expect(withBrand("Open Syllo")).toBe("Open Syllo");
+  it("rewrites the old name from shared strings to Zerrlo", () => {
+    expect(withBrand("Open Syllo to update")).toBe("Open Zerrlo to update");
+    expect(withBrand("zerrlo://paywall")).toBe("zerrlo://paywall");
+    expect(translate("en", "subscription.upgrade")).not.toMatch(/Syllo/);
+  });
+  it("has no Syllo left in the mobile catalogue", () => {
+    for (const cat of [en, lv] as Record<string, string>[]) for (const [k, v] of Object.entries(cat)) expect(v, k).not.toMatch(/syllo/i);
   });
   it("never says Pro or unlimited to students", () => {
     for (const cat of [en, lv] as Record<string, string>[]) {

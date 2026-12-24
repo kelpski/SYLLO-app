@@ -15,11 +15,11 @@ export const env = {
   apiUrl: clean(process.env.EXPO_PUBLIC_API_URL),
   sentryDsn: clean(process.env.EXPO_PUBLIC_SENTRY_DSN),
   /** Marketing site (Terms / Privacy pages). */
-  marketingUrl: clean(process.env.EXPO_PUBLIC_MARKETING_URL) ?? "https://kelpski.github.io/SYLLO-website",
+  marketingUrl: clean(process.env.EXPO_PUBLIC_MARKETING_URL) ?? "https://kelpski.github.io/zerrlo-website",
   revenueCatIosKey: clean(process.env.EXPO_PUBLIC_REVENUECAT_IOS_KEY),
   revenueCatAndroidKey: clean(process.env.EXPO_PUBLIC_REVENUECAT_ANDROID_KEY),
   appVariant: (Constants.expoConfig?.extra?.appVariant as string | undefined) ?? "development",
-  appGroup: (Constants.expoConfig?.extra?.appGroup as string | undefined) ?? "group.app.syllo.shared",
+  appGroup: (Constants.expoConfig?.extra?.appGroup as string | undefined) ?? "group.app.zerrlo.shared",
   widgetsEnabled: Boolean(Constants.expoConfig?.extra?.widgetsEnabled),
   shareIntentEnabled: Boolean(Constants.expoConfig?.extra?.shareIntentEnabled),
   /** Development-only demo sign-in (also requires __DEV__). */
@@ -41,5 +41,5 @@ export function getConfigIssues(): ConfigIssue[] {
 }
 
 export const isSupabaseConfigured = getConfigIssues().length === 0;
-/** The Syllo server API (apps/web) is optional for sign-in but needed for AI, imports and sync. */
+/** The Zerrlo server API (apps/web) is optional for sign-in but needed for AI, imports and sync. */
 export const isApiConfigured = Boolean(env.apiUrl);

@@ -9,16 +9,16 @@ function SylloDeadlines(props: SnapshotProps, env: WidgetEnvironment) {
   const s = props.snapshot;
   // Premium: every widget (home and lock screen) shows a calm placeholder for free students.
   if (s && s.signedIn && !s.isPro) {
-    if (env.widgetFamily === "accessoryInline") return <Text modifiers={[widgetURL("syllo://paywall")]}>{s.labels.premium}</Text>;
+    if (env.widgetFamily === "accessoryInline") return <Text modifiers={[widgetURL("zerrlo://paywall")]}>{s.labels.premium}</Text>;
     if (env.widgetFamily === "accessoryCircular") {
       return (
-        <VStack spacing={0} modifiers={[widgetURL("syllo://paywall")]}>
+        <VStack spacing={0} modifiers={[widgetURL("zerrlo://paywall")]}>
           <Image systemName="lock.fill" size={16} />
         </VStack>
       );
     }
     return (
-      <VStack alignment="leading" spacing={4} modifiers={[widgetURL("syllo://paywall")]}>
+      <VStack alignment="leading" spacing={4} modifiers={[widgetURL("zerrlo://paywall")]}>
         <Text modifiers={[font({ size: 13, weight: "semibold" }), foregroundStyle("#635BFF")]}>{s.labels.premium}</Text>
         <Text modifiers={[font({ size: 12 })]}>{s.labels.proOnly}</Text>
       </VStack>
@@ -26,11 +26,11 @@ function SylloDeadlines(props: SnapshotProps, env: WidgetEnvironment) {
   }
   const dark = env.colorScheme === "dark";
   const muted = dark ? "#A0ABC3" : "#64748B";
-  if (!s || !s.signedIn) return <Text modifiers={[widgetURL("syllo://")]}>{s?.labels.signIn || "Syllo"}</Text>;
+  if (!s || !s.signedIn) return <Text modifiers={[widgetURL("zerrlo://")]}>{s?.labels.signIn || "Zerrlo"}</Text>;
   const max = env.widgetFamily === "systemLarge" ? 6 : env.widgetFamily === "accessoryRectangular" ? 2 : 3;
   const list = s.deadlines.filter((d) => s.completedIds.indexOf(d.id) < 0).slice(0, max);
   return (
-    <VStack alignment="leading" spacing={6} modifiers={[widgetURL("syllo://tasks")]}>
+    <VStack alignment="leading" spacing={6} modifiers={[widgetURL("zerrlo://tasks")]}>
       <Text modifiers={[font({ size: 12, weight: "semibold" }), foregroundStyle("#635BFF")]}>{s.labels.deadlines}</Text>
       {list.length === 0 ? <Text modifiers={[font({ size: 13 }), foregroundStyle(muted)]}>{s.labels.nothingDue}</Text> : null}
       {list.map((d) => (

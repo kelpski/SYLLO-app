@@ -1,5 +1,5 @@
 /**
- * Floating, frosted-glass tab bar with the Syllo AI button in the centre.
+ * Floating, frosted-glass tab bar with the Zerrlo AI button in the centre.
  */
 import type { BottomTabBarProps } from "expo-router/tabs";
 import { BlurView } from "expo-blur";

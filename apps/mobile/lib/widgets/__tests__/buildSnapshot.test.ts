@@ -39,7 +39,7 @@ describe("widget snapshot builder", () => {
 
   it("contains priorities, the next lesson, deadlines with days left, and workload", () => {
     const s = buildWidgetSnapshot(base);
-    expect(s.topPriorities[0]).toMatchObject({ id: "a", subject: { name: "Literatūra" }, url: "syllo://tasks/a" });
+    expect(s.topPriorities[0]).toMatchObject({ id: "a", subject: { name: "Literatūra" }, url: "zerrlo://tasks/a" });
     expect(s.nextLesson).toMatchObject({ room: "12", subject: { name: "Mat." } });
     expect(s.deadlines.map((d) => [d.id, d.daysLeft, d.kind])).toEqual([["a", 0, "homework"], ["b", 2, "assessment"]]);
     expect(s.weeklyWorkload).toEqual([{ date: "2026-12-21", minutes: 90, level: "moderate", label: "P" }]);

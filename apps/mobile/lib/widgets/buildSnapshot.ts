@@ -82,7 +82,7 @@ export function buildWidgetSnapshot(input: BuildSnapshotInput): WidgetSnapshot {
       dueTime: t.due_time ? t.due_time.slice(0, 5) : null,
       isAssessment: assessmentIds.has(t.id),
       dueLabel: input.dueLabel(t),
-      url: `syllo://tasks/${t.id}`,
+      url: `zerrlo://tasks/${t.id}`,
     })),
     nextLesson: lesson
       ? {
@@ -90,7 +90,7 @@ export function buildWidgetSnapshot(input: BuildSnapshotInput): WidgetSnapshot {
           startsAt: lesson.start.toISOString(),
           endsAt: lesson.end.toISOString(),
           room: lesson.room ?? null,
-          url: "syllo://calendar",
+          url: "zerrlo://calendar",
         }
       : null,
     deadlines: deadlineTasks.slice(0, 6).map((t) => ({
@@ -101,14 +101,14 @@ export function buildWidgetSnapshot(input: BuildSnapshotInput): WidgetSnapshot {
       kind: assessmentIds.has(t.id) ? "assessment" : t.task_type === "research_project" || t.task_type === "group_project" ? "project" : t.task_type === "homework" ? "homework" : "other",
       daysLeft: diffDaysLocal(t.due_date!, model.date),
       dueLabel: input.dueLabel(t),
-      url: `syllo://tasks/${t.id}`,
+      url: `zerrlo://tasks/${t.id}`,
     })),
     progress: {
       today: s.totalCount ? s.completedCount / s.totalCount : 0,
       week: 0,
       streakDays: 0,
     },
-    recommendation: rec ? { text: input.render(rec.message), url: `syllo://focus?taskId=${rec.taskId}` } : null,
+    recommendation: rec ? { text: input.render(rec.message), url: `zerrlo://focus?taskId=${rec.taskId}` } : null,
     weeklyWorkload: input.workload.slice(0, 7).map((d) => ({ date: d.date, minutes: d.plannedMinutes, level: LEVEL[d.pressure], label: input.weekdayLabel(d.date) })),
     activeFocusSession: focus
       ? {

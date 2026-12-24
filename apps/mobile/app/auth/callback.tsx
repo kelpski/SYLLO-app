@@ -1,5 +1,5 @@
 /**
- * Deep-link target: syllo://auth/callback?code=…  (OAuth, email confirmation, password reset).
+ * Deep-link target: zerrlo://auth/callback?code=…  (OAuth, email confirmation, password reset).
  */
 import { router, useGlobalSearchParams } from "expo-router";
 import * as Linking from "expo-linking";
@@ -35,7 +35,7 @@ export default function AuthCallback() {
     if (started.current) return;
     started.current = true;
     // Prefer the raw URL (keeps the #fragment used by implicit-flow links).
-    const source = url && url.includes("auth/callback") ? url : `syllo://auth/callback?${toQuery(params)}`;
+    const source = url && url.includes("auth/callback") ? url : `zerrlo://auth/callback?${toQuery(params)}`;
     void completeAuthFromUrl(source).then((res) => {
       if (!res.ok) {
         setError(res.error);

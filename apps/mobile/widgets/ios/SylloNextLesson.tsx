@@ -9,16 +9,16 @@ function SylloNextLesson(props: SnapshotProps, env: WidgetEnvironment) {
   const s = props.snapshot;
   // Premium: every widget (home and lock screen) shows a calm placeholder for free students.
   if (s && s.signedIn && !s.isPro) {
-    if (env.widgetFamily === "accessoryInline") return <Text modifiers={[widgetURL("syllo://paywall")]}>{s.labels.premium}</Text>;
+    if (env.widgetFamily === "accessoryInline") return <Text modifiers={[widgetURL("zerrlo://paywall")]}>{s.labels.premium}</Text>;
     if (env.widgetFamily === "accessoryCircular") {
       return (
-        <VStack spacing={0} modifiers={[widgetURL("syllo://paywall")]}>
+        <VStack spacing={0} modifiers={[widgetURL("zerrlo://paywall")]}>
           <Image systemName="lock.fill" size={16} />
         </VStack>
       );
     }
     return (
-      <VStack alignment="leading" spacing={4} modifiers={[widgetURL("syllo://paywall")]}>
+      <VStack alignment="leading" spacing={4} modifiers={[widgetURL("zerrlo://paywall")]}>
         <Text modifiers={[font({ size: 13, weight: "semibold" }), foregroundStyle("#635BFF")]}>{s.labels.premium}</Text>
         <Text modifiers={[font({ size: 12 })]}>{s.labels.proOnly}</Text>
       </VStack>
@@ -26,19 +26,19 @@ function SylloNextLesson(props: SnapshotProps, env: WidgetEnvironment) {
   }
   const l = s && s.signedIn ? s.nextLesson : null;
   if (env.widgetFamily === "accessoryInline") {
-    return l ? <Text date={new Date(l.startsAt)} dateStyle="relative">{`${l.subject.name} · `}</Text> : <Text>{s ? s.labels.noLessons : "Syllo"}</Text>;
+    return l ? <Text date={new Date(l.startsAt)} dateStyle="relative">{`${l.subject.name} · `}</Text> : <Text>{s ? s.labels.noLessons : "Zerrlo"}</Text>;
   }
   if (env.widgetFamily === "accessoryCircular") {
     return (
-      <VStack spacing={0} modifiers={[widgetURL("syllo://calendar")]}>
+      <VStack spacing={0} modifiers={[widgetURL("zerrlo://calendar")]}>
         <Image systemName="book.closed" size={14} />
         {l ? <Text date={new Date(l.startsAt)} dateStyle="time" modifiers={[font({ size: 11, weight: "semibold" })]} /> : <Text modifiers={[font({ size: 11 })]}>—</Text>}
       </VStack>
     );
   }
   return (
-    <VStack alignment="leading" spacing={2} modifiers={[widgetURL("syllo://calendar")]}>
-      <Text modifiers={[font({ size: 11, weight: "semibold" }), foregroundStyle({ type: "hierarchical", style: "secondary" })]}>{s ? s.labels.nextLesson : "Syllo"}</Text>
+    <VStack alignment="leading" spacing={2} modifiers={[widgetURL("zerrlo://calendar")]}>
+      <Text modifiers={[font({ size: 11, weight: "semibold" }), foregroundStyle({ type: "hierarchical", style: "secondary" })]}>{s ? s.labels.nextLesson : "Zerrlo"}</Text>
       {l ? (
         <>
           <Text modifiers={[font({ size: 15, weight: "semibold" }), lineLimit(1)]}>{l.subject.name}</Text>

@@ -81,12 +81,12 @@ describe("validation", () => {
 
 describe("auth callback parsing", () => {
   it("reads PKCE codes and the reset marker", () => {
-    expect(parseAuthCallback("syllo://auth/callback?code=abc123&next=reset")).toMatchObject({ code: "abc123", next: "reset" });
+    expect(parseAuthCallback("zerrlo://auth/callback?code=abc123&next=reset")).toMatchObject({ code: "abc123", next: "reset" });
   });
   it("reads implicit-flow fragments and errors", () => {
-    const p = parseAuthCallback("syllo://auth/callback#access_token=at&refresh_token=rt&type=recovery");
+    const p = parseAuthCallback("zerrlo://auth/callback#access_token=at&refresh_token=rt&type=recovery");
     expect(p).toMatchObject({ accessToken: "at", refreshToken: "rt", type: "recovery", code: null });
-    const e = parseAuthCallback("syllo://auth/callback?error=access_denied&error_code=otp_expired&error_description=Email+link+is+invalid");
+    const e = parseAuthCallback("zerrlo://auth/callback?error=access_denied&error_code=otp_expired&error_description=Email+link+is+invalid");
     expect(e).toMatchObject({ error: "access_denied", errorCode: "otp_expired", errorDescription: "Email link is invalid" });
   });
 });

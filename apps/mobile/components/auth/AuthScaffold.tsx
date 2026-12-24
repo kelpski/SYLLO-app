@@ -7,10 +7,10 @@ import { Text } from "@/components/ui";
 import { useTheme } from "@/lib/theme/ThemeProvider";
 import { palette } from "@/theme/tokens";
 
-/** Syllo mark: three "organised" rows. */
+/** Zerrlo mark: three "organised" rows. */
 export function SylloMark({ size = 44 }: { size?: number }) {
   return (
-    <Svg width={size} height={size} viewBox="0 0 48 48" accessibilityLabel="Syllo">
+    <Svg width={size} height={size} viewBox="0 0 48 48" accessibilityLabel="Zerrlo">
       <Rect width={48} height={48} rx={14} fill={palette.primary} />
       {[0, 1, 2].map((i) => (
         <Circle key={`d${i}`} cx={14} cy={15 + i * 9} r={2.6} fill="#fff" />

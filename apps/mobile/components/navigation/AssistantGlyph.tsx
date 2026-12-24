@@ -13,7 +13,7 @@ import Svg, { Defs, Path, RadialGradient, Rect, Stop } from "react-native-svg";
 import { palette } from "@/theme/tokens";
 
 /**
- * The Syllo AI mark: an indigo→lavender orb with a four-point spark that slowly "breathes",
+ * The Zerrlo AI mark: an indigo→lavender orb with a four-point spark that slowly "breathes",
  * and a soft glow. Completely static when reduced motion is enabled.
  */
 export function AssistantGlyph({ size = 56, focused, reducedMotion }: { size?: number; focused: boolean; reducedMotion: boolean }) {

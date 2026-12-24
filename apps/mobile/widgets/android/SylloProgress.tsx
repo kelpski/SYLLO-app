@@ -21,7 +21,7 @@ function SylloProgress(props: SnapshotProps, env: WidgetEnvironment) {
   const value = s && total ? s.today.tasksCompleted / total : 0;
   return (
     <Column modifiers={[fillMaxSize(), paddingAll(12)]}>
-      <Text color="#635BFF" style={{ fontWeight: "700", fontSize: 13 }}>{s ? s.labels.progress : "Syllo"}</Text>
+      <Text color="#635BFF" style={{ fontWeight: "700", fontSize: 13 }}>{s ? s.labels.progress : "Zerrlo"}</Text>
       <CircularProgressIndicator progress={value} color="#635BFF" />
       <Text color={fg} style={{ fontSize: 14, fontWeight: "600" }}>{`${Math.round(value * 100)}%`}</Text>
     </Column>
