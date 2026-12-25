@@ -20,7 +20,7 @@ function SylloFocus(props: SnapshotProps, env: WidgetEnvironment) {
   const f = s && s.signedIn ? s.activeFocusSession : null;
   return (
     <Column modifiers={[fillMaxSize(), paddingAll(12)]}>
-      <Text color="#635BFF" style={{ fontWeight: "700", fontSize: 13 }}>{s ? s.labels.focus : "Zerrlo"}</Text>
+      <Text color="#635BFF" style={{ fontWeight: "700", fontSize: 13 }}>{s ? s.labels.focus : "Werloo"}</Text>
       <Text color={fg} maxLines={2} style={{ fontSize: 14 }}>{f ? f.taskTitle ?? s!.labels.focus : s ? s.labels.startFocus : ""}</Text>
     </Column>
   );

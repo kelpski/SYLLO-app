@@ -3,7 +3,7 @@ import { API_ERROR_CODES as SERVER_ERROR_CODES } from "@syllo/api/errors";
 import { emitSubscriptionRequired } from "./billing/upgradeBus";
 
 /**
- * Typed error model for the Zerrlo server API (`apps/web` → `/api/v1/*`). Pure (no RN imports)
+ * Typed error model for the Werloo server API (`apps/web` → `/api/v1/*`). Pure (no RN imports)
  * so it can be unit-tested and reused by the offline sync engine.
  *
  * Server envelope (docs/deployment/web.md §6): `{ "error": { "code", "message", "details?", "requestId" } }`.

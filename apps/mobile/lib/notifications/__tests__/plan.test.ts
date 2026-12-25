@@ -24,7 +24,7 @@ describe("local notification scheduling", () => {
     const reminder = plan.schedule.find((s) => s.category === "study_session_reminder");
     expect(reminder).toBeDefined();
     expect(reminder!.fireAt.toISOString()).toBe("2026-12-21T14:50:00.000Z");
-    expect(reminder!.deepLink.startsWith("zerrlo://")).toBe(true);
+    expect(reminder!.deepLink.startsWith("werloo://")).toBe(true);
     expect(reminder!.categoryIdentifier).toBe("session");
     expect(plan.schedule.some((s) => s.category === "homework_deadline")).toBe(true);
   });

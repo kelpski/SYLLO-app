@@ -15,9 +15,9 @@ const base: WidgetSnapshot = {
     dueTime: null,
     isAssessment: false,
     dueLabel: "rīt",
-    url: `zerrlo://tasks/t${i}`,
+    url: `werloo://tasks/t${i}`,
   })),
-  nextLesson: { subject: math, startsAt: "2026-12-21T08:00:00Z", endsAt: "2026-12-21T08:40:00Z", room: "204", url: "zerrlo://calendar" },
+  nextLesson: { subject: math, startsAt: "2026-12-21T08:00:00Z", endsAt: "2026-12-21T08:40:00Z", room: "204", url: "werloo://calendar" },
   recommendation: { text: "Sāc ar matemātiku — kontroldarbs ceturtdien.", url: null },
   activeFocusSession: {
     mode: "pomodoro",

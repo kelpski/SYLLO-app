@@ -45,7 +45,7 @@ export interface WidgetTaskItem {
   isAssessment: boolean;
   /** Pre-localised due text ("rīt", "Today 14:00"). */
   dueLabel: string;
-  /** Deep link opened when tapped, e.g. `zerrlo://tasks/<id>`. */
+  /** Deep link opened when tapped, e.g. `werloo://tasks/<id>`. */
   url: string;
 }
 
@@ -80,7 +80,7 @@ export interface WidgetProgress {
 export interface WidgetRecommendation {
   /** Short, already-localised sentence produced by the planning engine (never AI-free-form). */
   text: string;
-  /** Action deep link, e.g. `zerrlo://focus/start?task=<id>`. */
+  /** Action deep link, e.g. `werloo://focus/start?task=<id>`. */
   url: string | null;
 }
 
@@ -113,7 +113,7 @@ export interface WidgetSnapshot {
   lastUpdated: string;
   /** Student chose to hide task/subject names on widgets (lock screen privacy). */
   hideSensitive: boolean;
-  /** False when signed out — widgets show a "Sign in to Zerrlo" state. */
+  /** False when signed out — widgets show a "Sign in to Werloo" state. */
   signedIn: boolean;
   today: WidgetTodaySummary;
   topPriorities: WidgetTaskItem[];
@@ -130,7 +130,7 @@ export interface WidgetSnapshot {
   /**
    * Premium (`widgets.premium` from the server's billing status). ALL widgets are Premium: when
    * false the snapshot is a data-free placeholder (`premiumPlaceholderSnapshot`) and every widget
-   * shows the Premium note with a link to `zerrlo://paywall`.
+   * shows the Premium note with a link to `werloo://paywall`.
    */
   isPro: boolean;
 }

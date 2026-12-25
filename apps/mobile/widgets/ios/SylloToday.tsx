@@ -18,16 +18,16 @@ function SylloToday(props: SnapshotProps, env: WidgetEnvironment) {
   const s = props.snapshot;
   // Premium: every widget (home and lock screen) shows a calm placeholder for free students.
   if (s && s.signedIn && !s.isPro) {
-    if (env.widgetFamily === "accessoryInline") return <Text modifiers={[widgetURL("zerrlo://paywall")]}>{s.labels.premium}</Text>;
+    if (env.widgetFamily === "accessoryInline") return <Text modifiers={[widgetURL("werloo://paywall")]}>{s.labels.premium}</Text>;
     if (env.widgetFamily === "accessoryCircular") {
       return (
-        <VStack spacing={0} modifiers={[widgetURL("zerrlo://paywall")]}>
+        <VStack spacing={0} modifiers={[widgetURL("werloo://paywall")]}>
           <Image systemName="lock.fill" size={16} />
         </VStack>
       );
     }
     return (
-      <VStack alignment="leading" spacing={4} modifiers={[widgetURL("zerrlo://paywall")]}>
+      <VStack alignment="leading" spacing={4} modifiers={[widgetURL("werloo://paywall")]}>
         <Text modifiers={[font({ size: 13, weight: "semibold" }), foregroundStyle("#635BFF")]}>{s.labels.premium}</Text>
         <Text modifiers={[font({ size: 12 })]}>{s.labels.proOnly}</Text>
       </VStack>
@@ -38,9 +38,9 @@ function SylloToday(props: SnapshotProps, env: WidgetEnvironment) {
   const muted = dark ? "#A0ABC3" : "#64748B";
   if (!s || !s.signedIn) {
     return (
-      <VStack spacing={6} modifiers={[widgetURL("zerrlo://")]}>
+      <VStack spacing={6} modifiers={[widgetURL("werloo://")]}>
         <Image systemName="checklist" color="#635BFF" size={28} />
-        <Text modifiers={[font({ size: 13, weight: "semibold" }), foregroundStyle(fg)]}>{s?.labels.signIn || "Zerrlo"}</Text>
+        <Text modifiers={[font({ size: 13, weight: "semibold" }), foregroundStyle(fg)]}>{s?.labels.signIn || "Werloo"}</Text>
       </VStack>
     );
   }
@@ -50,7 +50,7 @@ function SylloToday(props: SnapshotProps, env: WidgetEnvironment) {
   const max = env.widgetFamily === "systemLarge" ? 5 : small ? 1 : 3;
   const progress = s.today.tasksDue + s.today.tasksCompleted > 0 ? s.today.tasksCompleted / (s.today.tasksDue + s.today.tasksCompleted) : 0;
   return (
-    <VStack alignment="leading" spacing={8} modifiers={[widgetURL("zerrlo://")]}>
+    <VStack alignment="leading" spacing={8} modifiers={[widgetURL("werloo://")]}>
       <HStack spacing={8}>
         <Text modifiers={[font({ size: 12, weight: "semibold" }), foregroundStyle("#635BFF")]}>{s.labels.today}</Text>
         <Spacer />

@@ -1,7 +1,7 @@
 /**
  * Android widgets (Jetpack Glance via expo-widgets). Same contract as iOS; layouts are
  * serialised by the `'widget'` directive and may only use the Compose components/modifiers
- * imported here. Tapping a widget opens Zerrlo (Glance default action).
+ * imported here. Tapping a widget opens Werloo (Glance default action).
  */
 import { Column, LinearProgressIndicator, Row, Spacer, Text } from "@expo/ui/jetpack-compose";
 import { fillMaxSize, fillMaxWidth, paddingAll } from "@expo/ui/jetpack-compose/modifiers";
@@ -31,7 +31,7 @@ function SylloToday(props: SnapshotProps, env: WidgetEnvironment) {
   if (!s || !s.signedIn) {
     return (
       <Column modifiers={[fillMaxSize(), paddingAll(12)]}>
-        <Text color="#635BFF" style={{ fontWeight: "700", fontSize: 15 }}>Zerrlo</Text>
+        <Text color="#635BFF" style={{ fontWeight: "700", fontSize: 15 }}>Werloo</Text>
         <Text color={fg} style={{ fontSize: 13 }}>{s ? s.labels.signIn : ""}</Text>
       </Column>
     );

@@ -1,5 +1,5 @@
 /**
- * Mobile view of the shared Zerrlo design tokens (`@syllo/design-tokens`).
+ * Mobile view of the shared Werloo design tokens (`@syllo/design-tokens`).
  *
  * All colour, radius, spacing and type values come from the shared package. This file only
  * adds:

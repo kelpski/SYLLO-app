@@ -58,7 +58,7 @@ export function requireSupabase(): SylloClient {
   return c;
 }
 
-/** Current access token (refreshing if needed) for calls to the Zerrlo API. */
+/** Current access token (refreshing if needed) for calls to the Werloo API. */
 export async function getAccessToken(): Promise<string | null> {
   const c = getSupabase();
   if (!c) return null;

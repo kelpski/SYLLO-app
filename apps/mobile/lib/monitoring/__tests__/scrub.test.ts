@@ -52,7 +52,7 @@ function serverEvent() {
       requestId: "req_7f3a",
       route: "tasks.ai",
       userId: USER,
-      prompt: "You are Zerrlo… Student: explain photosynthesis",
+      prompt: "You are Werloo… Student: explain photosynthesis",
       title: "Bioloģija: šūnas uzbūve",
       original_instructions: "Izlasīt 87. lpp.",
       documentText: "Chapter 3: …",

@@ -94,7 +94,7 @@ export default function Home() {
       title: t("dashboard.recommendation.title"),
       body: task?.title ?? "",
       fireAt: new Date(Date.now() + 60 * 60_000),
-      data: { url: `zerrlo://tasks/${taskId}`, taskId, category: "preparation_recommendation" },
+      data: { url: `werloo://tasks/${taskId}`, taskId, category: "preparation_recommendation" },
       categoryIdentifier: "task",
     });
     toast.show({ message: t("mobile.home.remindScheduled"), tone: "success" });

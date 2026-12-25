@@ -1,5 +1,5 @@
 /**
- * Zerrlo AI client: streams `POST /api/v1/ai/chat` with `expo/fetch` (WHATWG streaming body in
+ * Werloo AI client: streams `POST /api/v1/ai/chat` with `expo/fetch` (WHATWG streaming body in
  * Hermes — RN's built-in fetch cannot stream), plus confirmation and conversation endpoints.
  */
 import { fetch as expoFetch } from "expo/fetch";
@@ -75,7 +75,7 @@ async function streamChat(opts: SendChatOptions, media: { images?: ChatImage[]; 
     });
   } catch (e) {
     if (opts.signal?.aborted) throw e;
-    throw new ApiError((await isOnline()) ? "unavailable" : "offline", "The Zerrlo server could not be reached.");
+    throw new ApiError((await isOnline()) ? "unavailable" : "offline", "The Werloo server could not be reached.");
   }
   if (!res.ok) {
     const text = await res.text();

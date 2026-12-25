@@ -1,4 +1,4 @@
-/** Widget gallery with install steps. Honest: widgets refresh when Zerrlo updates them, not live. */
+/** Widget gallery with install steps. Honest: widgets refresh when Werloo updates them, not live. */
 import { CalendarClock, Gauge, LayoutGrid, Lightbulb, ListChecks, ChartColumn, Timer, type LucideIcon } from "lucide-react-native";
 import { router } from "expo-router";
 import { Lock } from "lucide-react-native";

@@ -9,16 +9,16 @@ function SylloFocus(props: SnapshotProps, env: WidgetEnvironment) {
   const s = props.snapshot;
   // Premium: every widget (home and lock screen) shows a calm placeholder for free students.
   if (s && s.signedIn && !s.isPro) {
-    if (env.widgetFamily === "accessoryInline") return <Text modifiers={[widgetURL("zerrlo://paywall")]}>{s.labels.premium}</Text>;
+    if (env.widgetFamily === "accessoryInline") return <Text modifiers={[widgetURL("werloo://paywall")]}>{s.labels.premium}</Text>;
     if (env.widgetFamily === "accessoryCircular") {
       return (
-        <VStack spacing={0} modifiers={[widgetURL("zerrlo://paywall")]}>
+        <VStack spacing={0} modifiers={[widgetURL("werloo://paywall")]}>
           <Image systemName="lock.fill" size={16} />
         </VStack>
       );
     }
     return (
-      <VStack alignment="leading" spacing={4} modifiers={[widgetURL("zerrlo://paywall")]}>
+      <VStack alignment="leading" spacing={4} modifiers={[widgetURL("werloo://paywall")]}>
         <Text modifiers={[font({ size: 13, weight: "semibold" }), foregroundStyle("#635BFF")]}>{s.labels.premium}</Text>
         <Text modifiers={[font({ size: 12 })]}>{s.labels.proOnly}</Text>
       </VStack>
@@ -27,10 +27,10 @@ function SylloFocus(props: SnapshotProps, env: WidgetEnvironment) {
   const f = s && s.signedIn ? s.activeFocusSession : null;
   const fg = env.colorScheme === "dark" ? "#F5F7FF" : "#111827";
   return (
-    <VStack alignment="leading" spacing={6} modifiers={[widgetURL("zerrlo://focus")]}>
+    <VStack alignment="leading" spacing={6} modifiers={[widgetURL("werloo://focus")]}>
       <HStack spacing={6}>
         <Image systemName="timer" color="#635BFF" size={14} />
-        <Text modifiers={[font({ size: 12, weight: "semibold" }), foregroundStyle("#635BFF")]}>{s ? s.labels.focus : "Zerrlo"}</Text>
+        <Text modifiers={[font({ size: 12, weight: "semibold" }), foregroundStyle("#635BFF")]}>{s ? s.labels.focus : "Werloo"}</Text>
       </HStack>
       <Spacer />
       {f && f.status !== "paused" && f.endsAt ? (

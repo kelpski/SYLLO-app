@@ -1,15 +1,15 @@
 /**
- * Deep-link sanitising. Every incoming `zerrlo://…` (or legacy `syllo://…`) link, notification `url` and `next`
+ * Deep-link sanitising. Every incoming `werloo://…` (or legacy `zerrlo://…` / `syllo://…`) link, notification `url` and `next`
  * parameter goes through the shared `safeNextPath` (`@syllo/auth`, dot-segment fix), so a
  * crafted link can never send the student to an outside site or an unexpected screen. Pure.
  */
 import { safeNextPath } from "@syllo/auth";
 
-/** Current scheme first; old Syllo links (widgets, notifications, emails already sent) map to the same paths. */
-const ALLOWED_SCHEMES = ["zerrlo://", "exp+zerrlo://", "syllo://", "exp+syllo://"];
+/** Current scheme first; old Zerrlo/Syllo links (widgets, notifications, emails already sent) map to the same paths. */
+const ALLOWED_SCHEMES = ["werloo://", "exp+werloo://", "zerrlo://", "exp+zerrlo://", "syllo://", "exp+syllo://"];
 
 /**
- * In-app path for a link, or `fallback`. Accepts `zerrlo://tasks/1`, legacy `syllo://tasks/1`, `/tasks/1`; rejects
+ * In-app path for a link, or `fallback`. Accepts `werloo://tasks/1`, legacy `zerrlo://` / `syllo://`, `/tasks/1`; rejects
  * http(s) and any other scheme. The OAuth/email callback route is allowed explicitly
  * (`safeNextPath` blocks `/auth/` for web redirects).
  */

@@ -46,9 +46,9 @@ export default function ImportScreen() {
 
   const files = (list: ImportFile[], kind: ImportKind) => run(() => uploadImport(what === "timetable" ? "timetable" : kind, list, retain));
 
-  // Content shared into Zerrlo from another app.
+  // Content shared into Werloo from another app.
   useEffect(() => {
-    // One-shot reaction to content shared into Zerrlo (navigation param), not derived state.
+    // One-shot reaction to content shared into Werloo (navigation param), not derived state.
     // eslint-disable-next-line react-hooks/set-state-in-effect
     if (params.fileUri) void files([{ uri: params.fileUri, name: params.fileName ?? "shared", mimeType: params.mimeType ?? "application/octet-stream" }], "share");
     // eslint-disable-next-line react-hooks/exhaustive-deps

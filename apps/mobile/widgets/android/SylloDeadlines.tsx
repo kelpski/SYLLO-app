@@ -19,7 +19,7 @@ function SylloDeadlines(props: SnapshotProps, env: WidgetEnvironment) {
   const dark = env.colorScheme === "dark";
   const fg = dark ? "#F5F7FF" : "#111827";
   const muted = dark ? "#A0ABC3" : "#64748B";
-  if (!s || !s.signedIn) return <Text color={fg}>{s ? s.labels.signIn : "Zerrlo"}</Text>;
+  if (!s || !s.signedIn) return <Text color={fg}>{s ? s.labels.signIn : "Werloo"}</Text>;
   return (
     <Column modifiers={[fillMaxSize(), paddingAll(12)]}>
       <Text color="#635BFF" style={{ fontWeight: "700", fontSize: 13 }}>{s.labels.deadlines}</Text>

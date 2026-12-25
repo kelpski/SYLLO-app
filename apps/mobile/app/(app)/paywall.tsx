@@ -1,5 +1,5 @@
 /**
- * Zerrlo Pro paywall: RevenueCat offering (monthly / yearly with the computed saving), purchase,
+ * Werloo Pro paywall: RevenueCat offering (monthly / yearly with the computed saving), purchase,
  * restore and store management, with the subscription disclosures the stores require. Access is
  * granted from the server's billing status (refreshed after purchase), never from the client.
  */

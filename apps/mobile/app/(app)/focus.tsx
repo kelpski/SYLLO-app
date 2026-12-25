@@ -89,7 +89,7 @@ export default function Focus() {
             title: v.segmentKind === "focus" ? t("focus.completed") : t("mobile.focus.breakOver"),
             body: task?.title ?? "",
             fireAt: new Date(v.endsAt!),
-            data: { url: "zerrlo://focus", category: "focus" },
+            data: { url: "werloo://focus", category: "focus" },
             channelId: "focus",
           });
         });

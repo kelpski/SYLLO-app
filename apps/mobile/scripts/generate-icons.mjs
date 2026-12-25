@@ -1,6 +1,6 @@
 /**
  * Regenerates the Expo icon, Android adaptive icon (foreground + monochrome), splash and favicon
- * PNGs from the Zerrlo brand SVGs in packages/design-tokens/brand/.
+ * PNGs from the Werloo brand SVGs in packages/design-tokens/brand/.
  *   node scripts/generate-icons.mjs   (from apps/mobile)
  */
 import { Buffer } from "node:buffer";
@@ -15,8 +15,8 @@ const brand = join(here, "../../../packages/design-tokens/brand");
 const out = join(here, "../assets/images");
 const read = (f) => readFileSync(join(brand, f), "utf8");
 
-const appIcon = read("zerrlo-app-icon.svg");
-const mark = read("zerrlo-mark.svg");
+const appIcon = read("werloo-app-icon.svg");
+const mark = read("werloo-mark.svg");
 // The app icon's mark group (light strokes, inside the 66% safe zone) on a transparent canvas.
 const markGroup = appIcon.match(/<g transform[\s\S]*?<\/g>/)[0];
 const transparent = (group) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024" fill="none">${group}</svg>`;

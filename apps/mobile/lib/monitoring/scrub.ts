@@ -3,7 +3,7 @@
  * keep the two in sync (moving it into a package is pending; see docs/security/review-2026-12.md).
  * Mobile additions: touch breadcrumbs keep no labels, and RN/Expo contexts are allowed.
  *
- * Zerrlo's users are mostly minors, so monitoring data is treated as hostile by default:
+ * Werloo's users are mostly minors, so monitoring data is treated as hostile by default:
  * - no request bodies, cookies, headers (except a request id), query strings or URL fragments;
  * - no user identity: user ids (and every UUID in text) become stable pseudonyms (`u_<hash>`);
  * - the same key/pattern redaction as the server logs (`@syllo/api/logging`): tokens, emails,

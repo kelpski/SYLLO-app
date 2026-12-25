@@ -1,5 +1,5 @@
 /**
- * Zerrlo AI: streaming chat (markdown), suggested prompts, image questions (camera / library),
+ * Werloo AI: streaming chat (markdown), suggested prompts, image questions (camera / library),
  * dictation where available, confirmation cards for actions (nothing changes until you confirm;
  * undo afterwards) and conversation history (search / rename / delete).
  */

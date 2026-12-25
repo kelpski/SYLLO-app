@@ -8,7 +8,7 @@
       "node": "22.23.5",
       "pnpm": "10.28.0",
       "env": {
-        "EAS_PROJECT_ID": "837d3f90-4b83-4495-a97f-2415db2b90b6",
+        "EAS_PROJECT_ID": "0e8e37d0-4e17-4bf2-ab02-a232fa14c790",
         "EAS_OWNER": "kelpsk1"
       }
     },
@@ -39,7 +39,7 @@
       "channel": "preview",
       "env": {
         "APP_VARIANT": "preview",
-        "ZERRLO_WIDGETS": "1"
+        "WERLOO_WIDGETS": "1"
       },
       "android": {
         "buildType": "apk"
@@ -52,7 +52,7 @@
       "autoIncrement": true,
       "env": {
         "APP_VARIANT": "production",
-        "ZERRLO_WIDGETS": "1"
+        "WERLOO_WIDGETS": "1"
       }
     }
   },

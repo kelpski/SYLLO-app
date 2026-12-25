@@ -48,7 +48,7 @@ export async function showFocusSurfaces(input: FocusSurfaceInput): Promise<void>
     if (!f) return;
     try {
       if (current) await current.update(props);
-      else current = f.start(props, "zerrlo://focus");
+      else current = f.start(props, "werloo://focus");
     } catch {
       current = null;
     }
@@ -64,7 +64,7 @@ export async function showFocusSurfaces(input: FocusSurfaceInput): Promise<void>
         body: input.view.status === "paused" ? input.pausedLabel : "",
         sticky: true,
         autoDismiss: false,
-        data: { url: "zerrlo://focus" },
+        data: { url: "werloo://focus" },
       },
       trigger: { channelId: "focus" } as Notifications.NotificationTriggerInput,
     }).catch(() => undefined);

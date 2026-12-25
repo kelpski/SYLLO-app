@@ -15,11 +15,11 @@ export async function exportAndShare(): Promise<void> {
     if (isApiError(e) && (e.code === "unauthorized" || e.code === "forbidden")) throw e;
     data = await exportMyData(requireSupabase()); // RLS-scoped RPC
   }
-  const file = new File(Paths.cache, `zerrlo-export-${new Date().toISOString().slice(0, 10)}.json`);
+  const file = new File(Paths.cache, `werloo-export-${new Date().toISOString().slice(0, 10)}.json`);
   if (file.exists) file.delete();
   file.create();
   file.write(JSON.stringify(data, null, 2));
-  if (await Sharing.isAvailableAsync()) await Sharing.shareAsync(file.uri, { mimeType: "application/json", dialogTitle: "Zerrlo" });
+  if (await Sharing.isAvailableAsync()) await Sharing.shareAsync(file.uri, { mimeType: "application/json", dialogTitle: "Werloo" });
 }
 
 /** Server-side deletion (needs a recent sign-in or the password). */
