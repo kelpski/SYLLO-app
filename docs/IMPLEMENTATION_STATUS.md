@@ -91,14 +91,14 @@ phone.** See "Needed to go live" at the bottom.
 | Google Classroom | ⏳ | possible today: needs Google OAuth verification + school admin approval |
 | E-klase, Mykoob | 🔒 | no public API; need partnership agreements — see `docs/integrations/partner-outreach.md` |
 
-## Live resources (Werloo, 24 Dec 2026)
+## Live resources (Werloo, 25 Dec 2026)
 | Resource | Where | State |
 | --- | --- | --- |
-| Marketing site | https://kelpski.github.io/SYLLO-website/ (moves to `/zerrlo-website/` after the GitHub repo rename; rebuild with the new base path) | live, Werloo-branded |
-| Supabase project | `Werloo` (ref `zardwqwzrqhhglosoxyp`, eu-west-1) | 18 migrations applied, marked production; auth redirects for werloo.vercel.app and `werloo://` (old syllo ones kept during transition); built-in email only (2/hour, team members only) |
-| Expo project | `@kelpsk1/zerrlo` (id `837d3f90-4b83-4495-a97f-2415db2b90b6`) | Android preview builds; EAS `preview` variables set. Old `@kelpsk1/syllo` can be deleted. |
-| Web app + server API | https://werloo.vercel.app (Vercel project `zerrlo`, Hobby; old alias syllo-app.vercel.app still works) | live; AI configured (gpt-6-luna, needs OpenAI credit), payments, Google Calendar and Sentry not configured |
-| Notifications job | Supabase pg_cron `zerrlo-notifications`, every 15 min | calls werloo.vercel.app `/api/v1/cron/notifications`; secret in Vault `syllo_cron_secret` |
+| Marketing site | https://kelpski.github.io/SYLLO-website/ (moves to `/werloo-website/` after the GitHub repo rename; rebuild with the new base path) | live, Werloo-branded, brand kit at /brand |
+| Supabase project | `Werloo` (ref `zardwqwzrqhhglosoxyp`, eu-west-1) | 18 migrations, marked production; auth redirects for werloo.vercel.app and `werloo://` (older names kept); built-in email only (2/hour, team members only) |
+| Expo project | `@kelpsk1/werloo` (id `0e8e37d0-4e17-4bf2-ab02-a232fa14c790`) | Android preview builds. Old `@kelpsk1/syllo` and `@kelpsk1/zerrlo` can be deleted. |
+| Web app + server API | https://werloo.vercel.app (Vercel project `werloo`; old aliases zerrlo.vercel.app and syllo-app.vercel.app still work) | live; AI key set but OpenAI refuses requests until the account has credit |
+| Notifications job | Supabase pg_cron `werloo-notifications`, every 15 min | calls werloo.vercel.app; secret in Vault `syllo_cron_secret` |
 
 ## Project tooling
 | Item | Status | Notes |
