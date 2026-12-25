@@ -20,7 +20,7 @@ export function weekdayToCode(isoDay: number): DayCode {
   return DAY_CODES[(isoDay - 1 + 7) % 7]!;
 }
 
-/** Parses a rule for the editors; null when it is not something Zerrlo can expand. */
+/** Parses a rule for the editors; null when it is not something Werloo can expand. */
 export function parseRRule(rule: string): ParsedRRule | null {
   try {
     const r = parseRule(rule);

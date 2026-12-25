@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 150 40" width="150" height="40" fill="none">
+  <title>Werloo</title>
+  <defs>
+    <linearGradient id="werloo-wb" x1="16" y1="9" x2="26" y2="23" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#7A73FF"/>
+      <stop offset="1" stop-color="#5148E5"/>
+    </linearGradient>
+  </defs>
+  <g transform="translate(4 4)">
+    <path d="M5.5 10.5 10.5 22.5 16 9.5" stroke="#B8A5FF" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M16 9.5 21.5 22.5 26.5 10.5" stroke="url(#werloo-wb)" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <!-- No external font: a fallback stack of system sans faces. Text colour adapts via currentColor. -->
+  <text x="44" y="28.5" fill="currentColor" color="#111827" font-family="Geist, Inter, 'SF Pro Display', 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="25" font-weight="600" letter-spacing="-0.75">Werloo</text>
+</svg>

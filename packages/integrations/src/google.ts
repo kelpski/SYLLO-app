@@ -33,7 +33,7 @@ export const GOOGLE_SCOPES_WRITE = [...GOOGLE_SCOPES_READ, "https://www.googleap
 export interface GoogleCalendarConfig {
   clientId: string | null;
   clientSecret: string | null;
-  /** Request write scope (calendar.events) — needed to export Zerrlo sessions to Google. */
+  /** Request write scope (calendar.events) — needed to export Werloo sessions to Google. */
   writeAccess: boolean;
 }
 

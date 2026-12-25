@@ -1,7 +1,7 @@
 {
   "common": {
-    "appName": "Zerrlo",
-    "tagline": "School, organised.",
+    "appName": "Werloo",
+    "tagline": "Your school week, in one place.",
     "supportingTagline": "Your homework, deadlines, timetable and personal schedule, intelligently planned.",
     "loading": "Loading…",
     "retry": "Try again",
@@ -35,7 +35,7 @@
       "forgotPassword": "Forgot password?",
       "submit": "Sign in",
       "submitting": "Signing in…",
-      "noAccount": "New to Zerrlo?",
+      "noAccount": "New to Werloo?",
       "createAccount": "Create an account",
       "demo": "Open the demo account",
       "demoHint": "Development only · fictional Latvian student data",
@@ -46,10 +46,10 @@
     },
     "signUp": {
       "metaTitle": "Create account",
-      "title": "Create your Zerrlo account",
+      "title": "Create your Werloo account",
       "subtitle": "Homework, tests and your timetable — planned for you.",
       "firstName": "Preferred first name",
-      "firstNameHint": "What should Zerrlo call you?",
+      "firstNameHint": "What should Werloo call you?",
       "birthYear": "Birth year",
       "birthYearHint": "Only used to check the age requirement. We never ask for your full birthday.",
       "passwordHint": "At least 10 characters. A short sentence works well.",
@@ -106,7 +106,7 @@
       "notConfiguredShort": "Not configured"
     },
     "config": {
-      "missingTitle": "Zerrlo isn't connected to its backend yet",
+      "missingTitle": "Werloo isn't connected to its backend yet",
       "missingBody": "Sign-in needs NEXT_PUBLIC_SUPABASE_URL and NEXT_PUBLIC_SUPABASE_ANON_KEY. See docs/deployment/web.md."
     },
     "panel": {
@@ -117,7 +117,7 @@
       "q2Body": "Study time planned around your timetable, training and free evenings.",
       "q3": "How can I get it done?",
       "q3Body": "Step-by-step help, revision plans and focus sessions when you need them.",
-      "previewLabel": "Illustration of the Zerrlo planner",
+      "previewLabel": "Illustration of the Werloo planner",
       "previewToday": "Today",
       "previewLesson": "Lesson",
       "previewStudy": "Study session",
@@ -140,9 +140,9 @@
       "countryInvalid": "Choose a valid country.",
       "termsRequired": "You need to accept the Terms of Service.",
       "privacyRequired": "Please confirm you've read the Privacy Policy.",
-      "tooYoung": "You need to be at least {age} to use Zerrlo.",
+      "tooYoung": "You need to be at least {age} to use Werloo.",
       "confirmAgeRequired": "Please confirm your age.",
-      "parentalConsentRequired": "In your country you need a parent's consent below the age of {age}. Parental consent isn't available in Zerrlo yet.",
+      "parentalConsentRequired": "In your country you need a parent's consent below the age of {age}. Parental consent isn't available in Werloo yet.",
       "invalidCredentials": "That email and password don't match.",
       "emailNotConfirmed": "Confirm your email first — check your inbox for our link.",
       "emailTaken": "An account with this email already exists. Try signing in.",
@@ -199,7 +199,7 @@
     "settings": "Settings",
     "signOut": "Sign out",
     "breadcrumb": "Breadcrumb",
-    "home": "Zerrlo"
+    "home": "Werloo"
   },
   "palette": {
     "title": "Command palette",
@@ -217,7 +217,7 @@
     "overview": "Your day at a glance: what's due, what's next and how your week looks.",
     "calendar": "Day, week and month views combining lessons, study sessions and personal plans.",
     "assignments": "Every homework, test and project, prioritised automatically.",
-    "assistant": "Ask Zerrlo to plan your week, break down assignments or explain a topic.",
+    "assistant": "Ask Werloo to plan your week, break down assignments or explain a topic.",
     "subjects": "Your subjects, teachers, grades and progress in one place.",
     "materials": "Notes, files and flashcards organised by subject.",
     "examPrep": "Revision plans and practice that count down to each test.",
@@ -228,7 +228,7 @@
   },
   "onboarding": {
     "metaTitle": "Welcome",
-    "title": "Let's set up Zerrlo",
+    "title": "Let's set up Werloo",
     "body": "Onboarding — your school, subjects, timetable and study preferences — is being built. You'll be able to continue here soon.",
     "signOut": "Sign out"
   },
@@ -239,7 +239,7 @@
     "signedInAs": "Signed in as",
     "signInMethods": "Sign-in methods",
     "appearanceSection": "Appearance",
-    "appearanceBody": "Choose how Zerrlo looks on this device.",
+    "appearanceBody": "Choose how Werloo looks on this device.",
     "languageSection": "Language",
     "languageBody": "Used for the interface on this device.",
     "sessionsSection": "Sessions",
@@ -247,7 +247,7 @@
     "signOutEverywhere": "Sign out everywhere",
     "signingOut": "Signing out…",
     "privacySection": "Your data",
-    "exportBody": "Download everything Zerrlo stores about you as a JSON file.",
+    "exportBody": "Download everything Werloo stores about you as a JSON file.",
     "export": "Export my data",
     "exporting": "Preparing…",
     "exportDone": "Your download has started.",
@@ -268,7 +268,7 @@
   },
   "errors": {
     "boundaryTitle": "This page couldn't load",
-    "boundaryBody": "Something went wrong while loading this part of Zerrlo. Your data is safe.",
+    "boundaryBody": "Something went wrong while loading this part of Werloo. Your data is safe.",
     "notFoundTitle": "Page not found",
     "notFoundBody": "The page you're looking for doesn't exist or has moved.",
     "goHome": "Go to overview",
@@ -280,7 +280,7 @@
   },
   "tasksPage": {
     "form": {
-      "description": "Only the title is required. Zerrlo uses the rest to prioritise and plan.",
+      "description": "Only the title is required. Werloo uses the rest to prioritise and plan.",
       "timeNeedsDate": "Add a due date to set a time.",
       "minutesHint": "Minutes",
       "customLabel": "Type name",
@@ -304,10 +304,10 @@
     },
     "actors": {
       "user": "You",
-      "ai": "Zerrlo AI",
+      "ai": "Werloo AI",
       "import": "Import",
       "sync": "Sync",
-      "system": "Zerrlo"
+      "system": "Werloo"
     },
     "toasts": {
       "duplicated": "Assignment duplicated"
@@ -368,10 +368,10 @@
     "import": "Smart Import"
   },
   "subjectsPage": {
-    "subtitle": "Colours and icons follow each subject everywhere in Zerrlo.",
+    "subtitle": "Colours and icons follow each subject everywhere in Werloo.",
     "add": "Add subject",
     "edit": "Edit subject",
-    "formDescription": "Zerrlo suggests a colour and icon from the name — change them any time.",
+    "formDescription": "Werloo suggests a colour and icon from the name — change them any time.",
     "fields": {
       "name": "Name",
       "shortName": "Short name"
@@ -423,7 +423,7 @@
       "session": "Study sessions",
       "deadline": "Deadlines"
     },
-    "formDescription": "Personal plans help Zerrlo find realistic study time.",
+    "formDescription": "Personal plans help Werloo find realistic study time.",
     "seriesNote": "Changes apply to every occurrence in this series.",
     "externalReadOnly": "Synced from another calendar — edit it there.",
     "date": "Date",
@@ -431,7 +431,7 @@
     "endDate": "Ends",
     "repeatOnlyNew": "Repeating can be set when you create an event.",
     "flexible": "Flexible",
-    "flexibleHint": "Zerrlo may suggest moving it.",
+    "flexibleHint": "Werloo may suggest moving it.",
     "protected": "Protected time",
     "protectedHint": "Never plan studying over it.",
     "deleteBody": "“{title}” will be removed from your calendar.",
@@ -447,7 +447,7 @@
     "moveAnyway": "Move anyway",
     "dragHint": "Double-click an empty slot to add an event. Drag your own events to move them, or drag their bottom edge to change the length.",
     "emptyAgenda": "Nothing in the next two weeks.",
-    "setupHint": "Your calendar is empty. Add your timetable and regular commitments so Zerrlo can plan around them.",
+    "setupHint": "Your calendar is empty. Add your timetable and regular commitments so Werloo can plan around them.",
     "addTimetable": "Add timetable",
     "editTimetable": "Edit timetable"
   },
@@ -465,11 +465,11 @@
     "daysLeft": "{count, plural, one {day left} other {days left}}",
     "start": {
       "title": "Let’s get your week in shape",
-      "body": "Zerrlo works with what you add. Three quick steps and your plan starts to fill in.",
+      "body": "Werloo works with what you add. Three quick steps and your plan starts to fill in.",
       "subjects": "Add your subjects",
       "subjectsBody": "They connect homework, lessons and grades.",
       "timetable": "Add your timetable",
-      "timetableBody": "So Zerrlo knows when you’re in school.",
+      "timetableBody": "So Werloo knows when you’re in school.",
       "task": "Add your first assignment",
       "taskBody": "Homework, a test or a project — anything with a deadline.",
       "honest": "Nothing here is invented: every item comes from what you add or import."
@@ -478,10 +478,10 @@
   "onboardingWeb": {
     "country": "Country",
     "headline": "Let’s make school easier.",
-    "subtitle": "A few questions and Zerrlo is ready to organise your homework, tests and week. It takes about three minutes.",
+    "subtitle": "A few questions and Werloo is ready to organise your homework, tests and week. It takes about three minutes.",
     "subjectsEditLater": "You can change colours, icons, teachers and rooms later in Subjects.",
     "demo": {
-      "label": "Example of the Zerrlo planner",
+      "label": "Example of the Werloo planner",
       "caption": "Example content — your own assignments appear once you add them.",
       "task1": "Exercises 4–12",
       "task2": "Prepare for the test",
@@ -509,15 +509,15 @@
       "manual": "Enter manually"
     },
     "calendarTitle": "Your week outside school",
-    "calendarSubtitle": "Add regular commitments and sleep so Zerrlo never plans over them.",
+    "calendarSubtitle": "Add regular commitments and sleep so Werloo never plans over them.",
     "planTitle": "Your first plan",
-    "planSubtitle": "Here’s what Zerrlo knows so far. Planning gets smarter as you add assignments.",
+    "planSubtitle": "Here’s what Werloo knows so far. Planning gets smarter as you add assignments.",
     "summary": {
       "subjects": "{count, plural, =0 {No subjects yet} one {# subject} other {# subjects}}",
       "lessons": "{count, plural, =0 {No timetable yet} one {# lesson a week} other {# lessons a week}}",
       "commitments": "{count, plural, =0 {No regular commitments} one {# regular commitment} other {# regular commitments}}"
     },
-    "planHonest": "Zerrlo doesn’t invent homework. Add your first assignments (or import them), then let Zerrlo plan study time around your lessons — you review every change.",
+    "planHonest": "Werloo doesn’t invent homework. Add your first assignments (or import them), then let Werloo plan study time around your lessons — you review every change.",
     "finish": "Go to my overview",
     "finishing": "Setting up…",
     "welcomeLanguage": "Language"
@@ -542,7 +542,7 @@
   },
   "notificationsWeb": {
     "allCategories": "Fine-tune every notification type",
-    "delivery": "Reminders are delivered by the Zerrlo mobile app (push) and, for the weekly report, by email. Quiet hours are always respected."
+    "delivery": "Reminders are delivered by the Werloo mobile app (push) and, for the weekly report, by email. Quiet hours are always respected."
   },
   "academic": {
     "title": "School year",
@@ -567,7 +567,7 @@
     },
     "profile": "Profile",
     "manageSubjects": "Manage subjects",
-    "integrationsBody": "What Zerrlo can connect to today, and what’s still on the way.",
+    "integrationsBody": "What Werloo can connect to today, and what’s still on the way.",
     "timezoneBody": "Deadlines and reminders follow this time zone.",
     "password": "Password",
     "passwordBody": "Use at least 10 characters.",
@@ -575,7 +575,7 @@
     "passwordChanged": "Password updated",
     "reauthNeeded": "For your security, sign out and sign in again, then change your password.",
     "reducedMotion": "Reduce motion",
-    "reducedMotionBody": "Turns off animations across Zerrlo on this account.",
+    "reducedMotionBody": "Turns off animations across Werloo on this account.",
     "subjectColors": "Subject colours",
     "subjectColorsBody": "Colours are used for lessons, assignments and calendar blocks.",
     "periodEnds": "Current period ends {date}",
@@ -591,7 +591,7 @@
       "praise": "Praise",
       "other": "Other"
     },
-    "feedbackPlaceholder": "What would make Zerrlo better for you?",
+    "feedbackPlaceholder": "What would make Werloo better for you?",
     "sendFeedback": "Send",
     "feedbackThanks": "Thanks — we read every message."
   },
@@ -653,7 +653,7 @@
   "privacyWeb": {
     "connected": "Connected services",
     "noConnections": "No calendars or school accounts are connected.",
-    "stored": "What Zerrlo stores about you",
+    "stored": "What Werloo stores about you",
     "aiTitle": "AI and data preferences",
     "aiEnabled": "Use AI features",
     "aiEnabledHint": "Assistant, summaries and Smart Import send the relevant text to our AI provider. Nothing is used to train models.",
@@ -762,11 +762,11 @@
   "planWeb": {
     "generatePlan": "Generate plan",
     "imBehind": "I'm behind",
-    "planHint": "Zerrlo plans study sessions around lessons and your free time. You review every change.",
+    "planHint": "Werloo plans study sessions around lessons and your free time. You review every change.",
     "recommended": "Recommended next",
     "openTask": "Open",
     "freeTimeTitle": "I have free time",
-    "freeTimeHint": "Pick how long you have — Zerrlo suggests what fits.",
+    "freeTimeHint": "Pick how long you have — Werloo suggests what fits.",
     "freeTimeNothing": "Nothing open fits — enjoy the break.",
     "customMinutes": "Minutes",
     "noChanges": "Your plan already works",
@@ -830,7 +830,7 @@
     "deleteBody": "“{title}” will be removed from your history.",
     "hello": "Hi! How can I help?",
     "helloHint": "Ask about your assignments, plan your week or get something explained.",
-    "unavailableHint": "The assistant needs the AI provider (and the server key), which aren't configured. Everything else in Zerrlo works without it.",
+    "unavailableHint": "The assistant needs the AI provider (and the server key), which aren't configured. Everything else in Werloo works without it.",
     "altAssignments": "Add assignments",
     "altImport": "Import pasted text",
     "altPlan": "See your workload",
@@ -883,7 +883,7 @@
     "upload": "Upload",
     "whatKind": "What are you importing?",
     "retain": "Keep the original file after importing",
-    "filesNeedAi": "Reading screenshots and photos needs the AI provider, which isn't configured on this server. PDFs with a text layer and pasted text still work with Zerrlo's built-in reader.",
+    "filesNeedAi": "Reading screenshots and photos needs the AI provider, which isn't configured on this server. PDFs with a text layer and pasted text still work with Werloo's built-in reader.",
     "privacy": "Files are stored privately and deleted after you confirm, unless you keep them.",
     "extract": "Find assignments",
     "history": "Import history",
@@ -907,7 +907,7 @@
     }
   },
   "integrationsPage": {
-    "subtitle": "Bring your school information into Zerrlo. Each connection shows honestly whether it's available.",
+    "subtitle": "Bring your school information into Werloo. Each connection shows honestly whether it's available.",
     "categories": {
       "school": "School systems",
       "calendar": "Calendars",

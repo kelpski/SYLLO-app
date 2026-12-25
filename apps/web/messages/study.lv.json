@@ -63,7 +63,7 @@
       "count": "{count, plural, one {# materiāls} other {# materiāli}}",
       "selectDoc": "Atlasīt “{title}”",
       "emptyTitle": "Vēl nav mācību materiālu",
-      "emptyBody": "Augšupielādē PDF, konspektu fotogrāfijas, darba lapas, prezentācijas vai teksta failus. Zerrlo izgūst tekstu, lai tajā varētu meklēt un ar to mācīties.",
+      "emptyBody": "Augšupielādē PDF, konspektu fotogrāfijas, darba lapas, prezentācijas vai teksta failus. Werloo izgūst tekstu, lai tajā varētu meklēt un ar to mācīties.",
       "noMatches": "Nekas neatbilst",
       "noMatchesBody": "Pamēģini citu meklējumu vai notīri filtrus.",
       "titleField": "Nosaukums",
@@ -100,7 +100,7 @@
       "processing": {
         "no_text": "No šī faila neizdevās izgūt tekstu (piemēram, ja tā ir skenēta lapa). To joprojām vari apskatīt.",
         "vision_requires_configuration": "Teksta nolasīšanai no attēliem vajag AI, bet šajā serverī tas nav konfigurēts. Attēls ir saglabāts un apskatāms.",
-        "unsupported": "Zerrlo pagaidām nevar izgūt tekstu no šī faila veida.",
+        "unsupported": "Werloo pagaidām nevar izgūt tekstu no šī faila veida.",
         "invalid_file": "Faila saturs neatbilst tā veidam, tāpēc tas netika apstrādāts.",
         "too_large": "Fails ir par lielu, lai to apstrādātu.",
         "extraction_failed": "Faila nolasīšanā kaut kas nogāja greizi. Pamēģini “Izgūt tekstu vēlreiz”."
@@ -150,7 +150,7 @@
       "placeholder": "Jautā par šo materiālu…",
       "send": "Sūtīt",
       "sources": "Avoti",
-      "notInMaterial": "Izvēlētajos materiālos tas nav aprakstīts, tāpēc Zerrlo neatbildēja no vispārīgām zināšanām."
+      "notInMaterial": "Izvēlētajos materiālos tas nav aprakstīts, tāpēc Werloo neatbildēja no vispārīgām zināšanām."
     },
     "summary": {
       "intro": "Saņem kopsavilkumu, galvenos jēdzienus ar lapu atsaucēm, definīcijas un iespējamos pārbaudes darba jautājumus — tikai no šī faila.",
@@ -161,7 +161,7 @@
       "sections": "Sadaļas",
       "examQuestions": "Iespējamie jautājumi pārbaudes darbā",
       "truncated": "Fails ir garš, tāpēc apkopota tikai tā pirmā daļa.",
-      "injectionNote": "Šajā failā ir teksts, kas uzrunā AI. Zerrlo to ignorēja un izmantoja tikai kā materiālu.",
+      "injectionNote": "Šajā failā ir teksts, kas uzrunā AI. Werloo to ignorēja un izmantoja tikai kā materiālu.",
       "generatedOn": "Izveidots {date}"
     },
     "flashcards": {
@@ -211,13 +211,13 @@
       "howItWorks": "Kā darbojas plānošana",
       "algorithm": {
         "title": "Intervālu atkārtošana (SM-2)",
-        "intro": "Katrai kartītei ir savs grafiks. Pēc tava vērtējuma Zerrlo aprēķina, kad to rādīt atkal, lai tu atkārtotu tieši pirms aizmiršanas.",
+        "intro": "Katrai kartītei ir savs grafiks. Pēc tava vērtējuma Werloo aprēķina, kad to rādīt atkal, lai tu atkārtotu tieši pirms aizmiršanas.",
         "again": "No jauna — kartīte atgriežas vēl šodien, un intervāls sākas no sākuma.",
         "hard": "Grūti — īss intervāls (1 diena, tad 2, tad katru reizi apmēram 1,2× ilgāk).",
         "good": "Labi — intervāls aug līdz ar kartītes vieglumu (1 diena, 3 dienas, tad apmēram 2,5× ilgāk).",
         "easy": "Viegli — lielākais lēciens (3 dienas, 5 dienas, tad vēl ilgāk).",
         "ease": "Vieglums sākas ar 2,5 un mainās no 1,3 līdz 3,0 atkarībā no taviem vērtējumiem. Intervāls nekad nepārsniedz 180 dienas.",
-        "privacy": "Grafiku Zerrlo aprēķina tikai no taviem vērtējumiem — AI netiek izmantots."
+        "privacy": "Grafiku Werloo aprēķina tikai no taviem vērtējumiem — AI netiek izmantots."
       },
       "stage": {
         "new": "Jauna",
@@ -307,7 +307,7 @@
       "gaps": "Tēmas, ko atkārtot",
       "gapLine": "pareizi {correct}/{total}",
       "generalTopic": "Vispārīgi",
-      "recommendation": "{count, plural, one {Zerrlo iesaka # īsu atkārtošanas sesiju.} other {Zerrlo iesaka # īsas atkārtošanas sesijas — pa vienai katrai tēmai.}}",
+      "recommendation": "{count, plural, one {Werloo iesaka # īsu atkārtošanas sesiju.} other {Werloo iesaka # īsas atkārtošanas sesijas — pa vienai katrai tēmai.}}",
       "planRevision": "Plānot atkārtošanas sesijas",
       "revisionTitle": "Atkārtot: {topic}",
       "noGaps": "Šajā mēģinājumā vāju tēmu nav — labs darbs!",
@@ -370,7 +370,7 @@
     },
     "plan": {
       "title": "Atkārtošanas plāns: {title}",
-      "intro": "Zerrlo AI piedāvā plānu ar tēmu sadalījumu, sesijām, starpposmiem un noslēguma atkārtošanu. Kalendārā nekas netiek pievienots, kamēr neapstiprini.",
+      "intro": "Werloo AI piedāvā plānu ar tēmu sadalījumu, sesijām, starpposmiem un noslēguma atkārtošanu. Kalendārā nekas netiek pievienots, kamēr neapstiprini.",
       "dailyMinutes": "Cik minūšu dienā vari mācīties",
       "dailyMinutesHint": "Pēc izvēles. Ja atstāsi tukšu, sesijas būs īsas.",
       "generate": "Izveidot plānu ar AI",
@@ -480,7 +480,7 @@
     },
     "analytics": {
       "title": "Analītika",
-      "subtitle": "Kā tu mācies — tikai pēc tā, ko esi ierakstījis Zerrlo.",
+      "subtitle": "Kā tu mācies — tikai pēc tā, ko esi ierakstījis Werloo.",
       "range": "Laika posms",
       "ranges": {
         "today": "Šodien",

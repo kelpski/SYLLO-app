@@ -5,7 +5,7 @@ requireSupabase();
 
 test("onboarding saves each step and resumes where the student left off", async ({ page }) => {
   await signUp(page);
-  await page.getByRole("button", { name: /set up Zerrlo/i }).click();
+  await page.getByRole("button", { name: /set up Werloo/i }).click();
   await expect(page.getByText("Step 2 of 8")).toBeVisible();
   await page.reload();
   await expect(page.getByText("Step 2 of 8")).toBeVisible();

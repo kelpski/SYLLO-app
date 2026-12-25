@@ -1,6 +1,6 @@
-# Zerrlo — Architecture
+# Werloo — Architecture
 
-> "School, organised." This document is the source of truth for how the Zerrlo ecosystem is put
+> "Your school week, in one place." This document is the source of truth for how the Werloo ecosystem is put
 > together. Update it whenever a structural decision changes.
 
 ## 1. Repositories

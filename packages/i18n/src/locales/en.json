@@ -1,7 +1,7 @@
 {
   "common": {
-    "appName": "Zerrlo",
-    "tagline": "School, organised.",
+    "appName": "Werloo",
+    "tagline": "Your school week, in one place.",
     "supportingTagline": "Your homework, deadlines, timetable and personal schedule, intelligently planned.",
     "actions": {
       "save": "Save",
@@ -165,7 +165,7 @@
       "resizePanel": "Resize panel",
       "dragToReorder": "Drag to reorder",
       "userMenu": "Account menu",
-      "logo": "Zerrlo"
+      "logo": "Werloo"
     },
     "grade": {
       "passed": "Passed",
@@ -239,9 +239,9 @@
     },
     "ageGate": {
       "title": "How old are you?",
-      "description": "We ask so Zerrlo can follow the rules for young people’s privacy. Your birth year is never shown to anyone.",
+      "description": "We ask so Werloo can follow the rules for young people’s privacy. Your birth year is never shown to anyone.",
       "birthYear": "Birth year",
-      "tooYoung": "Zerrlo is designed for students aged 13 and over. Please ask a parent or guardian before using it.",
+      "tooYoung": "Werloo is designed for students aged 13 and over. Please ask a parent or guardian before using it.",
       "parentalConsentNote": "If you are under 16, a parent or guardian may need to agree to how we process your data."
     },
     "verifyEmail": {
@@ -305,18 +305,18 @@
     "progress": "Step {current} of {total}",
     "steps": {
       "welcome": {
-        "title": "School, organised.",
-        "subtitle": "Zerrlo brings your homework, tests, timetable and plans together — and helps you decide what to do next.",
+        "title": "Your school week, in one place.",
+        "subtitle": "Werloo brings your homework, tests, timetable and plans together — and helps you decide what to do next.",
         "points": {
           "what": "See exactly what you need to do",
           "when": "Get a realistic plan for when to do it",
           "how": "Get help to actually get it done"
         },
-        "cta": "Let’s set up Zerrlo"
+        "cta": "Let’s set up Werloo"
       },
       "profile": {
         "title": "Tell us about you",
-        "subtitle": "This helps Zerrlo plan around your school life.",
+        "subtitle": "This helps Werloo plan around your school life.",
         "name": "Preferred name",
         "grade": "Grade",
         "gradeOption": "Grade {grade}",
@@ -345,9 +345,9 @@
       },
       "timetable": {
         "title": "Add your timetable",
-        "subtitle": "Zerrlo uses your lessons to find realistic time for homework and revision.",
+        "subtitle": "Werloo uses your lessons to find realistic time for homework and revision.",
         "fromScreenshot": "Import from a screenshot",
-        "fromScreenshotHint": "Take a screenshot of your timetable and Zerrlo will read it for you.",
+        "fromScreenshotHint": "Take a screenshot of your timetable and Werloo will read it for you.",
         "fromText": "Paste copied text",
         "fromTextHint": "Copy your timetable from E-klase or another site and paste it here.",
         "manual": "Enter lessons manually",
@@ -357,7 +357,7 @@
       },
       "availability": {
         "title": "Your week outside school",
-        "subtitle": "Add regular commitments like training, music school or work so Zerrlo never plans over them.",
+        "subtitle": "Add regular commitments like training, music school or work so Werloo never plans over them.",
         "addCommitment": "Add a commitment",
         "commitmentTypes": {
           "sports": "Sports training",
@@ -368,14 +368,14 @@
           "other": "Other"
         },
         "freeDays": "Days with no studying",
-        "freeDaysHint": "Zerrlo won’t schedule study sessions on these days.",
+        "freeDaysHint": "Werloo won’t schedule study sessions on these days.",
         "latestFinish": "Latest finish time",
         "latestFinishHint": "No study sessions will be planned after this time.",
         "sleep": "Bedtime"
       },
       "studyPreferences": {
         "title": "How do you like to study?",
-        "subtitle": "There are no wrong answers — Zerrlo adapts to you.",
+        "subtitle": "There are no wrong answers — Werloo adapts to you.",
         "questions": {
           "preferredPeriods": "When do you focus best?",
           "sessionLength": "How long can you usually focus in one go?",
@@ -384,10 +384,10 @@
           "taskOrder": "Do you prefer to start with harder or easier tasks?",
           "hardestSubjects": "Which subjects take you the most effort?",
           "testPrepLead": "How early do you like to start preparing for a test?",
-          "weekends": "Can Zerrlo plan study time on weekends?",
+          "weekends": "Can Werloo plan study time on weekends?",
           "weekendMax": "Maximum study time per weekend day",
           "buffer": "How much buffer before deadlines?",
-          "autoReschedule": "Let Zerrlo move missed sessions automatically?"
+          "autoReschedule": "Let Werloo move missed sessions automatically?"
         },
         "periods": {
           "morning": "Morning",
@@ -407,7 +407,7 @@
       },
       "notifications": {
         "title": "Stay on top without the noise",
-        "subtitle": "Choose what Zerrlo can remind you about. Quiet hours are always respected.",
+        "subtitle": "Choose what Werloo can remind you about. Quiet hours are always respected.",
         "options": {
           "morningBriefing": "Morning briefing",
           "morningBriefingHint": "A short overview of your day.",
@@ -427,12 +427,12 @@
         "quietHours": "Quiet hours",
         "quietHoursRange": "From {start} to {end}",
         "allow": "Allow notifications",
-        "permissionDenied": "Notifications are turned off for Zerrlo in your device settings.",
+        "permissionDenied": "Notifications are turned off for Werloo in your device settings.",
         "openSettings": "Open device settings"
       },
       "done": {
         "title": "You’re all set, {name}.",
-        "subtitle": "Zerrlo has everything it needs to start planning your week.",
+        "subtitle": "Werloo has everything it needs to start planning your week.",
         "cta": "Go to Home",
         "importNext": "Import your homework next"
       }
@@ -473,7 +473,7 @@
     },
     "recommendation": {
       "title": "Recommended next",
-      "aiLabel": "Suggested by Zerrlo",
+      "aiLabel": "Suggested by Werloo",
       "startNow": "Start now",
       "adjustPlan": "Adjust plan",
       "remindLater": "Remind me later",
@@ -509,7 +509,7 @@
       "addTask": "Add assignment",
       "addEvent": "Add event",
       "import": "Smart Import",
-      "askAi": "Ask Zerrlo",
+      "askAi": "Ask Werloo",
       "startFocus": "Start focus session",
       "planWeek": "Plan my week"
     }
@@ -604,7 +604,7 @@
       "subtaskProgress": "{done} of {total} steps",
       "scheduled": "{count, plural, =0 {Not scheduled yet} one {# study session planned} other {# study sessions planned}}",
       "originalInstructions": "Original instructions",
-      "originalInstructionsNote": "Shown exactly as imported. Zerrlo never changes your teacher’s wording.",
+      "originalInstructionsNote": "Shown exactly as imported. Werloo never changes your teacher’s wording.",
       "aiSummary": "Summary",
       "aiSteps": "Suggested steps",
       "createdFrom": "Created from {source}",
@@ -680,7 +680,7 @@
       "low": "No rush"
     },
     "manual": "Set by you",
-    "automatic": "Set by Zerrlo",
+    "automatic": "Set by Werloo",
     "explanationTitle": "Why this priority?",
     "reason": {
       "overdue": "Overdue by {days, plural, one {# day} other {# days}}",
@@ -701,7 +701,7 @@
       "personalGoal": "Linked to one of your goals",
       "cappedNoDeadline": "Kept at {level, select, critical {critical} high {high} medium {medium} other {low}} priority because there’s no deadline",
       "blockedBy": "Waiting on {count, plural, one {# unfinished task} other {# unfinished tasks}}",
-      "manualOverride": "You set this to {level, select, critical {critical} high {high} medium {medium} other {low}}. Zerrlo would suggest {computedLevel, select, critical {critical} high {high} medium {medium} other {low}}."
+      "manualOverride": "You set this to {level, select, critical {critical} high {high} medium {medium} other {low}}. Werloo would suggest {computedLevel, select, critical {critical} high {high} medium {medium} other {low}}."
     },
     "headline": {
       "critical": "Needs your attention now",
@@ -784,7 +784,7 @@
   "planning": {
     "title": "Your plan",
     "proposal": {
-      "title": "Zerrlo suggests a new plan",
+      "title": "Werloo suggests a new plan",
       "subtitle": "Based on your deadlines, lessons and free time.",
       "summary": "{count, plural, one {# change to your plan} other {# changes to your plan}}",
       "accept": "Accept changes",
@@ -849,7 +849,7 @@
     }
   },
   "ai": {
-    "name": "Zerrlo AI",
+    "name": "Werloo AI",
     "assistantTitle": "AI Assistant",
     "label": "AI-generated",
     "labelHint": "Created by AI. Check important details before relying on it.",
@@ -875,7 +875,7 @@
     },
     "confirmation": {
       "title": "Confirm changes",
-      "description": "Zerrlo wants to make these changes. Nothing happens until you confirm.",
+      "description": "Werloo wants to make these changes. Nothing happens until you confirm.",
       "confirm": "Confirm",
       "cancel": "Don’t make changes",
       "edit": "Edit first",
@@ -893,20 +893,20 @@
     },
     "sources": "Based on your assignments, calendar and study materials.",
     "disclaimers": {
-      "general": "Zerrlo AI can make mistakes. Check important information.",
+      "general": "Werloo AI can make mistakes. Check important information.",
       "readiness": "Readiness estimates are guidance based on your study activity, not a guarantee of your result.",
       "grades": "Grade predictions are estimates and do not guarantee any result.",
       "explanations": "Explanations are a study aid and don’t replace your teacher or textbook."
     },
     "states": {
-      "offline": "You’re offline. Zerrlo AI will be available when you reconnect.",
-      "unavailable": "Zerrlo AI is temporarily unavailable. Everything else keeps working.",
+      "offline": "You’re offline. Werloo AI will be available when you reconnect.",
+      "unavailable": "Werloo AI is temporarily unavailable. Everything else keeps working.",
       "notConfigured": "AI features are not configured on this server.",
       "disabled": "You’ve turned off AI features. You can turn them back on in Settings.",
       "limitReached": "You’ve reached today’s AI limit. It resets tomorrow.",
       "limitReachedPro": "You’ve reached today’s AI limit on the free plan. Upgrade to Pro for more.",
-      "error": "Zerrlo AI couldn’t answer that. Please try again.",
-      "unsafe": "Zerrlo can’t help with that request."
+      "error": "Werloo AI couldn’t answer that. Please try again.",
+      "unsafe": "Werloo can’t help with that request."
     },
     "feedback": {
       "helpful": "Helpful",
@@ -914,27 +914,27 @@
       "thanks": "Thanks for the feedback."
     },
     "explanation": {
-      "title": "Why Zerrlo suggests this",
-      "factors": "What Zerrlo considered"
+      "title": "Why Werloo suggests this",
+      "factors": "What Werloo considered"
     },
     "errors": {
       "notConfigured": "AI features aren’t set up on this server.",
-      "timeout": "Zerrlo AI took too long to answer. Please try again.",
-      "rateLimited": "Zerrlo AI is busy right now. Try again in a moment.",
-      "providerUnavailable": "Zerrlo AI is temporarily unavailable. Everything else keeps working.",
-      "invalidRequest": "Zerrlo AI couldn’t process that request.",
-      "contentFiltered": "Zerrlo can’t help with that request.",
-      "invalidOutput": "Zerrlo AI gave an answer it couldn’t use. Please try again.",
+      "timeout": "Werloo AI took too long to answer. Please try again.",
+      "rateLimited": "Werloo AI is busy right now. Try again in a moment.",
+      "providerUnavailable": "Werloo AI is temporarily unavailable. Everything else keeps working.",
+      "invalidRequest": "Werloo AI couldn’t process that request.",
+      "contentFiltered": "Werloo can’t help with that request.",
+      "invalidOutput": "Werloo AI gave an answer it couldn’t use. Please try again.",
       "aborted": "Stopped.",
       "usageLimitReached": "You’ve reached your AI limit for now.",
       "maxIterations": "This request needed too many steps. Try asking for something smaller.",
-      "toolLoop": "Zerrlo AI got stuck repeating the same step. Please rephrase your request.",
-      "unknown": "Something went wrong with Zerrlo AI. Please try again."
+      "toolLoop": "Werloo AI got stuck repeating the same step. Please rephrase your request.",
+      "unknown": "Something went wrong with Werloo AI. Please try again."
     },
     "tools": {
-      "unknownTool": "Zerrlo AI tried an action that doesn’t exist. Nothing was changed.",
+      "unknownTool": "Werloo AI tried an action that doesn’t exist. Nothing was changed.",
       "invalidInput": "The action had invalid details, so nothing was changed.",
-      "untrustedOrigin": "This action came from imported content, so it was blocked. Ask Zerrlo directly if you want it.",
+      "untrustedOrigin": "This action came from imported content, so it was blocked. Ask Werloo directly if you want it.",
       "invalidToken": "This confirmation isn’t valid. Ask again to get a fresh preview.",
       "tokenExpired": "This confirmation has expired. Ask again to get a fresh preview.",
       "tokenUsed": "These changes were already applied.",
@@ -998,7 +998,7 @@
         "medium": "Check this",
         "low": "Low confidence — please review"
       },
-      "duplicateWarning": "This looks like “{title}”, which is already in Zerrlo.",
+      "duplicateWarning": "This looks like “{title}”, which is already in Werloo.",
       "duplicateActions": {
         "skip": "Skip duplicate",
         "merge": "Update existing",
@@ -1022,7 +1022,7 @@
     "notices": {
       "nothingToImport": "There was nothing to import.",
       "nothingFound": "We didn’t find any assignments or lessons.",
-      "instructionsIgnored": "Some text looked like instructions to Zerrlo and was ignored for your safety.",
+      "instructionsIgnored": "Some text looked like instructions to Werloo and was ignored for your safety.",
       "reviewNeeded": "{count, plural, one {# item needs} other {# items need}} your review",
       "basicMode": "AI isn’t available, so a basic reader was used. Please check each item carefully."
     },
@@ -1135,9 +1135,9 @@
       "mostStudied": "You studied {subject} the most this week.",
       "leastStudied": "{subject} has had little study time recently.",
       "consistency": "You studied on {days, plural, one {# day} other {# days}} this week.",
-      "recovery": "You have {count, plural, one {# overdue task} other {# overdue tasks}}. Zerrlo can help you catch up step by step."
+      "recovery": "You have {count, plural, one {# overdue task} other {# overdue tasks}}. Werloo can help you catch up step by step."
     },
-    "empty": "Insights appear after you’ve used Zerrlo for a few days.",
+    "empty": "Insights appear after you’ve used Werloo for a few days.",
     "underestimatedSubject": "{subjectId} tasks take about {percent}% longer than estimated (last {weeks, plural, one {# week} other {# weeks}})",
     "overestimatedSubject": "{subjectId} tasks take about {percent}% less time than estimated (last {weeks, plural, one {# week} other {# weeks}})",
     "productivePeriod": "You complete {percent}% of the sessions you plan in the {period, select, morning {morning} afternoon {afternoon} evening {evening} other {late evening}}",
@@ -1231,7 +1231,7 @@
       "name": "Focus",
       "description": "Start a focus session in one tap."
     },
-    "placeholder": "Open Zerrlo to update",
+    "placeholder": "Open Werloo to update",
     "hidden": "Details hidden",
     "noLessons": "No more lessons",
     "nothingDue": "Nothing due",
@@ -1315,7 +1315,7 @@
     },
     "missed_study_session": {
       "title": "Missed session: {title}",
-      "body": "Your session for “{title}” didn’t happen. Zerrlo can find a new time."
+      "body": "Your session for “{title}” didn’t happen. Werloo can find a new time."
     },
     "new_imported_assignment": {
       "title": "New assignments imported",
@@ -1423,7 +1423,7 @@
       "disconnect": "Disconnect",
       "reconnect": "Reconnect",
       "lastSynced": "Last synced {relative}",
-      "neverPassword": "Zerrlo never asks for your school account password."
+      "neverPassword": "Werloo never asks for your school account password."
     },
     "appearance": {
       "theme": "Theme",
@@ -1433,7 +1433,7 @@
         "dark": "Dark"
       },
       "reducedMotion": "Reduce motion",
-      "reducedMotionHint": "Minimise animations throughout Zerrlo.",
+      "reducedMotionHint": "Minimise animations throughout Werloo.",
       "dashboardLayout": "Home layout"
     },
     "notifications": {
@@ -1475,7 +1475,7 @@
   },
   "privacy": {
     "title": "Privacy centre",
-    "subtitle": "You control your data. Here’s what Zerrlo stores and why.",
+    "subtitle": "You control your data. Here’s what Werloo stores and why.",
     "ai": {
       "title": "AI features",
       "enabled": "Use AI features",
@@ -1496,17 +1496,17 @@
     "data": {
       "title": "Your data",
       "export": "Download my data",
-      "exportHint": "Get a copy of everything Zerrlo stores about you.",
+      "exportHint": "Get a copy of everything Werloo stores about you.",
       "exportRequested": "We’re preparing your data. You’ll get a download link when it’s ready.",
       "delete": "Delete my account and data"
     },
     "consents": {
       "title": "Consents",
-      "analytics": "Help improve Zerrlo with anonymous usage data",
+      "analytics": "Help improve Werloo with anonymous usage data",
       "marketing": "Receive product news by email"
     },
     "whatWeStore": "What we store",
-    "neverSell": "Zerrlo never sells your data or shows you ads."
+    "neverSell": "Werloo never sells your data or shows you ads."
   },
   "subscription": {
     "title": "Subscription",
@@ -1517,7 +1517,7 @@
         "price": "Free forever"
       },
       "pro": {
-        "name": "Zerrlo Pro",
+        "name": "Werloo Pro",
         "description": "More AI, deeper planning and advanced study tools.",
         "monthly": "{price} / month",
         "yearly": "{price} / year",
@@ -1550,7 +1550,7 @@
     "renews": "Renews on {date}",
     "endsOn": "Ends on {date}",
     "restricted": "This is a Pro feature.",
-    "restrictedDescription": "Upgrade to Zerrlo Pro to use {feature}.",
+    "restrictedDescription": "Upgrade to Werloo Pro to use {feature}.",
     "billedBy": {
       "stripe": "Billed via the web",
       "app_store": "Billed via the App Store",
@@ -1579,7 +1579,7 @@
     },
     "network": {
       "title": "Connection problem",
-      "description": "We couldn’t reach Zerrlo. Check your connection and try again."
+      "description": "We couldn’t reach Werloo. Check your connection and try again."
     },
     "offline": {
       "title": "You’re offline",
@@ -1603,7 +1603,7 @@
       "description": "{provider} isn’t available right now. You can still import your information manually."
     },
     "subscriptionRestricted": {
-      "title": "Available with Zerrlo Pro",
+      "title": "Available with Werloo Pro",
       "description": "Upgrade to unlock this feature."
     },
     "rateLimited": {
@@ -1651,7 +1651,7 @@
       "preferredPeriod": "At your preferred study time",
       "revision": "Revision session {index} of {total}",
       "beforeDeadline": "Before the deadline",
-      "fixed": "Fixed — Zerrlo won’t move it",
+      "fixed": "Fixed — Werloo won’t move it",
       "taskOrder": "{order, select, hard_first {Harder tasks first, as you prefer} easy_first {Easier tasks first, as you prefer} other {Tasks in a mixed order}}"
     },
     "unschedulable": {
@@ -1740,7 +1740,7 @@
   "integrations": {
     "eklase": {
       "unavailable": "Automatic E-klase synchronisation is currently unavailable. You can import your school information using screenshots or copied text.",
-      "requiresConfiguration": "The E-klase integration has to be configured by Zerrlo before it can be used.",
+      "requiresConfiguration": "The E-klase integration has to be configured by Werloo before it can be used.",
       "apiSpecPending": "We’re waiting for official access to E-klase. Until then, import with screenshots or copied text."
     },
     "google": {
@@ -1762,7 +1762,7 @@
       "planned": "Moodle support is planned."
     },
     "device_calendar": {
-      "mobileOnly": "Device calendars are available in the Zerrlo mobile app."
+      "mobileOnly": "Device calendars are available in the Werloo mobile app."
     },
     "status": {
       "reconnectRequired": "Your connection has expired. Reconnect to keep syncing."
@@ -1772,16 +1772,16 @@
         "notCalendar": "This file isn’t a calendar file.",
         "missingStart": "Some events had no start time and were skipped.",
         "unknownTimezone": "Unknown time zone “{tzid}” — your time zone was used instead.",
-        "unsupportedRecurrence": "“{title}” repeats in a way Zerrlo can’t fully import. Check its dates.",
+        "unsupportedRecurrence": "“{title}” repeats in a way Werloo can’t fully import. Check its dates.",
         "tooManyInstances": "“{title}” repeats very often, so only the first occurrences were imported."
       }
     },
     "errors": {
       "auth_expired": "Your connection has expired. Please reconnect.",
       "auth_revoked": "Access was revoked. Reconnect to keep syncing.",
-      "rate_limited": "The service is busy. Zerrlo will try again shortly.",
+      "rate_limited": "The service is busy. Werloo will try again shortly.",
       "not_found": "The calendar or item couldn’t be found.",
-      "provider_error": "The service had a problem. Zerrlo will try again.",
+      "provider_error": "The service had a problem. Werloo will try again.",
       "invalid_response": "The service sent an unexpected response.",
       "sync_token_invalid": "Syncing needs to start over. This happens automatically."
     },

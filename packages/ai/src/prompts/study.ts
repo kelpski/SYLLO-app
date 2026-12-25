@@ -9,7 +9,7 @@ export interface StudyPromptBase extends PromptTimeContext {
 
 function header(ctx: StudyPromptBase, task: string): string[] {
   return [
-    `You are Zerrlo's study assistant. Task: ${task}`,
+    `You are Werloo's study assistant. Task: ${task}`,
     ctx.subjectName ? `Subject: ${ctx.subjectName.slice(0, 80)}.` : "",
     ctx.gradeLabel ? `Student level: ${ctx.gradeLabel.slice(0, 40)} (Latvian school).` : "Student level: secondary school (ages 13–19).",
     languageRule(ctx.locale),
@@ -48,7 +48,7 @@ export function buildRevisionPlanPrompt(
     timeContextBlock(ctx),
     ctx.assessmentDate ? `Assessment date: ${ctx.assessmentDate}. All sessions must be before it; the last session should be a light review.` : "The assessment date is unknown — state this in assumptions.",
     ctx.availableSlots.length
-      ? `Available study time (from Zerrlo's planner — use ONLY these days and do not exceed the minutes):\n${ctx.availableSlots
+      ? `Available study time (from Werloo's planner — use ONLY these days and do not exceed the minutes):\n${ctx.availableSlots
           .slice(0, 30)
           .map((s) => `- ${s.date}: ${s.minutes} min`)
           .join("\n")}`
@@ -92,11 +92,11 @@ export function buildSubtasksPrompt(ctx: StudyPromptBase & { maxSubtasks: number
 
 export function buildRecommendationsPrompt(ctx: PromptTimeContext & { maxItems: number }): string {
   return [
-    `You are Zerrlo's planning coach. Suggest up to ${ctx.maxItems} next actions for the student.`,
+    `You are Werloo's planning coach. Suggest up to ${ctx.maxItems} next actions for the student.`,
     timeContextBlock(ctx),
     languageRule(ctx.locale),
     "- Use ONLY the provided data (tasks, assessments, sessions, workload). Every reason must cite concrete data (dates, counts). Never invent tasks; relatedTaskIds must be ids from the data.",
-    "- Priority is decided by Zerrlo's deterministic engine — respect the given priority levels rather than re-ranking arbitrarily.",
+    "- Priority is decided by Werloo's deterministic engine — respect the given priority levels rather than re-ranking arbitrarily.",
     "- Be encouraging and realistic; recommend rest when the workload is high late in the day.",
   ].join("\n");
 }

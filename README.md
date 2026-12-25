@@ -1,4 +1,4 @@
-# Zerrlo — School, organised.
+# Werloo — Your school week, in one place.
 
 AI-powered personal school assistant for students (13–19), starting with Latvia.
 

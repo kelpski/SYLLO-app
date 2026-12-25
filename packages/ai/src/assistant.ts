@@ -1,5 +1,5 @@
 /**
- * Zerrlo AI assistant turn: streams model output, runs the tool loop through the ToolExecutor and
+ * Werloo AI assistant turn: streams model output, runs the tool loop through the ToolExecutor and
  * surfaces confirmation cards. Bounded by a max-iterations guard and a repeated-call guard.
  */
 import type { Locale } from "@syllo/types";

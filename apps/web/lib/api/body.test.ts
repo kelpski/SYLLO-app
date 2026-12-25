@@ -5,7 +5,7 @@ function multipart(size: number, withLength = true): Request {
   const form = new FormData();
   form.append("kind", "screenshot");
   form.append("files[]", new Blob([new Uint8Array(size)], { type: "image/png" }), "a.png");
-  const req = new Request("https://app.zerrlo.example/api/v1/imports", { method: "POST", body: form });
+  const req = new Request("https://app.werloo.example/api/v1/imports", { method: "POST", body: form });
   if (withLength) return req;
   // Simulate a chunked upload (no Content-Length), as React Native can send.
   const headers = new Headers(req.headers);

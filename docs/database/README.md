@@ -1,4 +1,4 @@
-# Zerrlo database
+# Werloo database
 
 PostgreSQL on Supabase (Auth, Storage, Realtime). The schema lives in
 `supabase/migrations`, the development demo data in `supabase/seed`, the RLS and
@@ -193,7 +193,7 @@ lacks the extension.
 
 `supabase/seed/seed.sql` (configured in `supabase/config.toml` → `[db.seed]`) creates the
 fictional student **Kristofers** — `demo@syllo.dev` / `syllo-demo-2026`, Europe/Riga,
-10th grade at the fictional "Zerrlo Demo vidusskola" — with 10 subjects (Matemātika …
+10th grade at the fictional "Werloo Demo vidusskola" — with 10 subjects (Matemātika …
 Datorika), a Monday–Friday timetable (08:30 start, 40-minute lessons, 10-minute breaks,
 lunch after lesson 4), homework, PD/ieskaite/formative tests and mājas lasīšana dated
 relative to `CURRENT_DATE` (one overdue, one completed), boxing Tue/Thu 18:00, guitar,

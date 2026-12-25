@@ -104,15 +104,15 @@ describe("PostgresRateLimiter", () => {
 });
 
 describe("CSRF origin check", () => {
-  const post = (headers: Record<string, string>) => new Request("https://app.zerrlo.example/api/v1/account/sign-out-all", { method: "POST", headers });
+  const post = (headers: Record<string, string>) => new Request("https://app.werloo.example/api/v1/account/sign-out-all", { method: "POST", headers });
 
   it("decides by Origin, then Sec-Fetch-Site", () => {
-    expect(isSameOriginRequest(post({ origin: "https://app.zerrlo.example" }))).toBe(true);
-    expect(isSameOriginRequest(post({ origin: "https://zerrlo.example" }))).toBe(false); // same site, other origin
+    expect(isSameOriginRequest(post({ origin: "https://app.werloo.example" }))).toBe(true);
+    expect(isSameOriginRequest(post({ origin: "https://werloo.example" }))).toBe(false); // same site, other origin
     expect(isSameOriginRequest(post({ origin: "https://evil.example" }))).toBe(false);
     expect(isSameOriginRequest(post({ origin: "null" }))).toBe(false);
-    expect(isSameOriginRequest(post({ origin: "https://app.zerrlo.example" }), ["https://app.zerrlo.example"])).toBe(true);
-    expect(isSameOriginRequest(new Request("http://10.0.0.1/x", { method: "POST", headers: { origin: "https://app.zerrlo.example" } }), ["https://app.zerrlo.example/"])).toBe(true);
+    expect(isSameOriginRequest(post({ origin: "https://app.werloo.example" }), ["https://app.werloo.example"])).toBe(true);
+    expect(isSameOriginRequest(new Request("http://10.0.0.1/x", { method: "POST", headers: { origin: "https://app.werloo.example" } }), ["https://app.werloo.example/"])).toBe(true);
     expect(isSameOriginRequest(post({ "sec-fetch-site": "cross-site" }))).toBe(false);
     expect(isSameOriginRequest(post({ "sec-fetch-site": "same-site" }))).toBe(false);
     expect(isSameOriginRequest(post({ "sec-fetch-site": "same-origin" }))).toBe(true);
@@ -129,8 +129,8 @@ describe("CSRF origin check", () => {
     expect(((await res.json()) as any).error.details.reason).toBe("cross_site");
     expect(ran).toBe(0);
     expect((await make(bearerSession)(post(evil))).status).toBe(200);
-    expect((await make(cookieSession)(new Request("https://app.zerrlo.example/x", { headers: evil }))).status).toBe(200);
-    expect((await make(cookieSession)(post({ origin: "https://app.zerrlo.example" }))).status).toBe(200);
+    expect((await make(cookieSession)(new Request("https://app.werloo.example/x", { headers: evil }))).status).toBe(200);
+    expect((await make(cookieSession)(post({ origin: "https://app.werloo.example" }))).status).toBe(200);
     expect(ran).toBe(3);
   });
 });

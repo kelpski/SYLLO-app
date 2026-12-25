@@ -29,7 +29,7 @@ export async function signUp(page: Page, email = uniqueEmail()) {
 
 /** Clicks through all onboarding steps with minimal input. */
 export async function completeOnboarding(page: Page, subjects: string[] = ["Matemātika", "Bioloģija"]) {
-  await page.getByRole("button", { name: /set up Zerrlo/i }).click();
+  await page.getByRole("button", { name: /set up Werloo/i }).click();
   await page.getByRole("button", { name: "Continue" }).click(); // personal (name prefilled)
   for (const s of subjects) await page.getByRole("button", { name: s }).first().click();
   await expect(page.getByText(`${subjects.length} subjects selected`)).toBeVisible();

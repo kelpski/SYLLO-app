@@ -105,7 +105,7 @@ export async function requireEntitlement(ctx: { supabase: SylloClient; user: { i
   if (isFreeEntitlement(key)) return null;
   const set = await getEntitlements(ctx.supabase, ctx.user.id, now);
   if (!set.keys.includes(key)) {
-    throw new ApiError("subscription_required", "This feature is part of Zerrlo Premium.", { details: { entitlement: key, messageKey: "billing.proRequired" } });
+    throw new ApiError("subscription_required", "This feature is part of Werloo Premium.", { details: { entitlement: key, messageKey: "billing.proRequired" } });
   }
   return set;
 }

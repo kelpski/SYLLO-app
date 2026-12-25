@@ -35,7 +35,7 @@ describe("homework deadlines", () => {
       ["homework_deadline:t1:2026-12-23:60", "2026-12-23T05:00:00.000Z"], // 07:00 Riga
     ]);
     expect(hw[0]).toMatchObject({
-      deepLink: "zerrlo://tasks/t1",
+      deepLink: "werloo://tasks/t1",
       group: "task:t1",
       actions: ["complete", "snooze"],
       body: { key: "notifications.homework_deadline.body.tomorrow" },
@@ -163,8 +163,8 @@ describe("caps", () => {
     const r = plan({ assignmentChanges: [...changes, { kind: "new", taskId: "solo", title: "Solo", subjectName: "Bio", batchId: null, version: "1", at: "2026-12-22T07:55:00Z" }] });
     const imports = r.toSchedule.filter((n) => n.category === "new_imported_assignment");
     expect(imports.map((n) => [n.dedupeKey, n.body.key, n.deepLink])).toEqual([
-      ["new_imported_assignment:b1", "notifications.new_imported_assignment.bodyMany", "zerrlo://imports/b1"],
-      ["new_imported_assignment:solo", "notifications.new_imported_assignment.bodySingle", "zerrlo://tasks/solo"],
+      ["new_imported_assignment:b1", "notifications.new_imported_assignment.bodyMany", "werloo://imports/b1"],
+      ["new_imported_assignment:solo", "notifications.new_imported_assignment.bodySingle", "werloo://tasks/solo"],
     ]);
     expect(imports[0]!.body.params).toEqual({ count: 5 });
     const recs = plan({ recommendations: [{ id: "r1", taskId: null, title: "A" }, { id: "r2", taskId: null, title: "B" }] });
@@ -187,7 +187,7 @@ describe("other categories", () => {
     expect(mb).toMatchObject({
       dedupeKey: "morning_briefing:2026-12-23",
       fireAt: "2026-12-23T05:15:00.000Z",
-      deepLink: "zerrlo://today",
+      deepLink: "werloo://today",
       body: { key: "notifications.morning_briefing.bodyWithTest", params: { lessonCount: 2, firstLessonTime: "08:30", testCount: 1, firstTestTime: "10:20" } },
     });
     expect(r.toSchedule.some((n) => n.category === "homework_deadline")).toBe(false);

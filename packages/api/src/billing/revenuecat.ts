@@ -99,7 +99,7 @@ export async function handleRevenueCatEvent(deps: RevenueCatDeps, e: RevenueCatE
   }
 
   if (e.type === "SUBSCRIBER_ALIAS") {
-    // Deprecated by RevenueCat; aliases do not change who owns a purchase in Zerrlo.
+    // Deprecated by RevenueCat; aliases do not change who owns a purchase in Werloo.
     return { status: "ignored", userId: userIdOf(e), reason: "alias_only" };
   }
 

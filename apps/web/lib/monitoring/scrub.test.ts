@@ -17,7 +17,7 @@ function serverEvent() {
     user: { id: USER, email: "anna.berzina@example.lv", ip_address: "203.0.113.7", username: "anna" },
     request: {
       method: "POST",
-      url: `https://app.zerrlo.example/api/v1/tasks/${TASK}/ai?token=abc123&next=/overview#frag`,
+      url: `https://app.werloo.example/api/v1/tasks/${TASK}/ai?token=abc123&next=/overview#frag`,
       query_string: "token=abc123&next=/overview",
       cookies: { "sb-abcd-auth-token": "base64-eyJhY2Nlc3NfdG9rZW4iOiJ4In0" },
       headers: {
@@ -52,7 +52,7 @@ function serverEvent() {
       requestId: "req_7f3a",
       route: "tasks.ai",
       userId: USER,
-      prompt: "You are Zerrlo… Student: explain photosynthesis",
+      prompt: "You are Werloo… Student: explain photosynthesis",
       title: "Bioloģija: šūnas uzbūve",
       original_instructions: "Izlasīt 87. lpp.",
       documentText: "Chapter 3: …",
@@ -108,7 +108,7 @@ describe("scrubEvent (server error)", () => {
   it("drops request body, cookies, query string, env and auth headers", () => {
     expect(out.request).toEqual({
       method: "POST",
-      url: `https://app.zerrlo.example/api/v1/tasks/${pseudonymize(TASK)}/ai`,
+      url: `https://app.werloo.example/api/v1/tasks/${pseudonymize(TASK)}/ai`,
       headers: { "x-request-id": "req_7f3a", "content-type": "application/json" },
     });
     for (const secret of ["abc123", "Brīvības", "Kā atrisināt", "sb-abcd-auth-token", JWT.slice(0, 20), "iPhone"]) expect(text).not.toContain(secret);
@@ -178,13 +178,13 @@ describe("scrubEvent (browser error and transaction)", () => {
       platform: "javascript",
       logentry: { message: "Failed to save %s", params: ["Eseja: Mana pilsēta"] },
       message: `Could not load /study-materials/${TASK}?q=secret+search`,
-      request: { url: `https://app.zerrlo.example/assistant?conversation=${TASK}`, headers: { Referer: "https://app.zerrlo.example/sign-in?next=/x", "User-Agent": "Chrome" } },
-      exception: { values: [{ type: "TypeError", value: `Cannot read properties of undefined (reading 'title') at https://app.zerrlo.example/assistant?draft=Hello%20world` }] },
+      request: { url: `https://app.werloo.example/assistant?conversation=${TASK}`, headers: { Referer: "https://app.werloo.example/sign-in?next=/x", "User-Agent": "Chrome" } },
+      exception: { values: [{ type: "TypeError", value: `Cannot read properties of undefined (reading 'title') at https://app.werloo.example/assistant?draft=Hello%20world` }] },
     })!;
     expect(out.logentry).toEqual({ message: "Failed to save %s" });
     expect(out.message).toBe(`Could not load /study-materials/${pseudonymize(TASK)}?[redacted]`);
-    expect(out.request).toEqual({ url: "https://app.zerrlo.example/assistant" });
-    expect(out.exception.values[0]!.value).toContain("https://app.zerrlo.example/assistant?[redacted]");
+    expect(out.request).toEqual({ url: "https://app.werloo.example/assistant" });
+    expect(out.exception.values[0]!.value).toContain("https://app.werloo.example/assistant?[redacted]");
     expect(dump(out)).not.toContain("Hello%20world");
   });
 
@@ -227,7 +227,7 @@ describe("helpers", () => {
 
   it("scrubUrl strips query and fragment from relative and absolute URLs", () => {
     expect(scrubUrl("/auth/callback?code=xyz&next=/overview")).toBe("/auth/callback");
-    expect(scrubUrl("https://app.zerrlo.example/x#access_token=abc")).toBe("https://app.zerrlo.example/x");
+    expect(scrubUrl("https://app.werloo.example/x#access_token=abc")).toBe("https://app.werloo.example/x");
   });
 
   it("scrubBreadcrumb keeps sentry/ui.click crumbs but redacts their data", () => {

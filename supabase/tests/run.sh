@@ -126,7 +126,7 @@ if guard_out="$(PGOPTIONS="$PGOPTIONS -c app.environment=production" "$PSQL" -X 
   echo "✗ seed ran although app.environment=production" >&2
   exit 1
 fi
-if ! grep -Eq "Refusing to load (Zerrlo|Syllo) demo data" <<<"$guard_out"; then
+if ! grep -Eq "Refusing to load (Werloo|Syllo) demo data" <<<"$guard_out"; then
   echo "✗ seed failed for an unexpected reason under app.environment=production:" >&2
   echo "$guard_out" >&2
   exit 1
@@ -137,7 +137,7 @@ if guard_out="$("$PSQL" -X -q -v ON_ERROR_STOP=1 -f "$SUPABASE_DIR/seed/seed.sql
   echo "✗ seed ran although app_private.instance_settings marks production" >&2
   exit 1
 fi
-if ! grep -Eq "Refusing to load (Zerrlo|Syllo) demo data" <<<"$guard_out"; then
+if ! grep -Eq "Refusing to load (Werloo|Syllo) demo data" <<<"$guard_out"; then
   echo "✗ seed failed for an unexpected reason with the production marker:" >&2
   echo "$guard_out" >&2
   exit 1

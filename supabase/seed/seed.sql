@@ -1,5 +1,5 @@
 -- ─────────────────────────────────────────────────────────────────────────────
--- Zerrlo · DEVELOPMENT DEMO SEED — fictional data only. NEVER run in production.
+-- Werloo · DEVELOPMENT DEMO SEED — fictional data only. NEVER run in production.
 --
 -- Creates the demo student "Kristofers" (demo@syllo.dev, password
 -- `syllo-demo-2026`, Europe/Riga, 10th grade) with subjects, a weekly
@@ -23,7 +23,7 @@ begin
      or (to_regclass('app_private.instance_settings') is not null
          and exists (select 1 from app_private.instance_settings
                      where key = 'environment' and value = 'production')) then
-    raise exception 'Refusing to load Zerrlo demo data: this database is marked as production';
+    raise exception 'Refusing to load Werloo demo data: this database is marked as production';
   end if;
 end;
 $$;
@@ -90,7 +90,7 @@ begin
   -- profile + preferences (rows created by handle_new_user)
   update public.profiles
      set grade_level = 10,
-         school_name = 'Zerrlo Demo vidusskola',
+         school_name = 'Werloo Demo vidusskola',
          country = 'LV',
          onboarding_step = 8,
          onboarding_completed_at = now(),
@@ -410,6 +410,6 @@ begin
     (demo, 'Boksa cimdi un sporta forma', '{2,4}', 5),
     (demo, 'Ģitāras notis', '{3}', 6);
 
-  raise notice 'Zerrlo demo data loaded for % (%).', demo_email, demo;
+  raise notice 'Werloo demo data loaded for % (%).', demo_email, demo;
 end;
 $$;

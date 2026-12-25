@@ -1,4 +1,4 @@
-# Zerrlo — Development Plan
+# Werloo — Development Plan
 
 Phased roadmap. Status of each item lives in [`docs/IMPLEMENTATION_STATUS.md`](docs/IMPLEMENTATION_STATUS.md).
 
@@ -16,7 +16,7 @@ Availability preferences, automatic scheduling, conflict detection, workload for
 study sessions, smart rescheduling proposals (accept/undo), free-time predictor, explanations.
 
 ## Phase 4 — Artificial intelligence
-Zerrlo AI assistant (streaming, tools, confirmations), NL task creation, Smart Import
+Werloo AI assistant (streaming, tools, confirmations), NL task creation, Smart Import
 (screenshots/PDF/text), import review, duplicate detection, recommendations.
 
 ## Phase 5 — Native mobile

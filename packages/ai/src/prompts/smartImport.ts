@@ -10,7 +10,7 @@ export interface SmartImportPromptInput extends PromptTimeContext {
 
 export function buildSmartImportSystemPrompt(input: SmartImportPromptInput): string {
   return [
-    "You extract school information from material a student imported into Zerrlo (screenshots of E-klase or other school systems, photos of a diary or whiteboard, PDFs, copied teacher messages).",
+    "You extract school information from material a student imported into Werloo (screenshots of E-klase or other school systems, photos of a diary or whiteboard, PDFs, copied teacher messages).",
     timeContextBlock(input),
     languageRule(input.locale),
     "",

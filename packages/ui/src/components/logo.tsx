@@ -5,20 +5,20 @@ export interface LogoMarkProps extends Omit<ComponentProps<"svg">, "children"> {
   size?: number;
   /** Accessible name; omit when the mark sits next to the wordmark (then it's decorative). */
   title?: string;
-  /** "tile" = app-icon tile; "glyph" = the Z alone in brand colours. */
+  /** "tile" = app-icon tile; "glyph" = the W alone in brand colours. */
   variant?: "tile" | "glyph";
 }
 
 /**
- * The Zerrlo mark: a rounded "Z" drawn as two strokes — the lavender upper stroke and the indigo
- * lower stroke, which finishes in a check ("zero missed homework").
- * Source SVGs: packages/design-tokens/brand/zerrlo-*.svg.
+ * The Werloo mark: a rounded "W" drawn as two overlapping check strokes — lavender and indigo —
+ * everything in your week coming together.
+ * Source SVGs: packages/design-tokens/brand/werloo-*.svg.
  */
 export function LogoMark({ size = 32, title, variant = "tile", className, ...props }: LogoMarkProps) {
   const id = useId().replace(/:/g, "");
   // 32-unit artwork, drawn inside the 40-unit viewBox with 4 units of padding.
-  const top = "M8.5 8H23.5L15.5 16";
-  const bottom = "M16.5 16L8.5 24H19.5L24 19.5";
+  const top = "M5.5 10.5 10.5 22.5 16 9.5";
+  const bottom = "M16 9.5 21.5 22.5 26.5 10.5";
   return (
     <svg
       viewBox="0 0 40 40"
@@ -36,7 +36,7 @@ export function LogoMark({ size = 32, title, variant = "tile", className, ...pro
           <stop offset="0.55" stopColor="#635BFF" />
           <stop offset="1" stopColor="#5148E5" />
         </linearGradient>
-        <linearGradient id={`${id}-s`} x1="8" y1="16" x2="24" y2="25" gradientUnits="userSpaceOnUse">
+        <linearGradient id={`${id}-s`} x1="16" y1="9" x2="26" y2="23" gradientUnits="userSpaceOnUse">
           <stop offset="0" stopColor="#7A73FF" />
           <stop offset="1" stopColor="#5148E5" />
         </linearGradient>
@@ -71,8 +71,8 @@ export interface LogoProps extends ComponentProps<"span"> {
   showWordmark?: boolean;
 }
 
-/** Mark + "Zerrlo" wordmark. */
-export function Logo({ size = 28, title = "Zerrlo", showWordmark = true, className, ...props }: LogoProps) {
+/** Mark + "Werloo" wordmark. */
+export function Logo({ size = 28, title = "Werloo", showWordmark = true, className, ...props }: LogoProps) {
   return (
     <span role="img" aria-label={title} className={cn("inline-flex items-center gap-2 select-none", className)} {...props}>
       <LogoMark size={size} />
@@ -82,7 +82,7 @@ export function Logo({ size = 28, title = "Zerrlo", showWordmark = true, classNa
           className="font-sans font-semibold tracking-[-0.03em] text-foreground"
           style={{ fontSize: Math.round(size * 0.72), lineHeight: 1 }}
         >
-          Zerrlo
+          Werloo
         </span>
       )}
     </span>

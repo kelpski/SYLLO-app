@@ -54,7 +54,7 @@ describe("t()", () => {
     expect(formatMessage("en", { key: "priority.reason.blockedBy", params: { count: 2 } })).toBe("Waiting on 2 unfinished tasks");
     expect(formatMessage("lv", { key: "priority.reason.blockedBy", params: { count: 1 } })).toBe("Gaida 1 nepabeigtu uzdevumu");
     expect(formatMessage("lv", { key: "priority.reason.manualOverride", params: { level: "high", computedLevel: "low" } })).toBe(
-      "Tu iestatīji prioritāti “augsta”. Zerrlo ieteiktu “zema”.",
+      "Tu iestatīji prioritāti “augsta”. Werloo ieteiktu “zema”.",
     );
   });
 

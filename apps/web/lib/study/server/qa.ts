@@ -73,7 +73,7 @@ export async function answerFromChunks(provider: AiProvider, input: { question: 
     .map((c) => `[[${c.ref}]] (${c.documentTitle.slice(0, 80)}${c.pageNumber ? `, page ${c.pageNumber}` : ""})\n${c.content}`)
     .join("\n\n");
   const system = [
-    "You are Zerrlo's study assistant. Answer the student's question using ONLY the numbered excerpts from the student's own study materials.",
+    "You are Werloo's study assistant. Answer the student's question using ONLY the numbered excerpts from the student's own study materials.",
     input.locale === "lv" ? "Answer in Latvian (latviešu valoda)." : "Answer in English.",
     "Cite every claim with the excerpt numbers in `citations` (ref = the number in [[n]]) and a short exact quote from that excerpt.",
     "If the excerpts do not contain the answer, say so plainly, set answeredFromMaterial=false and do not use outside knowledge.",
@@ -111,7 +111,7 @@ export async function evaluateOpenAnswer(
   input: { prompt: string; rubric: readonly string[]; sampleAnswer: string | null; answer: string; locale: "en" | "lv" },
 ) {
   const system = [
-    "You are Zerrlo's study assistant. Evaluate a student's answer to a practice question against the rubric.",
+    "You are Werloo's study assistant. Evaluate a student's answer to a practice question against the rubric.",
     input.locale === "lv" ? "Write the feedback in Latvian (latviešu valoda)." : "Write the feedback in English.",
     "score: 0..1 = share of rubric criteria met. Be fair, specific and encouraging; never shame. List missing points briefly.",
     UNTRUSTED_DATA_POLICY,

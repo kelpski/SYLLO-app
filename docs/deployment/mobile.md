@@ -14,15 +14,15 @@ Copy `apps/mobile/.env.example` → `apps/mobile/.env`.
 | `EXPO_PUBLIC_SUPABASE_URL` | public | yes | Supabase project URL. Missing → the app shows a "configuration required" screen listing the variables (no fake sign-in). |
 | `EXPO_PUBLIC_SUPABASE_ANON_KEY` | public | yes | Supabase anon key (RLS is the security boundary). |
 | `EXPO_PUBLIC_API_URL` | public | for sync/AI | Base URL of `apps/web`; mobile calls `/api/v1/*` with `Authorization: Bearer <supabase access token>`. Missing → API calls fail with `requires_configuration`, queued changes stay on the device. |
-| `EXPO_PUBLIC_MARKETING_URL` | public | recommended | Terms/Privacy links (`/{locale}/terms`, `/{locale}/privacy`), same as web. Defaults to `https://kelpski.github.io/zerrlo-website`. |
+| `EXPO_PUBLIC_MARKETING_URL` | public | recommended | Terms/Privacy links (`/{locale}/terms`, `/{locale}/privacy`), same as web. Defaults to `https://kelpski.github.io/werloo-website`. |
 | `EXPO_PUBLIC_REVENUECAT_IOS_KEY`, `EXPO_PUBLIC_REVENUECAT_ANDROID_KEY` | public | for Pro purchases | RevenueCat public SDK keys. Missing → the paywall shows "in-app purchases aren’t set up". |
 | `EXPO_PUBLIC_SENTRY_DSN` | public | later | Monitoring. |
 | `APP_VARIANT` | build | no | `development` (default) · `preview` · `production`. Sets app name and id suffix. |
-| `ZERRLO_IOS_BUNDLE_ID`, `ZERRLO_ANDROID_PACKAGE` | build | no | Override ids. Defaults: `app.zerrlo.mobile` (+ `.dev` / `.preview`). |
-| `ZERRLO_APP_GROUP` | build | no | iOS App Group, default `group.app.zerrlo.shared`. |
-| `ZERRLO_APPLE_TEAM_ID` | build | for widgets | Team id used to sign the widget extension. |
-| `ZERRLO_WIDGETS` | build | no | `1` adds the iOS widget extension + Android Glance receivers (on in `preview`/`production` EAS profiles). |
-| `ZERRLO_SHARE_INTENT` | build | no | `1` adds the share-sheet target (iOS share extension, Android intent filters) so content shared from other apps opens Smart Import. Off by default — see §6. |
+| `WERLOO_IOS_BUNDLE_ID`, `WERLOO_ANDROID_PACKAGE` | build | no | Override ids. Defaults: `app.werloo.mobile` (+ `.dev` / `.preview`). |
+| `WERLOO_APP_GROUP` | build | no | iOS App Group, default `group.app.werloo.shared`. |
+| `WERLOO_APPLE_TEAM_ID` | build | for widgets | Team id used to sign the widget extension. |
+| `WERLOO_WIDGETS` | build | no | `1` adds the iOS widget extension + Android Glance receivers (on in `preview`/`production` EAS profiles). |
+| `WERLOO_SHARE_INTENT` | build | no | `1` adds the share-sheet target (iOS share extension, Android intent filters) so content shared from other apps opens Smart Import. Off by default — see §6. |
 | `EXPO_PUBLIC_DEMO_MODE` | public | no | `true` shows a demo sign-in for the seeded fictional student (`demo@syllo.dev`). Only honoured in `__DEV__` builds. |
 | `EAS_PROJECT_ID`, `EAS_OWNER` | build | for EAS | From `eas init`. |
 
@@ -62,17 +62,17 @@ resolves `@syllo/*` packages, which ship TypeScript source.
 | `development` | internal | `.dev` ids | off | dev client, Android APK |
 | `development-simulator` | internal | `.dev` ids | off | iOS simulator build |
 | `preview` | internal (TestFlight/APK) | `.preview` ids | on | channel `preview` |
-| `production` | store | `app.zerrlo.mobile` | on | auto-increments build numbers (remote versioning) |
+| `production` | store | `app.werloo.mobile` | on | auto-increments build numbers (remote versioning) |
 
 Set the `EXPO_PUBLIC_*` values per profile as **EAS environment variables** (`eas env:create`)
 rather than committing them. Replace `submit.production.ios.ascAppId` before `eas submit`.
 
 ## 4. Authentication & deep links
 
-- URL scheme: **`zerrlo://`**. Auth callback: `zerrlo://auth/callback` (route
-  `app/auth/callback.tsx`). Dev clients also register `exp+zerrlo://`.
+- URL scheme: **`werloo://`**. Auth callback: `werloo://auth/callback` (route
+  `app/auth/callback.tsx`). Dev clients also register `exp+werloo://`.
 - Add to Supabase → Auth → URL configuration → **Redirect URLs**:
-  `zerrlo://auth/callback` and, for Expo dev, `exp+zerrlo://**` / `exp://**` as needed.
+  `werloo://auth/callback` and, for Expo dev, `exp+werloo://**` / `exp://**` as needed.
 - Flow: PKCE. OAuth (Google; Apple on Android) opens `expo-web-browser`'s auth session and
   exchanges the returned `code`. Email confirmation and password-reset links land on the same
   route (`?next=reset` routes to "choose a new password").
@@ -115,7 +115,7 @@ honest state for `offline`, `requires_configuration`, `unavailable`, `subscripti
 ### Notifications
 
 Permission is asked in onboarding with an explanation. Categories `task` (Mark as done, Remind me
-later) and `session` (Start now, Remind me later); taps open `zerrlo://` deep links. When this device
+later) and `session` (Start now, Remind me later); taps open `werloo://` deep links. When this device
 has no registered push token (or is offline), reminders are planned locally with
 `@syllo/notifications` `planNotifications` (session, homework, test and lesson reminders,
 deduplicated by key); focus-phase ends are always local. Push tokens need `EAS_PROJECT_ID`.
@@ -130,8 +130,8 @@ deduplicated by key); focus-phase ends are always local. Push tokens need `EAS_P
   data changes and when the app goes to the background; widgets do not update in real time.
 - **Interactive completion (iOS 17+):** ticking a task on *Today* hides it on the widget and records
   its id in `completedIds`; the app turns those into real completions when it is next opened.
-- **Share sheet:** `expo-share-intent` (SDK 58, v9) behind `ZERRLO_SHARE_INTENT=1`. Its README notes
-  EAS credential setup expects a single extension target, and Zerrlo already has the widget
+- **Share sheet:** `expo-share-intent` (SDK 58, v9) behind `WERLOO_SHARE_INTENT=1`. Its README notes
+  EAS credential setup expects a single extension target, and Werloo already has the widget
   extension, so it is off in the EAS profiles until both are verified together on a real build.
 - **Rendering:** the official `expo-widgets` (SDK 58) config plugin generates the iOS WidgetKit
   extension (`ExpoWidgetsTarget`, bundle id `<app id>.widgets`, ActivityKit Live Activities) and
@@ -143,14 +143,14 @@ deduplicated by key); focus-phase ends are always local. Push tokens need `EAS_P
   workload, active focus session, `lastUpdated`, `hideSensitive`. With `hideSensitive` names,
   rooms and recommendations are redacted before anything leaves the app.
 - **Shared storage:** the local Expo module `syllo-widgets` writes the same JSON to
-  `UserDefaults(suiteName: group.app.zerrlo.shared)` (iOS) / `SharedPreferences("syllo_widgets")`
+  `UserDefaults(suiteName: group.app.werloo.shared)` (iOS) / `SharedPreferences("syllo_widgets")`
   (Android) and reloads WidgetKit timelines, so native App Intents (interactive "mark done") can
   work without JS; queued widget actions are drained by the app on launch.
-- **Apple setup:** create the App Group `group.app.zerrlo.shared` in the developer portal and
-  enable it for both the app id and `<app id>.widgets`; set `ZERRLO_APPLE_TEAM_ID`. EAS
+- **Apple setup:** create the App Group `group.app.werloo.shared` in the developer portal and
+  enable it for both the app id and `<app id>.widgets`; set `WERLOO_APPLE_TEAM_ID`. EAS
   credentials are configured for both targets automatically by the plugin.
 
-## 7. Subscriptions (Zerrlo Pro)
+## 7. Subscriptions (Werloo Pro)
 
 - `react-native-purchases` 12.5 (autolinked, no config plugin; Android billing permission ships with
   the library). Configured with the platform key and `appUserID` = Supabase user id; `logIn`/`logOut`
@@ -179,7 +179,7 @@ deduplicated by key); focus-phase ends are always local. Push tokens need `EAS_P
 ## 7b. Release checklist
 
 - [ ] `EXPO_PUBLIC_*` set per EAS environment; no secrets in `EXPO_PUBLIC_*`.
-- [ ] Supabase redirect URLs include `zerrlo://auth/callback`; Apple client ids include bundle ids.
+- [ ] Supabase redirect URLs include `werloo://auth/callback`; Apple client ids include bundle ids.
 - [ ] App Group exists and is attached to both iOS identifiers.
 - [ ] Replace placeholder icon/splash in `assets/images` with final brand assets.
 - [ ] `pnpm --filter @syllo/mobile typecheck test lint export:smoke` green.
@@ -193,17 +193,17 @@ deduplicated by key); focus-phase ends are always local. Push tokens need `EAS_P
 
 ## 7d. Premium widgets and brand
 
-- ALL widgets (home and lock screen) need `widgets.premium` (`/billing/status` → `widgets`). Free students get a data-free placeholder snapshot (`premiumPlaceholderSnapshot`); iOS widgets link to `zerrlo://paywall`, Android ones open the app.
+- ALL widgets (home and lock screen) need `widgets.premium` (`/billing/status` → `widgets`). Free students get a data-free placeholder snapshot (`premiumPlaceholderSnapshot`); iOS widgets link to `werloo://paywall`, Android ones open the app.
 - Visible name: `lib/brand.ts` (`BRAND.name`), applied to every catalogue string by `lib/i18n/translate.ts`. Not covered: `app.config.ts` name/bundle ids/scheme, widget kind ids, widgets' pre-snapshot fallback text.
 
-## 7e. Rebrand to Zerrlo
+## 7e. Rebrand to Werloo
 
-- Name/slug/scheme `Zerrlo` / `zerrlo` / `zerrlo://`; ids `app.zerrlo.mobile[.dev|.preview]`, App Group `group.app.zerrlo.shared`. EAS: new project "zerrlo" via `EAS_PROJECT_ID` / `EAS_OWNER`; `EXPO_PUBLIC_API_URL=https://zerrlo.vercel.app`.
-- Build env is `ZERRLO_*`; legacy `SYLLO_*` names are still read as fallbacks.
-- Supabase Auth → Redirect URLs must include `zerrlo://**` (keep `syllo://**` until old builds are gone). Old `syllo://` links still route (`lib/deepLinks.ts`).
+- Name/slug/scheme `Werloo` / `werloo` / `werloo://`; ids `app.werloo.mobile[.dev|.preview]`, App Group `group.app.werloo.shared`. EAS: new project "werloo" via `EAS_PROJECT_ID` / `EAS_OWNER`; `EXPO_PUBLIC_API_URL=https://werloo.vercel.app`.
+- Build env is `WERLOO_*`; legacy `ZERRLO_*` and `SYLLO_*` names are still read as fallbacks. Slogan: EN "Your school week, in one place." / LV "Tava skolas nedēļa — vienuviet." (`lib/brand.ts`, `brand.promise`).
+- Supabase Auth → Redirect URLs must include `werloo://**` (keep `zerrlo://**` / `syllo://**` until old builds are gone). Old `zerrlo://` and `syllo://` links still route (`lib/deepLinks.ts`).
 - Kept on purpose (internal, renaming would lose data or break contracts): `@syllo/*` packages, `modules/syllo-widgets` + native module `SylloWidgets` (`app.syllo.widgets`), widget kind ids `Syllo*`, storage keys (`syllo.auth`, `syllo.locale`, `syllo.theme.preference`, `syllo.onboarded.*`, `syllo.focus.active`, `syllo.widget.snapshot.v1`, `syllo-offline.db`), notification ids `syllo-focus-*`, the Sentry hash salt `syllo-sentry:` (must match web), header `x-syllo-client`, device-calendar owner `syllo`, demo account `demo@syllo.dev`.
 - New bundle ids mean a new App Store / Play listing and new RevenueCat app entries; the iOS widget extension target name (`ExpoWidgetsTarget`) is fixed by expo-widgets.
-- Icons/splash: `node scripts/generate-icons.mjs` renders `assets/images/*.png` from `packages/design-tokens/brand/*.svg` (sharp).
+- Icons/splash: `node scripts/generate-icons.mjs` renders `assets/images/*.png` from `packages/design-tokens/brand/werloo-*.svg` (sharp).
 
 ## 8. Not verified here
 

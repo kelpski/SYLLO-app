@@ -63,7 +63,7 @@
       "count": "{count, plural, one {# material} other {# materials}}",
       "selectDoc": "Select “{title}”",
       "emptyTitle": "No study materials yet",
-      "emptyBody": "Upload PDFs, photos of notes, worksheets, slides or text files. Zerrlo extracts the text so you can search it and study with it.",
+      "emptyBody": "Upload PDFs, photos of notes, worksheets, slides or text files. Werloo extracts the text so you can search it and study with it.",
       "noMatches": "Nothing matches",
       "noMatchesBody": "Try another search or clear the filters.",
       "titleField": "Title",
@@ -100,7 +100,7 @@
       "processing": {
         "no_text": "No text could be extracted from this file (for example a scanned page). You can still view it.",
         "vision_requires_configuration": "Reading text from images needs AI, which isn’t configured on this server. The image is saved and viewable.",
-        "unsupported": "Zerrlo can’t extract text from this file type yet.",
+        "unsupported": "Werloo can’t extract text from this file type yet.",
         "invalid_file": "The file content doesn’t match its type, so it wasn’t processed.",
         "too_large": "The file is too large to process.",
         "extraction_failed": "Something went wrong while reading the file. Try “Extract text again”."
@@ -150,7 +150,7 @@
       "placeholder": "Ask about this material…",
       "send": "Send",
       "sources": "Sources",
-      "notInMaterial": "This isn’t covered in your selected materials, so Zerrlo didn’t answer from general knowledge."
+      "notInMaterial": "This isn’t covered in your selected materials, so Werloo didn’t answer from general knowledge."
     },
     "summary": {
       "intro": "Get a summary, key concepts with page references, definitions and possible test questions — based only on this file.",
@@ -161,7 +161,7 @@
       "sections": "Sections",
       "examQuestions": "Possible test questions",
       "truncated": "The file is long, so only its first part was summarised.",
-      "injectionNote": "This file contains text addressed to AI. Zerrlo ignored it and treated it only as material.",
+      "injectionNote": "This file contains text addressed to AI. Werloo ignored it and treated it only as material.",
       "generatedOn": "Generated {date}"
     },
     "flashcards": {
@@ -211,13 +211,13 @@
       "howItWorks": "How scheduling works",
       "algorithm": {
         "title": "Spaced repetition (SM-2)",
-        "intro": "Each card has its own schedule. After you rate a card, Zerrlo works out when you should see it again, so you review just before you’re likely to forget.",
+        "intro": "Each card has its own schedule. After you rate a card, Werloo works out when you should see it again, so you review just before you’re likely to forget.",
         "again": "Again — the card comes back today and its interval starts over.",
         "hard": "Hard — a short interval (1 day, then 2, then about 1.2× longer each time).",
         "good": "Good — the interval grows with the card’s ease (1 day, 3 days, then about 2.5× longer).",
         "easy": "Easy — the longest jump (3 days, 5 days, then even longer).",
         "ease": "Ease starts at 2.5 and moves between 1.3 and 3.0 with your ratings. Intervals never exceed 180 days.",
-        "privacy": "The schedule is calculated on Zerrlo’s side from your ratings only — no AI is involved."
+        "privacy": "The schedule is calculated on Werloo’s side from your ratings only — no AI is involved."
       },
       "stage": {
         "new": "New",
@@ -307,7 +307,7 @@
       "gaps": "Topics to revisit",
       "gapLine": "{correct}/{total} correct",
       "generalTopic": "General",
-      "recommendation": "{count, plural, one {Zerrlo suggests # short revision session.} other {Zerrlo suggests # short revision sessions, one per topic.}}",
+      "recommendation": "{count, plural, one {Werloo suggests # short revision session.} other {Werloo suggests # short revision sessions, one per topic.}}",
       "planRevision": "Plan revision sessions",
       "revisionTitle": "Revise: {topic}",
       "noGaps": "No weak topics in this attempt — nice work.",
@@ -370,7 +370,7 @@
     },
     "plan": {
       "title": "Revision plan: {title}",
-      "intro": "Zerrlo AI proposes a plan with a topic breakdown, sessions, milestones and a final review. Nothing goes into your calendar until you confirm.",
+      "intro": "Werloo AI proposes a plan with a topic breakdown, sessions, milestones and a final review. Nothing goes into your calendar until you confirm.",
       "dailyMinutes": "Minutes you can study per day",
       "dailyMinutesHint": "Optional. Leave empty and the plan keeps sessions short.",
       "generate": "Create plan with AI",
@@ -480,7 +480,7 @@
     },
     "analytics": {
       "title": "Analytics",
-      "subtitle": "How you study, based only on what you’ve recorded in Zerrlo.",
+      "subtitle": "How you study, based only on what you’ve recorded in Werloo.",
       "range": "Time period",
       "ranges": {
         "today": "Today",

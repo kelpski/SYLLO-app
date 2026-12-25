@@ -3,7 +3,7 @@ import { createHandler } from "@/lib/api/server";
 
 export const dynamic = "force-dynamic";
 
-/** GDPR Art. 15/20 export: everything Zerrlo stores about the caller, as a JSON download. */
+/** GDPR Art. 15/20 export: everything Werloo stores about the caller, as a JSON download. */
 export const GET = createHandler({
   name: "account.export",
   auth: "user",
@@ -20,7 +20,7 @@ export const GET = createHandler({
       status: 200,
       headers: {
         "content-type": "application/json; charset=utf-8",
-        "content-disposition": `attachment; filename="zerrlo-export-${date}.json"`,
+        "content-disposition": `attachment; filename="werloo-export-${date}.json"`,
         "cache-control": "no-store",
         "x-request-id": requestId,
       },

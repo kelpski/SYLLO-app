@@ -22,12 +22,12 @@ interface NotificationItem {
 
 const KEY = ["notifications"] as const;
 
-/** Maps a mobile deep link (zerrlo://tasks/<id>) to the web route. */
+/** Maps a mobile deep link (werloo://tasks/<id>) to the web route. */
 function webHref(n: NotificationItem): string | null {
   if (n.task_id) return `/assignments?task=${n.task_id}`;
   const link = n.data?.deepLink ?? "";
-  // zerrlo:// (current) and syllo:// (notifications created before the rebrand)
-  const m = /^(?:zerrlo|syllo):\/\/([a-z-]+)(?:\/([\w-]+))?/i.exec(link);
+  // werloo:// (current) and syllo:// (notifications created before the rebrand)
+  const m = /^(?:werloo|zerrlo|syllo):\/\/([a-z-]+)(?:\/([\w-]+))?/i.exec(link);
   if (!m) return null;
   const map: Record<string, string> = { today: "/overview", tasks: "/assignments", calendar: "/calendar", import: "/import", focus: "/focus", insights: "/analytics" };
   return map[m[1]!] ?? null;

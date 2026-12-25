@@ -188,7 +188,7 @@ describe("exportIcs", () => {
         { id: "ev-2", title: "Brīvlaiks", allDay: true, startDate: "2026-12-24", endDate: "2027-01-04" },
         { id: "bad", title: "no time", allDay: false },
       ],
-      { calendarName: "Zerrlo", timezone: "Europe/Riga", now: new Date("2026-12-21T00:00:00Z") },
+      { calendarName: "Werloo", timezone: "Europe/Riga", now: new Date("2026-12-21T00:00:00Z") },
     );
     for (const line of text.split("\r\n")) expect(new TextEncoder().encode(line).length).toBeLessThanOrEqual(75);
     expect(text).toContain("DESCRIPTION:Rinda 1\\nRinda 2");

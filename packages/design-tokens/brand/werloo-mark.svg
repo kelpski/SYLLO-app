@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32" fill="none">
+  <title>Werloo</title>
+  <!-- Werloo mark: a rounded "W" made of two overlapping check strokes — your week coming together. -->
+  <defs>
+    <linearGradient id="werloo-b" x1="16" y1="9" x2="26" y2="23" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#7A73FF"/>
+      <stop offset="1" stop-color="#5148E5"/>
+    </linearGradient>
+  </defs>
+  <path d="M5.5 10.5 10.5 22.5 16 9.5" stroke="#B8A5FF" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M16 9.5 21.5 22.5 26.5 10.5" stroke="url(#werloo-b)" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

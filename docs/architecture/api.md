@@ -1,4 +1,4 @@
-# Zerrlo server API (`/api/v1`)
+# Werloo server API (`/api/v1`)
 
 Served by `apps/web` route handlers built with `createHandler` from `@syllo/api`; business logic
 lives in `@syllo/api/server` (`packages/api/src/{ai,planning,imports,integrations,notifications}`)
@@ -116,7 +116,7 @@ the client cannot pick it.
 
 **2. Upload the bytes to Storage** with the token: `supabase.storage.from(bucket).uploadToSignedUrl(path, token, file, { contentType })`,
 or `PUT <signedUrl>` with the file as the body and `Content-Type: <contentType>` (also
-`x-upsert: false`). Storage applies the bucket's size limit and MIME allowlist. No Zerrlo auth
+`x-upsert: false`). Storage applies the bucket's size limit and MIME allowlist. No Werloo auth
 header is needed for this step; the token only works for that one path.
 
 **3. Use `storagePath`** in the API call:

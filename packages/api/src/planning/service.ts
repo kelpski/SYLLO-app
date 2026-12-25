@@ -151,9 +151,9 @@ function changesForTrigger(trigger: ProposalTrigger, state: PlanningState): Resc
 
 async function ensurePlanId(db: SylloClient, userId: string): Promise<string> {
   // The planner's own plan row; "Syllo" is the title it had before the rebrand.
-  const existing = await db.from("study_plans").select("id").eq("user_id", userId).in("title", ["Zerrlo", "Syllo"]).limit(1).maybeSingle();
+  const existing = await db.from("study_plans").select("id").eq("user_id", userId).in("title", ["Werloo", "Syllo"]).limit(1).maybeSingle();
   if (existing.data?.id) return existing.data.id;
-  const created = unwrap(await db.from("study_plans").insert({ title: "Zerrlo", status: "active" }).select("id").single(), "planning.plan");
+  const created = unwrap(await db.from("study_plans").insert({ title: "Werloo", status: "active" }).select("id").single(), "planning.plan");
   return created.id;
 }
 

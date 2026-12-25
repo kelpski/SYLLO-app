@@ -1,7 +1,7 @@
 {
   "common": {
-    "appName": "Zerrlo",
-    "tagline": "Skola, sakārtota.",
+    "appName": "Werloo",
+    "tagline": "Tava skolas nedēļa — vienuviet.",
     "supportingTagline": "Tavi mājasdarbi, termiņi, stundu saraksts un personīgais grafiks — gudri saplānoti.",
     "actions": {
       "save": "Saglabāt",
@@ -165,7 +165,7 @@
       "resizePanel": "Mainīt paneļa izmēru",
       "dragToReorder": "Velc, lai mainītu secību",
       "userMenu": "Konta izvēlne",
-      "logo": "Zerrlo"
+      "logo": "Werloo"
     },
     "grade": {
       "passed": "Ieskaitīts",
@@ -239,9 +239,9 @@
     },
     "ageGate": {
       "title": "Cik tev ir gadu?",
-      "description": "Mēs to jautājam, lai Zerrlo ievērotu jauniešu privātuma noteikumus. Tavs dzimšanas gads nevienam netiek rādīts.",
+      "description": "Mēs to jautājam, lai Werloo ievērotu jauniešu privātuma noteikumus. Tavs dzimšanas gads nevienam netiek rādīts.",
       "birthYear": "Dzimšanas gads",
-      "tooYoung": "Zerrlo ir paredzēts skolēniem no 13 gadu vecuma. Lūdzu, pirms lietošanas konsultējies ar vecāku vai aizbildni.",
+      "tooYoung": "Werloo ir paredzēts skolēniem no 13 gadu vecuma. Lūdzu, pirms lietošanas konsultējies ar vecāku vai aizbildni.",
       "parentalConsentNote": "Ja tev vēl nav 16 gadu, var būt nepieciešama vecāka vai aizbildņa piekrišana tavu datu apstrādei."
     },
     "verifyEmail": {
@@ -305,24 +305,24 @@
     "progress": "{current}. solis no {total}",
     "steps": {
       "welcome": {
-        "title": "Skola, sakārtota.",
-        "subtitle": "Zerrlo apvieno tavus mājasdarbus, pārbaudes darbus, stundu sarakstu un plānus — un palīdz izlemt, ko darīt tālāk.",
+        "title": "Tava skolas nedēļa — vienuviet.",
+        "subtitle": "Werloo apvieno tavus mājasdarbus, pārbaudes darbus, stundu sarakstu un plānus — un palīdz izlemt, ko darīt tālāk.",
         "points": {
           "what": "Redzi, kas tieši jāizdara",
           "when": "Saņem reālistisku plānu, kad to izdarīt",
           "how": "Saņem palīdzību, lai to tiešām paveiktu"
         },
-        "cta": "Iestatīsim Zerrlo"
+        "cta": "Iestatīsim Werloo"
       },
       "profile": {
         "title": "Pastāsti par sevi",
-        "subtitle": "Tas palīdz Zerrlo plānot ap tavu skolas dzīvi.",
+        "subtitle": "Tas palīdz Werloo plānot ap tavu skolas dzīvi.",
         "name": "Kā tevi uzrunāt",
         "grade": "Klase",
         "gradeOption": "{grade}. klase",
         "school": "Skola",
         "schoolPlaceholder": "piem., Rīgas Valsts 1. ģimnāzija",
-        "schoolOptional": "Neobligāti — tiek izmantots tikai, lai pielāgotu Zerrlo tev."
+        "schoolOptional": "Neobligāti — tiek izmantots tikai, lai pielāgotu Werloo tev."
       },
       "region": {
         "title": "Valoda un reģions",
@@ -345,9 +345,9 @@
       },
       "timetable": {
         "title": "Pievieno stundu sarakstu",
-        "subtitle": "Zerrlo izmanto tavas stundas, lai atrastu reālistisku laiku mājasdarbiem un atkārtošanai.",
+        "subtitle": "Werloo izmanto tavas stundas, lai atrastu reālistisku laiku mājasdarbiem un atkārtošanai.",
         "fromScreenshot": "Importēt no ekrānuzņēmuma",
-        "fromScreenshotHint": "Uzņem sava stundu saraksta ekrānuzņēmumu, un Zerrlo to nolasīs.",
+        "fromScreenshotHint": "Uzņem sava stundu saraksta ekrānuzņēmumu, un Werloo to nolasīs.",
         "fromText": "Ielīmēt nokopētu tekstu",
         "fromTextHint": "Nokopē stundu sarakstu no E-klases vai citas vietnes un ielīmē to šeit.",
         "manual": "Ievadīt stundas manuāli",
@@ -357,7 +357,7 @@
       },
       "availability": {
         "title": "Tava nedēļa ārpus skolas",
-        "subtitle": "Pievieno regulārās nodarbes, piemēram, treniņus, mūzikas skolu vai darbu, lai Zerrlo tām pāri neko neplānotu.",
+        "subtitle": "Pievieno regulārās nodarbes, piemēram, treniņus, mūzikas skolu vai darbu, lai Werloo tām pāri neko neplānotu.",
         "addCommitment": "Pievienot nodarbi",
         "commitmentTypes": {
           "sports": "Sporta treniņš",
@@ -368,14 +368,14 @@
           "other": "Cits"
         },
         "freeDays": "Dienas bez mācībām",
-        "freeDaysHint": "Šajās dienās Zerrlo neplānos mācību sesijas.",
+        "freeDaysHint": "Šajās dienās Werloo neplānos mācību sesijas.",
         "latestFinish": "Vēlākais beigu laiks",
         "latestFinishHint": "Pēc šī laika mācību sesijas netiks plānotas.",
         "sleep": "Gulētiešanas laiks"
       },
       "studyPreferences": {
         "title": "Kā tev patīk mācīties?",
-        "subtitle": "Nepareizu atbilžu nav — Zerrlo pielāgojas tev.",
+        "subtitle": "Nepareizu atbilžu nav — Werloo pielāgojas tev.",
         "questions": {
           "preferredPeriods": "Kad tev vislabāk izdodas koncentrēties?",
           "sessionLength": "Cik ilgi parasti vari koncentrēties bez pārtraukuma?",
@@ -384,10 +384,10 @@
           "taskOrder": "Vai tev labāk patīk sākt ar grūtākiem vai vieglākiem uzdevumiem?",
           "hardestSubjects": "Kuri priekšmeti tev prasa visvairāk pūļu?",
           "testPrepLead": "Cik laicīgi tev patīk sākt gatavoties pārbaudes darbam?",
-          "weekends": "Vai Zerrlo drīkst plānot mācības nedēļas nogalē?",
+          "weekends": "Vai Werloo drīkst plānot mācības nedēļas nogalē?",
           "weekendMax": "Maksimālais mācību laiks brīvdienā",
           "buffer": "Cik lielu rezervi atstāt pirms termiņiem?",
-          "autoReschedule": "Vai ļaut Zerrlo automātiski pārcelt nokavētās sesijas?"
+          "autoReschedule": "Vai ļaut Werloo automātiski pārcelt nokavētās sesijas?"
         },
         "periods": {
           "morning": "No rīta",
@@ -407,7 +407,7 @@
       },
       "notifications": {
         "title": "Esi lietas kursā bez liekiem traucējumiem",
-        "subtitle": "Izvēlies, par ko Zerrlo drīkst tev atgādināt. Klusuma stundas vienmēr tiek ievērotas.",
+        "subtitle": "Izvēlies, par ko Werloo drīkst tev atgādināt. Klusuma stundas vienmēr tiek ievērotas.",
         "options": {
           "morningBriefing": "Rīta pārskats",
           "morningBriefingHint": "Īss tavas dienas pārskats.",
@@ -427,12 +427,12 @@
         "quietHours": "Klusuma stundas",
         "quietHoursRange": "No {start} līdz {end}",
         "allow": "Atļaut paziņojumus",
-        "permissionDenied": "Zerrlo paziņojumi ir izslēgti tavas ierīces iestatījumos.",
+        "permissionDenied": "Werloo paziņojumi ir izslēgti tavas ierīces iestatījumos.",
         "openSettings": "Atvērt ierīces iestatījumus"
       },
       "done": {
         "title": "Viss gatavs, {name}!",
-        "subtitle": "Zerrlo ir viss nepieciešamais, lai sāktu plānot tavu nedēļu.",
+        "subtitle": "Werloo ir viss nepieciešamais, lai sāktu plānot tavu nedēļu.",
         "cta": "Uz sākumu",
         "importNext": "Tagad importē savus mājasdarbus"
       }
@@ -473,7 +473,7 @@
     },
     "recommendation": {
       "title": "Ieteicams tālāk",
-      "aiLabel": "Zerrlo ieteikums",
+      "aiLabel": "Werloo ieteikums",
       "startNow": "Sākt tagad",
       "adjustPlan": "Pielāgot plānu",
       "remindLater": "Atgādināt vēlāk",
@@ -509,7 +509,7 @@
       "addTask": "Pievienot uzdevumu",
       "addEvent": "Pievienot notikumu",
       "import": "Viedais imports",
-      "askAi": "Jautāt Zerrlo",
+      "askAi": "Jautāt Werloo",
       "startFocus": "Sākt fokusa sesiju",
       "planWeek": "Saplānot manu nedēļu"
     }
@@ -604,7 +604,7 @@
       "subtaskProgress": "{done} no {total} soļiem",
       "scheduled": "{count, plural, =0 {Vēl nav ieplānots} zero {Ieplānotas # mācību sesiju} one {Ieplānota # mācību sesija} other {Ieplānotas # mācību sesijas}}",
       "originalInstructions": "Sākotnējie norādījumi",
-      "originalInstructionsNote": "Parādīti tieši tā, kā importēti. Zerrlo nekad nemaina skolotāja formulējumu.",
+      "originalInstructionsNote": "Parādīti tieši tā, kā importēti. Werloo nekad nemaina skolotāja formulējumu.",
       "aiSummary": "Kopsavilkums",
       "aiSteps": "Ieteiktie soļi",
       "createdFrom": "Izveidots no: {source}",
@@ -680,7 +680,7 @@
       "low": "Nav steidzami"
     },
     "manual": "Iestatīji tu",
-    "automatic": "Iestatīja Zerrlo",
+    "automatic": "Iestatīja Werloo",
     "explanationTitle": "Kāpēc šāda prioritāte?",
     "reason": {
       "overdue": "Nokavēts par {days, plural, zero {# dienām} one {# dienu} other {# dienām}}",
@@ -701,7 +701,7 @@
       "personalGoal": "Saistīts ar kādu no taviem mērķiem",
       "cappedNoDeadline": "Bez termiņa prioritāte nepārsniedz līmeni “{level, select, critical {kritiska} high {augsta} medium {vidēja} other {zema}}”",
       "blockedBy": "Gaida {count, plural, zero {# nepabeigtu uzdevumu} one {# nepabeigtu uzdevumu} other {# nepabeigtus uzdevumus}}",
-      "manualOverride": "Tu iestatīji prioritāti “{level, select, critical {kritiska} high {augsta} medium {vidēja} other {zema}}”. Zerrlo ieteiktu “{computedLevel, select, critical {kritiska} high {augsta} medium {vidēja} other {zema}}”."
+      "manualOverride": "Tu iestatīji prioritāti “{level, select, critical {kritiska} high {augsta} medium {vidēja} other {zema}}”. Werloo ieteiktu “{computedLevel, select, critical {kritiska} high {augsta} medium {vidēja} other {zema}}”."
     },
     "headline": {
       "critical": "Jāpievērš uzmanība tūlīt",
@@ -784,7 +784,7 @@
   "planning": {
     "title": "Tavs plāns",
     "proposal": {
-      "title": "Zerrlo iesaka jaunu plānu",
+      "title": "Werloo iesaka jaunu plānu",
       "subtitle": "Balstīts uz taviem termiņiem, stundām un brīvo laiku.",
       "summary": "{count, plural, zero {# izmaiņu plānā} one {# izmaiņa plānā} other {# izmaiņas plānā}}",
       "accept": "Pieņemt izmaiņas",
@@ -849,7 +849,7 @@
     }
   },
   "ai": {
-    "name": "Zerrlo MI",
+    "name": "Werloo MI",
     "assistantTitle": "MI asistents",
     "label": "Ģenerējis MI",
     "labelHint": "Izveidojis mākslīgais intelekts. Pirms paļaujies uz svarīgu informāciju, pārbaudi to.",
@@ -875,7 +875,7 @@
     },
     "confirmation": {
       "title": "Apstiprini izmaiņas",
-      "description": "Zerrlo vēlas veikt šīs izmaiņas. Nekas nenotiks, kamēr tu neapstiprināsi.",
+      "description": "Werloo vēlas veikt šīs izmaiņas. Nekas nenotiks, kamēr tu neapstiprināsi.",
       "confirm": "Apstiprināt",
       "cancel": "Neveikt izmaiņas",
       "edit": "Vispirms rediģēt",
@@ -893,20 +893,20 @@
     },
     "sources": "Balstīts uz taviem uzdevumiem, kalendāru un mācību materiāliem.",
     "disclaimers": {
-      "general": "Zerrlo MI var kļūdīties. Pārbaudi svarīgu informāciju.",
+      "general": "Werloo MI var kļūdīties. Pārbaudi svarīgu informāciju.",
       "readiness": "Gatavības novērtējums ir orientējošs un balstīts uz tavām mācību aktivitātēm, nevis garantija par rezultātu.",
       "grades": "Atzīmju prognozes ir aptuvenas un negarantē nekādu rezultātu.",
       "explanations": "Skaidrojumi ir palīglīdzeklis mācībām un neaizstāj skolotāju vai mācību grāmatu."
     },
     "states": {
-      "offline": "Tu esi bezsaistē. Zerrlo MI būs pieejams, kad atjaunosies savienojums.",
-      "unavailable": "Zerrlo MI īslaicīgi nav pieejams. Viss pārējais darbojas kā parasti.",
+      "offline": "Tu esi bezsaistē. Werloo MI būs pieejams, kad atjaunosies savienojums.",
+      "unavailable": "Werloo MI īslaicīgi nav pieejams. Viss pārējais darbojas kā parasti.",
       "notConfigured": "Šajā serverī MI funkcijas nav konfigurētas.",
       "disabled": "Tu izslēdzi MI funkcijas. Tās var atkal ieslēgt iestatījumos.",
       "limitReached": "Tu esi sasniedzis šodienas MI limitu. Tas atjaunosies rīt.",
       "limitReachedPro": "Tu esi sasniedzis bezmaksas plāna šodienas MI limitu. Ar Pro plānu tā ir vairāk.",
-      "error": "Zerrlo MI nevarēja uz to atbildēt. Lūdzu, mēģini vēlreiz.",
-      "unsafe": "Ar šo pieprasījumu Zerrlo nevar palīdzēt."
+      "error": "Werloo MI nevarēja uz to atbildēt. Lūdzu, mēģini vēlreiz.",
+      "unsafe": "Ar šo pieprasījumu Werloo nevar palīdzēt."
     },
     "feedback": {
       "helpful": "Noderīgi",
@@ -914,27 +914,27 @@
       "thanks": "Paldies par atsauksmi."
     },
     "explanation": {
-      "title": "Kāpēc Zerrlo to iesaka",
-      "factors": "Ko Zerrlo ņēma vērā"
+      "title": "Kāpēc Werloo to iesaka",
+      "factors": "Ko Werloo ņēma vērā"
     },
     "errors": {
       "notConfigured": "Šajā serverī MI funkcijas nav iestatītas.",
-      "timeout": "Zerrlo MI atbildēja pārāk ilgi. Lūdzu, mēģini vēlreiz.",
-      "rateLimited": "Zerrlo MI pašlaik ir noslogots. Pamēģini pēc brīža.",
-      "providerUnavailable": "Zerrlo MI īslaicīgi nav pieejams. Viss pārējais darbojas kā parasti.",
-      "invalidRequest": "Zerrlo MI nevarēja apstrādāt šo pieprasījumu.",
-      "contentFiltered": "Ar šo pieprasījumu Zerrlo nevar palīdzēt.",
-      "invalidOutput": "Zerrlo MI sniedza neizmantojamu atbildi. Lūdzu, mēģini vēlreiz.",
+      "timeout": "Werloo MI atbildēja pārāk ilgi. Lūdzu, mēģini vēlreiz.",
+      "rateLimited": "Werloo MI pašlaik ir noslogots. Pamēģini pēc brīža.",
+      "providerUnavailable": "Werloo MI īslaicīgi nav pieejams. Viss pārējais darbojas kā parasti.",
+      "invalidRequest": "Werloo MI nevarēja apstrādāt šo pieprasījumu.",
+      "contentFiltered": "Ar šo pieprasījumu Werloo nevar palīdzēt.",
+      "invalidOutput": "Werloo MI sniedza neizmantojamu atbildi. Lūdzu, mēģini vēlreiz.",
       "aborted": "Apturēts.",
       "usageLimitReached": "Pagaidām tu esi sasniedzis MI lietošanas limitu.",
       "maxIterations": "Šim pieprasījumam vajadzēja pārāk daudz soļu. Pamēģini pajautāt kaut ko mazāku.",
-      "toolLoop": "Zerrlo MI iestrēga, atkārtojot vienu un to pašu soli. Lūdzu, pārformulē pieprasījumu.",
-      "unknown": "Ar Zerrlo MI kaut kas nogāja greizi. Lūdzu, mēģini vēlreiz."
+      "toolLoop": "Werloo MI iestrēga, atkārtojot vienu un to pašu soli. Lūdzu, pārformulē pieprasījumu.",
+      "unknown": "Ar Werloo MI kaut kas nogāja greizi. Lūdzu, mēģini vēlreiz."
     },
     "tools": {
-      "unknownTool": "Zerrlo MI mēģināja veikt neeksistējošu darbību. Nekas netika mainīts.",
+      "unknownTool": "Werloo MI mēģināja veikt neeksistējošu darbību. Nekas netika mainīts.",
       "invalidInput": "Darbībai bija nederīgi dati, tāpēc nekas netika mainīts.",
-      "untrustedOrigin": "Šī darbība radās no importēta satura, tāpēc tā tika bloķēta. Ja to vēlies, pajautā Zerrlo tieši.",
+      "untrustedOrigin": "Šī darbība radās no importēta satura, tāpēc tā tika bloķēta. Ja to vēlies, pajautā Werloo tieši.",
       "invalidToken": "Šis apstiprinājums nav derīgs. Pajautā vēlreiz, lai saņemtu jaunu priekšskatījumu.",
       "tokenExpired": "Šī apstiprinājuma derīgums ir beidzies. Pajautā vēlreiz, lai saņemtu jaunu priekšskatījumu.",
       "tokenUsed": "Šīs izmaiņas jau ir veiktas.",
@@ -998,7 +998,7 @@
         "medium": "Pārbaudi šo",
         "low": "Zema ticamība — lūdzu, pārskati"
       },
-      "duplicateWarning": "Izskatās pēc “{title}”, kas jau ir Zerrlo.",
+      "duplicateWarning": "Izskatās pēc “{title}”, kas jau ir Werloo.",
       "duplicateActions": {
         "skip": "Izlaist dublikātu",
         "merge": "Atjaunināt esošo",
@@ -1022,7 +1022,7 @@
     "notices": {
       "nothingToImport": "Nebija ko importēt.",
       "nothingFound": "Netika atrasti uzdevumi vai stundas.",
-      "instructionsIgnored": "Daļa teksta izskatījās pēc norādījumiem Zerrlo, tāpēc drošības nolūkos tā tika ignorēta.",
+      "instructionsIgnored": "Daļa teksta izskatījās pēc norādījumiem Werloo, tāpēc drošības nolūkos tā tika ignorēta.",
       "reviewNeeded": "Jāpārskata {count, plural, zero {# vienumu} one {# vienums} other {# vienumi}}",
       "basicMode": "MI nav pieejams, tāpēc izmantota vienkāršā nolasīšana. Lūdzu, rūpīgi pārbaudi katru vienumu."
     },
@@ -1135,9 +1135,9 @@
       "mostStudied": "Šonedēļ visvairāk mācījies priekšmetu “{subject}”.",
       "leastStudied": "Priekšmetam “{subject}” pēdējā laikā veltīts maz laika.",
       "consistency": "Šonedēļ tu mācījies {days, plural, zero {# dienas} one {# dienu} other {# dienas}}.",
-      "recovery": "Tev ir {count, plural, zero {# nokavētu uzdevumu} one {# nokavēts uzdevums} other {# nokavēti uzdevumi}}. Zerrlo var palīdzēt tos pakāpeniski panākt."
+      "recovery": "Tev ir {count, plural, zero {# nokavētu uzdevumu} one {# nokavēts uzdevums} other {# nokavēti uzdevumi}}. Werloo var palīdzēt tos pakāpeniski panākt."
     },
-    "empty": "Statistika parādīsies pēc dažām Zerrlo lietošanas dienām.",
+    "empty": "Statistika parādīsies pēc dažām Werloo lietošanas dienām.",
     "underestimatedSubject": "Priekšmetā “{subjectId}” uzdevumi aizņem aptuveni par {percent}% vairāk laika, nekā plānots ({weeks, plural, zero {pēdējo # nedēļu laikā} one {pēdējās # nedēļas laikā} other {pēdējo # nedēļu laikā}})",
     "overestimatedSubject": "Priekšmetā “{subjectId}” uzdevumi aizņem aptuveni par {percent}% mazāk laika, nekā plānots ({weeks, plural, zero {pēdējo # nedēļu laikā} one {pēdējās # nedēļas laikā} other {pēdējo # nedēļu laikā}})",
     "productivePeriod": "{period, select, morning {No rīta} afternoon {Pēcpusdienā} evening {Vakarā} other {Vēlu vakarā}} tu izpildi {percent}% ieplānoto sesiju",
@@ -1231,7 +1231,7 @@
       "name": "Fokuss",
       "description": "Sāc fokusa sesiju ar vienu pieskārienu."
     },
-    "placeholder": "Atver Zerrlo, lai atjauninātu",
+    "placeholder": "Atver Werloo, lai atjauninātu",
     "hidden": "Informācija paslēpta",
     "noLessons": "Vairs nav stundu",
     "nothingDue": "Nekas nav jāiesniedz",
@@ -1315,7 +1315,7 @@
     },
     "missed_study_session": {
       "title": "Nokavēta sesija: {title}",
-      "body": "Sesija uzdevumam “{title}” nenotika. Zerrlo var atrast jaunu laiku."
+      "body": "Sesija uzdevumam “{title}” nenotika. Werloo var atrast jaunu laiku."
     },
     "new_imported_assignment": {
       "title": "Importēti jauni uzdevumi",
@@ -1423,7 +1423,7 @@
       "disconnect": "Atvienot",
       "reconnect": "Pievienot no jauna",
       "lastSynced": "Pēdējo reizi sinhronizēts {relative}",
-      "neverPassword": "Zerrlo nekad neprasa tava skolas konta paroli."
+      "neverPassword": "Werloo nekad neprasa tava skolas konta paroli."
     },
     "appearance": {
       "theme": "Motīvs",
@@ -1433,7 +1433,7 @@
         "dark": "Tumšs"
       },
       "reducedMotion": "Samazināt kustības",
-      "reducedMotionHint": "Samazina animācijas visā Zerrlo.",
+      "reducedMotionHint": "Samazina animācijas visā Werloo.",
       "dashboardLayout": "Sākuma ekrāna izkārtojums"
     },
     "notifications": {
@@ -1475,7 +1475,7 @@
   },
   "privacy": {
     "title": "Privātuma centrs",
-    "subtitle": "Tu kontrolē savus datus. Lūk, ko Zerrlo glabā un kāpēc.",
+    "subtitle": "Tu kontrolē savus datus. Lūk, ko Werloo glabā un kāpēc.",
     "ai": {
       "title": "MI funkcijas",
       "enabled": "Izmantot MI funkcijas",
@@ -1496,17 +1496,17 @@
     "data": {
       "title": "Tavi dati",
       "export": "Lejupielādēt manus datus",
-      "exportHint": "Saņem visu Zerrlo par tevi glabāto datu kopiju.",
+      "exportHint": "Saņem visu Werloo par tevi glabāto datu kopiju.",
       "exportRequested": "Mēs sagatavojam tavus datus. Kad tie būs gatavi, saņemsi lejupielādes saiti.",
       "delete": "Dzēst manu kontu un datus"
     },
     "consents": {
       "title": "Piekrišanas",
-      "analytics": "Palīdzēt uzlabot Zerrlo ar anonīmiem lietošanas datiem",
+      "analytics": "Palīdzēt uzlabot Werloo ar anonīmiem lietošanas datiem",
       "marketing": "Saņemt jaunumus par produktu e-pastā"
     },
     "whatWeStore": "Ko mēs glabājam",
-    "neverSell": "Zerrlo nekad nepārdod tavus datus un nerāda reklāmas."
+    "neverSell": "Werloo nekad nepārdod tavus datus un nerāda reklāmas."
   },
   "subscription": {
     "title": "Abonements",
@@ -1517,7 +1517,7 @@
         "price": "Bez maksas uz visiem laikiem"
       },
       "pro": {
-        "name": "Zerrlo Pro",
+        "name": "Werloo Pro",
         "description": "Vairāk MI, dziļāka plānošana un papildu mācību rīki.",
         "monthly": "{price} mēnesī",
         "yearly": "{price} gadā",
@@ -1550,7 +1550,7 @@
     "renews": "Atjaunojas {date}",
     "endsOn": "Beidzas {date}",
     "restricted": "Šī ir Pro funkcija.",
-    "restrictedDescription": "Pārej uz Zerrlo Pro, lai izmantotu: {feature}.",
+    "restrictedDescription": "Pārej uz Werloo Pro, lai izmantotu: {feature}.",
     "billedBy": {
       "stripe": "Norēķini tīmeklī",
       "app_store": "Norēķini App Store",
@@ -1579,7 +1579,7 @@
     },
     "network": {
       "title": "Savienojuma problēma",
-      "description": "Neizdevās sazināties ar Zerrlo. Pārbaudi savienojumu un mēģini vēlreiz."
+      "description": "Neizdevās sazināties ar Werloo. Pārbaudi savienojumu un mēģini vēlreiz."
     },
     "offline": {
       "title": "Tu esi bezsaistē",
@@ -1603,7 +1603,7 @@
       "description": "{provider} pašlaik nav pieejams. Tu joprojām vari importēt savu informāciju manuāli."
     },
     "subscriptionRestricted": {
-      "title": "Pieejams ar Zerrlo Pro",
+      "title": "Pieejams ar Werloo Pro",
       "description": "Pārej uz Pro, lai atbloķētu šo funkciju."
     },
     "rateLimited": {
@@ -1651,7 +1651,7 @@
       "preferredPeriod": "Tavā vēlamajā mācību laikā",
       "revision": "{index}. atkārtošanas sesija no {total}",
       "beforeDeadline": "Pirms termiņa",
-      "fixed": "Fiksēta — Zerrlo to nepārvietos",
+      "fixed": "Fiksēta — Werloo to nepārvietos",
       "taskOrder": "{order, select, hard_first {Vispirms grūtākie uzdevumi, kā tev patīk} easy_first {Vispirms vieglākie uzdevumi, kā tev patīk} other {Uzdevumi jauktā secībā}}"
     },
     "unschedulable": {
@@ -1740,7 +1740,7 @@
   "integrations": {
     "eklase": {
       "unavailable": "Automātiskā E-klases sinhronizācija pašlaik nav pieejama. Tu vari importēt savu skolas informāciju, izmantojot ekrānuzņēmumus vai nokopētu tekstu.",
-      "requiresConfiguration": "Pirms lietošanas Zerrlo ir jākonfigurē E-klases integrācija.",
+      "requiresConfiguration": "Pirms lietošanas Werloo ir jākonfigurē E-klases integrācija.",
       "apiSpecPending": "Gaidām oficiālu piekļuvi E-klasei. Līdz tam importē, izmantojot ekrānuzņēmumus vai nokopētu tekstu."
     },
     "google": {
@@ -1762,7 +1762,7 @@
       "planned": "Moodle atbalsts ir plānots."
     },
     "device_calendar": {
-      "mobileOnly": "Ierīces kalendāri ir pieejami Zerrlo mobilajā lietotnē."
+      "mobileOnly": "Ierīces kalendāri ir pieejami Werloo mobilajā lietotnē."
     },
     "status": {
       "reconnectRequired": "Savienojuma derīgums ir beidzies. Pievieno to no jauna, lai turpinātu sinhronizēt."
@@ -1772,16 +1772,16 @@
         "notCalendar": "Šis nav kalendāra fails.",
         "missingStart": "Dažiem notikumiem nebija sākuma laika, tāpēc tie tika izlaisti.",
         "unknownTimezone": "Nezināma laika josla “{tzid}” — tās vietā izmantota tava laika josla.",
-        "unsupportedRecurrence": "Notikuma “{title}” atkārtošanos Zerrlo nevar pilnībā importēt. Pārbaudi tā datumus.",
+        "unsupportedRecurrence": "Notikuma “{title}” atkārtošanos Werloo nevar pilnībā importēt. Pārbaudi tā datumus.",
         "tooManyInstances": "Notikums “{title}” atkārtojas ļoti bieži, tāpēc importēti tikai pirmie gadījumi."
       }
     },
     "errors": {
       "auth_expired": "Savienojuma derīgums ir beidzies. Lūdzu, pievieno to no jauna.",
       "auth_revoked": "Piekļuve tika atsaukta. Pievieno no jauna, lai turpinātu sinhronizēt.",
-      "rate_limited": "Pakalpojums ir noslogots. Zerrlo drīz mēģinās vēlreiz.",
+      "rate_limited": "Pakalpojums ir noslogots. Werloo drīz mēģinās vēlreiz.",
       "not_found": "Kalendārs vai vienums netika atrasts.",
-      "provider_error": "Pakalpojumā radās problēma. Zerrlo mēģinās vēlreiz.",
+      "provider_error": "Pakalpojumā radās problēma. Werloo mēģinās vēlreiz.",
       "invalid_response": "Pakalpojums atsūtīja negaidītu atbildi.",
       "sync_token_invalid": "Sinhronizācija jāsāk no jauna. Tas notiks automātiski."
     },

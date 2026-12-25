@@ -2,7 +2,7 @@ import { CalendarClock, ListChecks, Sparkles } from "lucide-react";
 import type { Translate } from "@/lib/i18n/core";
 
 /**
- * Right-hand panel of the auth layout. Purely illustrative: shows the three questions Zerrlo
+ * Right-hand panel of the auth layout. Purely illustrative: shows the three questions Werloo
  * answers and a stylised planner preview. No statistics, ratings or user counts.
  */
 export function AuthShowcase({ t }: { t: Translate }) {
