@@ -40,7 +40,7 @@ export function Celebration({ title, description, children, size = 96, className
         {!reduce &&
           SPARKS.map((angle, i) => (
             <motion.span
-              key={i}
+              key={`spark-${angle}`}
               className={cn("absolute size-1.5 rounded-full", i % 2 ? "bg-secondary" : "bg-ai")}
               initial={{ x: 0, y: 0, opacity: 0, scale: 0.4 }}
               animate={{

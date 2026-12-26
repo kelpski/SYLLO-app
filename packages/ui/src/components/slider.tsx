@@ -22,7 +22,7 @@ export function Slider({ className, thumbLabels, value, defaultValue, ...props }
       </SliderPrimitive.Track>
       {Array.from({ length: count }, (_, i) => (
         <SliderPrimitive.Thumb
-          key={i}
+          key={`thumb-${i}`}
           aria-label={thumbLabels?.[i]}
           data-syllo-focus-ring=""
           className={cn(
