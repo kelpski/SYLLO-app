@@ -10,7 +10,7 @@ export default function NotFound() {
   return (
     <Screen>
       <Stack.Screen options={{ headerShown: false }} />
-      <EmptyState icon={Compass} title={t("common.somethingWrong")} />
+      <EmptyState icon={Compass} title={t("errors.notFound.title")} />
       <Link href="/" replace style={{ alignSelf: "center" }}>
         <Text variant="bodyStrong" tone="primary">
           {t("common.back")}

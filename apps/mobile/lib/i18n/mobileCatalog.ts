@@ -16,7 +16,7 @@ export const en = {
   "common.close": "Close",
   "common.loading": "Loading…",
   "common.offline": "You're offline. Changes are saved on this device and will sync automatically.",
-  "common.somethingWrong": "Something went wrong",
+  "common.somethingWrong": "This didn't load",
 
   "brand.promise": "Your school week, in one place.",
   "brand.tagline": "Your homework, deadlines, timetable and personal schedule, intelligently planned.",
@@ -83,7 +83,7 @@ export const en = {
   "authError.linkInvalid": "This link has expired or was opened on a different device. Request a new one, or sign in.",
   "authError.cancelled": "Sign-in was cancelled.",
   "authError.notConfigured": "Sign-in isn't configured in this build.",
-  "authError.unknown": "Something went wrong. Please try again.",
+  "authError.unknown": "Your account request didn't go through. Check your internet connection and try again in a moment.",
 
   "validation.emailRequired": "Enter your email.",
   "validation.emailInvalid": "That doesn't look like an email address.",
@@ -438,7 +438,7 @@ export const lv: Record<MobileMessageKey, string> = {
   "common.close": "Aizvērt",
   "common.loading": "Ielādē…",
   "common.offline": "Tu esi bezsaistē. Izmaiņas tiek saglabātas ierīcē un sinhronizēsies automātiski.",
-  "common.somethingWrong": "Kaut kas nogāja greizi",
+  "common.somethingWrong": "Neizdevās ielādēt",
 
   "brand.promise": "Tava skolas nedēļa — vienuviet.",
   "brand.tagline": "Tavi mājasdarbi, termiņi, stundu saraksts un personīgie plāni — gudri saplānoti.",
@@ -505,7 +505,7 @@ export const lv: Record<MobileMessageKey, string> = {
   "authError.linkInvalid": "Saite ir novecojusi vai atvērta citā ierīcē. Pieprasi jaunu vai pieslēdzies.",
   "authError.cancelled": "Pieslēgšanās tika atcelta.",
   "authError.notConfigured": "Pieslēgšanās šajā versijā nav konfigurēta.",
-  "authError.unknown": "Kaut kas nogāja greizi. Lūdzu, mēģini vēlreiz.",
+  "authError.unknown": "Konta pieprasījums neizdevās. Pārbaudi interneta savienojumu un pēc brīža mēģini vēlreiz.",
 
   "validation.emailRequired": "Ievadi savu e-pastu.",
   "validation.emailInvalid": "Tas neizskatās pēc e-pasta adreses.",

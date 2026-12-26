@@ -155,7 +155,7 @@
       "signupDisabled": "New sign-ups are currently closed.",
       "sessionExpired": "Your session has expired. Please sign in again.",
       "notConfigured": "Sign-in isn't available: the backend isn't configured.",
-      "unknown": "Something went wrong. Please try again."
+      "unknown": "Your account request didn't go through. Check your internet connection and try again in a moment."
     }
   },
   "nav": {
@@ -268,7 +268,7 @@
   },
   "errors": {
     "boundaryTitle": "This page couldn't load",
-    "boundaryBody": "Something went wrong while loading this part of Werloo. Your data is safe.",
+    "boundaryBody": "This part of Werloo didn't load, but your data is safe. Reload the page, or go back to the overview.",
     "notFoundTitle": "Page not found",
     "notFoundBody": "The page you're looking for doesn't exist or has moved.",
     "goHome": "Go to overview",
@@ -687,10 +687,10 @@
     "network": "No connection. Check your internet and try again.",
     "unauthorized": "Your session has ended. Sign in again.",
     "notFound": "That item no longer exists.",
-    "validation": "Something in the request isn't valid.",
+    "validation": "Some of the details weren't accepted. Check what you entered and try again.",
     "conflict": "This was already done or changed in the meantime.",
     "unavailable": "This isn't available right now.",
-    "generic": "Something went wrong. Try again."
+    "generic": "We couldn't complete that. Check your internet connection and try again; if it keeps happening, reload the page."
   },
   "ai": {
     "preview": {

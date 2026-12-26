@@ -155,7 +155,7 @@
       "signupDisabled": "Jaunu kontu reģistrācija pašlaik ir slēgta.",
       "sessionExpired": "Tavas sesijas derīgums beidzās. Lūdzu, pieslēdzies vēlreiz.",
       "notConfigured": "Pieslēgšanās nav pieejama: serveris nav iestatīts.",
-      "unknown": "Kaut kas nogāja greizi. Lūdzu, mēģini vēlreiz."
+      "unknown": "Konta pieprasījums neizdevās. Pārbaudi interneta savienojumu un pēc brīža mēģini vēlreiz."
     }
   },
   "nav": {
@@ -268,7 +268,7 @@
   },
   "errors": {
     "boundaryTitle": "Šo lapu neizdevās ielādēt",
-    "boundaryBody": "Ielādējot šo Werloo daļu, radās kļūda. Tavi dati ir drošībā.",
+    "boundaryBody": "Šī Werloo daļa neielādējās, bet tavi dati ir drošībā. Pārlādē lapu vai atgriezies pārskatā.",
     "notFoundTitle": "Lapa nav atrasta",
     "notFoundBody": "Meklētā lapa neeksistē vai ir pārvietota.",
     "goHome": "Uz pārskatu",
@@ -687,10 +687,10 @@
     "network": "Nav savienojuma. Pārbaudi internetu un mēģini vēlreiz.",
     "unauthorized": "Sesija ir beigusies. Pieslēdzies vēlreiz.",
     "notFound": "Šis vienums vairs nepastāv.",
-    "validation": "Pieprasījumā kaut kas nav derīgs.",
+    "validation": "Daļa ievadīto datu netika pieņemta. Pārbaudi ievadīto un mēģini vēlreiz.",
     "conflict": "Tas jau ir izdarīts vai pa to laiku mainīts.",
     "unavailable": "Pašlaik tas nav pieejams.",
-    "generic": "Kaut kas nogāja greizi. Mēģini vēlreiz."
+    "generic": "To neizdevās paveikt. Pārbaudi interneta savienojumu un mēģini vēlreiz; ja tas atkārtojas, pārlādē lapu."
   },
   "ai": {
     "preview": {

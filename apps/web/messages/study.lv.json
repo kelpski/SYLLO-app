@@ -103,7 +103,7 @@
         "unsupported": "Werloo pagaidām nevar izgūt tekstu no šī faila veida.",
         "invalid_file": "Faila saturs neatbilst tā veidam, tāpēc tas netika apstrādāts.",
         "too_large": "Fails ir par lielu, lai to apstrādātu.",
-        "extraction_failed": "Faila nolasīšanā kaut kas nogāja greizi. Pamēģini “Izgūt tekstu vēlreiz”."
+        "extraction_failed": "Šī faila tekstu neizdevās nolasīt. Pamēģini “Izgūt tekstu vēlreiz” vai augšupielādē skaidrāku kopiju."
       },
       "types": {
         "notes": "Konspekts",

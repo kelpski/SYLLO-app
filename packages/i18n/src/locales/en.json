@@ -298,7 +298,7 @@
       "providerFailed": "Signing in with {provider} didn’t work. Please try again.",
       "emailNotVerified": "Please confirm your email address first.",
       "linkExpired": "This link has expired. Request a new one.",
-      "generic": "Something went wrong. Please try again."
+      "generic": "Your account request didn’t go through. Check your internet connection and try again in a moment."
     }
   },
   "onboarding": {
@@ -929,7 +929,7 @@
       "usageLimitReached": "You’ve reached your AI limit for now.",
       "maxIterations": "This request needed too many steps. Try asking for something smaller.",
       "toolLoop": "Werloo AI got stuck repeating the same step. Please rephrase your request.",
-      "unknown": "Something went wrong with Werloo AI. Please try again."
+      "unknown": "Werloo AI couldn’t finish that answer. Try again, or ask in a different way."
     },
     "tools": {
       "unknownTool": "Werloo AI tried an action that doesn’t exist. Nothing was changed.",
@@ -1591,7 +1591,7 @@
       "action": "Sign in"
     },
     "server": {
-      "title": "Something went wrong on our side",
+      "title": "Our server couldn’t finish that",
       "description": "We’ve been notified. Please try again in a moment."
     },
     "notFound": {

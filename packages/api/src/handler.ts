@@ -146,7 +146,7 @@ const MESSAGES: Partial<Record<ApiErrorCode, string>> = {
   unauthorized: "Authentication required.",
   validation_failed: "The request is invalid.",
   rate_limited: "Too many requests. Please try again shortly.",
-  internal: "Something went wrong on our side.",
+  internal: "The server hit an unexpected error. Try again in a moment.",
 };
 
 async function readBody(request: Request, maxBytes: number, hint?: { reason: string; messageKey?: string; message?: string }): Promise<string> {
