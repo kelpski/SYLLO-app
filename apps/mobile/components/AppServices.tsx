@@ -18,6 +18,7 @@ import { applyLocalPlan, getPermission, listenForResponses, registerForPush, sch
 import { LOCAL_CATEGORIES, planLocalNotifications, preferencesForPlanner } from "@/lib/notifications/plan";
 import { useSyncEngine, useSyncStatus } from "@/lib/offline/OfflineProvider";
 import { recalcDelayMs, recalculate } from "@/lib/planning/api";
+import { ignoreFailure } from "@/lib/ignoreFailure";
 import { useCalendarItems } from "@/lib/planning/useTodayData";
 import { useTheme } from "@/lib/theme/ThemeProvider";
 import { useWidgetSync } from "@/lib/widgets/useWidgetSync";
@@ -47,7 +48,7 @@ export function AppServices() {
   useEffect(() => {
     void setupNotificationCategories({ complete: t("notifications.actions.markDone"), snooze: t("notifications.actions.snooze"), start: t("notifications.actions.start") });
     void getPermission().then(async (p) => {
-      if (p === "granted") push.current = await registerForPush(locale).catch(() => null);
+      if (p === "granted") push.current = (await ignoreFailure(registerForPush(locale), "register for push; retried on next launch")) ?? null;
     });
     return listenForResponses({
       completeTask: async (taskId) => {
@@ -107,6 +108,7 @@ export function AppServices() {
           const delay = recalcDelayMs(r.nextChangeAt);
           timer = delay == null ? null : setTimeout(run, delay);
         })
+        // Offline or not configured: priorities are still derived locally, and the next run retries.
         .catch(() => undefined);
     };
     run();

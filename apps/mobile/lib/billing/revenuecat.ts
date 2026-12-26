@@ -8,12 +8,13 @@ import { Linking, Platform } from "react-native";
 import Purchases, { LOG_LEVEL, PURCHASES_ERROR_CODE, type CustomerInfo, type PurchasesPackage } from "react-native-purchases";
 
 import { env } from "../env";
+import { ignoreFailure } from "../ignoreFailure";
 
 export type StoreAvailability = "available" | "requires_configuration" | "unavailable";
 
 let configuredFor: string | null = null;
 
-export function storeKey(): string | undefined {
+function storeKey(): string | undefined {
   return Platform.OS === "ios" ? env.revenueCatIosKey : Platform.OS === "android" ? env.revenueCatAndroidKey : undefined;
 }
 
@@ -37,7 +38,7 @@ export async function syncStoreUser(userId: string | null): Promise<void> {
     await Purchases.logIn(userId);
     configuredFor = userId;
   } else if (!userId) {
-    await Purchases.logOut().catch(() => undefined); // anonymous after sign-out
+    await ignoreFailure(Purchases.logOut(), "store sign-out; anonymous after sign-out either way");
     configuredFor = "anonymous";
   }
 }

@@ -6,5 +6,6 @@ export function reportClientError(error: unknown): void {
   if (!process.env.NEXT_PUBLIC_SENTRY_DSN) return;
   void import("@sentry/nextjs")
     .then((Sentry) => Sentry.captureException(error))
+    // There is nowhere left to report a failure of the reporter itself.
     .catch(() => undefined);
 }

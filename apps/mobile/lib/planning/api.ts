@@ -58,10 +58,3 @@ export async function recalculate(): Promise<RecalculateResult> {
   return { updated: r?.updated ?? 0, total: r?.total ?? 0, nextChangeAt: typeof r?.nextChangeAt === "string" ? r.nextChangeAt : null };
 }
 
-
-export const planningApi = {
-  workload: () => api.get<unknown>("/planning/workload"),
-  freeTime: (minutes: number) => api.get<unknown>("/planning/free-time", { query: { minutes } }),
-  recovery: () => api.post<unknown>("/planning/recovery"),
-  backpack: (date: string) => api.get<unknown>("/planning/backpack", { query: { date } }),
-};

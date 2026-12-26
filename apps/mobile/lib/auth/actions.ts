@@ -18,7 +18,7 @@ WebBrowser.maybeCompleteAuthSession();
 export type AuthResult<T = object> = ({ ok: true } & T) | { ok: false; error: AuthErrorKey };
 
 
-export function authRedirectUrl(next?: "reset"): string {
+function authRedirectUrl(next?: "reset"): string {
   return Linking.createURL("auth/callback", next ? { queryParams: { next } } : undefined);
 }
 

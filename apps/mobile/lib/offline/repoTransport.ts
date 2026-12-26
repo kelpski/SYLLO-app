@@ -13,6 +13,7 @@
 import { isRepositoryError, type RepositoryError } from "@syllo/database";
 
 import type { Mutation, Row, Transport, TransportResult } from "./types";
+import { errorMessage } from "@syllo/utils";
 
 export interface RepoAdapter {
   create(entity: Mutation["entity"], id: string, payload: Row, idempotencyKey: string): Promise<Row>;
@@ -32,7 +33,7 @@ const version = (row: Row | null | undefined): number | null =>
 
 async function mapError(m: Mutation, e: unknown, deps: RepoTransportDeps): Promise<TransportResult> {
   if (!isRepositoryError(e)) {
-    const message = e instanceof Error ? e.message : String(e);
+    const message = errorMessage(e);
     if (!(await deps.isOnline())) return { kind: "offline" };
     return { kind: "retry", error: message };
   }

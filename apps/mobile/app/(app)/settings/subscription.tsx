@@ -6,7 +6,7 @@ import { Platform, View } from "react-native";
 
 import { ApiStateNotice } from "@/components/common/ApiStateNotice";
 import { Screen } from "@/components/layout/Screen";
-import { Button, Card, SkeletonCard, Text } from "@/components/ui";
+import { Button, Card, SkeletonCard, Text, useToast } from "@/components/ui";
 import { useBilling } from "@/lib/billing/BillingProvider";
 import { billingState, isPremiumOnlyMeter, usageFraction, type UsageMeter } from "@/lib/billing/plans";
 import { manageInStore, restore, storeAvailability } from "@/lib/billing/revenuecat";
@@ -39,6 +39,7 @@ function Meter({ label, m }: { label: string; m: UsageMeter }) {
 
 export default function Subscription() {
   const { t, locale } = useI18n();
+  const toast = useToast();
   const { colors } = useTheme();
   const tz = useTimeZone();
   const { status, loading, error, refresh, pendingPro } = useBilling();
@@ -79,7 +80,12 @@ export default function Subscription() {
         ) : status.plan === "pro" ? (
           <Button title={t("subscription.manage")} variant="secondary" onPress={() => void manageInStore()} />
         ) : null}
-        {storeAvailability() === "available" ? <Button title={t("subscription.restore")} variant="ghost" onPress={() => void restore().then(() => refresh()).catch(() => undefined)} /> : null}
+        {storeAvailability() === "available" ? <Button title={t("subscription.restore")} variant="ghost" onPress={() =>
+              void restore().then(
+                () => refresh(),
+                () => toast.show({ message: t("mobile.billing.purchaseFailed"), tone: "error" }),
+              )
+            } /> : null}
       </View>
     </Screen>
   );

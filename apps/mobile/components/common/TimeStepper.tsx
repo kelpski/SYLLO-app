@@ -5,7 +5,7 @@ import { View } from "react-native";
 import { IconButton, Text } from "@/components/ui";
 import { useT } from "@/lib/i18n";
 
-export function addMinutesHm(hm: string, delta: number): string {
+function addMinutesHm(hm: string, delta: number): string {
   const [h, m] = hm.split(":").map(Number);
   const total = (((h ?? 0) * 60 + (m ?? 0) + delta) % 1440 + 1440) % 1440;
   return `${String(Math.floor(total / 60)).padStart(2, "0")}:${String(total % 60).padStart(2, "0")}`;

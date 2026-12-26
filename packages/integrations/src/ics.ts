@@ -5,7 +5,8 @@
 import type { EventType } from "@syllo/types";
 import { guessEventType } from "./eventType";
 import type { ImportedCalendarEvent, MessageRef } from "./types";
-import { addDaysIso, instantToWall, isoDate, isValidTimeZone, wallTimeToInstant } from "./tz";
+import { isValidTimeZone } from "@syllo/utils";
+import { addDaysIso, instantToWall, isoDate, wallTimeToInstant } from "./tz";
 
 // ── Lexing ────────────────────────────────────────────────────────────────
 

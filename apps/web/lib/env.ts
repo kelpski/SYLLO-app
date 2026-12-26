@@ -36,7 +36,7 @@ export function getSiteUrl(): string {
 }
 
 /** The marketing site (legal pages live there). */
-export function getMarketingUrl(): string {
+function getMarketingUrl(): string {
   return (process.env.APP_MARKETING_URL?.trim() || "http://localhost:3001").replace(/\/$/, "");
 }
 

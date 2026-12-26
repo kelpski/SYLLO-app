@@ -222,7 +222,13 @@ export function SmartImport({ aiConfigured }: { aiConfigured: boolean }) {
   };
 
   const cancel = async () => {
-    if (batch) await api.delete(`/api/v1/imports/${batch.id}`).catch(() => undefined);
+    if (batch) {
+      try {
+        await api.delete(`/api/v1/imports/${batch.id}`);
+      } catch (e) {
+        toast({ title: errorText(e), variant: "error" });
+      }
+    }
     reset();
     void invalidate("imports");
   };

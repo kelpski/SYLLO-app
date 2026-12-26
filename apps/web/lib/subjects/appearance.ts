@@ -29,10 +29,6 @@ export function normalizeIconName(name: string | null | undefined): string {
     .join("");
 }
 
-export function iconComponent(name: string | null | undefined): LucideIcon {
-  return SUBJECT_ICONS[normalizeIconName(name)] ?? Book;
-}
-
 /** The database stores hex colours; the design system works with colour keys. */
 export function colorKeyToHex(key: SubjectColorKey): string {
   return SUBJECT_BASE_COLORS[key];

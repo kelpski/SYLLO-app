@@ -103,7 +103,7 @@
         "unsupported": "Werloo pagaidām nevar izgūt tekstu no šī faila veida.",
         "invalid_file": "Faila saturs neatbilst tā veidam, tāpēc tas netika apstrādāts.",
         "too_large": "Fails ir par lielu, lai to apstrādātu.",
-        "extraction_failed": "Faila nolasīšanā kaut kas nogāja greizi. Pamēģini “Izgūt tekstu vēlreiz”."
+        "extraction_failed": "Šī faila tekstu neizdevās nolasīt. Pamēģini “Izgūt tekstu vēlreiz” vai augšupielādē skaidrāku kopiju."
       },
       "types": {
         "notes": "Konspekts",
@@ -127,7 +127,9 @@
       "errors": {
         "type": "Neatbalstīts veids",
         "size": "Lielāks par 50 MB",
-        "empty": "Tukšs fails"
+        "empty": "Tukšs fails",
+        "link": "“{name}” ir augšupielādēts, bet to neizdevās pievienot uzdevumam. Atver failu un piesaisti uzdevumu tā informācijā.",
+        "process": "“{name}” ir augšupielādēts, bet teksta izgūšana nesākās. Atver failu un izvēlies “Izgūt tekstu vēlreiz”."
       },
       "state": {
         "uploading": "Augšupielādē…",

@@ -12,7 +12,7 @@ export interface AppSession {
   preferences: UserPreferencesRow | null;
 }
 
-export const DEFAULT_TIME_ZONE = "Europe/Riga";
+const DEFAULT_TIME_ZONE = "Europe/Riga";
 
 export function defaultProfile(): AppSession["profile"] {
   return {

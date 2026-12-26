@@ -103,7 +103,7 @@
         "unsupported": "Werloo can’t extract text from this file type yet.",
         "invalid_file": "The file content doesn’t match its type, so it wasn’t processed.",
         "too_large": "The file is too large to process.",
-        "extraction_failed": "Something went wrong while reading the file. Try “Extract text again”."
+        "extraction_failed": "We couldn’t read the text in this file. Try “Extract text again”, or upload a clearer copy."
       },
       "types": {
         "notes": "Notes",
@@ -127,7 +127,9 @@
       "errors": {
         "type": "Unsupported type",
         "size": "Larger than 50 MB",
-        "empty": "Empty file"
+        "empty": "Empty file",
+        "link": "“{name}” was uploaded, but we couldn’t attach it to the task. Open the file and link the task in its details.",
+        "process": "“{name}” was uploaded, but text extraction didn’t start. Open the file and choose “Extract text again”."
       },
       "state": {
         "uploading": "Uploading…",

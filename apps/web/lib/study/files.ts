@@ -13,7 +13,7 @@ export const MATERIAL_TYPES = ["notes", "handwritten", "worksheet", "textbook", 
 export type MaterialType = (typeof MATERIAL_TYPES)[number];
 
 /** Tags starting with this prefix are system tags (material type), hidden from the tag list. */
-export const TYPE_TAG_PREFIX = "type:";
+const TYPE_TAG_PREFIX = "type:";
 
 export interface AllowedFileType {
   mime: string;
@@ -46,7 +46,7 @@ export const ALLOWED_FILE_TYPES: readonly AllowedFileType[] = [
 
 export const ACCEPT_ATTRIBUTE = ALLOWED_FILE_TYPES.flatMap((t) => [t.mime, ...t.extensions.map((e) => `.${e}`)]).join(",");
 
-export function extensionOf(name: string): string {
+function extensionOf(name: string): string {
   const m = /\.([a-z0-9]+)$/i.exec(name.trim());
   return m ? m[1]!.toLowerCase() : "";
 }

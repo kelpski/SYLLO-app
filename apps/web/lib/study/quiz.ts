@@ -163,7 +163,7 @@ export function parseCorrect(type: DbQuestionType, raw: unknown): CorrectAnswer 
   }
 }
 
-export function parseMeta(raw: unknown): QuestionMeta {
+function parseMeta(raw: unknown): QuestionMeta {
   const m = asRecord(asRecord(raw).meta);
   const d = m.difficulty;
   return {
@@ -199,7 +199,7 @@ export function rowToQuestion(row: {
 // ── scoring ─────────────────────────────────────────────────────────────────
 
 /** Lowercase, trimmed, single spaces, surrounding punctuation removed (Latvian letters kept). */
-export function normaliseAnswer(text: string): string {
+function normaliseAnswer(text: string): string {
   return text
     .normalize("NFC")
     .toLowerCase()
@@ -219,12 +219,12 @@ export function parseNumberAnswer(text: string): number | null {
 }
 
 /** Default tolerance when the question has none: 0.5 % of the answer, at least 1e-9. */
-export function numberTolerance(value: number, tolerance: number | null): number {
+function numberTolerance(value: number, tolerance: number | null): number {
   if (tolerance !== null && tolerance >= 0) return tolerance;
   return Math.max(1e-9, Math.abs(value) * 0.005);
 }
 
-export function isAnswered(answer: AnswerValue | undefined): boolean {
+function isAnswered(answer: AnswerValue | undefined): boolean {
   if (!answer) return false;
   switch (answer.kind) {
     case "choice":

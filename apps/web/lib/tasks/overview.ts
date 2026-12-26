@@ -15,7 +15,7 @@ export interface DailySummary {
   unestimated: number;
 }
 
-export function remainingMinutesOf(task: Pick<TaskRow, "estimated_minutes" | "progress_percent">): number | null {
+function remainingMinutesOf(task: Pick<TaskRow, "estimated_minutes" | "progress_percent">): number | null {
   if (task.estimated_minutes == null) return null;
   return Math.round(task.estimated_minutes * (1 - task.progress_percent / 100));
 }

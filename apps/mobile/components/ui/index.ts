@@ -5,7 +5,7 @@ export { IconButton } from "./IconButton";
 export { Input } from "./Input";
 export { Checkbox } from "./Checkbox";
 export { ProgressRing } from "./ProgressRing";
-export { Skeleton, SkeletonCard } from "./Skeleton";
+export { SkeletonCard } from "./Skeleton";
 export { EmptyState } from "./EmptyState";
 export { ErrorState } from "./ErrorState";
 export { OfflineBanner } from "./OfflineBanner";

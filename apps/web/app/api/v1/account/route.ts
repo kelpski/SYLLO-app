@@ -5,6 +5,7 @@ import { deleteAccountSchema } from "@syllo/auth";
 import { createHandler } from "@/lib/api/server";
 import { getSupabaseAdminClient } from "@/lib/supabase/admin";
 import { createEphemeralAnonClient } from "@/lib/supabase/token";
+import { ignoreFailure } from "@/lib/ignore-failure";
 
 export const dynamic = "force-dynamic";
 
@@ -46,7 +47,8 @@ export const DELETE = createHandler({
         }
       },
     });
-    if (via === "cookie") await supabase.auth.signOut({ scope: "local" }).catch(() => undefined);
+    // The account is already gone; clearing the local session cookie is a courtesy.
+    if (via === "cookie") await ignoreFailure(supabase.auth.signOut({ scope: "local" }), "local sign-out after account deletion");
     // The store subscription cannot be cancelled by us: the client shows "cancel it in the App Store / Google Play".
     return { ...result, storeSubscription: cleanup.billing?.storeSubscription ?? { active: false, stores: [], renewsAt: null }, revenueCat: cleanup.billing?.revenueCat ?? "requires_configuration" };
   },

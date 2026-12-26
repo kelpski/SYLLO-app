@@ -15,7 +15,7 @@ export interface RetrievedChunk {
 }
 
 /** Words of the question for an OR full-text query ('simple' config, so exact words). */
-export function questionTerms(question: string): string[] {
+function questionTerms(question: string): string[] {
   const words = question
     .toLowerCase()
     .normalize("NFC")

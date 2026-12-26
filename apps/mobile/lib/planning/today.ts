@@ -42,7 +42,7 @@ export interface TodayModel {
   completedToday: number;
 }
 
-export const isAssessmentTask = (t: Pick<TaskRow, "task_type">) => (ASSESSMENT_TASK_TYPES as readonly string[]).includes(t.task_type);
+const isAssessmentTask = (t: Pick<TaskRow, "task_type">) => (ASSESSMENT_TASK_TYPES as readonly string[]).includes(t.task_type);
 
 export function buildTodayModel(input: TodayInput): TodayModel {
   const { now, timeZone } = input;

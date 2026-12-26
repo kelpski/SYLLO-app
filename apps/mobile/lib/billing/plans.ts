@@ -10,7 +10,7 @@ export { PLAN_FEATURES, type PlanFeature };
 /** Feature ids from the shared table. */
 export type FeatureId = (typeof PLAN_FEATURES)[number]["id"];
 
-export function featureEntitlement(id: string): Entitlement | null {
+function featureEntitlement(id: string): Entitlement | null {
   return PLAN_FEATURES.find((f) => f.id === id)?.entitlement ?? null;
 }
 
@@ -79,17 +79,13 @@ export function billingState(s: BillingStatus): BillingState {
   return "active";
 }
 
-export function isPro(s: BillingStatus | null | undefined): boolean {
-  return !!s && s.plan === "pro";
-}
-
 export type Gate = "allowed" | "upgrade" | "pending";
 
 /**
  * The server (`/billing/status`) is the source of truth. RevenueCat's customer info is only an
  * optimistic hint right after a purchase, until the webhook updates the server ("pending").
  */
-export function hasEntitlement(status: BillingStatus | null | undefined, entitlement: Entitlement): boolean {
+function hasEntitlement(status: BillingStatus | null | undefined, entitlement: Entitlement): boolean {
   if (!status) return false;
   return status.entitlements.includes(entitlement) || (status.plan === "pro" && (status.entitlements.length === 0 || status.entitlements.includes("pro")));
 }

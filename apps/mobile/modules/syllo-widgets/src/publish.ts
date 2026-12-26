@@ -7,8 +7,10 @@
  * Both are optional at runtime: in Expo Go, on web, or when widgets are disabled in the build
  * (`SYLLO_WIDGETS` unset) publishing is a no-op that reports what was skipped.
  */
+import { ignoreFailure } from "../../../lib/ignoreFailure";
 import { prepareSnapshot, serializeSnapshot, type WidgetSnapshot } from "./snapshot";
 import { SylloWidgetsNative } from "./SylloWidgetsModule";
+import { errorMessage } from "@syllo/utils";
 
 /** Minimal shape of an `expo-widgets` Widget instance we need (keeps this file testable). */
 export interface SnapshotTarget {
@@ -41,7 +43,7 @@ export async function publishWidgetSnapshot(
       result.nativeStore = "written";
     } catch (e) {
       result.nativeStore = "failed";
-      result.errors.push(e instanceof Error ? e.message : String(e));
+      result.errors.push(errorMessage(e));
     }
   }
 
@@ -50,12 +52,12 @@ export async function publishWidgetSnapshot(
       target.updateSnapshot({ snapshot: prepared });
       result.widgetsUpdated.push(name);
     } catch (e) {
-      result.errors.push(`${name}: ${e instanceof Error ? e.message : String(e)}`);
+      result.errors.push(`${name}: ${errorMessage(e)}`);
     }
   }
 
   if (SylloWidgetsNative && result.nativeStore === "written") {
-    await SylloWidgetsNative.reloadAll().catch(() => undefined);
+    await ignoreFailure(SylloWidgetsNative.reloadAll(), "reload widgets; they refresh on their own timeline anyway");
   }
   return result;
 }

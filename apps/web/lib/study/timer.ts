@@ -122,7 +122,7 @@ export function settle(s: TimerState, now: number): TimerState {
 }
 
 /** Next pomodoro phase after the current one finished (or was skipped). */
-export function nextPhase(s: TimerState): { phase: TimerPhase; cycles: number } {
+function nextPhase(s: TimerState): { phase: TimerPhase; cycles: number } {
   if (s.phase !== "focus") return { phase: "focus", cycles: s.cycles };
   const cycles = s.cycles + 1;
   const long = cycles % Math.max(1, s.pomodoro.cyclesBeforeLongBreak) === 0;

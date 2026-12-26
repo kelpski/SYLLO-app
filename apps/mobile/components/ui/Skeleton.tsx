@@ -13,7 +13,7 @@ export interface SkeletonProps {
 }
 
 /** Shimmering placeholder. Hidden from screen readers; static when reduced motion is on. */
-export function Skeleton({ width = "100%", height = 16, radius = radii.sm, style }: SkeletonProps) {
+function Skeleton({ width = "100%", height = 16, radius = radii.sm, style }: SkeletonProps) {
   const { colors, reducedMotion } = useTheme();
   const t = useSharedValue(0);
 

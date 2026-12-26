@@ -41,5 +41,3 @@ export function getConfigIssues(): ConfigIssue[] {
 }
 
 export const isSupabaseConfigured = getConfigIssues().length === 0;
-/** The Werloo server API (apps/web) is optional for sign-in but needed for AI, imports and sync. */
-export const isApiConfigured = Boolean(env.apiUrl);

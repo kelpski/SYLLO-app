@@ -120,10 +120,6 @@ export function useNotificationPrefs() {
   return useQuery(qk.notificationPrefs, (db) => fetchNotificationPrefs(db), { staleMs: 10 * 60_000 });
 }
 
-export function useTerms() {
-  return useQuery(qk.terms, (db) => fetchTerms(db), { staleMs: 30 * 60_000 });
-}
-
 export function useGrades() {
   return useQuery(qk.grades, (db) => fetchGradesRepo(db, {}), { staleMs: 5 * 60_000 });
 }
@@ -133,7 +129,7 @@ export function useNotificationsInbox() {
 }
 
 /** Local-date window [fromDate, fromDate + days) in the student's timezone. */
-export function useDateWindow(fromDate: string, days: number) {
+function useDateWindow(fromDate: string, days: number) {
   const tz = useTimeZone();
   return useMemo(() => {
     const from = localDateTimeToInstant(fromDate, "00:00", tz);

@@ -6,7 +6,7 @@
 import type { CacheStore, EntityType, Mutation, Row, TransportResult } from "./types";
 
 /** Entities whose snapshot lives under a single cache key. */
-export const LIST_CACHE_KEY: Partial<Record<EntityType, string>> = {
+const LIST_CACHE_KEY: Partial<Record<EntityType, string>> = {
   task: "tasks",
   subtask: "subtasks",
   subject: "subjects",

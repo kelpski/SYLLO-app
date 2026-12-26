@@ -3,6 +3,7 @@ import { beginEvent, createStripeApi, finishEvent, handleStripeEvent, verifyStri
 import { createHandler } from "@/lib/api/server";
 import { billingConfig } from "@/lib/api/billing";
 import { requireAdmin } from "@/lib/api/context";
+import { errorMessage } from "@syllo/utils";
 
 export const dynamic = "force-dynamic";
 
@@ -37,7 +38,7 @@ export const POST = createHandler({
       await finishEvent(admin, ledger.id, result.status, { userId: result.userId, ...(result.reason ? { error: result.reason } : {}) });
       return { received: true, status: result.status };
     } catch (error) {
-      const message = error instanceof Error ? error.message : String(error);
+      const message = errorMessage(error);
       logger.error("webhooks.stripe.failed", { eventType: event.type, error: message });
       await finishEvent(admin, ledger.id, "failed", { error: message });
       throw new ApiError("unavailable", "Event processing failed; it will be retried.");

@@ -132,9 +132,13 @@ export function UploadDialog({
           await removeDocumentFile(db, path); // never leave orphaned files
           throw e;
         }
-        if (taskId) await linkDocumentToTask(db, { ...doc, storage_path: path }, taskId).catch(() => undefined);
+        // The file itself is saved at this point, so these follow-ups warn instead of failing the upload.
+        const name = item.file.name;
+        if (taskId) {
+          await linkDocumentToTask(db, { ...doc, storage_path: path }, taskId).catch(() => toast({ title: st("upload.errors.link", { name }), variant: "warning" }));
+        }
         setState(item.key, "processing");
-        await api.post(`/api/v1/documents/${doc.id}/process`).catch(() => undefined);
+        await api.post(`/api/v1/documents/${doc.id}/process`).catch(() => toast({ title: st("upload.errors.process", { name }), variant: "warning" }));
         setState(item.key, "done");
         ok++;
       } catch {

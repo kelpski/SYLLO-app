@@ -2,10 +2,10 @@
  * Pure sign-up / sign-in validation. Returns i18n keys (see lib/i18n.ts), not sentences.
  * TODO(stage2): replace with the shared Zod schemas + age-gating rules from `@syllo/auth`.
  */
-export const MIN_AGE = 13; // GDPR digital-consent age in Latvia
-export const MAX_AGE = 100;
-export const PASSWORD_MIN = 8;
-export const PASSWORD_MAX = 72; // bcrypt limit used by Supabase Auth
+const MIN_AGE = 13; // GDPR digital-consent age in Latvia
+const MAX_AGE = 100;
+const PASSWORD_MIN = 8;
+const PASSWORD_MAX = 72; // bcrypt limit used by Supabase Auth
 
 export type ValidationKey =
   | "validation.emailRequired"

@@ -5,7 +5,7 @@
  * already says Werloo. Not covered here: `app.config.ts` (launcher name, bundle ids, scheme) and
  * the widgets' literal fallback text (serialised layouts).
  */
-export const BRAND = {
+const BRAND = {
   /** Old names that may still appear in shared catalogue strings. */
   legacyNames: ["Syllo", "Zerrlo"],
   /** Visible name. */

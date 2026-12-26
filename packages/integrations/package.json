@@ -11,9 +11,8 @@
   },
   "dependencies": {
     "@syllo/types": "workspace:*",
-    "@date-fns/tz": "catalog:",
-    "date-fns": "catalog:",
-    "zod": "catalog:"
+    "@syllo/utils": "workspace:*",
+    "@date-fns/tz": "catalog:"
   },
   "devDependencies": {
     "@syllo/config": "workspace:*",

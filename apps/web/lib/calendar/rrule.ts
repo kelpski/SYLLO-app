@@ -16,7 +16,7 @@ export interface ParsedRRule {
 const DAY_CODES = ["MO", "TU", "WE", "TH", "FR", "SA", "SU"] as const;
 export type DayCode = (typeof DAY_CODES)[number];
 
-export function weekdayToCode(isoDay: number): DayCode {
+function weekdayToCode(isoDay: number): DayCode {
   return DAY_CODES[(isoDay - 1 + 7) % 7]!;
 }
 

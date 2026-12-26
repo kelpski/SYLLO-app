@@ -10,8 +10,8 @@ export default function GlobalError({ error, reset }: { error: Error & { digest?
     <html lang="lv">
       <body style={{ fontFamily: "system-ui, sans-serif", background: "#0B1020", color: "#F5F7FF", display: "grid", placeItems: "center", minHeight: "100dvh", margin: 0 }}>
         <main style={{ textAlign: "center", padding: 24, maxWidth: 420 }}>
-          <h1 style={{ fontSize: 20, fontWeight: 600 }}>Kaut kas nogāja greizi · Something went wrong</h1>
-          <p style={{ color: "#A0ABC3", fontSize: 14 }}>Tavi dati ir drošībā. · Your data is safe.</p>
+          <h1 style={{ fontSize: 20, fontWeight: 600 }}>Werloo neielādējās · Werloo didn’t load</h1>
+          <p style={{ color: "#A0ABC3", fontSize: 14 }}>Tavi dati ir drošībā. Mēģini vēlreiz vai pārlādē lapu. · Your data is safe. Try again or reload the page.</p>
           {error.digest ? <p style={{ color: "#78859F", fontSize: 12 }}>Ref: {error.digest}</p> : null}
           <button
             type="button"

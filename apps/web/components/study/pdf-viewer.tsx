@@ -4,6 +4,7 @@ import { Button, IconButton, Input, Spinner } from "@syllo/ui";
 import { ChevronLeft, ChevronRight, ZoomIn, ZoomOut } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { useST } from "@/lib/study/use-st";
+import { ignoreFailure } from "@/lib/ignore-failure";
 
 interface PdfDoc {
   numPages: number;
@@ -77,7 +78,7 @@ export function PdfViewer({ url, page, onPageChange, onPageCount }: { url: strin
       const ctx = canvas.getContext("2d");
       if (!ctx) return;
       task = p.render({ canvasContext: ctx, viewport, canvas });
-      await task.promise.catch(() => undefined);
+      await ignoreFailure(task.promise, "page render cancelled by a newer render");
       if (!cancelled) setRendering(false);
     })().catch(() => {
       if (!cancelled) {

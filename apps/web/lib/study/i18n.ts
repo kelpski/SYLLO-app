@@ -11,7 +11,7 @@ import studyEn from "../../messages/study.en.json";
 import studyLv from "../../messages/study.lv.json";
 import { intlLocale, type Locale, type Translate, type TranslateVars } from "../i18n/core";
 
-export const STUDY_NAMESPACE = "studyEnv";
+const STUDY_NAMESPACE = "studyEnv";
 
 export const STUDY_MESSAGES: Record<Locale, unknown> = { en: studyEn, lv: studyLv };
 

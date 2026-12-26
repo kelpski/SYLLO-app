@@ -46,7 +46,7 @@ interface SearchResult {
   hits: { chunkId: string; documentId: string; title: string; pageNumber: number | null; content: string }[];
 }
 
-export function kindIcon(doc: Pick<DocumentRow, "kind" | "mime_type">) {
+function kindIcon(doc: Pick<DocumentRow, "kind" | "mime_type">) {
   if (doc.kind === "image") return FileImage;
   if (doc.mime_type?.includes("presentation")) return Presentation;
   return FileText;

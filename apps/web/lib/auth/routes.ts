@@ -1,26 +1,26 @@
 import { safeNextPath } from "@syllo/auth";
 
 /** Pages for signed-out users; signed-in users are sent to the app instead. */
-export const GUEST_ONLY_PATHS = ["/sign-in", "/sign-up", "/forgot-password"] as const;
+const GUEST_ONLY_PATHS = ["/sign-in", "/sign-up", "/forgot-password"] as const;
 
 /** Reachable without a session (the page itself handles both states). */
-export const PUBLIC_PATHS = [...GUEST_ONLY_PATHS, "/reset-password", "/verify-email", "/auth", "/api"] as const;
+const PUBLIC_PATHS = [...GUEST_ONLY_PATHS, "/reset-password", "/verify-email", "/auth", "/api"] as const;
 
 /** Requires a session but must not trigger the onboarding redirect. */
-export const ONBOARDING_PATH = "/onboarding";
+const ONBOARDING_PATH = "/onboarding";
 
-export const SIGN_IN_PATH = "/sign-in";
-export const HOME_PATH = "/overview";
+const SIGN_IN_PATH = "/sign-in";
+const HOME_PATH = "/overview";
 
 function matches(pathname: string, base: string): boolean {
   return pathname === base || pathname.startsWith(`${base}/`);
 }
 
-export function isPublicPath(pathname: string): boolean {
+function isPublicPath(pathname: string): boolean {
   return PUBLIC_PATHS.some((p) => matches(pathname, p));
 }
 
-export function isGuestOnlyPath(pathname: string): boolean {
+function isGuestOnlyPath(pathname: string): boolean {
   return GUEST_ONLY_PATHS.some((p) => matches(pathname, p));
 }
 

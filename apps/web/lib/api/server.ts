@@ -34,6 +34,7 @@ const sentryReporter: ErrorReporter = ({ message, fields, error }) => {
       const route = typeof fields.route === "string" ? fields.route : undefined;
       Sentry.captureException(error ?? new Error(message), { extra: { ...fields, logMessage: message }, ...(route ? { tags: { route } } : {}) });
     })
+    // The error is already in the server log; a missing Sentry chunk must not break the request.
     .catch(() => undefined);
 };
 

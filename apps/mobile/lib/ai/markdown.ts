@@ -9,7 +9,7 @@ export type Block =
   | { kind: "bullet"; inline: Inline[]; ordinal?: number }
   | { kind: "code"; text: string };
 
-export function parseInline(text: string): Inline[] {
+function parseInline(text: string): Inline[] {
   const out: Inline[] = [];
   const re = /(\*\*[^*]+\*\*|`[^`]+`|\*[^*\s][^*]*\*|_[^_\s][^_]*_)/g;
   let last = 0;

@@ -27,7 +27,6 @@ import { SubjectPicker } from "./subject-picker";
 import { WelcomeDemo } from "./welcome-demo";
 
 const STEPS = ["welcome", "personal", "academic", "school", "calendar", "study", "notifications", "plan"] as const;
-export const ONBOARDING_STEP_COUNT = STEPS.length;
 
 export function OnboardingFlow({ initialStep, integrations }: { initialStep: number; integrations: IntegrationStatus[] }) {
   const t = useT();
@@ -149,6 +148,7 @@ function WelcomeStep({ onNext }: { onNext: () => void }) {
   const t = useT();
   const locale = useLocale();
   const db = useSupabase();
+  const { toast } = useToast();
   const [pending, start] = useTransition();
   const points = ["what", "when", "how"] as const;
   return (
@@ -178,7 +178,8 @@ function WelcomeStep({ onNext }: { onNext: () => void }) {
               disabled={pending}
               onValueChange={(v) =>
                 start(async () => {
-                  await updateProfile(db, { locale: v as Locale }).catch(() => undefined);
+                  // The cookie still switches the language now; tell the student it wasn't saved to the profile.
+                  await updateProfile(db, { locale: v as Locale }).catch((e: unknown) => toast({ title: t(errorKey(e)), variant: "error" }));
                   await setLocaleAction(v);
                 })
               }

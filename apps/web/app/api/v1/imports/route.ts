@@ -3,6 +3,7 @@ import { z } from "zod";
 import { createHandler } from "@/lib/api/server";
 import { readBoundedFormData } from "@/lib/api/body";
 import { getAi, loadStudentContext, requireAdmin } from "@/lib/api/context";
+import { ignoreFailure } from "@/lib/ignore-failure";
 
 export const dynamic = "force-dynamic";
 export const maxDuration = 120;
@@ -87,7 +88,7 @@ export const POST = createHandler({
     );
     // createImport keeps its own copy under <uid>/<batch>/ (deleted after review unless retained);
     // the staged originals are no longer needed. Leftovers are purged after 24 h anyway.
-    if (staged.length) await requireAdmin("Uploads").storage.from("imports").remove(staged.map((p) => p.slice("imports/".length))).catch(() => undefined);
+    if (staged.length) await ignoreFailure(requireAdmin("Uploads").storage.from("imports").remove(staged.map((p) => p.slice("imports/".length))), "remove staged import uploads");
     return result;
   },
 });

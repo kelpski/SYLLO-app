@@ -269,7 +269,7 @@ function finalEvent(response: OpenAiResponse, finishReason: FinishReason, model:
   };
 }
 
-export function mapUsage(usage: ResponseUsage | null | undefined): TokenUsage {
+function mapUsage(usage: ResponseUsage | null | undefined): TokenUsage {
   if (!usage) return { ...EMPTY_USAGE };
   return {
     inputTokens: usage.input_tokens ?? 0,
@@ -279,7 +279,7 @@ export function mapUsage(usage: ResponseUsage | null | undefined): TokenUsage {
   };
 }
 
-export function toFunctionTool(tool: ProviderToolSpec): FunctionTool {
+function toFunctionTool(tool: ProviderToolSpec): FunctionTool {
   return {
     type: "function",
     name: tool.name,
@@ -290,7 +290,7 @@ export function toFunctionTool(tool: ProviderToolSpec): FunctionTool {
   };
 }
 
-export function toInputContent(user: string | UserContentPart[]): ResponseInputContent[] {
+function toInputContent(user: string | UserContentPart[]): ResponseInputContent[] {
   if (typeof user === "string") return [{ type: "input_text", text: user }];
   return user.map((part): ResponseInputContent => {
     if (part.type === "text") return { type: "input_text", text: part.text };

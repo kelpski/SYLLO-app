@@ -11,8 +11,7 @@
     "gen:types:supabase": "supabase gen types typescript --local --schema public > src/types.ts"
   },
   "dependencies": {
-    "@supabase/supabase-js": "catalog:",
-    "@syllo/types": "workspace:*"
+    "@supabase/supabase-js": "catalog:"
   },
   "devDependencies": {
     "@syllo/config": "workspace:*",

@@ -164,7 +164,7 @@ export interface WidgetLabels {
   nextTest?: string;
 }
 
-export const LIMITS = { topPriorities: 5, deadlines: 6, weeklyWorkload: 7, title: 80 } as const;
+const LIMITS = { topPriorities: 5, deadlines: 6, weeklyWorkload: 7, title: 80 } as const;
 
 const REDACTED_SUBJECT: WidgetSubjectRef = { name: "•••", color: "#94A3B8" };
 

@@ -78,7 +78,6 @@ export const semantic: Record<ColorSchemeName, SemanticColors> = {
   dark: adapt(nativeThemes.dark, "dark"),
 };
 
-export const shadows = nativeShadows;
 export const radii = { xs: sharedRadii.xs, sm: sharedRadii.sm, md: sharedRadii.control + 2, lg: sharedRadii.card, xl: sharedRadii["2xl"], pill: sharedRadii.full } as const;
 export const spacing = sharedSpacing;
 
@@ -142,7 +141,7 @@ export const motion = {
 } as const;
 
 /** Stored subject hex → nearest palette key (exact first). Mirrors the web helper. */
-export function subjectKeyFromHex(hex: string | null | undefined, fallbackName = ""): SubjectColorKey {
+function subjectKeyFromHex(hex: string | null | undefined, fallbackName = ""): SubjectColorKey {
   if (isSubjectColorKey(hex)) return hex;
   if (!hex || !/^#[0-9a-f]{6}$/i.test(hex)) return subjectColorFor(fallbackName);
   const n = Number.parseInt(hex.slice(1), 16);

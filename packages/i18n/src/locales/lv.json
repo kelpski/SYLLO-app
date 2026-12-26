@@ -298,7 +298,7 @@
       "providerFailed": "Pieslēgšanās ar {provider} neizdevās. Lūdzu, mēģini vēlreiz.",
       "emailNotVerified": "Lūdzu, vispirms apstiprini savu e-pasta adresi.",
       "linkExpired": "Šīs saites derīgums ir beidzies. Pieprasi jaunu.",
-      "generic": "Kaut kas nogāja greizi. Lūdzu, mēģini vēlreiz."
+      "generic": "Konta pieprasījums neizdevās. Pārbaudi interneta savienojumu un pēc brīža mēģini vēlreiz."
     }
   },
   "onboarding": {
@@ -929,7 +929,7 @@
       "usageLimitReached": "Pagaidām tu esi sasniedzis MI lietošanas limitu.",
       "maxIterations": "Šim pieprasījumam vajadzēja pārāk daudz soļu. Pamēģini pajautāt kaut ko mazāku.",
       "toolLoop": "Werloo MI iestrēga, atkārtojot vienu un to pašu soli. Lūdzu, pārformulē pieprasījumu.",
-      "unknown": "Ar Werloo MI kaut kas nogāja greizi. Lūdzu, mēģini vēlreiz."
+      "unknown": "Werloo MI nevarēja pabeigt atbildi. Mēģini vēlreiz vai pajautā citādi."
     },
     "tools": {
       "unknownTool": "Werloo MI mēģināja veikt neeksistējošu darbību. Nekas netika mainīts.",
@@ -1591,7 +1591,7 @@
       "action": "Pieslēgties"
     },
     "server": {
-      "title": "Mūsu pusē radās kļūda",
+      "title": "Mūsu serveris to nevarēja pabeigt",
       "description": "Mēs par to esam informēti. Lūdzu, pēc brīža mēģini vēlreiz."
     },
     "notFound": {

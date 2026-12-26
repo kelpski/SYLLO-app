@@ -5,25 +5,13 @@
 import { addDays, isoWeekday, localIsoDate, type IsoDate } from "@syllo/database";
 import {
   addMonthsLocal,
-  daysInMonth as utilsDaysInMonth,
   eachDayLocal,
-  getTimezoneOffsetMinutes,
   instantToLocal,
   localDateTimeToInstant,
   localTimeToMinutes,
-  startOfLocalDayInstant,
 } from "@syllo/utils";
 
 export { addDays, isoWeekday, localIsoDate, type IsoDate };
-
-export interface ZonedParts {
-  year: number;
-  month: number;
-  day: number;
-  hour: number;
-  minute: number;
-  second: number;
-}
 
 /** "HH:MM[:SS]" → "HH:MM" (Postgres `time` columns carry seconds). */
 const hhmm = (time: string) => {
@@ -31,27 +19,11 @@ const hhmm = (time: string) => {
   return `${h.padStart(2, "0")}:${m.padStart(2, "0")}`;
 };
 
-export function zonedParts(instant: Date, timeZone: string): ZonedParts {
-  const local = instantToLocal(instant, timeZone);
-  const [year, month, day] = local.date.split("-").map(Number) as [number, number, number];
-  return { year, month, day, hour: Math.floor(local.minutesOfDay / 60), minute: local.minutesOfDay % 60, second: instant.getUTCSeconds() };
-}
-
-/** Offset (ms) of `timeZone` from UTC at `instant`. */
-export function zoneOffsetMs(instant: Date, timeZone: string): number {
-  return getTimezoneOffsetMinutes(timeZone, instant) * 60_000;
-}
-
 /** The instant of a local wall-clock time ("HH:MM[:SS]") on `date` in `timeZone` (DST-safe). */
 export function zonedTimeToInstant(date: IsoDate, time: string, timeZone: string): Date {
   const [, , ss = "0"] = time.split(":");
   const base = localDateTimeToInstant(date, hhmm(time), timeZone);
   return Number(ss) ? new Date(base.getTime() + Number(ss) * 1000) : base;
-}
-
-/** Start of the local day `date` as an instant. */
-export function startOfLocalDay(date: IsoDate, timeZone: string): Date {
-  return startOfLocalDayInstant(date, timeZone);
 }
 
 /** Minutes since local midnight of `instant` in `timeZone`. */
@@ -90,9 +62,4 @@ export function startOfMonth(date: IsoDate): IsoDate {
 /** First day of the month `months` away from the month of `date`. */
 export function addMonths(date: IsoDate, months: number): IsoDate {
   return addMonthsLocal(startOfMonth(date), months);
-}
-
-export function daysInMonth(date: IsoDate): number {
-  const [y, m] = date.split("-").map(Number) as [number, number];
-  return utilsDaysInMonth(y, m);
 }

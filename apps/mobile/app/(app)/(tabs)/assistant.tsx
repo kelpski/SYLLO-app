@@ -323,6 +323,7 @@ export default function Assistant() {
 function HistorySheet({ sheetRef, onOpen }: { sheetRef: React.RefObject<SheetRef | null>; onOpen: (id: string) => void }) {
   const { t } = useI18n();
   const { colors } = useTheme();
+  const toast = useToast();
   const [search, setSearch] = useState("");
   const [state, setState] = useState<{ items: ConversationSummary[]; error: unknown; loading: boolean }>({ items: [], error: null, loading: false });
   const load = async (q: string) => {
@@ -350,7 +351,12 @@ function HistorySheet({ sheetRef, onOpen }: { sheetRef: React.RefObject<SheetRef
               icon={Trash}
               size={32}
               accessibilityLabel={t("common.actions.delete")}
-              onPress={() => void conversations.remove(c.id).then(() => load(search)).catch(() => undefined)}
+              onPress={() =>
+                void conversations.remove(c.id).then(
+                  () => load(search),
+                  () => toast.show({ message: t("mobile.ai.deleteFailed"), tone: "error" }),
+                )
+              }
             />
           </View>
         ))}

@@ -3,6 +3,7 @@ import { formatEngineMessage } from "@syllo/i18n";
 import { ExpoPushSender, loadPushConfig } from "@syllo/notifications";
 import { createHandler } from "@/lib/api/server";
 import { requireAdmin } from "@/lib/api/context";
+import { errorMessage } from "@syllo/utils";
 
 export const dynamic = "force-dynamic";
 export const maxDuration = 300;
@@ -36,7 +37,7 @@ export const POST = createHandler({
         cancelled += r.cancelled;
       } catch (error) {
         failures++;
-        logger.warn("cron.notifications.plan_failed", { error: error instanceof Error ? error.message : String(error) });
+        logger.warn("cron.notifications.plan_failed", { error: errorMessage(error) });
       }
     }
     const sender = new ExpoPushSender({ config: loadPushConfig(process.env) });

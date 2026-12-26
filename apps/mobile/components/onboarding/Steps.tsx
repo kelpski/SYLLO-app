@@ -36,6 +36,7 @@ import { calendarPermission, importDeviceEvents, listDeviceCalendars } from "@/l
 import { useI18n, type Locale } from "@/lib/i18n";
 import { getPermission, registerForPush, requestPermission } from "@/lib/notifications/device";
 import { buildWeeklyRRule, COMMITMENT_TYPES, defaultSubjectAppearance, hmToMinutes, LV_DEFAULT_SUBJECTS, type CommitmentKind } from "@/lib/onboarding";
+import { ignoreFailure } from "@/lib/ignoreFailure";
 import { requireSupabase } from "@/lib/supabase";
 import { useTheme } from "@/lib/theme/ThemeProvider";
 import { subjectVariant } from "@/theme/tokens";
@@ -45,7 +46,7 @@ export interface StepProps {
   onBack?: () => void;
 }
 
-export function StepShell({ title, subtitle, children }: { title: string; subtitle?: string; children: ReactNode }) {
+function StepShell({ title, subtitle, children }: { title: string; subtitle?: string; children: ReactNode }) {
   return (
     <View style={{ gap: 16 }}>
       <View style={{ gap: 6 }}>
@@ -512,7 +513,7 @@ export function NotificationsStep({ onNext, onBack }: StepProps) {
         }
       await updateUserPreferences(db, { quiet_hours_enabled: quiet, quiet_hours_start: qs, quiet_hours_end: qe });
       invalidate("notification_prefs", "preferences");
-      if (perm === "granted") await registerForPush(locale).catch(() => undefined);
+      if (perm === "granted") await ignoreFailure(registerForPush(locale), "register for push; retried on next launch");
     }, onNext);
 
   return (
