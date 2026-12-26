@@ -65,7 +65,7 @@ export function TimeGrid({ fromDate, days, items, now, width, onMove }: TimeGrid
       <View style={{ height: (END_HOUR - START_HOUR) * HOUR, flexDirection: "row" }}>
         <View style={{ width: GUTTER }}>
           {Array.from({ length: END_HOUR - START_HOUR }, (_, i) => (
-            <Text key={i} variant="caption" tone="subtle" tabular style={{ position: "absolute", top: i * HOUR - 7, right: 6 }}>
+            <Text key={`hour-${START_HOUR + i}`} variant="caption" tone="subtle" tabular style={{ position: "absolute", top: i * HOUR - 7, right: 6 }}>
               {String(START_HOUR + i).padStart(2, "0")}:00
             </Text>
           ))}
@@ -73,7 +73,7 @@ export function TimeGrid({ fromDate, days, items, now, width, onMove }: TimeGrid
         {dates.map((date, col) => (
           <View key={date} style={{ width: colWidth, borderLeftWidth: 1, borderColor: colors.border }}>
             {Array.from({ length: END_HOUR - START_HOUR }, (_, i) => (
-              <View key={i} style={{ position: "absolute", top: i * HOUR, left: 0, right: 0, height: 1, backgroundColor: withAlpha(colors.border, 0.6) }} />
+              <View key={`hour-${START_HOUR + i}`} style={{ position: "absolute", top: i * HOUR, left: 0, right: 0, height: 1, backgroundColor: withAlpha(colors.border, 0.6) }} />
             ))}
             {(byDay.get(date) ?? []).map((item) => (
               <GridItem

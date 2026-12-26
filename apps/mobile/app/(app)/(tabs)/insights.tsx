@@ -26,6 +26,7 @@ import { itemsToEngineEvents, preferencesToEngine, sessionToEngine, taskToEngine
 import { useCalendarItems } from "@/lib/planning/useTodayData";
 import { useTheme } from "@/lib/theme/ThemeProvider";
 import { subjectVariant } from "@/theme/tokens";
+import { withContentKeys } from "@syllo/utils";
 
 const toEntry = (g: GradeRow): GradeEntry | null =>
   g.value == null || (g.grading_system !== "lv_10" && g.grading_system !== "percentage")
@@ -121,7 +122,7 @@ export default function Insights() {
             <Card style={{ gap: 8, backgroundColor: colors.aiSoft }}>
               <Text variant="h4">{t("mobile.insights.learning")}</Text>
               {billing.gateFor("stats") === "allowed" ? (
-                learning.slice(0, 5).map((i, idx) => <Text key={idx} variant="body">• {tm(i.message, resolve)}</Text>)
+                withContentKeys(learning.slice(0, 5), (i) => tm(i.message, resolve)).map(({ key, item: i }) => <Text key={key} variant="body">• {tm(i.message, resolve)}</Text>)
               ) : (
                 <>
                   <Text variant="body" tone="muted">{t("mobile.billing.insightsTeaser", { count: learning.length })}</Text>
@@ -136,7 +137,7 @@ export default function Insights() {
         <Text variant="h4">{t("planning.workload.forecast")}</Text>
         <BarChart width={chartWidth} color={colors.warning} label={t("planning.workload.title")} data={workload.days.map((d) => ({ label: dayLabel(d.date), value: d.plannedMinutes }))} />
         {workload.highPressureDays.length ? <Text variant="footnote" tone="warning">{t("insights.messages.busyWeekAhead")}</Text> : null}
-        {workload.suggestions.slice(0, 2).map((s, i) => <Text key={i} variant="footnote" tone="muted">• {tm(s.message, resolve)}</Text>)}
+        {withContentKeys(workload.suggestions.slice(0, 2), (s) => tm(s.message, resolve)).map(({ key, item: s }) => <Text key={key} variant="footnote" tone="muted">• {tm(s.message, resolve)}</Text>)}
       </Card>
       <GradesSection grades={grades.data ?? []} loading={grades.loading} />
     </Screen>

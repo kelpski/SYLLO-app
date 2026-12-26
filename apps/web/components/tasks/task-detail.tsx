@@ -55,6 +55,7 @@ import { TaskAiActions } from "./task-ai-actions";
 import { localIsoDate, zonedTimeToInstant } from "@/lib/time";
 import { useNow } from "@/lib/use-now";
 import { TaskFormDialog } from "./task-form-dialog";
+import { withContentKeys } from "@syllo/utils";
 
 interface ExplanationMessage {
   key: string;
@@ -240,8 +241,8 @@ export function TaskDetail({ taskId, onClose, onDeleted, standalone = false }: {
         <section className="space-y-2">
           <SectionTag className="text-label">{t("priority.explanationTitle")}</SectionTag>
           <ul className="space-y-1 text-small text-foreground-secondary">
-            {reasons.map((r, i) => (
-              <li key={i}>• {t(r.key, r.params)}</li>
+            {withContentKeys(reasons, (r) => t(r.key, r.params)).map(({ key, item: r }) => (
+              <li key={key}>• {t(r.key, r.params)}</li>
             ))}
           </ul>
           <p className="text-caption text-foreground-muted">{task.manual_priority ? t("priority.manual") : t("priority.automatic")}</p>
@@ -276,8 +277,8 @@ export function TaskDetail({ taskId, onClose, onDeleted, standalone = false }: {
           {task.ai_summary ? <p className="text-body">{task.ai_summary}</p> : null}
           {aiSteps.length ? (
             <ol className="list-decimal space-y-1 pl-5 text-small">
-              {aiSteps.map((s, i) => (
-                <li key={i}>{s}</li>
+              {withContentKeys(aiSteps).map(({ key, item: s }) => (
+                <li key={key}>{s}</li>
               ))}
             </ol>
           ) : null}

@@ -11,6 +11,7 @@ import { useInvalidate, useQuery } from "@/lib/data/queries";
 import { useFormat } from "@/lib/format";
 import { useT } from "@/lib/i18n/client";
 import type { IntegrationStatus } from "@/lib/integrations-status";
+import { withContentKeys } from "@syllo/utils";
 
 interface Connection {
   id: string;
@@ -121,8 +122,8 @@ export function IntegrationsPage({ catalog }: { catalog: IntegrationStatus[] }) 
           <CheckCircle2 aria-hidden className="mt-0.5 size-5 text-success-text" />
           <div className="space-y-1 text-small">
             <p className="font-medium">{t("integrationsPage.icsDone", { count: icsResult.imported, name: icsResult.calendarName })}</p>
-            {icsResult.warnings.map((w, i) => (
-              <p key={i} className="text-foreground-secondary">
+            {withContentKeys(icsResult.warnings, (w) => t(w.key, w.params)).map(({ key, item: w }) => (
+              <p key={key} className="text-foreground-secondary">
                 {t(w.key, w.params)}
               </p>
             ))}

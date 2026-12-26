@@ -12,6 +12,7 @@ import { useInvalidate } from "@/lib/data/queries";
 import { useSupabase } from "@/lib/data/supabase-browser";
 import { useFormat } from "@/lib/format";
 import { useT } from "@/lib/i18n/client";
+import { withContentKeys } from "@syllo/utils";
 
 interface Explanation {
   mode: "direct" | "socratic";
@@ -112,8 +113,8 @@ export function TaskAiActions({ task, stepCount }: { task: TaskRow; stepCount: n
           <MathMarkdown text={result.explanation.explanation} />
           {result.explanation.steps.length ? (
             <ol className="list-decimal space-y-2 pl-5 text-small">
-              {result.explanation.steps.map((s, i) => (
-                <li key={i}>
+              {withContentKeys(result.explanation.steps, (s) => s.title).map(({ key, item: s }) => (
+                <li key={key}>
                   <p className="font-medium">{s.title}</p>
                   <MathMarkdown text={s.content} className="text-foreground-secondary" />
                 </li>
@@ -124,8 +125,8 @@ export function TaskAiActions({ task, stepCount }: { task: TaskRow; stepCount: n
             <div className="text-small">
               <p className="font-medium">{t("taskAi.hints")}</p>
               <ul className="list-disc pl-5 text-foreground-secondary">
-                {result.explanation.hints.map((h, i) => (
-                  <li key={i}>{h}</li>
+                {withContentKeys(result.explanation.hints).map(({ key, item: h }) => (
+                  <li key={key}>{h}</li>
                 ))}
               </ul>
             </div>
@@ -134,8 +135,8 @@ export function TaskAiActions({ task, stepCount }: { task: TaskRow; stepCount: n
             <div className="text-small">
               <p className="font-medium">{t("taskAi.checkYourself")}</p>
               <ul className="list-disc pl-5 text-foreground-secondary">
-                {result.explanation.checkQuestions.map((h, i) => (
-                  <li key={i}>{h}</li>
+                {withContentKeys(result.explanation.checkQuestions).map(({ key, item: h }) => (
+                  <li key={key}>{h}</li>
                 ))}
               </ul>
             </div>
@@ -148,8 +149,8 @@ export function TaskAiActions({ task, stepCount }: { task: TaskRow; stepCount: n
         <Card variant="ai" padding="md" className="space-y-2">
           {result.rationale ? <p className="text-small text-foreground-secondary">{result.rationale}</p> : null}
           <ul className="space-y-1.5">
-            {result.subtasks.map((s, i) => (
-              <li key={i} className="flex items-center gap-2">
+            {withContentKeys(result.subtasks, (s) => s.title).map(({ key, item: s }, i) => (
+              <li key={key} className="flex items-center gap-2">
                 <span className="flex-1 text-body">{s.title}</span>
                 {s.estimatedMinutes ? <Badge>{f.duration(s.estimatedMinutes)}</Badge> : null}
                 <Button size="sm" variant="ghost" leadingIcon={<Plus />} disabled={added.has(i)} onClick={() => void addSteps([{ ...s, index: i }])}>

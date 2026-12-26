@@ -53,7 +53,7 @@ export function FlashcardGenerator({
   const [topic, setTopic] = useState("");
   const [count, setCount] = useState(12);
   const [loading, setLoading] = useState(false);
-  const [cards, setCards] = useState<(GeneratedCard & { keep: boolean })[] | null>(null);
+  const [cards, setCards] = useState<(GeneratedCard & { id: string; keep: boolean })[] | null>(null);
   const [subjectId, setSubjectId] = useState<string | null>(defaultSubjectId);
   const [deckId, setDeckId] = useState<string>(defaultDeckId ?? NEW_DECK);
   const [deckTitle, setDeckTitle] = useState(defaultDeckTitle ?? "");
@@ -76,7 +76,7 @@ export function FlashcardGenerator({
         count,
         locale,
       });
-      setCards(res.cards.map((c) => ({ ...c, keep: true })));
+      setCards(res.cards.map((c) => ({ ...c, id: crypto.randomUUID(), keep: true })));
       setSubjectId(res.subjectId ?? defaultSubjectId);
     } catch (e) {
       if (isRequiresConfiguration(e)) setConfigMissing(true);
@@ -148,7 +148,7 @@ export function FlashcardGenerator({
       </div>
       <ul className="space-y-2">
         {cards.map((c, i) => (
-          <li key={i}>
+          <li key={c.id}>
             <Card variant="muted" className="flex gap-3 p-3">
               <Checkbox checked={c.keep} onCheckedChange={(v) => setCards((cur) => cur!.map((x, j) => (j === i ? { ...x, keep: v === true } : x)))} aria-label={st("flashcards.keepCard")} className="mt-1" />
               <div className="min-w-0 flex-1 space-y-1.5">

@@ -170,8 +170,8 @@ export function SubjectsManager() {
 
       {subjects.isPending ? (
         <ul className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
-          {Array.from({ length: 6 }, (_, i) => (
-            <li key={i}>
+          {Array.from({ length: 6 }, (_, n) => (
+            <li key={`skeleton-${n}`}>
               <Skeleton className="h-36 rounded-card" />
             </li>
           ))}

@@ -14,6 +14,7 @@ import { useI18n } from "@/lib/i18n";
 import { applyProposal, requestProposal, undoProposal, type PlanningProposal, type ProposalTrigger } from "@/lib/planning/api";
 import { useTheme } from "@/lib/theme/ThemeProvider";
 import { hhmm } from "@/lib/time";
+import { withContentKeys } from "@syllo/utils";
 
 export interface ProposalSheetRef {
   open: (trigger?: ProposalTrigger) => void;
@@ -101,8 +102,8 @@ export const ProposalSheet = forwardRef<ProposalSheetRef>(function ProposalSheet
           <>
             <Text variant="body" tone="muted">{t("planning.proposal.subtitle")}</Text>
             <Text variant="bodyStrong">{t("planning.proposal.summary", { count: total })}</Text>
-            {(p?.explanation ?? []).slice(0, 3).map((m, i) => (
-              <Text key={i} variant="footnote" tone="muted">• {tm(m, (kind, id) => (kind === "task" ? byId.get(id)?.title : null))}</Text>
+            {withContentKeys((p?.explanation ?? []).slice(0, 3), (m) => tm(m, (kind, id) => (kind === "task" ? byId.get(id)?.title : null))).map(({ key, item: m }) => (
+              <Text key={key} variant="footnote" tone="muted">• {tm(m, (kind, id) => (kind === "task" ? byId.get(id)?.title : null))}</Text>
             ))}
             {showChanges ? (
               <View style={{ gap: 8 }}>

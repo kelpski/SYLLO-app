@@ -3,7 +3,7 @@
  * subtasks (add / complete / delete), edit fields, start focus, AI actions, delete.
  */
 import { computePriority } from "@syllo/planning-engine";
-import { addDaysLocal } from "@syllo/utils";
+import { addDaysLocal, withContentKeys } from "@syllo/utils";
 import { Stack, router, useLocalSearchParams } from "expo-router";
 import { CalendarClock, Play, Sparkles, Trash, X } from "lucide-react-native";
 import { useMemo, useState } from "react";
@@ -130,7 +130,7 @@ export default function TaskDetail() {
           {steps.length ? (
             <>
               <Text variant="overline" style={{ color: colors.aiText }}>{t("tasks.details.aiSteps")}</Text>
-              {steps.map((s, i) => <Text key={i} variant="body">{i + 1}. {s}</Text>)}
+              {withContentKeys(steps).map(({ key, item: s }, i) => <Text key={key} variant="body">{i + 1}. {s}</Text>)}
             </>
           ) : null}
         </Card>

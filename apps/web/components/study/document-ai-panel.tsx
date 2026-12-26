@@ -10,6 +10,7 @@ import { useLocale } from "@/lib/i18n/client";
 import { apiErrorKey, isRequiresConfiguration, useAiStatus, useStudyApi } from "@/lib/study/queries";
 import { useST } from "@/lib/study/use-st";
 import { AiLabel, AiRequiresConfiguration, InfoNote } from "./common";
+import { withContentKeys } from "@syllo/utils";
 
 interface Citation {
   ref: number;
@@ -35,7 +36,7 @@ export function AskPanel({ documentIds, titles, onCite }: { documentIds: readonl
   const { toast } = useToast();
   const status = useAiStatus();
   const [question, setQuestion] = useState("");
-  const [history, setHistory] = useState<Answer[]>([]);
+  const [history, setHistory] = useState<(Answer & { id: string })[]>([]);
   const [loading, setLoading] = useState(false);
   const [configMissing, setConfigMissing] = useState(false);
   const [needsPro, setNeedsPro] = useState(false);
@@ -50,7 +51,7 @@ export function AskPanel({ documentIds, titles, onCite }: { documentIds: readonl
     setLoading(true);
     try {
       const res = await api.post<Omit<Answer, "question">>("/api/v1/documents/ask", { question: q, documentIds, locale });
-      setHistory((h) => [...h, { question: q, ...res }]);
+      setHistory((h) => [...h, { id: crypto.randomUUID(), question: q, ...res }]);
       setQuestion("");
     } catch (e) {
       if (isRequiresConfiguration(e)) setConfigMissing(true);
@@ -73,8 +74,8 @@ export function AskPanel({ documentIds, titles, onCite }: { documentIds: readonl
       </div>
       <div className="min-h-0 flex-1 space-y-4 overflow-auto">
         {history.length === 0 ? <InfoNote>{st("ask.intro")}</InfoNote> : null}
-        {history.map((a, i) => (
-          <div key={i} className="space-y-2">
+        {history.map((a) => (
+          <div key={a.id} className="space-y-2">
             <p className="ml-auto w-fit max-w-[90%] rounded-card bg-primary-soft px-3 py-2 text-small">{a.question}</p>
             <Card variant="ai" className="space-y-2 p-3">
               <AiLabel />
@@ -253,8 +254,8 @@ export function SummaryPanel({
             <BookOpenCheck aria-hidden className="size-4" /> {st("summary.keyConcepts")}
           </h3>
           <ul className="space-y-2">
-            {s.keyConcepts.map((k, i) => (
-              <li key={i}>
+            {withContentKeys(s.keyConcepts, (k) => k.concept).map(({ key, item: k }) => (
+              <li key={key}>
                 <span className="font-medium">{k.concept}</span>
                 {pages(k.pageRefs)}
                 <p className="text-foreground-secondary">{k.explanation}</p>
@@ -267,8 +268,8 @@ export function SummaryPanel({
         <section>
           <h3 className="mb-1.5 font-semibold">{st("summary.definitions")}</h3>
           <dl className="space-y-1.5">
-            {s.definitions.map((d, i) => (
-              <div key={i}>
+            {withContentKeys(s.definitions, (d) => d.term).map(({ key, item: d }) => (
+              <div key={key}>
                 <dt className="inline font-medium">{d.term}</dt>
                 {d.pageRef ? pages([d.pageRef]) : null}
                 <dd className="text-foreground-secondary">{d.definition}</dd>
@@ -281,8 +282,8 @@ export function SummaryPanel({
         <section>
           <h3 className="mb-1.5 font-semibold">{st("summary.sections")}</h3>
           <ul className="space-y-1.5">
-            {s.sections.map((sec, i) => (
-              <li key={i}>
+            {withContentKeys(s.sections, (sec) => sec.heading).map(({ key, item: sec }) => (
+              <li key={key}>
                 <span className="font-medium">{sec.heading}</span>
                 {pages(sec.pageRefs)}
                 <p className="text-foreground-secondary">{sec.summary}</p>
@@ -297,8 +298,8 @@ export function SummaryPanel({
             <FileQuestion aria-hidden className="size-4" /> {st("summary.examQuestions")}
           </h3>
           <ul className="list-disc space-y-1 pl-5 text-foreground-secondary">
-            {s.possibleExamQuestions.map((q, i) => (
-              <li key={i}>{q}</li>
+            {withContentKeys(s.possibleExamQuestions).map(({ key, item: q }) => (
+              <li key={key}>{q}</li>
             ))}
           </ul>
         </section>

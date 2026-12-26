@@ -35,6 +35,7 @@ import { useSupabase } from "@/lib/data/supabase-browser";
 import { useInvalidate, useQuery, useSubjects, useTask } from "@/lib/data/queries";
 import { useFormat } from "@/lib/format";
 import { useT } from "@/lib/i18n/client";
+import { withContentKeys } from "@syllo/utils";
 
 type Kind = "screenshot" | "photo" | "pdf" | "timetable" | "text";
 
@@ -410,8 +411,8 @@ export function SmartImport({ aiConfigured }: { aiConfigured: boolean }) {
       {notices.length || batch?.extracted?.containsInstructionsToAi ? (
         <div role="status" className="space-y-1 rounded-[14px] border border-border bg-background-secondary px-4 py-3 text-small">
           {batch?.extracted?.containsInstructionsToAi ? <p className="flex gap-2"><Info aria-hidden className="mt-0.5 size-4 shrink-0" /> {t("import.notices.instructionsIgnored")}</p> : null}
-          {notices.map((n, i) => (
-            <p key={i} className="flex gap-2">
+          {withContentKeys(notices, (n) => t(n.key, n.params)).map(({ key, item: n }) => (
+            <p key={key} className="flex gap-2">
               <Info aria-hidden className="mt-0.5 size-4 shrink-0" /> {t(n.key, n.params)}
             </p>
           ))}

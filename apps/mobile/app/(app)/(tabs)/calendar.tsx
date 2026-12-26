@@ -236,13 +236,13 @@ function MonthGrid({ from, anchor, today, items, onPick }: { from: string; ancho
     <Card style={{ gap: 6 }}>
       <View style={{ flexDirection: "row" }}>
         {Array.from({ length: 7 }, (_, i) => (
-          <Text key={i} variant="caption" tone="muted" align="center" style={{ flex: 1 }}>
+          <Text key={addDaysLocal(from, i)} variant="caption" tone="muted" align="center" style={{ flex: 1 }}>
             {new Date(`${addDaysLocal(from, i)}T12:00:00Z`).toLocaleDateString(intlLocale, { weekday: "narrow", timeZone: "UTC" })}
           </Text>
         ))}
       </View>
       {Array.from({ length: 6 }, (_, w) => (
-        <View key={w} style={{ flexDirection: "row" }}>
+        <View key={addDaysLocal(from, w * 7)} style={{ flexDirection: "row" }}>
           {Array.from({ length: 7 }, (_, i) => {
             const d = addDaysLocal(from, w * 7 + i);
             const p = localDateParts(d);

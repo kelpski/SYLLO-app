@@ -93,8 +93,8 @@ export function SubjectSelect({
 export function LoadingCards({ count = 3, className }: { count?: number; className?: string }) {
   return (
     <div className={cn("grid gap-4 sm:grid-cols-2 xl:grid-cols-3", className)}>
-      {Array.from({ length: count }, (_, i) => (
-        <Skeleton key={i} className="h-32 rounded-card" />
+      {Array.from({ length: count }, (_, n) => (
+        <Skeleton key={`skeleton-${n}`} className="h-32 rounded-card" />
       ))}
     </div>
   );
