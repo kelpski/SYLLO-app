@@ -4,6 +4,7 @@ import { Button, Card, EmptyState, cn } from "@syllo/ui";
 import { BarChart3, Table2 } from "lucide-react";
 import { useState, type ReactNode } from "react";
 import { useST } from "@/lib/study/use-st";
+import { withContentKeys } from "@syllo/utils";
 
 /**
  * Small dependency-free charts (HTML/SVG) following the app tokens: one axis, thin marks with
@@ -46,10 +47,10 @@ export function ChartCard({ title, description, table, empty, emptyText, childre
               </tr>
             </thead>
             <tbody className="divide-y divide-border tabular-nums">
-              {table.rows.map((r, i) => (
-                <tr key={i}>
-                  {r.map((v, j) => (
-                    <td key={j} className="py-1 pr-3">
+              {withContentKeys(table.rows, (r) => r.join("|")).map(({ key, item: r }) => (
+                <tr key={key}>
+                  {withContentKeys(r).map(({ key: cellKey, item: v }) => (
+                    <td key={cellKey} className="py-1 pr-3">
                       {v}
                     </td>
                   ))}
@@ -201,8 +202,8 @@ export function Heatmap({ cells, weekdayLabels, weekStart = 1, ariaLabel, legend
         {weekdayLabels.map((w) => (
           <span key={w}>{w}</span>
         ))}
-        {Array.from({ length: lead }, (_, i) => (
-          <span key={`l${i}`} />
+        {Array.from({ length: lead }, (_, n) => (
+          <span key={`lead-blank-${n}`} />
         ))}
         {cells.map((c) => (
           <span key={c.date} title={c.tip} className={cn("h-8 rounded-[4px] text-[10px] leading-8", HEAT[c.level], c.level >= 3 ? "text-primary-foreground" : "text-foreground-muted")}>

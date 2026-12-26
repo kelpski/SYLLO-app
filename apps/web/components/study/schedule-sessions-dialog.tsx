@@ -54,7 +54,7 @@ export function ScheduleSessionsDialog({
   const { timeZone } = useRegion();
   const invalidate = useInvalidate();
   const { toast } = useToast();
-  const [rows, setRows] = useState(() => proposals.map((p) => ({ ...p, startTime: p.startTime ?? "17:00", keep: true })));
+  const [rows, setRows] = useState(() => proposals.map((p) => ({ ...p, id: crypto.randomUUID(), startTime: p.startTime ?? "17:00", keep: true })));
   const [saving, setSaving] = useState(false);
 
   const keep = rows.filter((r) => r.keep && r.minutes > 0 && /^\d{4}-\d{2}-\d{2}$/.test(r.date));
@@ -99,7 +99,7 @@ export function ScheduleSessionsDialog({
         </DialogHeader>
         <ul className="max-h-[50vh] space-y-2 overflow-auto">
           {rows.map((r, i) => (
-            <li key={i} className="grid grid-cols-[auto_1fr] items-center gap-3 rounded-control bg-background-secondary p-3 sm:grid-cols-[auto_1fr_auto_auto_auto]">
+            <li key={r.id} className="grid grid-cols-[auto_1fr] items-center gap-3 rounded-control bg-background-secondary p-3 sm:grid-cols-[auto_1fr_auto_auto_auto]">
               <Checkbox checked={r.keep} onCheckedChange={(v) => setRows((cur) => cur.map((x, j) => (j === i ? { ...x, keep: v === true } : x)))} aria-label={st("schedule.include")} />
               <Input value={r.title} onChange={(e) => setRows((cur) => cur.map((x, j) => (j === i ? { ...x, title: e.target.value } : x)))} aria-label={st("schedule.sessionTitle")} />
               <DateInput value={r.date} onValueChange={(v) => setRows((cur) => cur.map((x, j) => (j === i ? { ...x, date: v } : x)))} aria-label={st("schedule.date")} />

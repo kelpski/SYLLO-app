@@ -286,7 +286,7 @@ export function CalendarView() {
         <div className="grid" style={{ gridTemplateColumns: `56px repeat(${days.length}, minmax(0,1fr))`, height: 24 * HOUR_PX }}>
           <div className="relative">
             {Array.from({ length: 24 }, (_, h) => (
-              <span key={h} className="absolute right-2 -translate-y-1/2 text-caption tabular-nums text-foreground-muted" style={{ top: h * HOUR_PX }}>
+              <span key={`hour-${h}`} className="absolute right-2 -translate-y-1/2 text-caption tabular-nums text-foreground-muted" style={{ top: h * HOUR_PX }}>
                 {h === 0 ? "" : f.time(zonedTimeToInstant(today, `${String(h).padStart(2, "0")}:00`, timeZone))}
               </span>
             ))}
@@ -308,7 +308,7 @@ export function CalendarView() {
                 }}
               >
                 {Array.from({ length: 24 }, (_, h) => (
-                  <div key={h} aria-hidden className="pointer-events-none absolute inset-x-0 border-t border-border/70" style={{ top: h * HOUR_PX }} />
+                  <div key={`hour-${h}`} aria-hidden className="pointer-events-none absolute inset-x-0 border-t border-border/70" style={{ top: h * HOUR_PX }} />
                 ))}
                 {shown.map((i) => renderBlock(i, layout.get(i.key)))}
                 {d === today ? (

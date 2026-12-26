@@ -49,6 +49,7 @@ import { localIsoDate, type IsoDate } from "@/lib/time";
 import { useNow } from "@/lib/use-now";
 import { AiLabel, AiRequiresConfiguration, InfoNote, LoadingCards, QueryError, SubjectLabel } from "./common";
 import { ScheduleSessionsDialog } from "./schedule-sessions-dialog";
+import { withContentKeys } from "@syllo/utils";
 
 type PlanSession = RevisionPlanOutput["sessions"][number];
 
@@ -338,11 +339,11 @@ function RevisionPlanDialog({ target, subject, version, onClose }: { target: Pre
               <section>
                 <h3 className="mb-2 text-small font-semibold">{st("plan.sessions")}</h3>
                 <ol className="space-y-2">
-                  {proposal.sessions.map((s: PlanSession, i: number) => {
+                  {withContentKeys(proposal.sessions, (s: PlanSession) => `${s.date} ${s.startTime ?? ""} ${s.focus}`).map(({ key, item: s }) => {
                     const isFinal = structure!.finalRevision === s;
                     const isMilestone = structure!.milestones.includes(s);
                     return (
-                      <li key={i} className="rounded-control border border-border p-3 text-small">
+                      <li key={key} className="rounded-control border border-border p-3 text-small">
                         <div className="flex flex-wrap items-center gap-2">
                           <span className="font-medium">{fmt.dateOnly(s.date as IsoDate, "weekdayDayMonth")}</span>
                           {s.startTime ? <span className="text-foreground-muted">{s.startTime}</span> : null}
@@ -362,8 +363,8 @@ function RevisionPlanDialog({ target, subject, version, onClose }: { target: Pre
                 <section>
                   <h3 className="mb-1 text-small font-semibold">{st("plan.tips")}</h3>
                   <ul className="list-disc pl-5 text-small text-foreground-secondary">
-                    {proposal.tips.map((tip, i) => (
-                      <li key={i}>{tip}</li>
+                    {withContentKeys(proposal.tips).map(({ key, item: tip }) => (
+                      <li key={key}>{tip}</li>
                     ))}
                   </ul>
                 </section>
@@ -372,8 +373,8 @@ function RevisionPlanDialog({ target, subject, version, onClose }: { target: Pre
                 <section>
                   <h3 className="mb-1 text-small font-semibold">{st("plan.assumptions")}</h3>
                   <ul className="list-disc pl-5 text-caption text-foreground-muted">
-                    {proposal.assumptions.map((a, i) => (
-                      <li key={i}>{a}</li>
+                    {withContentKeys(proposal.assumptions).map(({ key, item: a }) => (
+                      <li key={key}>{a}</li>
                     ))}
                   </ul>
                 </section>

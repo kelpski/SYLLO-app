@@ -50,6 +50,7 @@ import { addDays, localIsoDate } from "@/lib/time";
 import { AiLabel, InfoNote, LoadingCards, SectionTitle, SubjectLabel } from "./common";
 import { ScheduleSessionsDialog } from "./schedule-sessions-dialog";
 import { TestConfig, type ExplanationMode, type TestSource } from "./test-config";
+import { withContentKeys } from "@syllo/utils";
 
 export function PracticeTests({
   quizId,
@@ -157,8 +158,8 @@ function AnswerInput({ q, value, onChange, disabled }: { q: PracticeQuestion; va
     case "single_choice":
       return (
         <RadioGroup value={value?.kind === "choice" ? String(value.indexes[0] ?? "") : ""} onValueChange={(v) => onChange({ kind: "choice", indexes: [Number(v)] })} disabled={disabled} className="space-y-2">
-          {q.options.map((o, i) => (
-            <label key={i} className="flex items-center gap-3 rounded-control border border-border p-3 hover:bg-hover">
+          {withContentKeys(q.options).map(({ key, item: o }, i) => (
+            <label key={key} className="flex items-center gap-3 rounded-control border border-border p-3 hover:bg-hover">
               <RadioGroupItem value={String(i)} /> <span>{o}</span>
             </label>
           ))}
@@ -169,8 +170,8 @@ function AnswerInput({ q, value, onChange, disabled }: { q: PracticeQuestion; va
       return (
         <div className="space-y-2">
           <p className="text-caption text-foreground-muted">{st("tests.selectAll")}</p>
-          {q.options.map((o, i) => (
-            <label key={i} className="flex items-center gap-3 rounded-control border border-border p-3 hover:bg-hover">
+          {withContentKeys(q.options).map(({ key, item: o }, i) => (
+            <label key={key} className="flex items-center gap-3 rounded-control border border-border p-3 hover:bg-hover">
               <Checkbox
                 disabled={disabled}
                 checked={sel.has(i)}
@@ -560,12 +561,12 @@ function TestResults({
                     {e.source === "ai" ? <AiLabel text={st("tests.aiEvaluation")} /> : <Badge variant="neutral">{st("tests.selfEvaluation")}</Badge>}
                     <p>{st("tests.points", { points: Math.round(e.points * q.points * 100) / 100, max: q.points })}</p>
                     {e.feedback ? <p className="text-foreground-secondary">{e.feedback}</p> : null}
-                    {e.missingPoints?.length ? <ul className="list-disc pl-5 text-foreground-secondary">{e.missingPoints.map((m, j) => <li key={j}>{m}</li>)}</ul> : null}
+                    {e.missingPoints?.length ? <ul className="list-disc pl-5 text-foreground-secondary">{withContentKeys(e.missingPoints).map(({ key, item: m }) => <li key={key}>{m}</li>)}</ul> : null}
                   </div>
                 ) : (
                   <div className="flex flex-wrap items-center gap-2">
                     {q.correct.kind === "open" && q.correct.rubric.length ? (
-                      <ul className="w-full list-disc pl-5 text-caption text-foreground-secondary">{q.correct.rubric.map((r, j) => <li key={j}>{r}</li>)}</ul>
+                      <ul className="w-full list-disc pl-5 text-caption text-foreground-secondary">{withContentKeys(q.correct.rubric).map(({ key, item: r }) => <li key={key}>{r}</li>)}</ul>
                     ) : null}
                     <span className="text-caption text-foreground-muted">{st("tests.selfCheck")}</span>
                     {([1, 0.5, 0] as const).map((p) => (

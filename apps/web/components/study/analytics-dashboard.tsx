@@ -33,6 +33,7 @@ import { addDays, localIsoDate, zonedTimeToInstant, type IsoDate } from "@/lib/t
 import { useNow } from "@/lib/use-now";
 import { BarChart, ChartCard, Heatmap, LineChart, ShareBars } from "./charts";
 import { InfoNote, LoadingCards, QueryError, StatTile, SubjectLabel } from "./common";
+import { withContentKeys } from "@syllo/utils";
 
 interface InsightsResponse {
   insights: Insight[];
@@ -178,8 +179,8 @@ export function AnalyticsDashboard() {
             <p className="text-small text-foreground-secondary">{st("analytics.insightsEmpty")}</p>
           ) : (
             <ul className="space-y-2">
-              {(insights.data?.insights ?? []).map((ins, i) => (
-                <li key={i} className="text-small">
+              {withContentKeys(insights.data?.insights ?? [], insightText).map(({ key, item: ins }) => (
+                <li key={key} className="text-small">
                   {insightText(ins)} <span className="text-caption text-foreground-muted">({st("analytics.basedOn", { count: ins.sampleSize })})</span>
                 </li>
               ))}

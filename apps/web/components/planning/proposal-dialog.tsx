@@ -7,6 +7,7 @@ import { apiErrorInfo } from "@/lib/api/client";
 import { useFormat } from "@/lib/format";
 import { useT } from "@/lib/i18n/client";
 import { useEngineText, useProposalActions, type ProposalResponse } from "@/lib/planning/api";
+import { withContentKeys } from "@syllo/utils";
 
 type ChangeRow =
   | { id: string; kind: "moved"; taskId: string | null; from: { start: string; end: string }; to: { start: string; end: string } }
@@ -101,8 +102,8 @@ export function ProposalDialog({ open, onOpenChange, data }: { open: boolean; on
 
             {p.explanation.length ? (
               <ul className="space-y-1 rounded-[12px] bg-ai-soft/60 px-4 py-3 text-small">
-                {p.explanation.slice(0, 5).map((m, i) => (
-                  <li key={i} className="flex gap-2">
+                {withContentKeys(p.explanation.slice(0, 5), text).map(({ key, item: m }) => (
+                  <li key={key} className="flex gap-2">
                     <Sparkles aria-hidden className="mt-0.5 size-3.5 shrink-0 text-ai-text" />
                     {text(m)}
                   </li>

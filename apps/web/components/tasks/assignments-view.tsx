@@ -385,8 +385,8 @@ export function AssignmentsView() {
           <Card className="p-2">
             {tasksQuery.isPending ? (
               <div className="space-y-2 p-2" aria-busy>
-                {Array.from({ length: 6 }, (_, i) => (
-                  <Skeleton key={i} className="h-14 rounded-[12px]" />
+                {Array.from({ length: 6 }, (_, n) => (
+                  <Skeleton key={`skeleton-${n}`} className="h-14 rounded-[12px]" />
                 ))}
               </div>
             ) : tasksQuery.isError ? (

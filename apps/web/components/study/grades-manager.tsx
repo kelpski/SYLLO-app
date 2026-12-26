@@ -471,7 +471,7 @@ function GradeSimulator({
   const [picked, setPicked] = useState<string | null>(null);
   const subjectId = picked && subjects.some((s) => s.id === picked) ? picked : (subjects[0]?.id ?? null);
   const setSubjectId = setPicked;
-  const [hypo, setHypo] = useState<{ value: string; weight: string }[]>([]);
+  const [hypo, setHypo] = useState<{ id: string; value: string; weight: string }[]>([]);
   const goal = goals.find((g) => g.subject_id === subjectId && g.status === "active" && g.target_value !== null);
   const [target, setTarget] = useState<string>("");
   const [upcoming, setUpcoming] = useState("1");
@@ -514,7 +514,7 @@ function GradeSimulator({
             <h3 className="text-small font-semibold">{st("grades.simulator.addHypothetical")}</h3>
             <ul className="space-y-2">
               {hypo.map((h, i) => (
-                <li key={i} className="flex items-center gap-2">
+                <li key={h.id} className="flex items-center gap-2">
                   <Input className="w-24" inputMode="decimal" value={h.value} placeholder="1–10" aria-label={st("grades.value")} onChange={(e) => setHypo((cur) => cur.map((x, j) => (j === i ? { ...x, value: e.target.value } : x)))} />
                   <span className="text-caption text-foreground-muted">×</span>
                   <Input className="w-20" inputMode="decimal" value={h.weight} aria-label={st("grades.weight")} onChange={(e) => setHypo((cur) => cur.map((x, j) => (j === i ? { ...x, weight: e.target.value } : x)))} />
@@ -524,7 +524,7 @@ function GradeSimulator({
                 </li>
               ))}
             </ul>
-            <Button size="sm" variant="outline" leadingIcon={<Plus />} onClick={() => setHypo((cur) => [...cur, { value: "", weight: "1" }])}>
+            <Button size="sm" variant="outline" leadingIcon={<Plus />} onClick={() => setHypo((cur) => [...cur, { id: crypto.randomUUID(), value: "", weight: "1" }])}>
               {st("grades.simulator.addHypothetical")}
             </Button>
             <div className="grid grid-cols-2 gap-3 rounded-control bg-background-secondary p-3 text-small">

@@ -205,8 +205,8 @@ export function OverviewDashboard() {
             <CardContent className="px-2 pb-2">
               {loading ? (
                 <div className="space-y-2 px-3 pb-3">
-                  {[0, 1, 2].map((i) => (
-                    <Skeleton key={i} className="h-12" />
+                  {[0, 1, 2].map((n) => (
+                    <Skeleton key={`skeleton-${n}`} className="h-12" />
                   ))}
                 </div>
               ) : priorities.length === 0 ? (
@@ -391,9 +391,9 @@ function QuickAction({ icon, label, href, onClick }: { icon: React.ReactNode; la
 function GettingStarted({ hasSubjects, hasLessons, onAddTask }: { hasSubjects: boolean; hasLessons: boolean; onAddTask: () => void }) {
   const t = useT();
   const steps = [
-    { done: hasSubjects, title: t("dash.start.subjects"), body: t("dash.start.subjectsBody"), action: <Button asChild size="sm"><Link href="/subjects">{t("subjectsPage.add")}</Link></Button> },
-    { done: hasLessons, title: t("dash.start.timetable"), body: t("dash.start.timetableBody"), action: <Button asChild size="sm" variant="outline"><Link href="/settings?section=academic">{t("cal.addTimetable")}</Link></Button> },
-    { done: false, title: t("dash.start.task"), body: t("dash.start.taskBody"), action: <Button size="sm" variant="outline" onClick={onAddTask}>{t("tasks.actions.add")}</Button> },
+    { id: "subjects", done: hasSubjects, title: t("dash.start.subjects"), body: t("dash.start.subjectsBody"), action: <Button asChild size="sm"><Link href="/subjects">{t("subjectsPage.add")}</Link></Button> },
+    { id: "timetable", done: hasLessons, title: t("dash.start.timetable"), body: t("dash.start.timetableBody"), action: <Button asChild size="sm" variant="outline"><Link href="/settings?section=academic">{t("cal.addTimetable")}</Link></Button> },
+    { id: "task", done: false, title: t("dash.start.task"), body: t("dash.start.taskBody"), action: <Button size="sm" variant="outline" onClick={onAddTask}>{t("tasks.actions.add")}</Button> },
   ];
   return (
     <Card variant="ai" padding="lg" className="mb-6 space-y-4">
@@ -403,7 +403,7 @@ function GettingStarted({ hasSubjects, hasLessons, onAddTask }: { hasSubjects: b
       </div>
       <ol className="grid gap-3 md:grid-cols-3">
         {steps.map((s, i) => (
-          <li key={i} className="flex flex-col gap-2 rounded-[14px] border border-border bg-card p-4">
+          <li key={s.id} className="flex flex-col gap-2 rounded-[14px] border border-border bg-card p-4">
             <span className={cn("grid size-7 place-items-center rounded-full text-small font-semibold", s.done ? "bg-success text-white" : "bg-primary-soft text-primary-text")}>{s.done ? <Check aria-hidden className="size-4" /> : i + 1}</span>
             <p className="text-body font-semibold">{s.title}</p>
             <p className="flex-1 text-small text-foreground-secondary">{s.body}</p>

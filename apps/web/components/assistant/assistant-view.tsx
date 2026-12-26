@@ -49,6 +49,7 @@ import { useLocale, useT } from "@/lib/i18n/client";
 import { useNow } from "@/lib/use-now";
 import { isAiLimitReached, isProRequired, ProUpgradeCard } from "@/components/billing/pro-upgrade-card";
 import { MathMarkdown } from "./math-markdown-lazy";
+import { withContentKeys } from "@syllo/utils";
 
 // ── types (mirror of @syllo/api ChatStreamEvent) ─────────────────────────────
 
@@ -716,12 +717,12 @@ function ConfirmationCard({ c, onDecide }: { c: Confirmation; onDecide: (confirm
         </div>
       </div>
       <ul className="space-y-1.5">
-        {c.preview.changes.slice(0, 8).map((ch, i) => {
+        {withContentKeys(c.preview.changes.slice(0, 8), (ch) => `${ch.kind}:${ch.entity}:${ch.entityId ?? ""}:${ch.label}`).map(({ key, item: ch }) => {
           const after = ch.after ?? {};
           const start = iso(after.start) ?? iso((after as { to?: { start?: string } }).to?.start);
           const due = typeof after.dueDate === "string" ? after.dueDate : typeof after.due_date === "string" ? after.due_date : null;
           return (
-            <li key={i} className="flex items-center gap-3 rounded-[12px] border border-border bg-card px-3 py-2">
+            <li key={key} className="flex items-center gap-3 rounded-[12px] border border-border bg-card px-3 py-2">
               {ch.entity === "study_session" || ch.entity === "event" ? <CalendarClock aria-hidden className="size-4 text-foreground-muted" /> : <ListChecks aria-hidden className="size-4 text-foreground-muted" />}
               <div className="min-w-0 flex-1">
                 <p className="truncate text-small font-medium">{ch.label}</p>

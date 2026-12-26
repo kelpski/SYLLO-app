@@ -12,8 +12,8 @@ export function SylloMark({ size = 44 }: { size?: number }) {
   return (
     <Svg width={size} height={size} viewBox="0 0 48 48" accessibilityLabel="Werloo">
       <Rect width={48} height={48} rx={14} fill={palette.primary} />
-      {[0, 1, 2].map((i) => (
-        <Circle key={`d${i}`} cx={14} cy={15 + i * 9} r={2.6} fill="#fff" />
+      {[0, 1, 2].map((row) => (
+        <Circle key={`dot-${row}`} cx={14} cy={15 + row * 9} r={2.6} fill="#fff" />
       ))}
       <Rect x={19} y={12.5} width={17} height={5} rx={2.5} fill="#fff" />
       <Rect x={19} y={21.5} width={13} height={5} rx={2.5} fill="#fff" />

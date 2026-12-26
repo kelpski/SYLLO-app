@@ -154,8 +154,8 @@ export default function SignUp() {
         {password ? (
           <View style={{ flexDirection: "row", alignItems: "center", gap: 8 }} accessibilityLabel={t(`auth.strength.${strength}`)}>
             <View style={{ flex: 1, flexDirection: "row", gap: 4 }}>
-              {[1, 2, 3, 4].map((i) => (
-                <View key={i} style={{ flex: 1, height: 4, borderRadius: 2, backgroundColor: i <= strength ? strengthColor : colors.border }} />
+              {[1, 2, 3, 4].map((level) => (
+                <View key={`strength-${level}`} style={{ flex: 1, height: 4, borderRadius: 2, backgroundColor: level <= strength ? strengthColor : colors.border }} />
               ))}
             </View>
             <Text variant="caption" tone="muted">

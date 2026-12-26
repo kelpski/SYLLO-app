@@ -10,8 +10,8 @@ export default function PageSkeleton() {
         <Skeleton className="h-4 w-80 max-w-full" />
       </div>
       <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
-        {Array.from({ length: 6 }, (_, i) => (
-          <Skeleton key={i} className="h-32 rounded-2xl" />
+        {Array.from({ length: 6 }, (_, n) => (
+          <Skeleton key={`skeleton-${n}`} className="h-32 rounded-2xl" />
         ))}
       </div>
     </div>
