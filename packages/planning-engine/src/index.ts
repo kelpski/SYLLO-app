@@ -14,7 +14,6 @@ export * from "./freeTime";
 export * from "./quickAvailability";
 export * from "./grades";
 export * from "./spacedRepetition";
-export * from "./sha256";
 export * from "./duplicates";
 export * from "./insights";
 export * from "./recovery";

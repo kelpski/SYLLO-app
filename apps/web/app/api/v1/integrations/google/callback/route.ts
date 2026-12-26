@@ -7,6 +7,7 @@ import { createHandler, logger } from "@/lib/api/server";
 import { getSiteUrl } from "@/lib/env";
 import { getSupabaseAdminClient } from "@/lib/supabase/admin";
 import { OAUTH_COOKIE, oauthCookieOptions, openOAuthCookie } from "../oauth-cookie";
+import { errorMessage } from "@syllo/utils";
 
 export const dynamic = "force-dynamic";
 export const maxDuration = 60;
@@ -40,7 +41,7 @@ export const GET = createHandler({
       await connectGoogle(admin, keys, user.id, tokens, provider, new Date());
       return back("connected", sealed.returnTo);
     } catch (error) {
-      logger.warn("integrations.google.callback_failed", { error: error instanceof Error ? error.message : String(error) });
+      logger.warn("integrations.google.callback_failed", { error: errorMessage(error) });
       return back("error", sealed.returnTo);
     }
   },

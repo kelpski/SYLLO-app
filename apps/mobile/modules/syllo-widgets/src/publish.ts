@@ -10,6 +10,7 @@
 import { ignoreFailure } from "../../../lib/ignoreFailure";
 import { prepareSnapshot, serializeSnapshot, type WidgetSnapshot } from "./snapshot";
 import { SylloWidgetsNative } from "./SylloWidgetsModule";
+import { errorMessage } from "@syllo/utils";
 
 /** Minimal shape of an `expo-widgets` Widget instance we need (keeps this file testable). */
 export interface SnapshotTarget {
@@ -42,7 +43,7 @@ export async function publishWidgetSnapshot(
       result.nativeStore = "written";
     } catch (e) {
       result.nativeStore = "failed";
-      result.errors.push(e instanceof Error ? e.message : String(e));
+      result.errors.push(errorMessage(e));
     }
   }
 
@@ -51,7 +52,7 @@ export async function publishWidgetSnapshot(
       target.updateSnapshot({ snapshot: prepared });
       result.widgetsUpdated.push(name);
     } catch (e) {
-      result.errors.push(`${name}: ${e instanceof Error ? e.message : String(e)}`);
+      result.errors.push(`${name}: ${errorMessage(e)}`);
     }
   }
 

@@ -14,6 +14,7 @@ import type { SylloClient } from "@syllo/database";
 import { ApiError } from "../errors";
 import type { Logger } from "../logging";
 import type { StripeApi } from "./stripe";
+import { errorMessage } from "@syllo/utils";
 
 export const REVENUECAT_API_BASE = "https://api.revenuecat.com";
 
@@ -87,13 +88,13 @@ export async function cleanUpBillingForDeletion(
           await stripe.deleteCustomer(c.provider_customer_id);
         } catch (error) {
           // Already deleted at Stripe: nothing left to remove.
-          if (!/\b404\b/.test(error instanceof Error ? error.message : String(error))) throw error;
+          if (!/\b404\b/.test(errorMessage(error))) throw error;
         }
         customersDeleted++;
       }
       if (customers?.length) await admin.from("billing_customers").delete().eq("user_id", userId).eq("provider", "stripe");
     } catch (error) {
-      logger?.error("account.delete.stripe_cleanup_failed", { error: error instanceof Error ? error.message : String(error) });
+      logger?.error("account.delete.stripe_cleanup_failed", { error: errorMessage(error) });
       throw new ApiError("unavailable", "Your subscription could not be cancelled, so the account was not deleted. Try again later.", { details: { messageKey: "billing.cancelBeforeDelete" } });
     }
   }
@@ -108,7 +109,7 @@ export async function cleanUpBillingForDeletion(
       revenueCat = await deleteRevenueCatSubscriber(userId, deps.revenueCatSecretApiKey, deps.fetch);
     } catch (error) {
       revenueCat = "failed";
-      logger?.error("account.delete.revenuecat_failed", { error: error instanceof Error ? error.message : String(error) });
+      logger?.error("account.delete.revenuecat_failed", { error: errorMessage(error) });
     }
   }
 

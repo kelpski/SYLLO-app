@@ -4,6 +4,7 @@ import { z } from "zod";
 import { createHandler } from "@/lib/api/server";
 import { getAi, loadStudentContext } from "@/lib/api/context";
 import { getSupabaseAdminClient } from "@/lib/supabase/admin";
+import { errorMessage } from "@syllo/utils";
 
 export const dynamic = "force-dynamic";
 
@@ -38,7 +39,7 @@ export const POST = createHandler({
     } catch (error) {
       if (!useProvider) throw error;
       // AI provider failed: the deterministic lexicon still gives a draft (reported as usedAi=false).
-      logger.warn("tasks.parse.ai_fallback", { error: error instanceof Error ? error.message : String(error) });
+      logger.warn("tasks.parse.ai_fallback", { error: errorMessage(error) });
       result = await parseTaskFromText({ ...parseInput, provider: null });
     }
     if (result.source === "ai" && admin) await recordUsage(admin, user.id, "nl_parse", now, student.timezone, result.usage ?? {});

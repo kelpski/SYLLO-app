@@ -20,6 +20,7 @@ import { haptics } from "@/lib/haptics";
 import { useI18n } from "@/lib/i18n";
 import { useTheme } from "@/lib/theme/ThemeProvider";
 import { radii } from "@/theme/tokens";
+import { errorMessage } from "@syllo/utils";
 
 /** Premium, in order of value (never "unlimited"); limits mirror docs/architecture/billing.md. */
 const FEATURES = ["widgets", "assistant", "imports", "study", "planning"] as const;
@@ -39,7 +40,7 @@ export default function Paywall() {
     let alive = true;
     loadOffering()
       .then((o) => alive && setState({ loading: false, packages: o?.availablePackages ?? [], error: null }))
-      .catch((e: unknown) => alive && setState({ loading: false, packages: [], error: e instanceof Error ? e.message : String(e) }));
+      .catch((e: unknown) => alive && setState({ loading: false, packages: [], error: errorMessage(e) }));
     return () => {
       alive = false;
     };

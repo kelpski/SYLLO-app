@@ -17,6 +17,7 @@ import { getEntitlements, planLimits, requireEntitlement, type Entitlement } fro
 import type { Enums, SylloClient } from "@syllo/database";
 import { logger } from "@/lib/api/server";
 import { getSupabaseAdminClient } from "@/lib/supabase/admin";
+import { errorMessage } from "@syllo/utils";
 
 export type AiUsageKindDb = Enums<"ai_usage_kind">;
 
@@ -124,7 +125,7 @@ export async function recordAiUsage(ai: AiContext, usage: TokenUsage, kind: AiUs
   try {
     await ai.record(usage);
   } catch (error) {
-    logger.error("ai.usage.record_failed", { kind, error: error instanceof Error ? error.message : String(error) });
+    logger.error("ai.usage.record_failed", { kind, error: errorMessage(error) });
   }
 }
 

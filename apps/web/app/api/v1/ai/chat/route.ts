@@ -2,6 +2,7 @@ import { ApiError, INLINE_UPLOAD_MAX_BYTES, runChatTurn, type ChatStreamEvent } 
 import { z } from "zod";
 import { createHandler } from "@/lib/api/server";
 import { loadStudentContext, requireAdmin, requireAi } from "@/lib/api/context";
+import { errorMessage } from "@syllo/utils";
 
 export const dynamic = "force-dynamic";
 export const maxDuration = 120;
@@ -61,7 +62,7 @@ export const POST = createHandler({
           if (!first.done) controller.enqueue(send(first.value));
           for await (const event of turn) controller.enqueue(send(event));
         } catch (error) {
-          logger.error("ai.chat.stream_failed", { error: error instanceof Error ? error.message : String(error) });
+          logger.error("ai.chat.stream_failed", { error: errorMessage(error) });
           const code = error instanceof ApiError ? error.code : "internal";
           controller.enqueue(send({ type: "error", code, messageKey: "ai.errors.streamFailed", retryable: code !== "subscription_required" }));
         } finally {

@@ -1,15 +1,6 @@
 /** Minimal DST-safe wall-time ↔ instant helpers. */
 import { tzOffset } from "@date-fns/tz";
 
-export function isValidTimeZone(tz: string): boolean {
-  try {
-    new Intl.DateTimeFormat("en-US", { timeZone: tz });
-    return true;
-  } catch {
-    return false;
-  }
-}
-
 /**
  * Converts a wall-clock time in `timeZone` to an instant. DST gap (e.g. 03:30 on the spring-forward
  * day in Europe/Riga) → shifted forward by the gap; DST overlap → the earlier (first) occurrence.

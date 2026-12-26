@@ -15,8 +15,7 @@
  * the score at 0.6. A matching source id (same source + external id) or identical content hash
  * is a definite duplicate. `isDuplicate` when score ≥ threshold (default 0.8).
  */
-import { diffDaysLocal, foldForComparison } from "@syllo/utils";
-import { sha256Hex } from "./sha256";
+import { diffDaysLocal, foldForComparison, sha256Hex } from "@syllo/utils";
 import { type Message, msg } from "./types";
 
 export interface DuplicateCandidate {

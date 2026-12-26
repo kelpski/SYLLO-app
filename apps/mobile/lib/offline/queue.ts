@@ -27,6 +27,7 @@ import type {
   Transport,
   TransportResult,
 } from "./types";
+import { errorMessage } from "@syllo/utils";
 
 export interface MutationQueueOptions {
   store: QueueStore;
@@ -279,7 +280,7 @@ export class MutationQueue {
       try {
         outcome = await transport({ ...m, status: "in_flight" });
       } catch (e) {
-        outcome = { kind: "retry", error: e instanceof Error ? e.message : String(e) };
+        outcome = { kind: "retry", error: errorMessage(e) };
       }
       result.sent++;
 

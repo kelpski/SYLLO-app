@@ -1,6 +1,7 @@
 import { createHash } from "node:crypto";
 import { describe, expect, it } from "vitest";
-import { pseudonymize, scrubBreadcrumb, scrubEvent, scrubText, scrubUrl, sha256Hex } from "../scrub";
+import { pseudonymize, scrubBreadcrumb, scrubEvent, scrubText, scrubUrl } from "../scrub";
+import { sha256Hex } from "@syllo/utils";
 
 const USER = "11111111-1111-4111-8111-111111111111";
 const TASK = "7c0e8f52-3b0a-4c39-9a7e-2f1d3c4b5a69";

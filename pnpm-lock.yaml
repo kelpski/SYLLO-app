@@ -577,6 +577,9 @@ importers:
       '@syllo/types':
         specifier: workspace:*
         version: link:../types
+      '@syllo/utils':
+        specifier: workspace:*
+        version: link:../utils
     devDependencies:
       '@syllo/config':
         specifier: workspace:*

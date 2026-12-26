@@ -1,4 +1,6 @@
 /** Option lists for profile / region forms. */
+export { isValidTimeZone } from "@syllo/utils";
+
 export const COUNTRY_CODES = ["LV", "LT", "EE", "FI", "SE", "NO", "DK", "PL", "DE", "GB", "IE", "NL", "BE", "FR", "ES", "IT", "UA", "US"] as const;
 
 export function countryName(code: string, locale: string): string {
@@ -19,15 +21,6 @@ export function timeZones(): string[] {
     // older engines
   }
   return FALLBACK_ZONES;
-}
-
-export function isValidTimeZone(tz: string): boolean {
-  try {
-    new Intl.DateTimeFormat("en", { timeZone: tz });
-    return true;
-  } catch {
-    return false;
-  }
 }
 
 export const DATE_FORMATS = ["dd.MM.yyyy", "yyyy-MM-dd", "dd/MM/yyyy", "MM/dd/yyyy"] as const;
