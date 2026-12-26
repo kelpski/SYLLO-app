@@ -14,6 +14,23 @@ and roughly two working days (Apple and Google reviews take longer; start step 1
 
 ---
 
+## 0. Before anything else: review the Free and Premium plans with the founder
+
+The current split (26 Dec 2026) is a first version and **must be reviewed and confirmed before
+launch**. Go through it together, change what's needed, and only then continue.
+
+- Free: homework, tests and calendar in one place; scanning, pasting and typing tasks in;
+  reminders; the next-test widget; 10 assistant messages a day; 10 AI imports a month; one
+  study-help try a week; planning one week ahead.
+- Premium (€4.99 a month or €39.99 a year): every widget, size and the lock screen; 150 assistant
+  messages a day; up to 1,000 AI imports a month; study help every day; planning up to 4 weeks
+  ahead; full insights.
+- Check: is Free useful enough on its own? Is Premium clearly worth paying for? Are the prices
+  right? Are the AI costs covered? Is E-klase sync free or Premium once it exists?
+- The limits live in `packages/api/src/billing/plans.ts` (overridable with `AI_FREE_*` /
+  `AI_PRO_*` environment variables). The website texts are in the website repository,
+  `src/messages/en.ts` and `lv.ts` (pricing and FAQ).
+
 ## 1. Supabase (database, sign-in, file storage)
 
 1. Go to <https://supabase.com> → **New project**.
