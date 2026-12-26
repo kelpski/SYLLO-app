@@ -16,6 +16,7 @@ import { signOut } from "@/lib/auth/actions";
 import { useAuth } from "@/lib/auth/AuthProvider";
 import { markOnboarded, setOnboardingStep } from "@/lib/auth/profile";
 import { useT } from "@/lib/i18n";
+import { ignoreFailure } from "@/lib/ignoreFailure";
 import { ONBOARDING_STEPS, resumeStep } from "@/lib/onboarding";
 import { requireSupabase } from "@/lib/supabase";
 import { useTheme } from "@/lib/theme/ThemeProvider";
@@ -39,7 +40,8 @@ export default function Onboarding() {
 
   const go = (next: number) => {
     setStep(next);
-    void setOnboardingStep(requireSupabase(), next).catch(() => undefined);
+    // The step is kept locally too, and finishing onboarding saves completion, so this is only resume-on-another-device.
+    void ignoreFailure(setOnboardingStep(requireSupabase(), next), "save onboarding progress");
   };
   const next = () => go(Math.min(step + 1, ONBOARDING_STEPS.length - 1));
   const back = step > 0 ? () => go(step - 1) : undefined;

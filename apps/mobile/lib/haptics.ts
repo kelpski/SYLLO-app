@@ -2,10 +2,12 @@
 import * as Haptics from "expo-haptics";
 import { Platform } from "react-native";
 
+import { ignoreFailure } from "./ignoreFailure";
+
 const enabled = Platform.OS === "ios" || Platform.OS === "android";
 
 function safe(p: Promise<void>) {
-  p.catch(() => undefined);
+  void ignoreFailure(p, "haptics unsupported on this device");
 }
 
 export const haptics = {

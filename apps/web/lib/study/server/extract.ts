@@ -7,8 +7,9 @@ import { z } from "zod";
 import { chunkPages, splitPlainTextPages, type PageText } from "../chunking";
 import { ALLOWED_FILE_TYPES, MAX_DOCUMENT_BYTES, sniffMatches, type AllowedFileType } from "../files";
 import { DOCUMENTS_BUCKET } from "../repo";
-import { prepareAi, toApiError, type AiContext } from "./ai";
+import { prepareAi, recordAiUsage, toApiError, type AiContext } from "./ai";
 import { extractOfficePages } from "../office";
+import { ignoreFailure } from "@/lib/ignore-failure";
 
 /** Codes stored in documents.processing_error (the UI translates them). */
 export type ProcessingIssue = "no_text" | "vision_requires_configuration" | "unsupported" | "invalid_file" | "too_large" | "extraction_failed";
@@ -34,7 +35,8 @@ async function extractPdf(bytes: Uint8Array): Promise<{ pages: PageText[]; pageC
     const { totalPages, text } = await extractText(pdf, { mergePages: false });
     return { pages: text.map((t, i) => ({ pageNumber: i + 1, text: t })), pageCount: totalPages };
   } finally {
-    await (pdf as unknown as { destroy?: () => Promise<void> }).destroy?.().catch(() => undefined);
+    const destroy = (pdf as unknown as { destroy?: () => Promise<void> }).destroy;
+    if (destroy) await ignoreFailure(destroy.call(pdf), "release the parsed PDF");
   }
 }
 
@@ -115,7 +117,7 @@ export async function processDocument(ctx: { user: { id: string } & Record<strin
         }
         try {
           const res = await extractImage(ai, bytes, type.mime);
-          await ai.record(res.usage).catch(() => undefined);
+          await recordAiUsage(ai, res.usage, "import_extraction");
           pages = res.pages;
           pageCount = 1;
         } catch (e) {

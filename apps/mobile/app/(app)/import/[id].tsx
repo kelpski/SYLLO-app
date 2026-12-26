@@ -127,8 +127,11 @@ export default function ImportReview() {
         title={t("common.actions.discard")}
         variant="ghost"
         onPress={() => {
-          if (id) void cancelImport(id).catch(() => undefined);
-          router.back();
+          if (!id) return router.back();
+          cancelImport(id).then(
+            () => router.back(),
+            () => toast.show({ message: t("mobile.import.discardFailed"), tone: "error" }),
+          );
         }}
       />
     </Screen>

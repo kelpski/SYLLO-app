@@ -7,6 +7,7 @@ import * as Notifications from "expo-notifications";
 import { Platform } from "react-native";
 
 import { env } from "../env";
+import { ignoreFailure } from "../ignoreFailure";
 import type { TimerView } from "./timer";
 
 type Activity = { update: (p: object) => Promise<void>; end: (policy?: "default" | "immediate") => Promise<void> };
@@ -57,24 +58,27 @@ export async function showFocusSurfaces(input: FocusSurfaceInput): Promise<void>
   if (Platform.OS === "android") {
     const perm = await Notifications.getPermissionsAsync();
     if (!perm.granted) return;
-    await Notifications.scheduleNotificationAsync({
-      identifier: ONGOING_ID,
-      content: {
-        title: `${input.phaseLabel} · ${input.title}`,
-        body: input.view.status === "paused" ? input.pausedLabel : "",
-        sticky: true,
-        autoDismiss: false,
-        data: { url: "werloo://focus" },
-      },
-      trigger: { channelId: "focus" } as Notifications.NotificationTriggerInput,
-    }).catch(() => undefined);
+    await ignoreFailure(
+      Notifications.scheduleNotificationAsync({
+        identifier: ONGOING_ID,
+        content: {
+          title: `${input.phaseLabel} · ${input.title}`,
+          body: input.view.status === "paused" ? input.pausedLabel : "",
+          sticky: true,
+          autoDismiss: false,
+          data: { url: "werloo://focus" },
+        },
+        trigger: { channelId: "focus" } as Notifications.NotificationTriggerInput,
+      }),
+      "show the ongoing focus notification; the in-app timer keeps running",
+    );
   }
 }
 
 export async function hideFocusSurfaces(): Promise<void> {
   if (current) {
-    await current.end("immediate").catch(() => undefined);
+    await ignoreFailure(current.end("immediate"), "end the focus Live Activity");
     current = null;
   }
-  if (Platform.OS === "android") await Notifications.dismissNotificationAsync(ONGOING_ID).catch(() => undefined);
+  if (Platform.OS === "android") await ignoreFailure(Notifications.dismissNotificationAsync(ONGOING_ID), "dismiss the ongoing focus notification");
 }

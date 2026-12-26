@@ -1,4 +1,5 @@
 import { ApiError } from "@syllo/api";
+import { ignoreFailure } from "@/lib/ignore-failure";
 
 function tooLarge(messageKey: string, reason: string, maxBytes: number): ApiError {
   const message = reason === "use_direct_upload" ? "Files over 4 MB must be uploaded with POST /api/v1/uploads first." : "The upload is too large.";
@@ -23,7 +24,7 @@ export async function readBoundedFormData(request: Request, maxBytes: number, me
     if (done) break;
     total += value.byteLength;
     if (total > maxBytes) {
-      await reader.cancel().catch(() => undefined);
+      await ignoreFailure(reader.cancel(), "cancel an oversized request body");
       throw tooLarge(messageKey, reason, maxBytes);
     }
     chunks.push(value);

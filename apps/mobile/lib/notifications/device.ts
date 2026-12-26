@@ -13,6 +13,7 @@ import { Platform } from "react-native";
 
 import { api, isApiError } from "../api";
 import { safeAppPath } from "../deepLinks";
+import { ignoreFailure } from "../ignoreFailure";
 import { deviceTimeZone } from "../time";
 import { getSupabase } from "../supabase";
 import type { LocalScheduleRequest } from "./plan";
@@ -102,22 +103,25 @@ export async function applyLocalPlan(
   plan: { schedule: LocalScheduleRequest[]; cancel: string[] },
   render: (m: { key: string; params?: Record<string, string | number> }) => string,
 ) {
-  for (const id of plan.cancel) await Notifications.cancelScheduledNotificationAsync(id).catch(() => undefined);
+  for (const id of plan.cancel) await ignoreFailure(Notifications.cancelScheduledNotificationAsync(id), "cancel a local reminder that may already have fired");
   for (const s of plan.schedule) {
-    await scheduleLocal({
-      identifier: s.identifier,
-      title: render(s.title),
-      body: render(s.body),
-      fireAt: s.fireAt,
-      data: s.data,
-      categoryIdentifier: s.categoryIdentifier,
-    }).catch(() => undefined);
+    await ignoreFailure(
+      scheduleLocal({
+        identifier: s.identifier,
+        title: render(s.title),
+        body: render(s.body),
+        fireAt: s.fireAt,
+        data: s.data,
+        categoryIdentifier: s.categoryIdentifier,
+      }),
+      "schedule one local reminder without blocking the rest",
+    );
   }
 }
 
 export function cancelLocal(identifier: string) {
   if (Platform.OS === "web") return Promise.resolve();
-  return Notifications.cancelScheduledNotificationAsync(identifier).catch(() => undefined);
+  return ignoreFailure(Notifications.cancelScheduledNotificationAsync(identifier), "cancel a local reminder that may already have fired");
 }
 
 export interface ResponseHandlers {

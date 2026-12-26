@@ -9,6 +9,7 @@ import type { SylloClient } from "@syllo/database";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { AppState } from "react-native";
 
+import { ignoreFailure } from "../ignoreFailure";
 import { useSyncEngine } from "../offline/OfflineProvider";
 import { getSupabase } from "../supabase";
 import { matchesPrefix, onCacheWrite, onInvalidate } from "./queryBus";
@@ -63,7 +64,7 @@ export function useQuery<T>(
       const data = await fetcherRef.current(db);
       const now = Date.now();
       updatedRef.current = now;
-      if (!options.noCache) await engine.cache.set(engine.userId, key, data, now).catch(() => undefined);
+      if (!options.noCache) await ignoreFailure(engine.cache.set(engine.userId, key, data, now), "write the offline cache");
       setState({ data, loading: false, refreshing: false, error: null, updatedAt: now, fromCache: false });
     } catch (error) {
       setState((s) => ({ ...s, loading: false, refreshing: false, error }));
@@ -75,7 +76,7 @@ export function useQuery<T>(
     if (!enabled || !key || !engine) return;
     let alive = true;
     void (async () => {
-      const cached = options.noCache ? null : await engine.cache.get<T>(engine.userId, key).catch(() => null);
+      const cached = options.noCache ? null : await ignoreFailure(engine.cache.get<T>(engine.userId, key), "read the offline cache");
       if (!alive) return;
       if (cached) {
         updatedRef.current = cached.updatedAt;

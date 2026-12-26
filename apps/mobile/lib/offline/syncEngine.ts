@@ -8,6 +8,7 @@ import { AppState, type NativeEventSubscription } from "react-native";
 
 import { invalidate, notifyCacheWrite } from "../data/queryBus";
 import { applyResultToCache, INVALIDATES } from "./cacheSync";
+import { ignoreFailure } from "../ignoreFailure";
 import { MutationQueue } from "./queue";
 import { deriveSyncStatus, type SyncStatus } from "./syncStatus";
 import type { CacheStore, Mutation, NewMutation, QueueStore, Transport } from "./types";
@@ -41,7 +42,7 @@ export class SyncEngine {
     // Mirror accepted writes into the local list snapshots.
     this.transport = async (m) => {
       const result = await deps.transport(m);
-      const key = await applyResultToCache(deps.cache, m, result).catch(() => null);
+      const key = await ignoreFailure(applyResultToCache(deps.cache, m, result), "mirror a synced write into the cache; the next fetch refreshes it");
       if (key) notifyCacheWrite(key);
       if (result.kind === "ok" || result.kind === "conflict") invalidate(...INVALIDATES[m.entity]);
       return result;

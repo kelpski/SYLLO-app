@@ -127,7 +127,9 @@
       "errors": {
         "type": "Neatbalstīts veids",
         "size": "Lielāks par 50 MB",
-        "empty": "Tukšs fails"
+        "empty": "Tukšs fails",
+        "link": "“{name}” ir augšupielādēts, bet to neizdevās pievienot uzdevumam. Atver failu un piesaisti uzdevumu tā informācijā.",
+        "process": "“{name}” ir augšupielādēts, bet teksta izgūšana nesākās. Atver failu un izvēlies “Izgūt tekstu vēlreiz”."
       },
       "state": {
         "uploading": "Augšupielādē…",

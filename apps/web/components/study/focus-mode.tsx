@@ -58,6 +58,7 @@ import {
 } from "@/lib/study/timer";
 import { useST } from "@/lib/study/use-st";
 import { NONE } from "./common";
+import { ignoreFailure } from "@/lib/ignore-failure";
 
 const UUID = /^[0-9a-f-]{36}$/i;
 
@@ -166,7 +167,7 @@ export function FocusMode() {
     const t = Date.now();
     const first = timer.sessionStartedAt === null;
     update(start);
-    if (typeof Notification !== "undefined" && Notification.permission === "default") void Notification.requestPermission().catch(() => undefined);
+    if (typeof Notification !== "undefined" && Notification.permission === "default") void ignoreFailure(Notification.requestPermission(), "notification permission prompt");
     if (first && timer.phase === "focus") {
       const minutes = Math.round((phaseTargetMs(timer) ?? 60 * 60_000) / 60_000);
       try {
@@ -195,7 +196,7 @@ export function FocusMode() {
   };
 
   const toggleFullscreen = async () => {
-    if (document.fullscreenElement) await document.exitFullscreen().catch(() => undefined);
+    if (document.fullscreenElement) await ignoreFailure(document.exitFullscreen(), "exit fullscreen");
     else await boxRef.current?.requestFullscreen().catch(() => setFullscreen((v) => !v));
   };
 

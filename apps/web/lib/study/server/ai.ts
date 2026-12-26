@@ -15,6 +15,7 @@ import {
 import { ApiError, type AuthenticatedUser } from "@syllo/api";
 import { getEntitlements, planLimits, requireEntitlement, type Entitlement } from "@syllo/api/server";
 import type { Enums, SylloClient } from "@syllo/database";
+import { logger } from "@/lib/api/server";
 import { getSupabaseAdminClient } from "@/lib/supabase/admin";
 
 export type AiUsageKindDb = Enums<"ai_usage_kind">;
@@ -102,7 +103,7 @@ export async function prepareAi(
     gradeLabel: profile.data?.grade_level ? String(profile.data.grade_level) : null,
     remaining: check.remaining,
     record: async (usage) => {
-      await admin.rpc("increment_ai_usage", {
+      const { error } = await admin.rpc("increment_ai_usage", {
         p_user_id: ctx.user.id,
         p_kind: options.kind,
         p_usage_date: day,
@@ -110,8 +111,21 @@ export async function prepareAi(
         p_input_tokens: usage.inputTokens,
         p_output_tokens: usage.outputTokens,
       });
+      if (error) throw new Error(`increment_ai_usage: ${error.message}`);
     },
   };
+}
+
+/**
+ * Counts a finished AI request. The student already has the result, so a failure here is logged
+ * (and reported to monitoring) instead of failing the request — but never silently dropped.
+ */
+export async function recordAiUsage(ai: AiContext, usage: TokenUsage, kind: AiUsageKindDb): Promise<void> {
+  try {
+    await ai.record(usage);
+  } catch (error) {
+    logger.error("ai.usage.record_failed", { kind, error: error instanceof Error ? error.message : String(error) });
+  }
 }
 
 /** Maps provider failures to stable API errors with an i18n key for the UI. */
@@ -136,7 +150,7 @@ export async function withAi<T>(
   const ai = await prepareAi(ctx, options);
   try {
     const { result, usage } = await run(ai);
-    await ai.record(usage).catch(() => undefined);
+    await recordAiUsage(ai, usage, options.kind);
     return result;
   } catch (error) {
     throw toApiError(error);

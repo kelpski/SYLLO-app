@@ -7,5 +7,6 @@ if (process.env.NEXT_PUBLIC_SENTRY_DSN) {
     .then(([Sentry, { sentryOptions }]) => {
       Sentry.init(sentryOptions("client"));
     })
+    // Monitoring is optional: if the SDK chunk fails to load, the app keeps working without it.
     .catch(() => undefined);
 }

@@ -8,6 +8,7 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useRef, use
 import { api } from "../api";
 import { useAuth } from "../auth/AuthProvider";
 import { useSyncEngine } from "../offline/OfflineProvider";
+import { ignoreFailure } from "../ignoreFailure";
 import { gate, mapBillingStatus, type BillingStatus, type FeatureId, type Gate } from "./plans";
 import { hasProEntitlement, onCustomerInfo, syncStoreUser } from "./revenuecat";
 import { onSubscriptionRequired } from "./upgradeBus";
@@ -45,7 +46,7 @@ export function BillingProvider({ children }: { children: ReactNode }) {
       setStatus(s);
       setError(null);
       if (s.plan === "pro") setPendingPro(false);
-      if (engine) await engine.cache.set(engine.userId, CACHE_KEY, s).catch(() => undefined);
+      if (engine) await ignoreFailure(engine.cache.set(engine.userId, CACHE_KEY, s), "cache billing status");
     } catch (e) {
       setError(e);
     } finally {
@@ -57,7 +58,7 @@ export function BillingProvider({ children }: { children: ReactNode }) {
     let alive = true;
     void (async () => {
       if (engine) {
-        const cached = await engine.cache.get<BillingStatus>(engine.userId, CACHE_KEY).catch(() => null);
+        const cached = await ignoreFailure(engine.cache.get<BillingStatus>(engine.userId, CACHE_KEY), "read cached billing status");
         if (alive && cached) setStatus(cached.value);
       }
       if (alive) await refresh();
@@ -68,7 +69,7 @@ export function BillingProvider({ children }: { children: ReactNode }) {
   }, [engine, refresh]);
 
   useEffect(() => {
-    void syncStoreUser(user?.id ?? null).catch(() => undefined);
+    void ignoreFailure(syncStoreUser(user?.id ?? null), "link the store account; the server status stays authoritative");
     return onCustomerInfo((info) => {
       if (hasProEntitlement(info)) {
         setPendingPro(true);

@@ -127,7 +127,9 @@
       "errors": {
         "type": "Unsupported type",
         "size": "Larger than 50 MB",
-        "empty": "Empty file"
+        "empty": "Empty file",
+        "link": "“{name}” was uploaded, but we couldn’t attach it to the task. Open the file and link the task in its details.",
+        "process": "“{name}” was uploaded, but text extraction didn’t start. Open the file and choose “Extract text again”."
       },
       "state": {
         "uploading": "Uploading…",
