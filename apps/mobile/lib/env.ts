@@ -15,7 +15,7 @@ export const env = {
   apiUrl: clean(process.env.EXPO_PUBLIC_API_URL),
   sentryDsn: clean(process.env.EXPO_PUBLIC_SENTRY_DSN),
   /** Marketing site (Terms / Privacy pages). */
-  marketingUrl: clean(process.env.EXPO_PUBLIC_MARKETING_URL) ?? "https://kelpski.github.io/werloo-website",
+  marketingUrl: clean(process.env.EXPO_PUBLIC_MARKETING_URL) ?? "https://werloo.com",
   revenueCatIosKey: clean(process.env.EXPO_PUBLIC_REVENUECAT_IOS_KEY),
   revenueCatAndroidKey: clean(process.env.EXPO_PUBLIC_REVENUECAT_ANDROID_KEY),
   appVariant: (Constants.expoConfig?.extra?.appVariant as string | undefined) ?? "development",
