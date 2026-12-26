@@ -1,17 +1,17 @@
 import { expect, test, type Page } from "@playwright/test";
 
-export const hasSupabase = Boolean(process.env.E2E_SUPABASE_URL);
+const hasSupabase = Boolean(process.env.E2E_SUPABASE_URL);
 
 /** Skip the whole file when no Supabase stack is configured. */
 export function requireSupabase() {
   test.skip(!hasSupabase, "Set E2E_SUPABASE_URL (and E2E_SUPABASE_ANON_KEY) to run against a Supabase stack.");
 }
 
-export function uniqueEmail(): string {
+function uniqueEmail(): string {
   return `e2e+${Date.now()}-${Math.random().toString(36).slice(2, 8)}@example.com`;
 }
 
-export const PASSWORD = "violet-river-lamp-42";
+const PASSWORD = "violet-river-lamp-42";
 
 /** Registers a fresh student through the real sign-up form and lands on onboarding. */
 export async function signUp(page: Page, email = uniqueEmail()) {

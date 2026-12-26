@@ -82,7 +82,7 @@ export interface BackpackResponse {
   items: Array<{ item: EngineMessage; label: string | null; reasons: EngineMessage[]; subjectIds: string[]; taskIds: string[] }>;
 }
 
-export const planningKeys = {
+const planningKeys = {
   today: ["planning", "today"] as const,
   workload: (from: string, to: string) => ["planning", "workload", from, to] as const,
   freeTime: (minutes: number) => ["planning", "free-time", minutes] as const,

@@ -14,7 +14,7 @@ export type StoreAvailability = "available" | "requires_configuration" | "unavai
 
 let configuredFor: string | null = null;
 
-export function storeKey(): string | undefined {
+function storeKey(): string | undefined {
   return Platform.OS === "ios" ? env.revenueCatIosKey : Platform.OS === "android" ? env.revenueCatAndroidKey : undefined;
 }
 

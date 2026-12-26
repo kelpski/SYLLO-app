@@ -16,7 +16,7 @@ const BREAK_MINUTES = 10;
 const FIRST_LESSON = "08:30";
 
 /** Next default slot after the day's last lesson (Latvian bell schedule: 40 min + 10 min breaks). */
-export function nextSlot(dayLessons: Pick<SchoolLessonRow, "end_time">[]): { start: string; end: string; number: number } {
+function nextSlot(dayLessons: Pick<SchoolLessonRow, "end_time">[]): { start: string; end: string; number: number } {
   if (!dayLessons.length) return { start: FIRST_LESSON, end: minutesToTime(timeToMinutes(FIRST_LESSON) + LESSON_MINUTES), number: 1 };
   const lastEnd = Math.max(...dayLessons.map((l) => timeToMinutes(l.end_time)));
   const start = Math.min(lastEnd + BREAK_MINUTES, 23 * 60);

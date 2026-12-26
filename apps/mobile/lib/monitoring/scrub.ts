@@ -124,7 +124,7 @@ function scrubValue(value: unknown, depth = 0): unknown {
 }
 
 /** Key-based redaction (same key list as the server logs) followed by text scrubbing. */
-export function scrubData(value: unknown): unknown {
+function scrubData(value: unknown): unknown {
   // `redact` keeps id keys (userId…) readable for logs; scrubValue then pseudonymises them.
   return scrubValue(redact(value));
 }

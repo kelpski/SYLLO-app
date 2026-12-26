@@ -14,7 +14,7 @@ export interface SecureKV {
   deleteItemAsync(key: string): Promise<void>;
 }
 
-export const CHUNK_SIZE = 1800;
+const CHUNK_SIZE = 1800;
 
 /** SecureStore keys may only contain alphanumerics, ".", "-" and "_". */
 export function sanitizeKey(key: string): string {

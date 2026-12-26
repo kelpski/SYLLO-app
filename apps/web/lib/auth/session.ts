@@ -22,7 +22,7 @@ export const getCurrentUser = cache(async (): Promise<CurrentUser | null> => {
 });
 
 /** Defence in depth behind proxy.ts: Server Components that need a user call this. */
-export async function requireUser(next = "/overview"): Promise<CurrentUser> {
+async function requireUser(next = "/overview"): Promise<CurrentUser> {
   const user = await getCurrentUser();
   if (!user) redirect(`/sign-in?next=${encodeURIComponent(next)}`);
   return user;

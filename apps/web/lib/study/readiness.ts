@@ -13,7 +13,7 @@
 export type AssessmentKind = "test" | "exam" | "summative_assessment" | "formative_assessment" | "other";
 
 /** Default revision targets (minutes) when there is no plan or estimate. Shown as defaults. */
-export const DEFAULT_REVISION_MINUTES: Record<AssessmentKind, number> = {
+const DEFAULT_REVISION_MINUTES: Record<AssessmentKind, number> = {
   formative_assessment: 60,
   test: 120,
   summative_assessment: 150,
@@ -66,7 +66,7 @@ export type Readiness =
       knowledgeVerified: boolean;
     };
 
-export function bandOf(score: number): ReadinessBand {
+function bandOf(score: number): ReadinessBand {
   if (score >= 80) return "well_prepared";
   if (score >= 60) return "on_track";
   if (score >= 30) return "building";

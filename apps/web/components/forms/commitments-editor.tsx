@@ -14,7 +14,7 @@ import { useFormat } from "@/lib/format";
 import { useLocale, useT } from "@/lib/i18n/client";
 import { localIsoDate, minutesToTime, timeToMinutes, zonedTimeToInstant } from "@/lib/time";
 
-export const COMMITMENT_TYPES = { sports: "sports_training", music: "personal_appointment", work: "work", tutoring: "personal_appointment", travel: "travel", other: "custom" } as const satisfies Record<string, EventType>;
+const COMMITMENT_TYPES = { sports: "sports_training", music: "personal_appointment", work: "work", tutoring: "personal_appointment", travel: "travel", other: "custom" } as const satisfies Record<string, EventType>;
 type CommitmentKind = keyof typeof COMMITMENT_TYPES;
 
 /** Regular weekly commitments outside school (recurring_events with a weekly RRULE). */

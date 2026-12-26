@@ -46,7 +46,7 @@ export interface StepProps {
   onBack?: () => void;
 }
 
-export function StepShell({ title, subtitle, children }: { title: string; subtitle?: string; children: ReactNode }) {
+function StepShell({ title, subtitle, children }: { title: string; subtitle?: string; children: ReactNode }) {
   return (
     <View style={{ gap: 16 }}>
       <View style={{ gap: 6 }}>

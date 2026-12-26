@@ -42,7 +42,7 @@ export interface SessionLike {
 
 const diffDays = (a: IsoDate, b: IsoDate) => Math.round((Date.parse(`${b}T00:00:00Z`) - Date.parse(`${a}T00:00:00Z`)) / 86_400_000);
 
-export function eachDay(range: DateRange): IsoDate[] {
+function eachDay(range: DateRange): IsoDate[] {
   const n = diffDays(range.from, range.to);
   const out: IsoDate[] = [];
   for (let i = 0; i <= n && i < 400; i++) out.push(addDays(range.from, i));
@@ -79,7 +79,7 @@ export function resolveRange(
   }
 }
 
-export const inRange = (d: IsoDate | null | undefined, r: DateRange) => Boolean(d) && d! >= r.from && d! <= r.to;
+const inRange = (d: IsoDate | null | undefined, r: DateRange) => Boolean(d) && d! >= r.from && d! <= r.to;
 
 export function sessionMinutes(s: SessionLike): number {
   if (s.actual_minutes !== null && s.actual_minutes !== undefined) return Math.max(0, s.actual_minutes);
@@ -119,7 +119,7 @@ export interface SummaryMetrics {
   upcoming: { taskCount: number; estimatedMinutes: number; plannedSessionMinutes: number; days: number };
 }
 
-export function completedLocalDate(t: TaskLike, timeZone: string): IsoDate | null {
+function completedLocalDate(t: TaskLike, timeZone: string): IsoDate | null {
   return t.completed_at ? localIsoDate(new Date(t.completed_at), timeZone) : null;
 }
 

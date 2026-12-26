@@ -2,7 +2,6 @@ import type { ThemePreference } from "@syllo/types";
 
 export const THEME_COOKIE = "syllo-theme";
 export const THEME_STORAGE_KEY = "syllo-theme";
-export const THEME_PREFERENCES: readonly ThemePreference[] = ["system", "light", "dark"];
 
 export function parseTheme(value: unknown): ThemePreference {
   return value === "light" || value === "dark" || value === "system" ? value : "system";

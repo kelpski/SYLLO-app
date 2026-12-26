@@ -15,7 +15,7 @@ const SCHEMA_VERSION = 1;
 
 let dbPromise: Promise<SQLite.SQLiteDatabase> | null = null;
 
-export function openOfflineDb(): Promise<SQLite.SQLiteDatabase> {
+function openOfflineDb(): Promise<SQLite.SQLiteDatabase> {
   dbPromise ??= (async () => {
     const db = await SQLite.openDatabaseAsync(DB_NAME);
     await db.execAsync("PRAGMA journal_mode = WAL;");

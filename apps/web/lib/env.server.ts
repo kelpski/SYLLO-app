@@ -9,7 +9,7 @@ export function getCronSecret(): string | undefined {
 }
 
 /** Seeded fictional demo student (supabase/seed/seed.sql). Never exists in production. */
-export const SEEDED_DEMO_ACCOUNT = { email: "demo@syllo.dev", password: "syllo-demo-2026" } as const;
+const SEEDED_DEMO_ACCOUNT = { email: "demo@syllo.dev", password: "syllo-demo-2026" } as const;
 
 /**
  * Credentials of the fictional demo student. Development only: callers must also check

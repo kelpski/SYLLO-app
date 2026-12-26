@@ -26,7 +26,7 @@ export interface ChunkOptions {
   minChars?: number;
 }
 
-export const estimateTokens = (text: string): number => Math.ceil(text.length / 4);
+const estimateTokens = (text: string): number => Math.ceil(text.length / 4);
 
 /** Normalises whitespace while keeping paragraph breaks (blank lines). */
 export function normaliseText(text: string): string {

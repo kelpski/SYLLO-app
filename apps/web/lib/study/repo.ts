@@ -6,7 +6,6 @@
 import {
   assertOk,
   unwrap,
-  unwrapMaybe,
   type AssessmentRow,
   type DocumentChunkRow,
   type FolderRow,
@@ -94,8 +93,6 @@ export async function unlinkDocumentFromTask(db: SylloClient, attachmentId: stri
 
 // ── tasks & assessments used by exam prep / analytics ──────────────────────
 
-export const PREP_TASK_TYPES = ["test", "exam", "summative_assessment", "formative_assessment"] as const;
-
 /** All tasks (any status) — analytics needs completed history too. */
 export async function listAllTasks(db: SylloClient, limit = 2000): Promise<TaskRow[]> {
   return unwrap(await db.from("tasks").select("*").is("deleted_at", null).order("created_at", { ascending: false }).limit(limit), "tasks.all");
@@ -176,10 +173,6 @@ export async function saveAttemptResults(
   return { attempt: updated, answers: saved };
 }
 
-export async function listAnswers(db: SylloClient, attemptId: string): Promise<QuizAnswerRow[]> {
-  return unwrap(await db.from("quiz_answers").select("*").eq("attempt_id", attemptId), "answers.list");
-}
-
 export async function updateAnswerEvaluation(db: SylloClient, answerId: string, patch: { is_correct: boolean | null; points_awarded: number | null }): Promise<void> {
   assertOk(await db.from("quiz_answers").update(patch).eq("id", answerId), "answers.evaluate");
 }
@@ -192,13 +185,6 @@ export async function updateAttemptScore(db: SylloClient, attemptId: string, sco
 
 export async function listStudyPlans(db: SylloClient): Promise<StudyPlanRow[]> {
   return unwrap(await db.from("study_plans").select("*").neq("status", "archived").order("created_at", { ascending: false }).limit(300), "plans.list");
-}
-
-export async function latestPlanVersion(db: SylloClient, planId: string): Promise<StudyPlanVersionRow | null> {
-  return unwrapMaybe(
-    await db.from("study_plan_versions").select("*").eq("plan_id", planId).is("superseded_at", null).order("version_number", { ascending: false }).limit(1).maybeSingle(),
-    "plans.latestVersion",
-  );
 }
 
 export async function acceptPlanVersion(db: SylloClient, planId: string, versionId: string): Promise<void> {

@@ -5,7 +5,7 @@
 export type NoiseKind = "white" | "pink" | "brown";
 
 /** Fills a buffer with noise of the given colour. Pure apart from Math.random. */
-export function fillNoise(out: Float32Array, kind: NoiseKind, random: () => number = Math.random): void {
+function fillNoise(out: Float32Array, kind: NoiseKind, random: () => number = Math.random): void {
   let b0 = 0,
     b1 = 0,
     b2 = 0,

@@ -8,7 +8,7 @@ import { convertGrade, type GradeCategory, type GradeEntry, type GradeKind, type
 /** Preset categories (task_type values, as the grade_weights column comment suggests). */
 export const GRADE_CATEGORIES = ["summative_assessment", "formative_assessment", "test", "exam", "homework", "project", "oral"] as const;
 
-export const FORMATIVE_CATEGORY = "formative_assessment";
+const FORMATIVE_CATEGORY = "formative_assessment";
 
 export function gradeKind(category: string | null | undefined): GradeKind {
   if (!category) return "summative";
@@ -16,7 +16,7 @@ export function gradeKind(category: string | null | undefined): GradeKind {
   return c === FORMATIVE_CATEGORY || c === "formative" || c.startsWith("format") ? "formative" : "summative";
 }
 
-export const isNumericScale = (s: string): s is GradeScale => s === "lv_10" || s === "percentage";
+const isNumericScale = (s: string): s is GradeScale => s === "lv_10" || s === "percentage";
 
 /** Grades that count numerically (lv_10 or percentage with a value). Others are shown, not averaged. */
 /** Numeric grades as engine entries. Exclusions come from `grades.is_excluded`. */

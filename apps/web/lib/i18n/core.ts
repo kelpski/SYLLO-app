@@ -10,7 +10,6 @@ import extraLv from "../../messages/extra.lv.json";
 
 export const LOCALES = locales;
 export type Locale = (typeof locales)[number];
-export const DEFAULT_LOCALE: Locale = "lv";
 export const LOCALE_COOKIE = "syllo-locale";
 
 export const EXTRA_MESSAGES: Record<Locale, unknown> = { en: extraEn, lv: extraLv };
@@ -33,7 +32,7 @@ function lookup(tree: unknown, key: string): string | undefined {
 export type MessageOverlay = Partial<Record<Locale, unknown>>;
 
 /** Raw message for a key in one locale (overlay, then web extra catalogue, then shared). */
-export function rawMessage(locale: Locale, key: string, overlay?: MessageOverlay): string | undefined {
+function rawMessage(locale: Locale, key: string, overlay?: MessageOverlay): string | undefined {
   return (overlay ? lookup(overlay[locale], key) : undefined) ?? lookup(EXTRA_MESSAGES[locale], key) ?? getMessage(locale, key);
 }
 

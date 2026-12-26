@@ -4,7 +4,7 @@
  * TODO(stage2): `EntityType` and row shapes should come from `@syllo/types` / `@syllo/database`
  *               (every synced table carries `id uuid`, `user_id`, `version int`, `updated_at`).
  */
-export const ENTITY_TYPES = [
+const ENTITY_TYPES = [
   "task",
   "subtask",
   "event",

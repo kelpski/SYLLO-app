@@ -10,7 +10,7 @@ import { emitSubscriptionRequired } from "./billing/upgradeBus";
  * Server codes come from `@syllo/api/errors` (`API_ERROR_CODES`); `offline`, `timeout` and
  * `unknown` are client-only additions.
  */
-export const API_ERROR_CODES = [...SERVER_ERROR_CODES, "offline", "timeout", "unknown"] as const;
+const API_ERROR_CODES = [...SERVER_ERROR_CODES, "offline", "timeout", "unknown"] as const;
 export type ApiErrorCode = (typeof API_ERROR_CODES)[number];
 
 export class ApiError extends Error {

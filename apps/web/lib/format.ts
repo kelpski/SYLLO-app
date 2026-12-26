@@ -8,7 +8,7 @@ import { daysBetweenDates } from "./tasks/filters";
 import type { IsoDate } from "./time";
 
 /** Formats a local date (YYYY-MM-DD) with the student's numeric date pattern (dd.MM.yyyy, yyyy-MM-dd, MM/dd/yyyy…). */
-export function formatNumericDate(date: IsoDate, pattern: string): string {
+function formatNumericDate(date: IsoDate, pattern: string): string {
   const [y = "", m = "", d = ""] = date.split("-");
   return pattern.replace(/yyyy/g, y).replace(/yy/g, y.slice(2)).replace(/MM/g, m).replace(/dd/g, d);
 }

@@ -18,7 +18,7 @@ export interface CspOptions {
 }
 
 /** `https://<key>@o1.ingest.de.sentry.io/2` → `https://o1.ingest.de.sentry.io` (null when invalid/insecure). */
-export function sentryIngestOrigin(dsn: string | null | undefined): string | null {
+function sentryIngestOrigin(dsn: string | null | undefined): string | null {
   if (!dsn) return null;
   try {
     const u = new URL(dsn);

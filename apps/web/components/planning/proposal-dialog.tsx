@@ -16,7 +16,7 @@ type ChangeRow =
  * Review a schedule proposal before anything changes: Accept, View changes (diff), Modify
  * (choose which changes), Keep current plan. After accepting, the toast offers Undo.
  */
-export function ProposalDialog({ open, onOpenChange, data }: { open: boolean; onOpenChange: (open: boolean) => void; data: ProposalResponse | null }) {
+function ProposalDialog({ open, onOpenChange, data }: { open: boolean; onOpenChange: (open: boolean) => void; data: ProposalResponse | null }) {
   const t = useT();
   const f = useFormat();
   const { text, taskName } = useEngineText();

@@ -32,5 +32,3 @@ export function apiErrorInfo(error: unknown): ApiErrorInfo {
   }
   return { code: "internal", messageKey: "apiErrors.generic" };
 }
-
-export const isConfigError = (e: unknown) => e instanceof ApiClientError && e.code === "requires_configuration";

@@ -25,7 +25,7 @@ import { useSupabase } from "./supabase-browser";
 const noopSubscribe = () => () => {};
 
 /** False during server render and hydration, true afterwards. */
-export function useHydrated(): boolean {
+function useHydrated(): boolean {
   return useSyncExternalStore(noopSubscribe, () => true, () => false);
 }
 

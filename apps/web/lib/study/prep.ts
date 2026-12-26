@@ -6,7 +6,7 @@ import type { AssessmentRow, QuizAttemptRow, QuizRow, StudySessionRow, TaskRow }
 import { sessionMinutes } from "./analytics";
 import { assessmentKind, estimateReadiness, revisionTarget, type Readiness } from "./readiness";
 
-export const PREP_TYPES = new Set(["test", "exam", "summative_assessment", "formative_assessment"]);
+const PREP_TYPES = new Set(["test", "exam", "summative_assessment", "formative_assessment"]);
 
 export interface PrepTarget {
   key: string;

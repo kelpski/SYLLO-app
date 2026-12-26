@@ -105,7 +105,7 @@ async function parseBody(res: Response): Promise<unknown> {
 }
 
 /** Performs an API request and returns the parsed JSON body, or throws `ApiError`. */
-export async function apiFetch<T = unknown>(path: string, opts: ApiRequestOptions = {}): Promise<T> {
+async function apiFetch<T = unknown>(path: string, opts: ApiRequestOptions = {}): Promise<T> {
   let res = await send(path, opts, false);
   if (res.status === 401 && !opts.anonymous) res = await send(path, opts, true);
   const body = await parseBody(res);
@@ -114,7 +114,7 @@ export async function apiFetch<T = unknown>(path: string, opts: ApiRequestOption
 }
 
 /** Unwraps the `{ data }` success envelope used by every `/api/v1` route. */
-export async function apiData<T>(path: string, opts: ApiRequestOptions = {}): Promise<T> {
+async function apiData<T>(path: string, opts: ApiRequestOptions = {}): Promise<T> {
   const body = await apiFetch<{ data?: T } | T>(path, opts);
   return body && typeof body === "object" && "data" in (body as object) ? ((body as { data: T }).data) : (body as T);
 }

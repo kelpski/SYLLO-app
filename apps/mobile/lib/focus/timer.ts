@@ -106,7 +106,7 @@ export const initialTimerState: TimerState = {
 
 // ── helpers ───────────────────────────────────────────────────────────────────
 
-export function segmentElapsed(segment: Segment | null, now: number): number {
+function segmentElapsed(segment: Segment | null, now: number): number {
   if (!segment) return 0;
   const running = segment.runningSince != null ? Math.max(0, now - segment.runningSince) : 0;
   const elapsed = segment.accumulatedMs + running;
@@ -292,7 +292,7 @@ export function view(state: TimerState, now: number): TimerView {
 
 // ── persistence helpers ───────────────────────────────────────────────────────
 
-export function validateConfig(config: TimerConfig): void {
+function validateConfig(config: TimerConfig): void {
   const positive = (n: number, name: string) => {
     if (!Number.isFinite(n) || n <= 0) throw new RangeError(`${name} must be a positive number of milliseconds.`);
   };

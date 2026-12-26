@@ -27,7 +27,6 @@ import { SubjectPicker } from "./subject-picker";
 import { WelcomeDemo } from "./welcome-demo";
 
 const STEPS = ["welcome", "personal", "academic", "school", "calendar", "study", "notifications", "plan"] as const;
-export const ONBOARDING_STEP_COUNT = STEPS.length;
 
 export function OnboardingFlow({ initialStep, integrations }: { initialStep: number; integrations: IntegrationStatus[] }) {
   const t = useT();

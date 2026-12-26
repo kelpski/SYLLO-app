@@ -188,7 +188,7 @@ function DeckDialog({ deck, subjects, onClose, onSave }: { deck: FlashcardDeckRo
   );
 }
 
-export function AlgorithmInfo() {
+function AlgorithmInfo() {
   const st = useST();
   return (
     <Popover>
@@ -393,7 +393,7 @@ function DeckDetail({ deck, onEdit, onDeleted, subjectName }: { deck: FlashcardD
 /** Wall-clock reader for event handlers (kept outside render). */
 const wallClock = () => Date.now();
 
-export const ratingName = (q: number): ReviewRating => (q >= 5 ? "easy" : q === 4 ? "good" : q === 3 ? "hard" : "again");
+const ratingName = (q: number): ReviewRating => (q >= 5 ? "easy" : q === 4 ? "good" : q === 3 ? "hard" : "again");
 
 function CardDialog({ card, onClose, onSave }: { card: FlashcardRow | null; onClose: () => void; onSave: (front: string, back: string, hint: string | null) => Promise<void> }) {
   const st = useST();
