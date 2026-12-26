@@ -8,7 +8,8 @@ function SylloDeadlines(props: SnapshotProps, env: WidgetEnvironment) {
   "widget";
   const s = props.snapshot;
   // Premium: every widget (home and lock screen) shows a calm placeholder for free students.
-  if (s && s.signedIn && !s.isPro) {
+  // Free plan: this widget stays unlocked and shows only the next test (`freeNextTest`).
+  if (s && s.signedIn && !s.isPro && !s.freeNextTest) {
     if (env.widgetFamily === "accessoryInline") return <Text modifiers={[widgetURL("werloo://paywall")]}>{s.labels.premium}</Text>;
     if (env.widgetFamily === "accessoryCircular") {
       return (
@@ -31,7 +32,7 @@ function SylloDeadlines(props: SnapshotProps, env: WidgetEnvironment) {
   const list = s.deadlines.filter((d) => s.completedIds.indexOf(d.id) < 0).slice(0, max);
   return (
     <VStack alignment="leading" spacing={6} modifiers={[widgetURL("werloo://tasks")]}>
-      <Text modifiers={[font({ size: 12, weight: "semibold" }), foregroundStyle("#635BFF")]}>{s.labels.deadlines}</Text>
+      <Text modifiers={[font({ size: 12, weight: "semibold" }), foregroundStyle("#635BFF")]}>{!s.isPro && s.freeNextTest ? s.labels.nextTest || s.labels.deadlines : s.labels.deadlines}</Text>
       {list.length === 0 ? <Text modifiers={[font({ size: 13 }), foregroundStyle(muted)]}>{s.labels.nothingDue}</Text> : null}
       {list.map((d) => (
         <Link key={d.id} destination={d.url}>

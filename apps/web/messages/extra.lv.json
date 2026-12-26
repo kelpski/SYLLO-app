@@ -1012,11 +1012,12 @@
       "canceled": "Tavs Premium plāns tika atcelts. Tev ir bezmaksas plāns — nekas netika dzēsts."
     },
     "resetsDaily": "Atjaunojas katru dienu",
+    "resetsWeekly": "Atjaunojas ik pēc 7 dienām",
     "resetsMonthly": "Atjaunojas katru mēnesi",
     "cancelBeforeDelete": "Tīmekļa abonementu neizdevās atcelt, tāpēc konts netika dzēsts. Mēģini vēlreiz pēc brīža.",
     "limit": {
       "title": "Šodienas bezmaksas limits ir izlietots: {feature}",
-      "body": "Bezmaksas plānā ir 5 asistenta ziņas dienā un 3 MI importi mēnesī. Premium dod 150 ziņas dienā, 100 MI importus mēnesī, MI mācību rīkus un logrīkus sākuma ekrānā — vai pagaidi, līdz limits atjaunojas."
+      "body": "Bezmaksas plānā ir 10 asistenta ziņas dienā, 10 MI importi mēnesī un viens mācību palīdzības mēģinājums nedēļā. Premium dod 150 ziņas dienā, līdz 1000 MI importiem mēnesī, palīdzību mācībās katru dienu un visus sākuma ekrāna logrīkus — vai pagaidi, līdz limits atjaunojas."
     }
   },
   "subscription": {

@@ -171,7 +171,7 @@ function Meter({ label, m }: { label: string; m: UsageMeter }) {
         <span className={cn("tabular-nums", m.remaining === 0 && "text-urgent-text")}>{m.used}/{m.limit}</span>
       </p>
       <ProgressBar value={Math.min(m.used, m.limit)} max={Math.max(1, m.limit)} label={label} tone={m.remaining === 0 ? "urgent" : "primary"} />
-      <p className="text-caption text-foreground-muted">{t(m.period === "day" ? "billing.resetsDaily" : "billing.resetsMonthly")}</p>
+      <p className="text-caption text-foreground-muted">{t(m.period === "day" ? "billing.resetsDaily" : m.period === "week" ? "billing.resetsWeekly" : "billing.resetsMonthly")}</p>
     </div>
   );
 }

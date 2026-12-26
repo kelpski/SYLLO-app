@@ -1,7 +1,7 @@
 "use client";
 
 import { isProRequired, ProUpgradeCard } from "@/components/billing/pro-upgrade-card";
-import { useHasEntitlement } from "@/lib/billing/status";
+import { useCanUseStudyHelp } from "@/lib/billing/status";
 import { Button, Checkbox, Field, Input, SegmentedControl, Select, SelectContent, SelectItem, SelectTrigger, SelectValue, useToast } from "@syllo/ui";
 import { Sparkles } from "lucide-react";
 import { useState } from "react";
@@ -30,7 +30,7 @@ export function TestConfig({ source, defaultTopics = [], onCreated }: { source: 
   const invalidate = useInvalidate();
   const { toast } = useToast();
   const [needsPro, setNeedsPro] = useState(false);
-  const hasPracticeTests = useHasEntitlement("practice_tests");
+  const hasPracticeTests = useCanUseStudyHelp("practice_tests");
   const status = useAiStatus();
   const [count, setCount] = useState(10);
   const [difficulty, setDifficulty] = useState<"easy" | "medium" | "hard" | "mixed">("mixed");

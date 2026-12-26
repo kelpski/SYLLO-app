@@ -8,7 +8,7 @@ export interface UsageMeter {
   used: number;
   limit: number;
   remaining: number;
-  period: "day" | "month";
+  period: "day" | "week" | "month";
 }
 
 export interface BillingStatus {
@@ -36,4 +36,14 @@ export function useBillingStatus() {
 export function useHasEntitlement(key: Entitlement): boolean | undefined {
   const q = useBillingStatus();
   return q.data ? q.data.entitlements.includes(key) : undefined;
+}
+
+/**
+ * Study help (flashcards, practice tests, revision plans): Premium, or Free with tries left in
+ * its weekly allowance. The server enforces the same rule; this only decides what to show.
+ */
+export function useCanUseStudyHelp(key: Entitlement): boolean | undefined {
+  const q = useBillingStatus();
+  if (!q.data) return undefined;
+  return q.data.entitlements.includes(key) || q.data.usage.generations.remaining > 0;
 }

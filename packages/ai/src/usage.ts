@@ -16,6 +16,8 @@ export interface UsageCounters {
   monthlyImports: number;
   /** Study generations in the current local day. */
   dailyGenerations: number;
+  /** Study generations in the last 7 local days, today included (optional for older callers). */
+  weeklyGenerations?: number;
 }
 
 export interface UsageCheck {
@@ -25,7 +27,7 @@ export interface UsageCheck {
   used: number;
   /** Remaining AFTER this request would be counted (0 when not allowed). */
   remaining: number;
-  period: "day" | "month";
+  period: "day" | "week" | "month";
   /** i18n key for the UI when not allowed (e.g. upgrade prompt). */
   messageKey: string | null;
 }
@@ -43,8 +45,19 @@ export function checkUsage(
   limits: AiConfig["limits"],
 ): UsageCheck {
   const map = KIND_MAP[kind];
-  const limit = limits[plan][map.limit];
-  const used = Math.max(0, counters[map.counter]);
+  let limit = limits[plan][map.limit];
+  let used = Math.max(0, counters[map.counter] ?? 0);
+  let period: UsageCheck["period"] = map.period;
+  // Study generations also have a rolling weekly cap; report whichever cap binds first.
+  if (kind === "generation") {
+    const weeklyLimit = limits[plan].weeklyGenerations;
+    const weeklyUsed = Math.max(0, counters.weeklyGenerations ?? used);
+    if (Number.isFinite(weeklyLimit) && weeklyLimit - weeklyUsed <= limit - used) {
+      limit = weeklyLimit;
+      used = weeklyUsed;
+      period = "week";
+    }
+  }
   const allowed = used < limit;
   return {
     kind,
@@ -52,15 +65,17 @@ export function checkUsage(
     limit,
     used,
     remaining: allowed ? limit - used - 1 : 0,
-    period: map.period,
+    period,
     messageKey: allowed ? null : plan === "free" ? `ai.usage.limitReached.free.${kind}` : `ai.usage.limitReached.pro.${kind}`,
   };
 }
 
 /** Keys of the counting periods in the student's time zone (reset at local midnight / month start). */
-export function usagePeriodKeys(now: InstantLike, timezone: string): { day: string; month: string } {
+export function usagePeriodKeys(now: InstantLike, timezone: string): { day: string; month: string; weekStart: string } {
   const day = localDate(toDate(now), timezone);
-  return { day, month: day.slice(0, 7) };
+  const d = new Date(`${day}T00:00:00Z`);
+  d.setUTCDate(d.getUTCDate() - 6);
+  return { day, month: day.slice(0, 7), weekStart: d.toISOString().slice(0, 10) };
 }
 
 export interface ModelPrice {

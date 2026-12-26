@@ -66,6 +66,7 @@ export function useWidgetSync() {
       room: t("calendar.fields.room"),
       proOnly: t("mobile.billing.widgetProOnly"),
       premium: t("subscription.plans.pro.name"),
+      nextTest: t("mobile.widgets.nextTest"),
     }),
     [t],
   );

@@ -30,8 +30,8 @@ export const POST = createHandler({
   schema: body,
   rateLimit: { limit: 10, windowMs: 60_000 },
   handler: async ({ input, user, supabase }) => {
-    // AI flashcard generation is Premium (manual decks stay free); cards from a document also need document AI.
-    await requireEntitlement({ user, supabase }, "flashcards.advanced");
+    // Study help: Free gets one try a week, Premium much more; the usage limit (counter "generation") enforces it.
+    // Cards from an uploaded document stay Premium (document AI).
     if (input.documentId) await requireEntitlement({ user, supabase }, "documents.analysis");
     let material: string | null = null;
     let label = "study material";

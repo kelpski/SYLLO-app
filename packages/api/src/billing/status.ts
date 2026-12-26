@@ -8,7 +8,7 @@ export interface UsageMeter {
   used: number;
   limit: number;
   remaining: number;
-  period: "day" | "month";
+  period: "day" | "week" | "month";
 }
 
 export interface BillingStatus {
@@ -31,7 +31,7 @@ export interface BillingStatus {
   usage: { chat: UsageMeter; imports: UsageMeter; generations: UsageMeter };
 }
 
-const meter = (used: number, limit: number, period: "day" | "month"): UsageMeter => ({ used, limit, remaining: Math.max(0, limit - used), period });
+const meter = (used: number, limit: number, period: UsageMeter["period"]): UsageMeter => ({ used, limit, remaining: Math.max(0, limit - used), period });
 
 /**
  * `db` is the student's RLS client (subscriptions/entitlements are readable by their owner);
@@ -50,7 +50,7 @@ export async function billingStatus(input: { db: SylloClient; admin: SylloClient
   const current = withAccess[0]?.s ?? subs[0] ?? null;
   const currentAccess = current ? accessUntil(current, now) : null;
   const plan = ents.plan;
-  const counters = input.admin ? await readUsageCounters(input.admin, input.userId, now, input.timezone) : { dailyMessages: 0, monthlyImports: 0, dailyGenerations: 0 };
+  const counters = input.admin ? await readUsageCounters(input.admin, input.userId, now, input.timezone) : { dailyMessages: 0, monthlyImports: 0, dailyGenerations: 0, weeklyGenerations: 0 };
   const l = input.limits[plan];
   return {
     plan,
@@ -68,7 +68,11 @@ export async function billingStatus(input: { db: SylloClient; admin: SylloClient
     usage: {
       chat: meter(counters.dailyMessages, l.dailyMessages, "day"),
       imports: meter(counters.monthlyImports, l.monthlyImports, "month"),
-      generations: meter(counters.dailyGenerations, l.dailyGenerations, "day"),
+      // Whichever study-help cap binds first: Free shows "this week", Premium "today".
+      generations:
+        l.weeklyGenerations - counters.weeklyGenerations <= l.dailyGenerations - counters.dailyGenerations
+          ? meter(counters.weeklyGenerations, l.weeklyGenerations, "week")
+          : meter(counters.dailyGenerations, l.dailyGenerations, "day"),
     },
   };
 }

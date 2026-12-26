@@ -48,8 +48,6 @@ const LEVEL: Record<WorkloadDay["pressure"], WidgetSnapshot["weeklyWorkload"][nu
 
 export function buildWidgetSnapshot(input: BuildSnapshotInput): WidgetSnapshot {
   const { model, subjects, now } = input;
-  // All widgets are Premium: free students get a placeholder without any data.
-  if (!input.isPro) return premiumPlaceholderSnapshot(input.locale, now, model.date, input.labels);
   const s = model.summary;
   const lesson = model.currentLesson ?? model.nextLesson;
   const deadlineTasks = input.tasks
@@ -57,6 +55,21 @@ export function buildWidgetSnapshot(input: BuildSnapshotInput): WidgetSnapshot {
     .sort((a, b) => a.due_date!.localeCompare(b.due_date!) || (a.due_time ?? "").localeCompare(b.due_time ?? ""));
   const assessmentIds = new Set(model.upcomingAssessments.map((t) => t.id));
   const rec = s.recommendation;
+  const toDeadline = (t: TaskRow) => ({
+    id: t.id,
+    title: t.title,
+    subject: subjectRef(subjects, t.subject_id),
+    dueDate: t.due_date!,
+    kind: (assessmentIds.has(t.id) ? "assessment" : t.task_type === "research_project" || t.task_type === "group_project" ? "project" : t.task_type === "homework" ? "homework" : "other") as WidgetSnapshot["deadlines"][number]["kind"],
+    daysLeft: diffDaysLocal(t.due_date!, model.date),
+    dueLabel: input.dueLabel(t),
+    url: `werloo://tasks/${t.id}`,
+  });
+  // Free plan: only the Deadlines widget works, and it shows just the next test. No other data leaves the app.
+  if (!input.isPro) {
+    const next = deadlineTasks.find((t) => assessmentIds.has(t.id));
+    return premiumPlaceholderSnapshot(input.locale, now, model.date, input.labels, next ? toDeadline(next) : null, input.hideSensitive);
+  }
   const focus = input.focus && (input.focus.state.status === "running" || input.focus.state.status === "break" || input.focus.state.status === "paused") ? input.focus : null;
   return {
     version: WIDGET_SNAPSHOT_VERSION,
@@ -93,16 +106,7 @@ export function buildWidgetSnapshot(input: BuildSnapshotInput): WidgetSnapshot {
           url: "werloo://calendar",
         }
       : null,
-    deadlines: deadlineTasks.slice(0, 6).map((t) => ({
-      id: t.id,
-      title: t.title,
-      subject: subjectRef(subjects, t.subject_id),
-      dueDate: t.due_date!,
-      kind: assessmentIds.has(t.id) ? "assessment" : t.task_type === "research_project" || t.task_type === "group_project" ? "project" : t.task_type === "homework" ? "homework" : "other",
-      daysLeft: diffDaysLocal(t.due_date!, model.date),
-      dueLabel: input.dueLabel(t),
-      url: `werloo://tasks/${t.id}`,
-    })),
+    deadlines: deadlineTasks.slice(0, 6).map(toDeadline),
     progress: {
       today: s.totalCount ? s.completedCount / s.totalCount : 0,
       week: 0,

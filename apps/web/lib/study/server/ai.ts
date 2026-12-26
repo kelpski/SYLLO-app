@@ -68,17 +68,22 @@ export async function prepareAi(
   const locale = options.locale ?? (profile.data?.locale === "en" ? "en" : "lv");
   const plan = entitlements.plan;
   const now = new Date();
-  const { day, month } = usagePeriodKeys(now, timezone);
+  const { day, month, weekStart } = usagePeriodKeys(now, timezone);
 
   const kinds = COUNTER_KINDS[options.counter];
   let query = ctx.supabase.from("ai_usage").select("kind, request_count, usage_date").eq("user_id", ctx.user.id).in("kind", kinds);
-  query = options.counter === "import" ? query.gte("usage_date", `${month}-01`) : query.eq("usage_date", day);
+  query =
+    options.counter === "import" ? query.gte("usage_date", `${month}-01`) : options.counter === "generation" ? query.gte("usage_date", weekStart) : query.eq("usage_date", day);
   const { data: rows } = await query;
-  const used = (rows ?? []).reduce((s, r) => s + r.request_count, 0);
-  const counters = { dailyMessages: 0, monthlyImports: 0, dailyGenerations: 0 };
+  const total = (filter: (r: { usage_date: string }) => boolean) => (rows ?? []).filter(filter).reduce((s, r) => s + r.request_count, 0);
+  const used = total((r) => options.counter !== "generation" || r.usage_date === day);
+  const counters = { dailyMessages: 0, monthlyImports: 0, dailyGenerations: 0, weeklyGenerations: 0 };
   if (options.counter === "message") counters.dailyMessages = used;
   else if (options.counter === "import") counters.monthlyImports = used;
-  else counters.dailyGenerations = used;
+  else {
+    counters.dailyGenerations = used;
+    counters.weeklyGenerations = total(() => true);
+  }
 
   // Limits come from the plan config (billing/plans.ts), the same source as /billing/status.
   const check = checkUsage(plan, counters, options.counter, planLimits(process.env));

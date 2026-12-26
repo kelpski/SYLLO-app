@@ -52,26 +52,28 @@ describe("Pro gates on API routes", () => {
     state.fake = new FakeDb({ profiles: [{ user_id: U, timezone: "Europe/Riga", locale: "lv" }] });
   });
 
-  it("practice-test generation needs practice_tests", async () => {
+  // Study help is open to Free within its weekly allowance (enforced by the usage limit, not an
+  // entitlement), so a free student is never refused by plan alone.
+  it("practice-test generation is open to Free (weekly allowance, no entitlement gate)", async () => {
     const { POST } = await import("./study/quizzes/generate/route");
     const free = await code(await POST(post(QUIZ)));
-    expect(free).toMatchObject({ status: 402, code: "subscription_required", entitlement: "practice_tests" });
-    grantPro(state.fake);
-    const pro = await code(await POST(post(QUIZ)));
-    expect(pro.code).not.toBe("subscription_required");
+    expect(free.entitlement ?? null).toBeNull();
   });
 
-  it("AI flashcard generation is Premium (manual decks stay free)", async () => {
+  it("AI flashcard generation is open to Free; cards from a document stay Premium", async () => {
     const { POST } = await import("./study/flashcards/generate/route");
-    expect(await code(await POST(post({ topic: "Šūnas", count: 10 })))).toMatchObject({ status: 402, code: "subscription_required", entitlement: "flashcards.advanced" });
+    expect((await code(await POST(post({ topic: "Šūnas", count: 10 })))).entitlement ?? null).toBeNull();
+    expect(await code(await POST(post({ documentId: "aaaaaaaa-0000-4000-8000-0000000000d1", count: 10 })))).toMatchObject({
+      code: "subscription_required",
+      entitlement: "documents.analysis",
+    });
     grantPro(state.fake);
-    state.fake.table("subscription_entitlements").push({ id: "e-fa", user_id: U, entitlement: "flashcards.advanced", source: "stripe", is_active: true, starts_at: "2026-01-01T00:00:00Z", expires_at: "2099-01-01T00:00:00Z" });
-    expect((await code(await POST(post({ topic: "Šūnas", count: 10 })))).code).not.toBe("subscription_required");
+    expect((await code(await POST(post({ documentId: "aaaaaaaa-0000-4000-8000-0000000000d1", count: 10 })))).code).not.toBe("subscription_required");
   });
 
-  it("revision plans are Premium", async () => {
+  it("revision plans are open to Free (weekly allowance)", async () => {
     const { POST } = await import("./study/plans/generate/route");
-    expect(await code(await POST(post({ assessmentId: "aaaaaaaa-0000-4000-8000-0000000000a1" })))).toMatchObject({ code: "subscription_required", entitlement: "exam_prep.personalised" });
+    expect((await code(await POST(post({ assessmentId: "aaaaaaaa-0000-4000-8000-0000000000a1" })))).entitlement ?? null).toBeNull();
   });
 
   it("document Q&A needs documents.analysis", async () => {

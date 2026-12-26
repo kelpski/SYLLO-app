@@ -13,12 +13,20 @@ const DB_KINDS: Record<UsageKind, readonly DbKind[]> = {
 };
 
 export async function readUsageCounters(admin: SylloClient, userId: string, now: Date, timezone: string) {
-  const { day, month } = usagePeriodKeys(now, timezone);
-  const { data } = await admin.from("ai_usage").select("usage_date, kind, request_count").eq("user_id", userId).gte("usage_date", `${month}-01`);
+  const { day, month, weekStart } = usagePeriodKeys(now, timezone);
+  const monthStart = `${month}-01`;
+  const from = weekStart < monthStart ? weekStart : monthStart;
+  const { data } = await admin.from("ai_usage").select("usage_date, kind, request_count").eq("user_id", userId).gte("usage_date", from);
   const rows = data ?? [];
-  const sum = (kinds: readonly DbKind[], onlyToday: boolean) =>
-    rows.filter((r) => kinds.includes(r.kind as DbKind) && (!onlyToday || r.usage_date === day)).reduce((a, r) => a + r.request_count, 0);
-  return { dailyMessages: sum(DB_KINDS.message, true), monthlyImports: sum(DB_KINDS.import, false), dailyGenerations: sum(DB_KINDS.generation, true), day };
+  const sum = (kinds: readonly DbKind[], since: string, onlyToday = false) =>
+    rows.filter((r) => kinds.includes(r.kind as DbKind) && r.usage_date >= since && (!onlyToday || r.usage_date === day)).reduce((a, r) => a + r.request_count, 0);
+  return {
+    dailyMessages: sum(DB_KINDS.message, day, true),
+    monthlyImports: sum(DB_KINDS.import, monthStart),
+    dailyGenerations: sum(DB_KINDS.generation, day, true),
+    weeklyGenerations: sum(DB_KINDS.generation, weekStart),
+    day,
+  };
 }
 
 /** Throws `rate_limited` / `subscription_required` when the plan's limit is reached. Limits come from billing/plans.ts `planLimits`. */

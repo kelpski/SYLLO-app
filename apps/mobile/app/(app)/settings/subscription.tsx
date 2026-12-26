@@ -25,7 +25,7 @@ function Meter({ label, m }: { label: string; m: UsageMeter }) {
       <View style={{ flexDirection: "row" }}>
         <Text variant="callout" style={{ flex: 1 }}>{label}</Text>
         <Text variant="callout" tabular tone="muted">
-          {m.limit == null ? t("mobile.billing.noLimitShown") : isPremiumOnlyMeter(m) ? t("mobile.billing.premiumOnly") : t(m.period === "month" ? "mobile.billing.remainingMonth" : "mobile.billing.remainingDay", { remaining: m.remaining ?? 0, limit: m.limit })}
+          {m.limit == null ? t("mobile.billing.noLimitShown") : isPremiumOnlyMeter(m) ? t("mobile.billing.premiumOnly") : t(m.period === "month" ? "mobile.billing.remainingMonth" : m.period === "week" ? "mobile.billing.remainingWeek" : "mobile.billing.remainingDay", { remaining: m.remaining ?? 0, limit: m.limit })}
         </Text>
       </View>
       {f != null ? (

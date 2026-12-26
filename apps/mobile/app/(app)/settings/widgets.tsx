@@ -14,6 +14,9 @@ import { useT } from "@/lib/i18n";
 import { savePreference } from "@/lib/preferences";
 import { useTheme } from "@/lib/theme/ThemeProvider";
 
+/** The one widget on the Free plan (shows only the next test). */
+const FREE_WIDGET = "deadlines";
+
 const GALLERY: { id: string; icon: LucideIcon; ios: string; android: string | null }[] = [
   { id: "today", icon: LayoutGrid, ios: "S · M · L", android: "2×2" },
   { id: "nextLesson", icon: CalendarClock, ios: "Lock Screen", android: null },
@@ -30,8 +33,9 @@ export default function Widgets() {
   const { colors } = useTheme();
   const prefs = usePreferences();
   const billing = useBilling();
-  // ALL widgets are Premium; free students see every widget locked with an upgrade action.
+  // Premium unlocks every widget; Free keeps the Deadlines widget, showing only the next test.
   const pro = widgetsAllowed(billing.status) || billing.gateFor("widgets") === "allowed";
+  const unlocked = (id: string) => pro || id === FREE_WIDGET;
   const ios = Platform.OS === "ios";
   return (
     <Screen edgeTop={false}>
@@ -53,15 +57,16 @@ export default function Widgets() {
         <Text variant="caption" tone="subtle">{t("mobile.widgets.refreshNote")}</Text>
       </Card>
       {GALLERY.filter((g) => ios || g.android).map((g) => (
-        <Pressable key={g.id} accessibilityRole="button" disabled={pro} onPress={() => router.push("/paywall")} accessibilityHint={pro ? undefined : t("subscription.upgrade")}>
-        <Card style={{ flexDirection: "row", gap: 12, alignItems: "center", opacity: pro ? 1 : 0.75 }}>
+        <Pressable key={g.id} accessibilityRole="button" disabled={unlocked(g.id)} onPress={() => router.push("/paywall")} accessibilityHint={unlocked(g.id) ? undefined : t("subscription.upgrade")}>
+        <Card style={{ flexDirection: "row", gap: 12, alignItems: "center", opacity: unlocked(g.id) ? 1 : 0.75 }}>
           <g.icon size={22} color={colors.primary} />
           <View style={{ flex: 1, gap: 2 }}>
             <Text variant="bodyStrong">{t(`mobile.widgets.items.${g.id}.name`)}</Text>
             <Text variant="footnote" tone="muted">{t(`mobile.widgets.items.${g.id}.description`)}</Text>
             <Text variant="caption" tone="subtle">{ios ? g.ios : g.android}</Text>
+            {!pro && g.id === FREE_WIDGET ? <Text variant="caption" tone="primary">{t("mobile.widgets.freeNextTest")}</Text> : null}
           </View>
-          {!pro ? (
+          {!unlocked(g.id) ? (
             <View style={{ alignItems: "center", gap: 2 }}>
               <Lock size={16} color={colors.primary} />
               <Text variant="caption" tone="primary">{t("mobile.billing.premiumBadge")}</Text>

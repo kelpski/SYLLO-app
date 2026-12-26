@@ -128,11 +128,15 @@ export interface WidgetSnapshot {
   /** Task ids completed from an interactive widget, awaiting the app (reconciled on open). */
   completedIds: string[];
   /**
-   * Premium (`widgets.premium` from the server's billing status). ALL widgets are Premium: when
-   * false the snapshot is a data-free placeholder (`premiumPlaceholderSnapshot`) and every widget
-   * shows the Premium note with a link to `werloo://paywall`.
+   * Premium (`widgets.premium` from the server's billing status) unlocks every widget. When false
+   * the snapshot carries no student data except `freeNextTest`.
    */
   isPro: boolean;
+  /**
+   * Free plan: the Deadlines widget is unlocked but shows only the next test (`deadlines` holds at
+   * most that one item). Every other widget shows the Premium note. Optional for older snapshots.
+   */
+  freeNextTest?: boolean;
 }
 
 export interface WidgetLabels {
@@ -156,6 +160,8 @@ export interface WidgetLabels {
   proOnly: string;
   /** Plan name ("Premium" / "Premium plāns"). */
   premium: string;
+  /** Title of the free Deadlines widget ("Next test"). Optional for older snapshots. */
+  nextTest?: string;
 }
 
 export const LIMITS = { topPriorities: 5, deadlines: 6, weeklyWorkload: 7, title: 80 } as const;
@@ -219,9 +225,23 @@ export function emptySnapshot(locale: "en" | "lv", now: Date, localDate: string,
   };
 }
 
-/** Free plan: no student data reaches the widget, only the Premium note. */
-export function premiumPlaceholderSnapshot(locale: "en" | "lv", now: Date, localDate: string, labels: WidgetLabels): WidgetSnapshot {
-  return { ...emptySnapshot(locale, now, localDate, labels), signedIn: true, isPro: false };
+/** Free plan: no student data reaches the widgets, except the next test for the free Deadlines widget. */
+export function premiumPlaceholderSnapshot(
+  locale: "en" | "lv",
+  now: Date,
+  localDate: string,
+  labels: WidgetLabels,
+  nextTest: WidgetSnapshot["deadlines"][number] | null = null,
+  hideSensitive = false,
+): WidgetSnapshot {
+  return {
+    ...emptySnapshot(locale, now, localDate, labels),
+    signedIn: true,
+    isPro: false,
+    freeNextTest: true,
+    hideSensitive,
+    deadlines: nextTest ? [nextTest] : [],
+  };
 }
 
 export function serializeSnapshot(s: WidgetSnapshot): string {

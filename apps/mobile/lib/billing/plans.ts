@@ -18,7 +18,7 @@ export interface UsageMeter {
   used: number | null;
   limit: number | null;
   remaining: number | null;
-  period: "day" | "month" | null;
+  period: "day" | "week" | "month" | null;
 }
 
 export interface BillingStatus {
@@ -44,7 +44,7 @@ const meter = (v: unknown): UsageMeter => {
   const limit = num(o.limit);
   const used = num(o.used);
   const remaining = num(o.remaining) ?? (limit != null && used != null ? Math.max(0, limit - used) : null);
-  return { used, limit, remaining, period: o.period === "day" || o.period === "month" ? o.period : null };
+  return { used, limit, remaining, period: o.period === "day" || o.period === "week" || o.period === "month" ? o.period : null };
 };
 
 const STATUSES = ["active", "trialing", "past_due", "in_grace_period", "canceled", "expired"] as const;

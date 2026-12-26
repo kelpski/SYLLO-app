@@ -20,6 +20,8 @@ export const FREE_ENTITLEMENTS = [
   "ai.limited",
   "imports.limited",
   "stats.basic",
+  /** One small "Next test" home-screen widget. */
+  "widgets.basic",
 ] as const;
 
 export const PRO_ENTITLEMENTS = [
@@ -34,12 +36,14 @@ export const PRO_ENTITLEMENTS = [
   "grades.simulation",
   "analytics.advanced",
   "durations.personalised",
-  /** ALL home-screen widgets (Free has none). Mobile gates every widget on this key. */
+  /** ALL home-screen widgets, every size and the lock screen (Free gets only the small "Next test" widget). */
   "widgets.premium",
 ] as const;
 
-/** The single entitlement that unlocks home-screen widgets. */
+/** Unlocks every home-screen widget. */
 export const WIDGETS_ENTITLEMENT = "widgets.premium" as const;
+/** Unlocks the free small "Next test" widget (every plan has it). */
+export const BASIC_WIDGET_ENTITLEMENT = "widgets.basic" as const;
 
 export type FreeEntitlement = (typeof FREE_ENTITLEMENTS)[number];
 export type ProEntitlement = (typeof PRO_ENTITLEMENTS)[number];
@@ -74,14 +78,14 @@ export const PLAN_FEATURES: readonly PlanFeature[] = [
   { id: "imports", free: "limited", pro: "extended", entitlement: null, limit: "import" },
   { id: "priority", free: "basic", pro: "advanced", entitlement: null },
   { id: "reminders", free: true, pro: true, entitlement: null },
-  { id: "widgets", free: false, pro: true, entitlement: "widgets.premium" },
+  { id: "widgets", free: "basic", pro: true, entitlement: "widgets.premium" },
   { id: "stats", free: "basic", pro: "advanced", entitlement: "analytics.advanced" },
   { id: "assistant", free: "limited", pro: "extended", entitlement: "ai.extended", limit: "message" },
-  { id: "studyTools", free: false, pro: true, entitlement: "flashcards.advanced", limit: "generation" },
+  { id: "studyTools", free: "limited", pro: true, entitlement: "flashcards.advanced", limit: "generation" },
   { id: "autoScheduling", free: "basic", pro: "advanced", entitlement: "scheduling.advanced" },
   { id: "workloadForecast", free: "basic", pro: "advanced", entitlement: "workload.advanced" },
-  { id: "examPrep", free: false, pro: true, entitlement: "exam_prep.personalised" },
-  { id: "practiceTests", free: false, pro: true, entitlement: "practice_tests" },
+  { id: "examPrep", free: "limited", pro: true, entitlement: "exam_prep.personalised", limit: "generation" },
+  { id: "practiceTests", free: "limited", pro: true, entitlement: "practice_tests", limit: "generation" },
   { id: "documentAnalysis", free: false, pro: true, entitlement: "documents.analysis" },
   { id: "gradeSimulation", free: false, pro: true, entitlement: "grades.simulation" },
   { id: "durationEstimates", free: "basic", pro: "advanced", entitlement: "durations.personalised" },
@@ -106,21 +110,26 @@ export interface PlanLimits {
   dailyMessages: number;
   monthlyImports: number;
   dailyGenerations: number;
+  /** Study generations per rolling 7 days (Free: one try a week). */
+  weeklyGenerations: number;
 }
 
 /** Defaults mirror @syllo/ai AI_DEFAULTS; overridden by AI_FREE_* / AI_PRO_* env. */
 export function planLimits(env: Env): Record<Plan, PlanLimits> {
   return {
     free: {
-      dailyMessages: num(env, "AI_FREE_DAILY_MESSAGES", 5),
-      monthlyImports: num(env, "AI_FREE_MONTHLY_IMPORTS", 3),
-      // AI study generations (flashcards, practice tests, revision plans) are Premium-only.
-      dailyGenerations: num(env, "AI_FREE_DAILY_GENERATIONS", 0),
+      dailyMessages: num(env, "AI_FREE_DAILY_MESSAGES", 10),
+      monthlyImports: num(env, "AI_FREE_MONTHLY_IMPORTS", 10),
+      // Study help (flashcards, practice tests, revision plans): one try a week on Free.
+      dailyGenerations: num(env, "AI_FREE_DAILY_GENERATIONS", 1),
+      weeklyGenerations: num(env, "AI_FREE_WEEKLY_GENERATIONS", 1),
     },
     pro: {
       dailyMessages: num(env, "AI_PRO_DAILY_MESSAGES", 150),
-      monthlyImports: num(env, "AI_PRO_MONTHLY_IMPORTS", 100),
+      // A high fair-use cap that only stops abuse (shown as "up to 1,000 a month", never "unlimited").
+      monthlyImports: num(env, "AI_PRO_MONTHLY_IMPORTS", 1000),
       dailyGenerations: num(env, "AI_PRO_DAILY_GENERATIONS", 40),
+      weeklyGenerations: num(env, "AI_PRO_WEEKLY_GENERATIONS", 280),
     },
   };
 }

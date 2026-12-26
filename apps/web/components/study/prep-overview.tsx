@@ -1,7 +1,7 @@
 "use client";
 
 import { isProRequired, ProUpgradeCard } from "@/components/billing/pro-upgrade-card";
-import { useHasEntitlement } from "@/lib/billing/status";
+import { useCanUseStudyHelp } from "@/lib/billing/status";
 import type { RevisionPlanOutput } from "@syllo/ai";
 import type { StudyPlanVersionRow, SubjectRow } from "@syllo/database";
 import {
@@ -264,7 +264,7 @@ function RevisionPlanDialog({ target, subject, version, onClose }: { target: Pre
   const [scheduling, setScheduling] = useState(false);
   const [configMissing, setConfigMissing] = useState(false);
   const [needsPremium, setNeedsPremium] = useState(false);
-  const canPlan = useHasEntitlement("exam_prep.personalised");
+  const canPlan = useCanUseStudyHelp("exam_prep.personalised");
   const assessmentId = target.assessmentId;
   const proposal = proposalOf(current ?? undefined);
 

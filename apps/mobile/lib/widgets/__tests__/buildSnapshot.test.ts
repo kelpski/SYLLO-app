@@ -63,15 +63,23 @@ describe("widget snapshot builder", () => {
     expect(JSON.stringify(p)).not.toContain("Raini");
   });
 
-  it("writes a data-free Premium placeholder for free students (every widget, home and lock screen)", () => {
+  it("gives free students only their next test (for the free Deadlines widget) and nothing else", () => {
     const s = buildWidgetSnapshot({ ...base, isPro: false });
     expect(s.isPro).toBe(false);
+    expect(s.freeNextTest).toBe(true);
     expect(s.signedIn).toBe(true);
+    expect(s.deadlines.map((d) => [d.id, d.kind])).toEqual([["b", "assessment"]]);
     expect(s.topPriorities).toEqual([]);
-    expect(s.deadlines).toEqual([]);
     expect(s.nextLesson).toBeNull();
     expect(s.weeklyWorkload).toEqual([]);
+    expect(s.recommendation).toBeNull();
     expect(JSON.stringify(s)).not.toContain("Matemātika");
     expect(s.labels.premium).toBe("Premium plāns");
+  });
+
+  it("keeps the free next test hidden on the lock screen when hide-sensitive is on", () => {
+    const s = buildWidgetSnapshot({ ...base, isPro: false, hideSensitive: true });
+    const p = prepareSnapshot(s, { hiddenTask: labels.hidden });
+    expect(p.deadlines[0]?.title).toBe(labels.hidden);
   });
 });

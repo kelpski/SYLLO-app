@@ -15,10 +15,10 @@ basic automatic planning, priorities, reminders and basic stats.
 | | Free | Pro |
 |---|---|---|
 | Price | €0 | €4.99 / month or €39.99 / year (33% saving). Defaults; set them with `BILLING_PRO_MONTHLY_EUR` / `BILLING_PRO_YEARLY_EUR`. Checkout charges the Stripe / App Store price. |
-| Assistant messages / day | 5 (`AI_FREE_DAILY_MESSAGES`) | 150 (`AI_PRO_DAILY_MESSAGES`) |
-| AI imports / month | 3 (`AI_FREE_MONTHLY_IMPORTS`) | 100 (`AI_PRO_MONTHLY_IMPORTS`) |
-| AI study generations / day (flashcards, practice tests, revision plans) | 0, Premium only (`AI_FREE_DAILY_GENERATIONS`) | 40 (`AI_PRO_DAILY_GENERATIONS`) |
-| Home-screen widgets | none | all (`widgets.premium`) |
+| Assistant messages / day | 10 (`AI_FREE_DAILY_MESSAGES`) | 150 (`AI_PRO_DAILY_MESSAGES`) |
+| AI imports / month | 10 (`AI_FREE_MONTHLY_IMPORTS`) | 1,000 fair use (`AI_PRO_MONTHLY_IMPORTS`) |
+| AI study generations (flashcards, practice tests, revision plans) | 1 per rolling 7 days (`AI_FREE_WEEKLY_GENERATIONS`, `AI_FREE_DAILY_GENERATIONS`) | 40 / day (`AI_PRO_DAILY_GENERATIONS`; weekly 280 `AI_PRO_WEEKLY_GENERATIONS`) |
+| Home-screen widgets | Deadlines widget showing only the next test (`widgets.basic`) | all widgets, sizes and lock screen (`widgets.premium`) |
 | Planner horizon | 7 days | 28 days |
 | Workload forecast | 14 days | 56 days |
 
@@ -28,17 +28,17 @@ basic automatic planning, priorities, reminders and basic stats.
 |---|---|---|---|
 | tasks (unlimited manual tasks, tests, deadlines) | ✓ | ✓ | — |
 | calendar (timetable, personal calendar, ICS/Google) | ✓ | ✓ | — |
-| imports (manual, pasted text, PDF text, .ics) | ✓, plus 3 AI imports / month | 100 AI imports / month | — (usage limit) |
+| imports (manual, pasted text, PDF text, .ics) | ✓, plus 10 AI imports / month | up to 1,000 AI imports / month (fair use; never called "unlimited") | — (usage limit) |
 | priority (automatic priorities) | basic | advanced | — |
 | reminders | ✓ | ✓ | — |
-| widgets (ALL home-screen widgets) | — | ✓ | `widgets.premium` (also `/billing/status` → `widgets: true`) |
+| widgets | next-test Deadlines widget | every widget | `widgets.premium` (also `/billing/status` → `widgets: true`); Free snapshot sets `freeNextTest` |
 | stats | basic | advanced analytics | `analytics.advanced` (`GET /insights`) |
 | assistant | daily limit | higher limit | `ai.extended` (usage limit) |
-| studyTools (AI flashcards) | — (manual decks stay free) | ✓ | `flashcards.advanced` (`POST /study/flashcards/generate`, assistant `generateFlashcards`) |
+| studyTools (AI flashcards) | 1 try / week (usage limit) | ✓ | usage limit on `POST /study/flashcards/generate`; cards from a document need `documents.analysis`; assistant `generateFlashcards` still needs `flashcards.advanced` |
 | autoScheduling | 7-day horizon | 28-day horizon | `scheduling.advanced` (`POST /planning/proposals` with `horizonDays > 7`, AI planning tools) |
 | workloadForecast | 14 days | 56 days | `workload.advanced` (`GET /planning/workload` for ranges > 14 days) |
-| examPrep (personalised revision plans) | — | ✓ | `exam_prep.personalised` (`POST /study/plans/generate`) |
-| practiceTests | — | ✓ | `practice_tests` (`POST /study/quizzes/generate`, `/evaluate`, assistant `generateQuiz`) |
+| examPrep (personalised revision plans) | 1 try / week (shared study allowance) | ✓ | usage limit on `POST /study/plans/generate` |
+| practiceTests | 1 try / week (shared study allowance) | ✓ | usage limit on `POST /study/quizzes/generate`; AI grading of open answers (`/evaluate`) and assistant `generateQuiz` need `practice_tests` |
 | documentAnalysis (summaries, Q&A, flashcards from a document) | — | ✓ | `documents.analysis` (`POST /documents/{id}/summary`, `/documents/ask`, flashcards with `documentId`) |
 | gradeSimulation | — | ✓ | `grades.simulation`. The simulator is client-only today and stores nothing; it must be gated server-side as soon as simulated grades are persisted. |
 | durationEstimates | typical time | personalised from the student's history | `durations.personalised` (`POST /tasks/{id}/ai` estimate) |

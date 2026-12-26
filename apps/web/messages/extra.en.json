@@ -1012,11 +1012,12 @@
       "canceled": "Your Premium plan was cancelled. You're on the free plan — nothing was deleted."
     },
     "resetsDaily": "Resets daily",
+    "resetsWeekly": "Resets every 7 days",
     "resetsMonthly": "Resets monthly",
     "cancelBeforeDelete": "Your web subscription couldn't be cancelled, so the account wasn't deleted. Try again in a moment.",
     "limit": {
       "title": "You've used today's free {feature}",
-      "body": "Free includes 5 assistant messages a day and 3 AI imports a month. Premium gives you 150 messages a day, 100 AI imports a month, AI study tools and home-screen widgets — or wait for the limit to reset."
+      "body": "Free includes 10 assistant messages a day, 10 AI imports a month and one study-help try a week. Premium gives you 150 messages a day, up to 1,000 AI imports a month, study help every day and every home-screen widget — or wait for the limit to reset."
     }
   },
   "subscription": {

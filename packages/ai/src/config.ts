@@ -13,6 +13,8 @@ export interface PlanAiLimits {
   monthlyImports: number;
   /** Study material generations (flashcards, quizzes, summaries, revision plans) per day. */
   dailyGenerations: number;
+  /** Study generations per rolling 7 local days (Free: one try a week). */
+  weeklyGenerations: number;
 }
 
 export interface AiConfig {
@@ -47,8 +49,8 @@ export const AI_DEFAULTS = {
   maxOutputTokens: 4_000,
   reasoningEffort: "low" as ReasoningEffort,
   limits: {
-    free: { dailyMessages: 20, monthlyImports: 10, dailyGenerations: 5 },
-    pro: { dailyMessages: 200, monthlyImports: 200, dailyGenerations: 60 },
+    free: { dailyMessages: 10, monthlyImports: 10, dailyGenerations: 1, weeklyGenerations: 1 },
+    pro: { dailyMessages: 150, monthlyImports: 1000, dailyGenerations: 40, weeklyGenerations: 280 },
   },
 } as const;
 
@@ -88,11 +90,13 @@ export function loadAiConfig(env: EnvLike): AiConfig {
         dailyMessages: int(env, "AI_FREE_DAILY_MESSAGES", AI_DEFAULTS.limits.free.dailyMessages),
         monthlyImports: int(env, "AI_FREE_MONTHLY_IMPORTS", AI_DEFAULTS.limits.free.monthlyImports),
         dailyGenerations: int(env, "AI_FREE_DAILY_GENERATIONS", AI_DEFAULTS.limits.free.dailyGenerations),
+        weeklyGenerations: int(env, "AI_FREE_WEEKLY_GENERATIONS", AI_DEFAULTS.limits.free.weeklyGenerations),
       },
       pro: {
         dailyMessages: int(env, "AI_PRO_DAILY_MESSAGES", AI_DEFAULTS.limits.pro.dailyMessages),
         monthlyImports: int(env, "AI_PRO_MONTHLY_IMPORTS", AI_DEFAULTS.limits.pro.monthlyImports),
         dailyGenerations: int(env, "AI_PRO_DAILY_GENERATIONS", AI_DEFAULTS.limits.pro.dailyGenerations),
+        weeklyGenerations: int(env, "AI_PRO_WEEKLY_GENERATIONS", AI_DEFAULTS.limits.pro.weeklyGenerations),
       },
     },
   };

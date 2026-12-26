@@ -8,7 +8,8 @@ function SylloDeadlines(props: SnapshotProps, env: WidgetEnvironment) {
   "widget";
   const s = props.snapshot;
   // Premium: free students see a calm placeholder (tapping opens the app; the paywall is in Settings).
-  if (s && s.signedIn && !s.isPro) {
+  // Free plan: this widget stays unlocked and shows only the next test (`freeNextTest`).
+  if (s && s.signedIn && !s.isPro && !s.freeNextTest) {
     return (
       <Column modifiers={[fillMaxSize(), paddingAll(12)]}>
         <Text color="#635BFF" style={{ fontWeight: "700", fontSize: 13 }}>{s.labels.premium}</Text>
@@ -22,7 +23,7 @@ function SylloDeadlines(props: SnapshotProps, env: WidgetEnvironment) {
   if (!s || !s.signedIn) return <Text color={fg}>{s ? s.labels.signIn : "Werloo"}</Text>;
   return (
     <Column modifiers={[fillMaxSize(), paddingAll(12)]}>
-      <Text color="#635BFF" style={{ fontWeight: "700", fontSize: 13 }}>{s.labels.deadlines}</Text>
+      <Text color="#635BFF" style={{ fontWeight: "700", fontSize: 13 }}>{!s.isPro && s.freeNextTest ? s.labels.nextTest || s.labels.deadlines : s.labels.deadlines}</Text>
       {s.deadlines.length === 0 ? <Text color={muted} style={{ fontSize: 13 }}>{s.labels.nothingDue}</Text> : null}
       {s.deadlines.slice(0, 4).map((d) => (
         <Row key={d.id} modifiers={[fillMaxWidth()]}>

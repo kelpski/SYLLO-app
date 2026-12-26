@@ -32,7 +32,22 @@ describe("checkUsage", () => {
   });
 
   it("uses local day/month keys", () => {
-    expect(usagePeriodKeys("2026-12-31T22:30:00Z", "Europe/Riga")).toEqual({ day: "2027-01-01", month: "2027-01" });
+    expect(usagePeriodKeys("2026-12-31T22:30:00Z", "Europe/Riga")).toEqual({ day: "2027-01-01", month: "2027-01", weekStart: "2026-12-26" });
+  });
+
+  it("gives Free one study-help try per rolling week and Premium a daily allowance", () => {
+    const l = loadAiConfig({}).limits;
+    const c = (daily: number, weekly: number) => ({ dailyMessages: 0, monthlyImports: 0, dailyGenerations: daily, weeklyGenerations: weekly });
+    expect(checkUsage("free", c(0, 0), "generation", l)).toMatchObject({ allowed: true, limit: 1, period: "week" });
+    // Used yesterday: still blocked today, because the cap is per 7 days.
+    expect(checkUsage("free", c(0, 1), "generation", l)).toMatchObject({ allowed: false, period: "week", messageKey: "ai.usage.limitReached.free.generation" });
+    expect(checkUsage("pro", c(5, 30), "generation", l)).toMatchObject({ allowed: true, limit: 40, period: "day" });
+    expect(checkUsage("pro", c(40, 40), "generation", l)).toMatchObject({ allowed: false, period: "day" });
+  });
+
+  it("uses the new plan defaults", () => {
+    expect(AI_DEFAULTS.limits.free).toMatchObject({ dailyMessages: 10, monthlyImports: 10, weeklyGenerations: 1 });
+    expect(AI_DEFAULTS.limits.pro).toMatchObject({ dailyMessages: 150, monthlyImports: 1000 });
   });
 });
 

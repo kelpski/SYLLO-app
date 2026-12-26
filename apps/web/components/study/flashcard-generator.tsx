@@ -1,7 +1,7 @@
 "use client";
 
 import { isProRequired, ProUpgradeCard } from "@/components/billing/pro-upgrade-card";
-import { useHasEntitlement } from "@/lib/billing/status";
+import { useCanUseStudyHelp } from "@/lib/billing/status";
 import { createFlashcardDeck, createFlashcards, type FlashcardDeckRow } from "@syllo/database";
 import { Badge, Button, Card, Checkbox, Field, Input, Select, SelectContent, SelectItem, SelectTrigger, SelectValue, Textarea, useToast } from "@syllo/ui";
 import { Sparkles } from "lucide-react";
@@ -60,7 +60,7 @@ export function FlashcardGenerator({
   const [saving, setSaving] = useState(false);
   const [configMissing, setConfigMissing] = useState(false);
   const [needsPremium, setNeedsPremium] = useState(false);
-  const canGenerate = useHasEntitlement("flashcards.advanced");
+  const canGenerate = useCanUseStudyHelp("flashcards.advanced");
 
   const hasSource = Boolean(source.documentId || source.taskId);
 

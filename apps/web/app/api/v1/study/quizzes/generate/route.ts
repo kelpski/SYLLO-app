@@ -1,4 +1,3 @@
-import { requireEntitlement } from "@syllo/api/server";
 import { generateQuiz } from "@syllo/ai";
 import { ApiError } from "@syllo/api";
 import { z } from "zod";
@@ -31,7 +30,7 @@ export const POST = createHandler({
   schema: body,
   rateLimit: { limit: 6, windowMs: 60_000 },
   handler: async ({ input, user, supabase }) => {
-    await requireEntitlement({ user, supabase }, "practice_tests");
+    // Study help: Free gets one try a week, Premium much more; the usage limit (counter "generation") enforces it.
     let material: string | null = null;
     let label = "study material";
     let subjectId = input.subjectId ?? null;
