@@ -32,7 +32,7 @@
     "@tanstack/react-query": "catalog:",
     "cmdk": "^1.1.1",
     "intl-messageformat": "^13.0.0",
-    "katex": "^0.16.22",
+    "katex": "^0.18.2",
     "lucide-react": "catalog:",
     "motion": "catalog:",
     "next": "^16.5.3",

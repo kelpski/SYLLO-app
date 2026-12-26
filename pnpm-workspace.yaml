@@ -36,3 +36,11 @@ packageExtensions:
   react-native-css-interop:
     dependencies:
       "@babel/plugin-transform-react-jsx": "^7.25.0"
+
+# Security fixes for vulnerable transitive packages (pnpm audit, 26 Dec 2026).
+overrides:
+  katex: ^0.18.2
+  "@sentry/bundler-plugins>glob": ^14.0.6
+  "@expo/fingerprint>minimatch": ^11.0.8
+  "css-select>domutils": ^4.1.0
+  "css-select>css-what": ^8.1.0
