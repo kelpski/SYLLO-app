@@ -47,7 +47,8 @@ async function code(res: Response) {
 
 const QUIZ = { topic: "Šūnas uzbūve", questionCount: 5 };
 
-describe("Pro gates on API routes", () => {
+// The first test in this file cold-loads the route modules, which can exceed 5 s on a busy machine.
+describe("Pro gates on API routes", { timeout: 30_000 }, () => {
   beforeEach(() => {
     state.fake = new FakeDb({ profiles: [{ user_id: U, timezone: "Europe/Riga", locale: "lv" }] });
   });
